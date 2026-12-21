@@ -1,4 +1,4 @@
-# CS146S Final Project Proposal: Prospectus Analysis Assistant
+# Product Proposal: Prospectus Analysis Assistant
 
 Dec 21, 2026 · @Daniel
 
@@ -41,7 +41,7 @@ All three share one need: **answers they can trust and verify**. Every number an
 
 **Business model (initial).** Freemium for individual investors, and a paid professional tier for analysts and ECM teams with the investor database, comparisons and export. Existing terminals (Wind, Bloomberg, Capital IQ) offer structured data but little document-level reasoning and no clean cornerstone history.
 
-**Scope for this quarter.** Hong Kong and A-share filings only. The product is an analysis aid, not investment advice, and it says so in the UI.
+**Initial scope.** Hong Kong and A-share filings only. The product is an analysis aid, not investment advice, and it says so in the UI.
 
 ## Planned Features
 
@@ -76,11 +76,11 @@ We will use AI tools at every stage, and keep a short log of what worked and wha
 - **UI/UX prototyping:** generate quick clickable prototypes of the upload page and dashboard with AI (Claude artifacts or v0), test them with 3 to 5 target users, then build the chosen design.
 - **CI/CD and deployment automation:** use AI to write GitHub Actions workflows (lint, test, eval, deploy) and deployment configs. Every merge to main deploys automatically to a staging URL.
 
-## Assumptions and open questions (delete before submitting)
+## Assumptions and open questions (delete when finalized)
 
-- **Language:** written in English for course submission. The product UI and Q&A support both Chinese and English.
+- **Language:** the proposal is in English, with a Chinese version in the second tab. The product UI and Q&A support both Chinese and English.
 - **Market (confirmed):** Hong Kong and A-share filings. Cornerstone tracking applies to HK deals only.
-- **Team (confirmed):** Daniel and Yunnie Yu. Add SUNet IDs and roles in the header.
+- **Team (confirmed):** Daniel and Yunnie Yu. Add roles in the header.
 - **Primary user (open):** written as professionals first and retail second, because the investor database is a professional feature. Flip the order if you go consumer-first.
 - **Employer name:** the vision paragraph says “a bulge-bracket ECM desk” instead of naming the bank. Name it if you are comfortable.
 - **Market data:** live HK and A-share prices and news need a data API; free sources may be delayed by 15 minutes. To confirm in the Technical Spec.
