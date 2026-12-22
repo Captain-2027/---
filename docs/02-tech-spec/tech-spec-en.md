@@ -46,7 +46,7 @@ A REST API (JSON over HTTPS) serves the web app; long jobs run asynchronously an
 | `GET /companies/{id}/comps` | Comparable companies (MVP lists competitors named in the filing; valuation multiples are stretch) | optional peer list override | peers with revenue, margins, P/E, EV/EBITDA | LLM proposes peers; market data supplies prices |
 | `GET /filings/{id}/entities` | Issuer and investors extracted from this filing | none | entities with proposed ID, group, match confidence | LLM extraction plus entity resolution |
 | `PATCH /entities/matches/{id}` | Confirm, correct or split an investor match | target entity id or “new entity” | updated match, audit record | none |
-| `GET /investors?q=` (stretch) | Search an investor or group | name, group flag, filters (sector, year) | past cornerstone commitments (anchor investors are usually not named publicly) | none |
+| `GET /investors?q=` (stretch) | Search an investor or group | name, group flag, filters (sector, year) | every past disclosed commitment | none |
 
 **How the LLM pipeline runs per filing.** (1) Parse: extract text, tables and page numbers locally, no LLM. (2) Estimate: count the tokens of the chapters to be sent and show the cost; nothing is billed until the user clicks Approve. (3) Classify chapters (Business, Financial Information, Risk Factors, Cornerstone Investors, Use of Proceeds) with Haiku 5.5. (4) Extract each section with Sonnet 5.5 into a fixed JSON schema, passing only that section’s pages. (5) Validate: recompute ratios and check that subtotals add up in code; flag mismatches instead of hiding them. (6) Q&A retrieves the top chunks and calls the model with document citations on, so each answer cites real page numbers.
 
@@ -91,7 +91,7 @@ The repository is set up so that Claude Code can build, test and review most of 
 
 ## MVP Decisions and Feature Priorities
 
-The MVP runs on the smallest budget that proves the core flow and passes the tests; broad user demand comes later. The MVP covers Hong Kong English prospectuses only; A-share filings and annual reports move to phase 2. Investor tracking covers cornerstone investors only, because anchor investors are usually not named publicly. Daniel decided the following on Dec 21, 2026:
+The MVP runs on the smallest budget that proves the core flow and passes the tests; broad user demand comes later. The MVP covers Hong Kong English prospectuses only; A-share filings and annual reports move to phase 2. Investor tracking covers every investor the documents name, with the amount committed; in practice these are mostly cornerstone investors. Daniel decided the following on Dec 21, 2026:
 
 - **Stack:** Python backend and Next.js frontend.
 - **Model:** Claude Sonnet 5.5 for extraction and Q&A, Haiku 5.5 for simple steps, on Daniel’s own API key kept in environment variables.
