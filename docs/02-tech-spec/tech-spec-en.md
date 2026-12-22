@@ -4,7 +4,7 @@ Dec 21, 2026 · @Daniel
 
 ## Business Context Summary
 
-We turn a several-hundred-page Hong Kong or A-share prospectus or annual report into a structured, page-cited analysis in under 10 minutes, and record every issuer and investor under a stable ID.
+We turn a several-hundred-page Hong Kong prospectus (English first) into a structured, page-cited analysis in under 10 minutes, and record every issuer and investor under a stable ID.
 
 **Problem.** A careful first read of one prospectus takes an analyst 1 to 3 days, mostly spent copying tables and scanning risk factors. Generic chatbots mix up years and rarely cite pages. Cornerstone and anchor investors appear under inconsistent names across filings, so no one can search an investor’s history.
 
@@ -28,25 +28,7 @@ A web app talks to one API server; heavy work on each filing runs in background 
 
 ![System architecture: only four steps call Claude; parsing and checks run in code](architecture.png)
 
-Web app (Next.js) · upload · cost estimate + Approve · dashboard · market panel · Q&A · investor review\
-REST + SSE\
-Market data (free) · Futu: HK real-time; · A-share: delayed\
-API server (FastAPI) · auth, uploads, jobs, · dashboard data, caching\
-Q&A service · retrieve chunks (pgvector) · Sonnet 5.5, citations on\
-queue job (Redis)\
-Analysis workers: one run per uploaded filing\
-Parse · text, tables, · page numbers · no LLM\
-Classify · find chapters · Haiku 5.5\
-Extract · JSON per section · with page refs · Sonnet 5.5\
-Validate · recompute ratios, · check subtotals · no LLM\
-Tag entities · issuer + investor · IDs, group links · rules + Haiku 5.5\
-read PDF\
-write results\
-Object storage (S3 / R2) · uploaded PDFs, page images\
-PostgreSQL + pgvector · financials, chunks, entities, investor IDs\
-calls Claude (Anthropic API) · external service
-
-Data flow: the user uploads a PDF and the API parses it locally and shows an estimated cost. Only after the user clicks Approve does the job run: workers send the relevant chapters to Claude, check the numbers in code, and save results with page references. The dashboard and Q&A read from PostgreSQL; the market panel reads free HK quotes through the API’s cache. News is not in the MVP.
+Data flow: the user uploads a PDF and the API parses it locally and shows an estimated cost. Only after the user clicks Approve does the job run: workers send the relevant chapters to Claude, check the numbers in code, and save results with page references. The dashboard and Q&A read from PostgreSQL; the market panel (stretch) will read free HK quotes through the API’s cache. News is not in the MVP.
 
 ## API Design
 
@@ -60,15 +42,15 @@ A REST API (JSON over HTTPS) serves the web app; long jobs run asynchronously an
 | `GET /filings/{id}/analysis` | Dashboard data | section filter (business, financials, risks, comps) | JSON per section; every claim and figure carries `page` and `quote` | Reads stored results |
 | `GET /filings/{id}/pages/{n}` | Source page for a citation | page number | page image and text with the cited span highlighted | none |
 | `POST /filings/{id}/questions` | Follow-up Q&A (streams) | question (Chinese or English), chat id | answer text with citations `[page, quote]` | Retrieval, then Claude Sonnet 5.5 with citations on; counts against the approved cap |
-| `GET /companies/{id}/market` | Market panel | range (1M, 6M, 1Y, 5Y) | price series, latest quote | Futu OpenAPI (free HK real-time); A-share from a free delayed source; cached 5 s |
-| `GET /companies/{id}/comps` | Comparable companies | optional peer list override | peers with revenue, margins, P/E, EV/EBITDA | LLM proposes peers; market data supplies prices |
+| `GET /companies/{id}/market` | Market panel (stretch) | range (1M, 6M, 1Y, 5Y) | price series, latest quote | Futu OpenAPI (free HK real-time); A-share from a free delayed source; cached 5 s |
+| `GET /companies/{id}/comps` | Comparable companies (MVP lists competitors named in the filing; valuation multiples are stretch) | optional peer list override | peers with revenue, margins, P/E, EV/EBITDA | LLM proposes peers; market data supplies prices |
 | `GET /filings/{id}/entities` | Issuer and investors extracted from this filing | none | entities with proposed ID, group, match confidence | LLM extraction plus entity resolution |
 | `PATCH /entities/matches/{id}` | Confirm, correct or split an investor match | target entity id or “new entity” | updated match, audit record | none |
-| `GET /investors?q=` (stretch) | Search an investor or group | name, group flag, filters (sector, year) | past cornerstone and anchor commitments | none |
+| `GET /investors?q=` (stretch) | Search an investor or group | name, group flag, filters (sector, year) | past cornerstone commitments (anchor investors are usually not named publicly) | none |
 
 **How the LLM pipeline runs per filing.** (1) Parse: extract text, tables and page numbers locally, no LLM. (2) Estimate: count the tokens of the chapters to be sent and show the cost; nothing is billed until the user clicks Approve. (3) Classify chapters (Business, Financial Information, Risk Factors, Cornerstone Investors, Use of Proceeds) with Haiku 5.5. (4) Extract each section with Sonnet 5.5 into a fixed JSON schema, passing only that section’s pages. (5) Validate: recompute ratios and check that subtotals add up in code; flag mismatches instead of hiding them. (6) Q&A retrieves the top chunks and calls the model with document citations on, so each answer cites real page numbers.
 
-**External services.** Anthropic API (Claude Sonnet 5.5 and Haiku 5.5, on Daniel’s API key) for extraction and Q\&A; an embeddings model for retrieval; Futu OpenAPI for free real-time HK quotes; a free A-share source (Longbridge or AKShare, delayed outside mainland China); HKEXnews and CNINFO only as links where users download filings (no scraping in the MVP). No news source in the MVP.
+**External services.** Anthropic API (Claude Sonnet 5.5 and Haiku 5.5, on Daniel’s API key) for extraction and Q\&A; an embeddings model for retrieval; Futu OpenAPI for free real-time HK quotes once the market panel is built (stretch); HKEXnews and CNINFO only as links where users download filings (no scraping in the MVP). No news source in the MVP.
 
 ## Technical Stack
 
@@ -87,7 +69,7 @@ Python on the backend, because the best PDF and table tools are Python; TypeScri
 | Cost control | Token count before each run, an Approve button, and a per-filing spend cap | Nothing is billed without a click |
 | Embeddings | A multilingual embedding model (Chinese and English), to be chosen after a small test | Retrieval for Q&A |
 | Entity resolution | Rules plus fuzzy matching (RapidFuzz) on normalised names, Claude for hard cases, human confirmation in the UI | Stable investor and group IDs from day one |
-| Market data | HK: Futu OpenAPI LV1, free real-time for overseas users (needs a Futu account and the OpenD gateway; 100 subscriptions on a small account). A-share: Longbridge or AKShare, free with about a 15-minute delay outside mainland China | Free; a redistribution licence is needed before public launch |
+| Market data | Stretch, not in the MVP. HK: Futu OpenAPI LV1, free real-time for overseas users (needs a Futu account and the OpenD gateway; 100 subscriptions on a small account). A-share: Longbridge or AKShare, free with about a 15-minute delay outside mainland China | Free; a redistribution licence is needed before public launch |
 | Auth | Supabase Auth | Free tier, email and Google sign-in |
 | Hosting | Vercel for the frontend; Railway or Render for API and workers; Supabase Postgres; all in a US or Singapore region | Free or low-cost tiers; Hong Kong is not on Anthropic’s supported regions list |
 | Observability | Sentry for errors; a log table of every LLM call (tokens, cost, latency) | Track cost per filing |
@@ -109,12 +91,12 @@ The repository is set up so that Claude Code can build, test and review most of 
 
 ## MVP Decisions and Feature Priorities
 
-The MVP runs on the smallest budget that proves the core flow and passes the tests; broad user demand comes later. Daniel decided the following on Dec 21, 2026:
+The MVP runs on the smallest budget that proves the core flow and passes the tests; broad user demand comes later. The MVP covers Hong Kong English prospectuses only; A-share filings and annual reports move to phase 2. Investor tracking covers cornerstone investors only, because anchor investors are usually not named publicly. Daniel decided the following on Dec 21, 2026:
 
 - **Stack:** Python backend and Next.js frontend.
 - **Model:** Claude Sonnet 5.5 for extraction and Q&A, Haiku 5.5 for simple steps, on Daniel’s own API key kept in environment variables.
 - **Cost approval:** every analysis shows its estimated cost first and runs only after the user clicks Approve.
-- **Market data:** free sources only. HK is real-time through Futu OpenAPI; A-share is as close to real time as a free source allows.
+- **Market data:** moved to stretch. When built, it uses free sources only, with HK real-time quotes from Futu OpenAPI.
 - **News:** not in the MVP.
 - **Hosting:** services that call Claude run in a US or Singapore region.
 
@@ -125,13 +107,16 @@ The MVP runs on the smallest budget that proves the core flow and passes the tes
 | Upload, parse and core financials with page citations | Metrics Mover | MVP |
 | Business model and risk summary | Metrics Mover | MVP |
 | Cited follow-up Q&A | Metrics Mover | MVP |
-| Investor and issuer tagging with stable IDs | Metrics Mover | MVP |
+| Cornerstone investor extraction with stable IDs (user confirms merges) | Metrics Mover | MVP |
 | Cost estimate and Approve button | Customer Request | MVP |
-| Comparable-company table | Customer Request | MVP |
-| Market panel (price chart, live HK quote) | Customer Request | MVP |
 | Click any number to open its source page, highlighted | Delight | MVP |
+| Competitors named in the filing’s industry chapter | Customer Request | MVP |
+| Comparable-company valuation multiples | Customer Request | Stretch |
+| Market panel (price chart, live HK quote) | Customer Request | Stretch |
+| Investor group, subsidiary and fund links | Metrics Mover | Stretch |
 | Automatic red flags when subtotals or ratios do not reconcile | Delight | Stretch |
 | Investor search across past cornerstone deals | Metrics Mover | Stretch |
+| A-share prospectuses and annual reports | Metrics Mover | Later |
 | News feed | Customer Request | Later |
 
 **Primary user:** finance professionals first; retail comes after the professional flow works end to end.

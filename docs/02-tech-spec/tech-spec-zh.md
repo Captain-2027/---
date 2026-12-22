@@ -2,7 +2,7 @@
 
 ## 商业背景摘要
 
-我们把几百页的港股或 A 股招股书、年报，在 10 分钟内转成结构化、标注原文页码的分析，并给每个发行人和投资人一个固定 ID。
+我们把几百页的港股招股书（先做英文版），在 10 分钟内转成结构化、标注原文页码的分析，并给每个发行人和投资人一个固定 ID。
 
 **问题。** 认真读完一份招股书，分析师要 1 到 3 天，大部分时间花在抄表格和翻风险因素上。通用聊天机器人容易混淆年份，也很少给出页码。基石和锚定投资人在不同文件里名字不统一，所以没法搜索一个投资人的历史记录。
 
@@ -26,25 +26,7 @@
 
 ![系统架构：只有四个环节调用 Claude，解析和校验用代码完成](architecture.png)
 
-Web app (Next.js) · upload · cost estimate + Approve · dashboard · market panel · Q&A · investor review\
-REST + SSE\
-Market data (free) · Futu: HK real-time; · A-share: delayed\
-API server (FastAPI) · auth, uploads, jobs, · dashboard data, caching\
-Q&A service · retrieve chunks (pgvector) · Sonnet 5.5, citations on\
-queue job (Redis)\
-Analysis workers: one run per uploaded filing\
-Parse · text, tables, · page numbers · no LLM\
-Classify · find chapters · Haiku 5.5\
-Extract · JSON per section · with page refs · Sonnet 5.5\
-Validate · recompute ratios, · check subtotals · no LLM\
-Tag entities · issuer + investor · IDs, group links · rules + Haiku 5.5\
-read PDF\
-write results\
-Object storage (S3 / R2) · uploaded PDFs, page images\
-PostgreSQL + pgvector · financials, chunks, entities, investor IDs\
-calls Claude (Anthropic API) · external service
-
-数据流：用户上传 PDF，API 在本地解析并显示预估费用。用户点“同意”之后任务才开始：worker 只把相关章节发给 Claude，再用代码核对数字，最后带页码存入数据库。看板和问答从 PostgreSQL 读取；行情板块通过 API 缓存读取免费港股行情。MVP 不做新闻。
+数据流：用户上传 PDF，API 在本地解析并显示预估费用。用户点“同意”之后任务才开始：worker 只把相关章节发给 Claude，再用代码核对数字，最后带页码存入数据库。看板和问答从 PostgreSQL 读取；行情板块（加分项）以后通过 API 缓存读取免费港股行情。MVP 不做新闻。
 
 ## API 设计
 
@@ -58,15 +40,15 @@ REST API（HTTPS 上的 JSON）服务网页端；耗时任务异步执行，通�
 | `GET /filings/{id}/analysis` | 看板数据 | 板块（商业模式、财务、风险、可比公司） | 每个板块的 JSON，每条结论和数字都带 `page` 和 `quote` | 读取已存结果 |
 | `GET /filings/{id}/pages/{n}` | 查看引用原文 | 页码 | 页面图片和文字，高亮引用片段 | 无 |
 | `POST /filings/{id}/questions` | 追问（流式） | 问题（中文或英文）、对话 id | 带 `[页码, 原文]` 引用的回答 | 检索后开启引用调用 Claude Sonnet 5.5；计入已同意的费用上限 |
-| `GET /companies/{id}/market` | 行情板块 | 区间（1 月、6 月、1 年、5 年） | 股价序列、最新报价 | 富途 OpenAPI（免费港股实时）；A 股用免费延迟源；缓存 5 秒 |
-| `GET /companies/{id}/comps` | 可比公司 | 可选自定义可比名单 | 同业的收入、利润率、市盈率、EV/EBITDA | 大模型推荐同业，行情源提供价格 |
+| `GET /companies/{id}/market` | 行情板块（加分项） | 区间（1 月、6 月、1 年、5 年） | 股价序列、最新报价 | 富途 OpenAPI（免费港股实时）；A 股用免费延迟源；缓存 5 秒 |
+| `GET /companies/{id}/comps` | 可比公司（MVP 只列招股书里提到的竞争对手；估值倍数是加分项） | 可选自定义可比名单 | 同业的收入、利润率、市盈率、EV/EBITDA | 大模型推荐同业，行情源提供价格 |
 | `GET /filings/{id}/entities` | 本文件中的发行人和投资人 | 无 | 实体、建议 ID、所属集团、匹配置信度 | 大模型抽取加实体匹配 |
 | `PATCH /entities/matches/{id}` | 确认、修正或拆分投资人匹配 | 目标实体 id 或“新建实体” | 更新后的匹配和审计记录 | 无 |
-| `GET /investors?q=`（扩展） | 搜索投资人或集团 | 名称、是否含集团、筛选（行业、年份） | 历次基石和锚定认购记录 | 无 |
+| `GET /investors?q=`（扩展） | 搜索投资人或集团 | 名称、是否含集团、筛选（行业、年份） | 历次基石认购记录（锚定投资人一般不公开具名） | 无 |
 
 **每份文件的大模型流程。** (1) 解析：本地提取文字、表格和页码，不用大模型。(2) 预估：统计要发送章节的 token 并显示费用，用户点“同意”前不产生任何费用。(3) 用 Haiku 5.5 识别章节（业务、财务资料、风险因素、基石投资者、所得款项用途）。(4) 用 Sonnet 5.5 按固定 JSON 结构逐章抽取，只传该章节的页面。(5) 校验：用代码重算比率、核对小计，不一致就标出来而不是隐藏。(6) 问答先检索最相关的分块，再开启文档引用调用模型，保证每个回答都引用真实页码。
 
-**外部服务。** Anthropic API（Claude Sonnet 5.5 和 Haiku 5.5，用 Daniel 的 API key）用于抽取和问答；一个向量模型用于检索；富途 OpenAPI 提供免费港股实时行情；A 股用免费源（长桥或 AKShare，大陆以外约延迟 15 分钟）；HKEXnews 和巨潮资讯只作为用户下载文件的链接（MVP 不做爬虫）。MVP 不接新闻源。
+**外部服务。** Anthropic API（Claude Sonnet 5.5 和 Haiku 5.5，用 Daniel 的 API key）用于抽取和问答；一个向量模型用于检索；做行情板块时（加分项）用富途 OpenAPI 的免费港股实时行情；HKEXnews 和巨潮资讯只作为用户下载文件的链接（MVP 不做爬虫）。MVP 不接新闻源。
 
 ## 技术栈
 
@@ -85,7 +67,7 @@ REST API（HTTPS 上的 JSON）服务网页端；耗时任务异步执行，通�
 | 费用控制 | 每次运行前统计 token、“同意”按钮、每份文件的花费上限 | 不点同意就不产生费用 |
 | 向量模型 | 中英文多语言向量模型，小规模测试后选定 | 问答检索 |
 | 实体匹配 | 规则加模糊匹配（RapidFuzz），难例交给 Claude，界面里人工确认 | 从第一天起就有稳定的投资人和集团 ID |
-| 行情 | 港股：富途 OpenAPI LV1，海外用户免费实时（需开富途账户并运行 OpenD 网关；小账户最多订阅 100 只）。A 股：长桥或 AKShare，免费，大陆以外约延迟 15 分钟 | 免费；正式上线前需要转发授权 |
+| 行情 | 加分项，MVP 不做。港股：富途 OpenAPI LV1，海外用户免费实时（需开富途账户并运行 OpenD 网关；小账户最多订阅 100 只）。A 股：长桥或 AKShare，免费，大陆以外约延迟 15 分钟 | 免费；正式上线前需要转发授权 |
 | 登录 | Supabase Auth | 免费额度，邮箱和 Google 登录 |
 | 部署 | 前端 Vercel；API 和 worker 用 Railway 或 Render；Supabase Postgres；全部放美国或新加坡区域 | 免费或低价套餐；香港不在 Anthropic 支持地区名单内 |
 | 监控 | Sentry 记录错误；每次大模型调用记一行日志（token、费用、延迟） | 跟踪每份文件成本 |
@@ -107,12 +89,12 @@ REST API（HTTPS 上的 JSON）服务网页端；耗时任务异步执行，通�
 
 ## MVP 决定和功能优先级
 
-MVP 用最小预算跑通核心流程和测试，大范围用户需求以后再考虑。Daniel 于 2026 年 12 月 21 日确定：
+MVP 用最小预算跑通核心流程和测试，大范围用户需求以后再考虑。MVP 只做港股英文招股书，A 股招股书和年报放到第二阶段。投资人只追踪基石投资人，因为锚定投资人一般不公开具名。Daniel 于 2026 年 12 月 21 日确定：
 
 - **技术栈：** Python 后端加 Next.js 前端。
 - **模型：** 抽取和问答用 Claude Sonnet 5.5，简单步骤用 Haiku 5.5，用 Daniel 自己的 API key，放在环境变量里。
 - **费用确认：** 每次分析先显示预估费用，用户点“同意”后才运行。
-- **行情：** 只用免费源。港股通过富途 OpenAPI 实时；A 股在免费范围内尽量接近实时。
+- **行情：** 移到加分项。以后做的时候只用免费源，港股用富途 OpenAPI 实时行情。
 - **新闻：** MVP 不做。
 - **部署：** 调用 Claude 的服务放美国或新加坡区域。
 
@@ -123,13 +105,16 @@ MVP 用最小预算跑通核心流程和测试，大范围用户需求以后再�
 | 上传、解析，核心财务带页码引用 | Metrics Mover | MVP |
 | 商业模式和风险总结 | Metrics Mover | MVP |
 | 带引用的追问 | Metrics Mover | MVP |
-| 投资人和发行人打标，给稳定 ID | Metrics Mover | MVP |
+| 基石投资人提取，给稳定 ID（同名合并由用户确认） | Metrics Mover | MVP |
 | 预估费用和“同意”按钮 | Customer Request | MVP |
-| 可比公司表 | Customer Request | MVP |
-| 行情板块（股价图、港股实时报价） | Customer Request | MVP |
 | 点任意数字直接打开原文页并高亮 | Delight | MVP |
+| 列出招股书行业章节提到的竞争对手 | Customer Request | MVP |
+| 可比公司估值倍数 | Customer Request | Stretch |
+| 行情板块（股价图、港股实时报价） | Customer Request | Stretch |
+| 投资人母集团、子公司和基金关联 | Metrics Mover | Stretch |
 | 小计或比率对不上时自动标红 | Delight | Stretch |
 | 按投资人搜索历次基石记录 | Metrics Mover | Stretch |
+| A 股招股书和年报 | Metrics Mover | Later |
 | 新闻 | Customer Request | Later |
 
 **主要用户：** 先做金融专业人士，专业版流程跑通之后再做散户。
