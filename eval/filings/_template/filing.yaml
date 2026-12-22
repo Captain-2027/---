@@ -1,0 +1,28 @@
+# 字段说明见 eval/README.md 第 1 节
+# 必填
+filing_id:
+stock_code: ""
+company:
+doc_type: prospectus
+language: en
+prospectus_date:
+source_urls:
+  -
+pdf_sha256: ""
+pdf_pages:
+reporting_currency:
+split: test
+has_cornerstone: true
+annotated_by:
+annotated_at:
+verified_by: ""
+prefill: none
+
+# 选填
+company_zh: ""
+listing_date: ""
+industry: ""
+board: main
+notes: ""
+offering: {}
+business: {}
