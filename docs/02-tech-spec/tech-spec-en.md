@@ -6,7 +6,7 @@ Dec 21, 2026 · @Daniel
 
 We turn a several-hundred-page Hong Kong prospectus (English first) into a structured, page-cited analysis in under 10 minutes, and record every issuer and investor under a stable ID.
 
-**Problem.** A careful first read of one prospectus takes an analyst 1 to 3 days, mostly spent copying tables and scanning risk factors. Generic chatbots mix up years and rarely cite pages. Cornerstone and anchor investors appear under inconsistent names across filings, so no one can search an investor’s history.
+**Problem.** A careful first read of one prospectus takes an analyst 1 to 3 days, mostly spent copying tables and scanning risk factors. Generic chatbots mix up years and rarely cite pages. Cornerstone and other named investors appear under inconsistent names across filings, so no one can search an investor’s history.
 
 **Users.** Finance professionals first (equity analysts, buy-side and PE/VC, ECM bankers), retail investors doing fundamental research second.
 
@@ -36,15 +36,15 @@ A REST API (JSON over HTTPS) serves the web app; long jobs run asynchronously an
 
 | Endpoint | Purpose | Input | Output | LLM / external calls |
 | --- | --- | --- | --- | --- |
-| `POST /filings` | Upload a prospectus or annual report | PDF (up to 100 MB), market (HK or A), optional stock code | `filing_id`, page count, estimated tokens and cost in US$ | Parses locally; no LLM call yet |
+| `POST /filings` | Upload an HK English prospectus (A-shares and annual reports come in phase 2) | PDF (up to 100 MB), optional stock code | `filing_id`, page count, estimated tokens and cost in US$ | Parses locally; no LLM call yet |
 | `POST /filings/{id}/analysis` | Start the analysis after the user clicks Approve | approved cost cap | `job_id` | Queues the LLM pipeline; stops if spend reaches the cap |
 | `GET /jobs/{job_id}` (SSE) | Progress of the analysis | none | stage, percent, tokens and cost so far, errors | none |
 | `GET /filings/{id}/analysis` | Dashboard data | section filter (business, financials, risks, comps) | JSON per section; every claim and figure carries `page` and `quote` | Reads stored results |
 | `GET /filings/{id}/pages/{n}` | Source page for a citation | page number | page image and text with the cited span highlighted | none |
 | `POST /filings/{id}/questions` | Follow-up Q&A (streams) | question (Chinese or English), chat id | answer text with citations `[page, quote]` | Retrieval, then Claude Sonnet 5.5 with citations on; counts against the approved cap |
-| `GET /companies/{id}/market` | Market panel (stretch) | range (1M, 6M, 1Y, 5Y) | price series, latest quote | Futu OpenAPI (free HK real-time); A-share from a free delayed source; cached 5 s |
-| `GET /companies/{id}/comps` | Comparable companies (MVP lists competitors named in the filing; valuation multiples are stretch) | optional peer list override | peers with revenue, margins, P/E, EV/EBITDA | LLM proposes peers; market data supplies prices |
-| `GET /filings/{id}/entities` | Issuer and investors extracted from this filing | none | entities with proposed ID, group, match confidence | LLM extraction plus entity resolution |
+| `GET /companies/{id}/market` | Market panel (stretch) | range (1M, 6M, 1Y, 5Y) | price series, latest quote | Futu OpenAPI (free HK real-time); cached 5 s |
+| `GET /companies/{id}/comps` | Comparable companies (MVP lists competitors named in the filing; valuation multiples are stretch) | none | MVP: competitor names with their page numbers; stretch: peers with revenue, margins, P/E, EV/EBITDA | MVP: LLM extracts them from the industry chapter, no market data; stretch: market data supplies prices |
+| `GET /filings/{id}/entities` | Issuer and investors extracted from this filing | none | entities with proposed ID and match confidence (group links are stretch) | LLM extraction plus entity resolution |
 | `PATCH /entities/matches/{id}` | Confirm, correct or split an investor match | target entity id or “new entity” | updated match, audit record | none |
 | `GET /investors?q=` (stretch) | Search an investor or group | name, group flag, filters (sector, year) | every past disclosed commitment | none |
 
@@ -62,19 +62,19 @@ Python on the backend, because the best PDF and table tools are Python; TypeScri
 | Charts and PDF viewer | TradingView Lightweight Charts for prices; Recharts for financials; PDF.js for the source-page viewer | Free, handles candlesticks and highlights |
 | Backend API | Python 3.12, FastAPI, Pydantic | Typed request and response schemas shared with LLM output schemas |
 | Background jobs | Redis with a task queue (ARQ) | Parsing and analysis of a 500-page file takes minutes |
-| PDF parsing | PyMuPDF for text and page layout; pdfplumber for tables; OCR fallback (PaddleOCR) for scanned pages | Keeps page numbers exact for citations |
+| PDF parsing | PyMuPDF for text and page layout; pdfplumber for tables; no OCR in the MVP | Keeps page numbers exact for citations; HK English prospectuses are almost always text PDFs, so OCR for scanned pages can come later |
 | Database | PostgreSQL with pgvector | One store for filings, financials, entities and embeddings |
-| File storage | S3-compatible object storage (Cloudflare R2 free tier) | PDFs and page images |
+| File storage | Supabase Storage | PDFs and page images; same provider as the database and login, so one less vendor |
 | LLM | Anthropic Claude on Daniel’s API key: Sonnet 5.5 for section extraction and Q&A (US$2 / US$10 per million input / output tokens); Haiku 5.5 for chapter classification and name normalisation | Half the price of Opus with page-level citation support; estimated US$0.50 to 1.50 per 500-page filing, to be measured on 2 sample filings |
 | Cost control | Token count before each run, an Approve button, and a per-filing spend cap | Nothing is billed without a click |
 | Embeddings | A multilingual embedding model (Chinese and English), to be chosen after a small test | Retrieval for Q&A |
-| Entity resolution | Rules plus fuzzy matching (RapidFuzz) on normalised names, Claude for hard cases, human confirmation in the UI | Stable investor and group IDs from day one |
-| Market data | Stretch, not in the MVP. HK: Futu OpenAPI LV1, free real-time for overseas users (needs a Futu account and the OpenD gateway; 100 subscriptions on a small account). A-share: Longbridge or AKShare, free with about a 15-minute delay outside mainland China | Free; a redistribution licence is needed before public launch |
+| Entity resolution | Rules plus fuzzy matching (RapidFuzz) on normalised names, Claude for hard cases, human confirmation in the UI | Stable investor IDs from day one; group links are stretch |
+| Market data | Stretch, not in the MVP. HK: Futu OpenAPI LV1, free real-time for overseas users (needs a Futu account and the OpenD gateway; 100 subscriptions on a small account). A-share quotes move to phase 2 with A-share filings | Free; a redistribution licence is needed before public launch |
 | Auth | Supabase Auth | Free tier, email and Google sign-in |
 | Hosting | Vercel for the frontend; Railway or Render for API and workers; Supabase Postgres; all in a US or Singapore region | Free or low-cost tiers; Hong Kong is not on Anthropic’s supported regions list |
 | Observability | Sentry for errors; a log table of every LLM call (tokens, cost, latency) | Track cost per filing |
 
-**Data model (core tables).** `filings`, `pages`, `chunks` (text, page, embedding), `sections`, `financial_items` (metric, period, value, unit, page), `companies`, `entities` (investor or group, canonical name, aliases in Chinese and English), `entity_relations` (parent and subsidiary or fund), `cornerstone_commitments` (filing, entity, amount, shares, lock-up, page), `entity_matches` (raw name, entity, confidence, confirmed by).
+**Data model (core tables).** `filings`, `pages`, `chunks` (text, page, embedding), `sections`, `financial_items` (metric, period, value, unit, page), `companies`, `entities` (investor or group, canonical name, aliases in Chinese and English), `entity_relations` (parent and subsidiary or fund; stretch), `cornerstone_commitments` (filing, entity, amount, shares, lock-up, page), `entity_matches` (raw name, entity, confidence, confirmed by).
 
 ## Agent Readiness
 
