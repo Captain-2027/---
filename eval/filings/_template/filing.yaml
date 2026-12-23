@@ -16,7 +16,7 @@ has_cornerstone: true
 annotated_by:
 annotated_at:
 verified_by: ""
-prefill: none
+prefill: ""
 
 # 选填
 company_zh: ""

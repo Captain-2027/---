@@ -10,7 +10,7 @@ We turn a several-hundred-page Hong Kong prospectus (English first) into a struc
 
 **Users.** Finance professionals first (equity analysts, buy-side and PE/VC, ECM bankers), retail investors doing fundamental research second.
 
-**Success metrics (MVP targets, measured on a hand-checked eval set of 10 filings).**
+**Success metrics (MVP targets, measured on a hand-checked eval set: 5 filings in the Alpha stage, 10 later; Claude pre-labels and a person checks every row).**
 
 | Metric | Target | How we measure |
 | --- | --- | --- |
@@ -85,7 +85,7 @@ The repository is set up so that Claude Code can build, test and review most of 
 - **CLAUDE.md at the root and in each app:** how to run, test and lint; code conventions; the citation rule (no figure without a page); what agents must not touch (secrets, migrations on production).
 - **One-command setup:** `docker compose up` starts Postgres, Redis and the API; a `Makefile` exposes `make dev`, `make test`, `make eval`, `make lint`. A dev container lets cloud agents run the same environment.
 - **Fast feedback an agent can read:** pytest and Vitest unit tests, Ruff and mypy, ESLint and TypeScript strict mode, all runnable in under 2 minutes.
-- **Eval harness:** `make eval` runs the pipeline on 10 sample filings and scores figure accuracy, citation correctness and entity matching against hand-checked answers, so an agent can tell whether a prompt change helped.
+- **Eval harness:** `make eval` runs the pipeline on the sample filings (5 to start, 10 later) and scores figure accuracy, citation correctness and entity matching against hand-checked answers, so an agent can tell whether a prompt change helped.
 - **Prompts as code:** every prompt and output schema lives in `workers/prompts/` with a version number, reviewed like code.
 - **Secrets and data:** API keys in environment variables, `.env.example` checked in, real keys never in the repo. Sample filings are public documents.
 - **GitHub workflow:** issues with clear acceptance criteria that an agent can pick up; branch per task; GitHub Actions run lint, tests and the eval on every pull request; AI code review plus one human review before merge; merge to `main` deploys to staging.
