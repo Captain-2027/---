@@ -17,7 +17,7 @@ We turn a several-hundred-page Hong Kong prospectus (English first) into a struc
 | Time to first full analysis | under 10 min for a 500-page PDF | Server timing from upload to dashboard ready |
 | Financial figure accuracy | 98% of extracted figures match the filing | Eval set, about 60 figures per filing |
 | Citation correctness | 95% of cited pages contain the claim | Eval set plus spot checks of Q&A answers |
-| Q&A chapter routing | for 90% of questions, the answer page is inside the chosen chapters | 30 hand-labelled questions on 2 filings (half Chinese, half English) |
+| Q&A chapter routing | for 90% of questions, the answer page is inside the chosen chapters | 30 questions on 2 filings, drafted by Claude and reviewed by a person (half Chinese, half English) |
 | Investor entity matching | 90% precision, 85% recall on cornerstone names | Hand-labelled investor list per HK filing |
 | User time saved | first-pass review cut from 1 to 3 days to under 1 hour | 5 to 8 pilot users, before and after |
 | Engagement | 40% of pilot users upload a second filing within 2 weeks | Product analytics |
