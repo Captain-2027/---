@@ -6,6 +6,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { ANSWERS, CACHE, ROOT, sources, templates, dir, has, json } from "./files.ts";
+import { looseIn } from "../core/told.ts";
 import { routePrompt, askPrompt } from "../core/prompts.ts";
 import { search, splitAnswer } from "../core/search.ts";
 import { findQuote } from "../core/locate.ts";
@@ -41,6 +42,8 @@ for (const s of sources()) {
         });
         const used = [...a.answer.matchAll(/\[(\d+)\]/g)].map((m) => +m[1]);
         for (const n of new Set(used)) if (!cites.some((c) => c.n === n)) console.log(`${s.code} ${i}.${lang}: [${n}] has no reference`);
+        const odd = looseIn(a.answer, cites.map((c) => f.pages[c.p - 1]));
+        if (odd.length) { bad++; console.log(`${s.code} ${i}.${lang}: on none of its pages: ${odd.join(", ")}`); }
         item[lang] = { a: a.answer, cites };
       }
       done.push(item);

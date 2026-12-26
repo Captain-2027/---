@@ -10,11 +10,11 @@ import type { Doc } from "./doc.ts";
 import type { View } from "./i18n.ts";
 import { cell, daysText, loc, money, together, upper } from "./format.ts";
 import { adjusted, flagCard, market, moved, offer, oneoffs, say, score, share, short, top, weight } from "./say.ts";
-import { Answer, Cited, F, keyOf, Mark, proof, Said, T, Tx, useUi } from "./ui.tsx";
+import { Answer, Cited, F, keyOf, Mark, Odd, proof, Said, T, Tx, useUi } from "./ui.tsx";
 import { tell, useWords } from "./confirm.ts";
 import { get } from "./files.ts";
 
-type C = { c?: number; c2?: number };
+type C = { c?: number; c2?: number; c3?: number };
 const H = ({ children, side }: { children: ReactNode; side?: ReactNode }) => <div className="h"><h2>{children}</h2>{side}</div>;
 const raised = (f: Flag) => f.level === "high" || f.level === "watch";
 
@@ -348,7 +348,7 @@ export function Money({ doc }: { doc: Doc }) {
       {D.holders.length > 0 && (
         <table className="grid hold"><thead><tr><th scope="col" className="ttl">{w.holders}</th><th scope="col">{w.before}</th><th scope="col">{w.after}</th></tr></thead>
           <tbody>{D.holders.map((x, i) => { const at = proof(x as C), zh = b.zh && x.zh, en = x.name.replace(/^(?:Mr|Ms|Mrs|Dr)\.? (?=\S+[ ,]\S)/, ""); return (
-            <tr key={i}><th scope="row">{zh || en}{zh && <em>{en}</em>}<small><Tx t={loc(x.role, u.lang)} /></small></th><td><F f={x.before ? { t: x.before, at } : null} /></td><td><F f={x.after ? { t: x.after, at, id: "after" } : null} /></td></tr>); })}</tbody></table>
+            <tr key={i}><th scope="row">{zh || en}{zh && <em>{en}</em>}<small><Tx t={loc(x.role, u.lang)} /> <Odd at={at} /></small></th><td><F f={x.before ? { t: x.before, at } : null} /></td><td><F f={x.after ? { t: x.after, at, id: "after" } : null} /></td></tr>); })}</tbody></table>
       )}
       {terms.length > 0 && <dl className="notes">{terms.map(([k, x]) => <div key={k}><dt>{k}</dt><dd><Cited t={loc(x, u.lang)} at={proof(x)} /></dd></div>)}</dl>}
     </>
@@ -364,7 +364,7 @@ function Investors({ doc }: { doc: Doc }) {
     const m = ix ? match(x.name, x.group, ix.investors, x.zh ?? null) : null, same = m?.same ?? null, key = same ? `${same.id}_${doc.code}` : "", word = same ? said(same, doc.code) : undefined;
     // a filing whose investor was said to be another one no longer counts
     const others = same && word?.v !== "no" ? same.seen.filter((s) => s.code !== here && said(same, s.code)?.v !== "no") : [];
-    return { i, x: x as typeof x & C & { wc?: number | null }, m, same, key, word, id: word?.v === "no" ? word.id! : same?.id ?? "", others };
+    return { i, x: x as typeof x & C & { wc?: number | null; wc2?: number }, m, same, key, word, id: word?.v === "no" ? word.id! : same?.id ?? "", others };
   });
   type Item = (typeof list)[number];
   // members of one group stand together under their sum, as the filing counts them; the largest share comes first
@@ -392,7 +392,7 @@ function Investors({ doc }: { doc: Doc }) {
         </button>
         {isOpen && (
           <div className="inside">
-            <p className="full"><b>{x.name}</b>{x.zh && b.zh && <span>{x.zh}</span>}<br /><Cited t={loc(x.who, u.lang)} at={proof({ c: x.wc ?? undefined })} /></p>
+            <p className="full"><b>{x.name}</b>{x.zh && b.zh && <span>{x.zh}</span>}<br /><Cited t={loc(x.who, u.lang)} at={proof({ c: x.wc ?? undefined, c2: x.wc2 })} /></p>
             <p className="full fine">{b.amountText(x.amount) !== text([it]) && <span>{b.amountText(x.amount)}</span>}<span>{id || (ix ? w.fresh : "")}</span></p>
             {others.length > 0 && (
               <div className="also"><p>{w.alsoIn}</p><ul>{others.map((s, n) => { const f = ix!.names[s.code]; return <li key={n}><a href={f?.sample ? `#${s.code}-money` : `${f?.url}#page=${s.p}`} {...(f?.sample ? {} : { target: "_blank", rel: "noreferrer" })}>{filingName(s.code)}</a><span>{s.code}</span><span>{b.amountText(s.amount)}</span><span>{s.pct}</span></li>; })}</ul></div>

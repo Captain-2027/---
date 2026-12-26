@@ -1,5 +1,6 @@
 import { Fragment, useEffect, useRef, useState } from "react";
 import type { Cite } from "../core/assemble.ts";
+import { told } from "../core/told.ts";
 import { air } from "./book.ts";
 import type { Doc, Reply } from "./doc.ts";
 import { loc } from "./format.ts";
@@ -63,7 +64,7 @@ export function Ask({ doc, cite }: { doc: Doc; cite(add: Cite[]): number }) {
             {turn.state === "find" && <p className="wait">{w.thinking}</p>}
             {turn.state === "write" && !turn.text && <p className="wait">{w.writing}</p>}
             {turn.state === "write" && turn.text && <Text a={turn.text.replace(/\s*\[\d*\]?/g, "")} at={{}} />}
-            {turn.state === "done" && turn.reply && <Text a={turn.reply.a} at={turn.reply.at} />}
+            {turn.state === "done" && turn.reply && <><Text a={turn.reply.a} at={turn.reply.at} />{!/\[\d+\]/.test(turn.reply.a) && told(turn.reply.a).length > 0 && <p className="wait lost">{w.noProof}</p>}</>}
             {turn.state === "off" && <p className="wait">{w.askOff}</p>}
             {turn.state === "fail" && <p className="wait">{turn.error === "not_granted" ? w.denied : turn.error === "rate_limited" ? w.limited : w.noAnswer} <button type="button" className="txt" onClick={() => send(turn.q)}>{w.retry}</button></p>}
           </div>

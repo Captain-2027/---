@@ -79,7 +79,7 @@ export type Market = {
 export type Investor = {
   short: string; name: string; group: string | null;
   amount: string; currency: string; hkd_million: string | null; shares: string | null; pct_offer: string | null;
-  p: number; who: Loc; who_p: number; who_q: string;
+  p: number; who: Loc; who_p: number; who_q: string; who_p2?: number | null; who_q2?: string | null;
   /** They, or someone close to them, already hold shares of the company. */
   holder?: boolean;
   zh?: string;
@@ -88,8 +88,8 @@ export type Deal = {
   net: Said | null;
   uses: ({ what: Loc; pct: string | null; amount: string | null } & Proof)[];
   control: Said | null;
-  /** `zh` is added by code when the filing prints the Chinese name. */
-  holders: ({ name: string; zh?: string; role: Loc; before: string | null; after: string | null } & Proof)[];
+  /** `zh` is added by code when the filing prints the Chinese name. Two stakes and who they are: up to three places. */
+  holders: ({ name: string; zh?: string; role: Loc; before: string | null; after: string | null; p3?: number | null; q3?: string | null } & Proof)[];
   /** What the last investors before the offering paid, against the offer price, and how long they are locked in. */
   preipo?: Said | null;
   investors: Investor[];
@@ -172,10 +172,10 @@ export const SCHEMA: Record<TaskKey, S> = {
     net: orNull(said),
     uses: arr(cited({ what: loc, pct: strn, amount: strn }), 8),
     control: orNull(said),
-    holders: arr(cited({ name: str, role: loc, before: strn, after: strn }), 8),
+    holders: arr(cited({ name: str, role: loc, before: strn, after: strn, p3: { type: ["integer", "null"] }, q3: strn }, "p3", "q3"), 8),
     investors: arr(obj({
       short: str, name: str, group: strn, amount: str, currency: str, hkd_million: strn, shares: strn, pct_offer: strn,
-      p: int, who: loc, who_p: int, who_q: str, holder: { type: "boolean" },
+      p: int, who: loc, who_p: int, who_q: str, who_p2: { type: ["integer", "null"] }, who_q2: strn, holder: { type: "boolean" },
     }, ["short", "name", "group", "amount", "currency", "hkd_million", "shares", "pct_offer", "p", "who", "who_p", "who_q"])),
     preipo: orNull(said),
     basis: orNull(loc),

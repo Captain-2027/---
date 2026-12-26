@@ -101,18 +101,27 @@ export function Answer({ s }: { s: Seg[] }) {
   return <h1 className="ans" tabIndex={-1}>{all.map((g, i) => <Fragment key={i}><span className="ph"><T s={g} big /></span>{ends(g) && i < all.length - 1 && <br />}</Fragment>)}</h1>;
 }
 
-/** The places that prove an item: one, or two when one passage does not hold every fact of it. */
-export const proof = (x: { c?: number; c2?: number } | null | undefined): Ref[] => [x?.c, x?.c2].flatMap((c) => (typeof c === "number" ? [{ c }] : []));
+/** The places that prove an item: one, or more when one passage does not hold every fact of it. */
+export const proof = (x: { c?: number; c2?: number; c3?: number } | null | undefined): Ref[] => [x?.c, x?.c2, x?.c3].flatMap((c) => (typeof c === "number" ? [{ c }] : []));
 
-/** The page a statement comes from, or both of its pages. Clicking it marks the words there. */
+/** Says which figures of a sentence its pages do not print. */
+export function Odd({ at }: { at: Ref[] }) {
+  const u = useUi(), x = at.flatMap((r) => u.b.A.cites[r.c].odd?.[u.lang] ?? []);
+  return x.length ? <small className="odd">{air(u.w.odd([...new Set(x)]))}</small> : null;
+}
+
+/** The page a statement comes from, or all of its pages. Clicking it marks the words there. */
 export function Page({ at }: { at: Ref[] }) {
   const u = useUi();
   if (!at.length) return null;
   const key = keyOf(at), on = u.sel?.key === key, n = [...new Set(at.map((r) => u.b.A.cites[r.c].p))].join(", ");
   return (
-    <button type="button" className="pg" aria-pressed={on} aria-label={u.w.page(n)} onClick={() => u.pick({ key, at })}>
-      <span>p.{n}{on && <Mark kind="full" id={key} go={u.fresh} />}</span>
-    </button>
+    <>
+      <button type="button" className="pg" aria-pressed={on} aria-label={u.w.page(n)} onClick={() => u.pick({ key, at })}>
+        <span>p.{n}{on && <Mark kind="full" id={key} go={u.fresh} />}</span>
+      </button>
+      <Odd at={at} />
+    </>
   );
 }
 

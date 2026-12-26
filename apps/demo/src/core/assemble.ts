@@ -1,10 +1,14 @@
 import type { Box, Chapter, Page } from "./types.ts";
-import type { Proof, Raw, Row } from "./schema.ts";
+import type { Loc, Proof, Raw, Row } from "./schema.ts";
 import { findProse, findQuote, findRow } from "./locate.ts";
 import { inMillion, num, toMillion } from "./num.ts";
+import { loose } from "./told.ts";
 
-/** Where an item is printed. `boxes` mark the passage or the row, `cells` the single figures of a row, `pct` the percentages printed between them. */
-export type Cite = { p: number; q: string; boxes: Box[]; cells?: (Box | null)[]; pct?: (Box | null)[] };
+/**
+ * Where an item is printed. `boxes` mark the passage or the row, `cells` the single figures of a row, `pct` the percentages printed between them.
+ * `odd`: figures of the sentence, as written in each language, that are printed on none of its pages.
+ */
+export type Cite = { p: number; q: string; boxes: Box[]; cells?: (Box | null)[]; pct?: (Box | null)[]; odd?: { zh: string[]; en: string[] } };
 export type Check = { key: string; ok: boolean; detail: string; period?: string };
 export type Drop = { what: string; why: "not found" | "label" ; p: number; q: string };
 
@@ -16,7 +20,7 @@ export type Filing = {
 
 /** Raised when answers change shape. An analysis kept in the browser from before that is made again, not shown in part. */
 export const VERSION = 2;
-/** Every proven item gets `c`, an index into `cites`, and `c2` if it needs a second place. Items without full proof are removed and listed in `dropped`. */
+/** Every proven item gets `c`, an index into `cites`, and `c2` (`c3`) if it needs more places. Items without full proof are removed and listed in `dropped`. */
 export type Analysis = { v: typeof VERSION; filing: Filing; raw: Partial<Raw>; cites: Cite[]; checks: Check[]; dropped: Drop[]; moved: number };
 
 const near = (a: number, b: number, tol: number) => Math.abs(a - b) <= tol;
@@ -49,20 +53,35 @@ export function assemble(input: Partial<Raw>, pages: Page[], filing: Filing): An
     }
     return null;
   }
-  const keepSaid = <T extends Proof>(x: T | null | undefined, what: string): (T & { c: number; c2?: number }) | null => {
+  type Kept = { c: number; c2?: number; c3?: number };
+  const pagesOf = (x: Partial<Kept>) => [x.c, x.c2, x.c3].flatMap((c) => (c === undefined ? [] : [at(cites[c].p)]));
+  const keepSaid = <T extends Proof>(x: (T & { p3?: number | null; q3?: string | null }) | null | undefined, what: string): (T & Kept) | null => {
     if (!x) return null;
-    const before = cites.length, off = moved, c = quote(x.p, x.q);
+    const before = cites.length, off = moved, out: any = { ...x };
     // half a proof is none: a sentence whose second fact cannot be found goes as a whole
-    const more = c !== null && !!x.q2?.trim() && x.q2 !== x.q, c2 = more ? quote(x.p2 ?? x.p, x.q2!) : null;
-    if (c === null || (more && c2 === null)) {
-      cites.length = before; moved = off;
-      dropped.push({ what, why: "not found", p: c === null ? x.p : x.p2 ?? x.p, q: c === null ? x.q : x.q2! });
-      return null;
+    for (const [p, q, c, n] of [[x.p, x.q, "c", "p"], [x.p2 ?? x.p, x.q2, "c2", "p2"], [x.p3 ?? x.p, x.q3, "c3", "p3"]] as const) {
+      if (c !== "c" && (!q?.trim() || q === x.q)) continue;
+      const k = quote(p, q!);
+      if (k === null) { cites.length = before; moved = off; dropped.push({ what, why: "not found", p, q: q! }); return null; }
+      out[c] = k; out[n] = cites[k].p;
     }
-    return { ...x, c, p: cites[c].p, ...(c2 === null ? {} : { c2, p2: cites[c2].p }) };
+    figures(out.c, pagesOf(out), out, out.why, out.what, out.role);
+    return out;
+  };
+  /** A figure the model wrote that its pages do not print stays in the sentence and is marked there. */
+  const figures = (c: number, ps: Page[], ...texts: (Loc | undefined)[]) => {
+    const odd = (l: "zh" | "en") => texts.flatMap((t) => (t?.[l] ? loose(t[l]!, ps) : [])), zh = odd("zh"), en = odd("en");
+    if (zh.length || en.length) cites[c].odd = { zh, en };
+  };
+  /** A single figure of a table has no sentence to stand in: when its pages do not print it, it goes. */
+  const cell = <T extends Partial<Kept>>(x: T, k: keyof T & string, what: string): boolean => {
+    const v = x[k] as string | null | undefined;
+    if (!v || !loose(k === "hkd_million" ? `${v} million` : v, pagesOf(x)).length) return true;
+    dropped.push({ what: `${what}.${k}`, why: "not found", p: cites[x.c!].p, q: v });
+    return false;
   };
   const list = <T extends Proof>(xs: T[] | undefined, what: string) =>
-    (xs ?? []).map((x, i) => keepSaid(x, `${what}[${i}]`)).filter(Boolean) as (T & { c: number; c2?: number })[];
+    (xs ?? []).map((x, i) => keepSaid(x, `${what}[${i}]`)).filter(Boolean) as (T & Kept)[];
   const rows = <T extends Row>(xs: T[] | undefined, what: string, below = 0, prose = false) =>
     (xs ?? []).filter((x) => x.values.some(Boolean)).flatMap((x) => {
       const c = row(x.p, x.row, x.values, below, prose);
@@ -80,7 +99,7 @@ export function assemble(input: Partial<Raw>, pages: Page[], filing: Filing): An
       const c = at ?? (figures.length && label ? row(x.p, label, figures) : null);
       if (c === null) { dropped.push({ what: `offer.${x.key}`, why: "not found", p: x.p, q: x.q }); return []; }
       return [{ ...x, c, p: cites[c].p }];
-    });
+    }).filter((x: any) => cell(x, "value", `offer.${x.key}`));
   }
   const R = raw.revenue as any;
   if (R) {
@@ -111,11 +130,12 @@ export function assemble(input: Partial<Raw>, pages: Page[], filing: Filing): An
       if (!keep.length) R[k] = null;
     }
     for (const k of ["customers", "suppliers"]) if (R[k]) {
-      R[k].top1 = list(R[k].top1, `${k}.top1`); R[k].top5 = list(R[k].top5, `${k}.top5`); R[k].who = keepSaid(R[k].who, `${k}.who`);
+      for (const n of ["top1", "top5"]) R[k][n] = list(R[k][n], `${k}.${n}`).filter((x: any) => cell(x, "pct", `${k}.${n}.${x.period}`));
+      R[k].who = keepSaid(R[k].who, `${k}.who`);
     }
   }
   const F = raw.statements as any;
-  if (F) { F.pl = rows(F.pl, "pl"); F.bs = rows(F.bs, "bs"); F.cf = rows(F.cf, "cf"); F.ratios = rows(F.ratios, "ratios", 0, true); F.special = (F.special ?? []).map((x: any, i: number) => ({ ...x, said: keepSaid(x.said, `special[${i}]`) })).filter((x: any) => x.said); F.adjusted = F.adjusted ? rows([F.adjusted], "adjusted")[0] ?? null : null; }
+  if (F) { F.pl = rows(F.pl, "pl"); F.bs = rows(F.bs, "bs"); F.cf = rows(F.cf, "cf"); F.ratios = rows(F.ratios, "ratios", 0, true); F.special = (F.special ?? []).map((x: any, i: number) => ({ ...x, said: keepSaid(x.said, `special[${i}]`) })).filter((x: any, i: number) => x.said && cell({ ...x.said, amount: x.amount }, "amount", `special[${i}]`)); F.adjusted = F.adjusted ? rows([F.adjusted], "adjusted")[0] ?? null : null; }
   const K = raw.risks as any;
   if (K) { K.top = list(K.top, "risks"); K.recent = list(K.recent, "recent"); K.because = list(K.because, "because"); if (K.related) K.related.items = list(K.related.items, "related"); }
   const M = raw.market as any;
@@ -131,12 +151,15 @@ export function assemble(input: Partial<Raw>, pages: Page[], filing: Filing): An
   const D = raw.deal as any;
   if (D) {
     D.net = keepSaid(D.net, "net"); D.control = keepSaid(D.control, "control"); D.uses = list(D.uses, "uses"); D.holders = list(D.holders, "holders"); D.preipo = keepSaid(D.preipo, "preipo"); D.total = keepSaid(D.total, "total");
+    if (D.total && !cell(D.total, "amount", "total")) D.total = null;
+    for (const x of D.uses) for (const k of ["pct", "amount"]) if (!cell(x, k, "uses")) x[k] = null;
+    for (const x of D.holders) for (const k of ["before", "after"]) if (!cell(x, k, x.name)) x[k] = null;
     D.investors = (D.investors ?? []).flatMap((x: any) => {
       const c = row(x.p, x.short, [x.shares, x.pct_offer].filter(Boolean));
       if (c === null) { dropped.push({ what: `investor.${x.short}`, why: "not found", p: x.p, q: `${x.short} | ${x.shares} ${x.pct_offer}` }); return []; }
-      const w = quote(x.who_p, x.who_q);
-      if (w === null) dropped.push({ what: `investor.${x.short}.who`, why: "not found", p: x.who_p, q: x.who_q });
-      return [{ ...x, c, wc: w }];
+      for (const k of ["amount", "hkd_million"]) if (!cell({ ...x, c }, k, x.short)) x[k] = k === "amount" ? "" : null;
+      const who = keepSaid({ ...x.who, p: x.who_p, q: x.who_q, p2: x.who_p2, q2: x.who_q2 }, `investor.${x.short}.who`);
+      return [{ ...x, c, wc: who?.c ?? null, ...(who?.c2 === undefined ? {} : { wc2: who.c2 }) }];
     });
   }
   return { v: VERSION, filing, raw, cites, checks: sums(raw), dropped, moved };
@@ -209,7 +232,7 @@ export function sums(raw: Partial<Raw>): Check[] {
 export function join(a: Analysis, b: Analysis): Analysis {
   const n = a.cites.length;
   const move = (x: any): any => (Array.isArray(x) ? x.map(move) : x && typeof x === "object"
-    ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, (k === "c" || k === "c2" || k === "wc") && typeof v === "number" ? v + n : move(v)])) : x);
+    ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, /^(c[23]?|wc2?)$/.test(k) && typeof v === "number" ? v + n : move(v)])) : x);
   const raw = { ...a.raw, ...move(b.raw) };
   return { ...a, raw, cites: [...a.cites, ...b.cites], checks: sums(raw), dropped: [...a.dropped, ...b.dropped], moved: a.moved + b.moved };
 }

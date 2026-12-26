@@ -83,8 +83,12 @@
    },
    "before": "23.22%",
    "after": "19.16%",
-   "p": 274,
-   "q": "TransLight Beneficial owner 188,300,750 19.16% (3) Global Optical"
+   "p": 131,
+   "q": "TransLight held 188,300,750 Shares, representing approximately 23.22% of the total issued Shares of our Company",
+   "p2": 274,
+   "q2": "TransLight Beneficial owner 188,300,750 19.16%",
+   "p3": 126,
+   "q3": "which is held as to (i) 31.88% by Dr. Huang Weiping, one of our non-executive Directors"
   },
   {
    "name": "Primavera Capital Group",
@@ -94,8 +98,12 @@
    },
    "before": "16.48%",
    "after": "13.59%",
-   "p": 274,
-   "q": "Global Optical is a company incorporated in Hong Kong with limited liability. It is ultimately controlled by Primavera Capital Group."
+   "p": 131,
+   "q": "Global Optical held 133,630,750 Shares, representing approximately 16.48% of the total issued Shares of our Company",
+   "p2": 274,
+   "q2": "Global Optical (3) Beneficial owner 133,630,750 13.59%",
+   "p3": 274,
+   "q3": "Global Optical is a company incorporated in Hong Kong with limited liability. It is ultimately controlled by Primavera Capital Group."
   }
  ],
  "investors": [
@@ -115,7 +123,9 @@
    },
    "who_p": 281,
    "who_q": "Primavera Investment Fund (as defined below) is a close associate of Global Optical, an existing Shareholder",
-   "holder": true
+   "holder": true,
+   "who_p2": 131,
+   "who_q2": "Global Optical held 133,630,750 Shares, representing approximately 16.48% of the total issued Shares of our Company"
   },
   {
    "short": "Mega Prime",

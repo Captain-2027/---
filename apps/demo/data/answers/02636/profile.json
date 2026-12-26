@@ -95,7 +95,9 @@
    "zh": "2025年新兴市场手机：销量第一，份额20.0%（仅计智能手机为第三，14.2%）；收入第五，份额4.7%",
    "en": "Mobile phones in emerging markets, 2025: first by sales volume, 20.0% share (third in smartphones alone, 14.2%); fifth by revenue, 4.7%.",
    "p": 85,
-   "q": "The Company is the largest player in the mobile phone market as well as the third largest smart phone provider in emerging markets."
+   "q": "1 The Company 169 20.0% 97 14.2% 2 Company B 147 17.3% 147 21.6% 3 Company C 105 12.4% 105 15.4%",
+   "p2": 85,
+   "q2": "5 The Company 8 4.7% 8 4.4%"
   },
   {
    "zh": "2025年非洲手机：销量第一，份额53.1%；收入第二，份额19.2%",
@@ -107,7 +109,9 @@
    "zh": "2025年全球手机：销量第三，份额11.8%；收入第八，份额1.7%",
    "en": "Mobile phones worldwide, 2025: third by sales volume, 11.8% share; eighth by revenue, 1.7%.",
    "p": 80,
-   "q": "third largest player in the global mobile phone market, in terms of sales volume in 2025. The Company ranked as the eighth largest player in the global mobile phone market"
+   "q": "3 The Company 169 11.8% 4 Company C 165 11.5%",
+   "p2": 80,
+   "q2": "8 The Company 8 1.7%"
   },
   {
    "zh": "2026年前四个月Transsion OS平均月活跃用户超3亿",

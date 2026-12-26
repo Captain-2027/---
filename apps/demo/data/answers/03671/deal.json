@@ -126,7 +126,9 @@
    },
    "who_p": 225,
    "who_q": "close associate of our existing minority Shareholder, namely Hefei Dongcheng Industrial Investment Co., Ltd. (合肥東城產業投資有限公司) (“Hefei Dongcheng”), which holds approximately 3.63%",
-   "holder": true
+   "holder": true,
+   "who_p2": 226,
+   "who_q2": "as to approximately 47.37% by Hefei Dongcheng"
   }
  ],
  "basis": {

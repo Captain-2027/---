@@ -64,6 +64,7 @@ svg.s.go{animation:draw .34s cubic-bezier(.5,.1,.2,1) backwards}
 .pg span{position:relative;isolation:isolate;text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:4px}
 .pg:hover span{color:var(--ink);text-decoration-color:var(--mark);text-decoration-thickness:4px;text-underline-offset:2px}
 .pg[aria-pressed=true] span{color:var(--on-mark);text-decoration:none}
+.odd{font:400 13px/1.4 var(--sans)!important;color:var(--red)!important;margin-left:.45em;white-space:normal}
 .cite{cursor:pointer}
 .cite:not(:last-child) .pg{margin-right:.35em}
 .cite:hover .pg:not([aria-pressed=true]) span{color:var(--ink);text-decoration-color:var(--mark);text-decoration-thickness:4px;text-underline-offset:2px}

@@ -14,7 +14,9 @@
   "zh": "主要向云服务商、电信及网络设备商直销产品；分销商收入各期均不足总收入的4%",
   "en": "Sells products mostly direct to cloud providers and telecom and network equipment vendors; distributors bring under 4% of revenue in each period.",
   "p": 12,
-  "q": "We mainly adopt a direct sales model, supplemented by a limited number of third-party distributors to reach a broader range of potential customers."
+  "q": "We mainly adopt a direct sales model, supplemented by a limited number of third-party distributors to reach a broader range of potential customers.",
+  "p2": 12,
+  "q2": "our revenue derived from these distributors was less than 4% of our total revenue"
  },
  "products": [
   {
@@ -89,7 +91,9 @@
    "zh": "2025年按ONT盒子收入计，在专业ONT盒子厂商中，中国市场排名第二，份额5.4%；全球市场排名第六，份额2.6%",
    "en": "Among specialized ONT box makers by ONT box revenue in 2025: 2nd in China, share 5.4%; 6th globally, share 2.6%.",
    "p": 92,
-   "q": "ranked 2nd among all specialized ONT box manufacturers in China with a market share of 5.4%"
+   "q": "ranked 2nd among all specialized ONT box manufacturers in China with a market share of 5.4%",
+   "p2": 92,
+   "q2": "which ranked 6th with a market share of 2.6% among all manufacturers globally"
   }
  ],
  "offer": [

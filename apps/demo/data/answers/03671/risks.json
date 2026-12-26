@@ -11,7 +11,9 @@
    },
    "kind": "loss",
    "p": 22,
-   "q": "we had net cash used in operating activities of RMB185.0 million, which was primarily attributable to our loss before taxation of RMB384.3 million, adjusted for"
+   "q": "we had net cash used in operating activities of RMB185.0 million, which was primarily attributable to our loss before taxation of RMB384.3 million, adjusted for",
+   "p2": 22,
+   "q2": "changes in the carrying amount of the redemption liabilities of RMB249.4 million"
   },
   {
    "title": {
@@ -24,7 +26,9 @@
    },
    "kind": "cash",
    "p": 256,
-   "q": "As of October 31, 2026, RMB69.2 million, or 28.1%, of our trade and bills receivables as of June 30, 2026 had been subsequently settled."
+   "q": "Our trade and bills receivables turnover days increased from 208.9 days in 2025 to 264.6 days in the six months ended June 30, 2026",
+   "p2": 256,
+   "q2": "As of October 31, 2026, RMB69.2 million, or 28.1%, of our trade and bills receivables as of June 30, 2026 had been subsequently settled."
   },
   {
    "title": {
@@ -37,7 +41,9 @@
    },
    "kind": "customers",
    "p": 42,
-   "q": "revenue attributable to customers in the energy and chemical industry accounted for 27.8%, 37.6%, 33.3%, 34.9% and 33.3% of our total revenue"
+   "q": "revenue attributable to customers in the energy and chemical industry accounted for 27.8%, 37.6%, 33.3%, 34.9% and 33.3% of our total revenue",
+   "p2": 42,
+   "q2": "Revenue attributable to customers in the semiconductor industry accounted for 33.5%, 26.5%, 27.1%, 27.1% and 26.8% of our total revenue"
   },
   {
    "title": {
@@ -88,7 +94,9 @@
    "zh": "2026年前十个月收入及毛利均同比增加，期内交付并验收236个项目。",
    "en": "Revenue and gross profit rose year on year in the ten months ended October 31, 2026; 236 projects were delivered and accepted.",
    "p": 25,
-   "q": "We recorded an increase in both revenue and gross profit in the ten months ended October 31, 2026 as compared to the same period of 2025."
+   "q": "We recorded an increase in both revenue and gross profit in the ten months ended October 31, 2026 as compared to the same period of 2025.",
+   "p2": 25,
+   "q2": "236 projects were delivered and accepted"
   },
   {
    "zh": "预计2026年录得净亏损，主要由于研发、销售及行政开支（含上市开支）。",

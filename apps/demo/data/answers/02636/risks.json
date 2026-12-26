@@ -108,7 +108,9 @@
     "en": "Business support services to Yiwill Holdings (about 62.44% held by a company 60% owned by Mr. Zhu) and its associates: annual cap RMB5.00 million for each of 2026 to 2028.",
     "p": 207,
     "q": "Agreement with Yiwill Holdings Connected Persons are RMB5.00 million for each of the years ended December 31, 2026, 2027 and 2028.",
-    "exempt": "full"
+    "exempt": "full",
+    "p2": 206,
+    "q2": "Yiwill Holdings was held as to approximately 62.44% by Shenzhen Jiali Information Technology Co., Ltd. (深圳市佳櫟信息技術有限公司), which was in turn held as to 60% by Mr. Zhu"
    }
   ]
  },
@@ -117,19 +119,25 @@
    "zh": "2026年上半年收入人民币354.314亿元，同比增长21.9%；利润18.328亿元，同比增长47.6%（未经审计）",
    "en": "First-half 2026 revenue rose 21.9% year on year to RMB35,431.4 million and profit rose 47.6% to RMB1,832.8 million (unaudited).",
    "p": 269,
-   "q": "our profit for the period increased by 47.6% from RMB1,241.8 million in the six months ended June 30, 2025 to RMB1,832.8 million"
+   "q": "Our revenue increased by 21.9% from RMB29,077.4 million in the six months ended June 30, 2025 to RMB35,431.4 million during the same period in 2026",
+   "p2": 269,
+   "q2": "our profit for the period increased by 47.6% from RMB1,241.8 million in the six months ended June 30, 2025 to RMB1,832.8 million"
   },
   {
    "zh": "2026年上半年智能手机销量由上年同期4,450万部降至3,950万部，均价由人民币547.5元升至713.4元（未经审计），因减少入门机型、侧重中高端产品",
    "en": "First-half 2026 smartphone sales fell to 39.5 million units from 44.5 million, while average price rose to RMB713.4 from RMB547.5 (unaudited), on fewer entry-level models and more mid-to-high-end products.",
    "p": 269,
-   "q": "the sales volume of our smartphones decreased from 44.5 million units in the six months ended June 30, 2025 to 39.5 million units"
+   "q": "the sales volume of our smartphones decreased from 44.5 million units in the six months ended June 30, 2025 to 39.5 million units",
+   "p2": 269,
+   "q2": "the average selling price of our smartphones increased from RMB547.5 per unit in the six months ended June 30, 2025 to RMB713.4 per unit during the same period in 2026"
   },
   {
    "zh": "2026年上半年毛利率由上年同期19.0%升至21.6%（未经审计），因手机提价，且期内结转的存储芯片成本仍反映涨价前的较低采购价",
    "en": "First-half 2026 gross margin rose to 21.6% from 19.0% (unaudited), as phone prices went up and the memory chips used had been bought earlier at lower prices.",
    "p": 269,
-   "q": "the cost of memory chips recognized during the period continued to reflect inventories procured at relatively lower prices in earlier periods"
+   "q": "Our gross profit margin increased from 19.0% for the six months ended June 30, 2025 to 21.6% for the six months ended June 30, 2026, primarily attributable to (i) the increase in the selling prices of our smartphones",
+   "p2": 269,
+   "q2": "the cost of memory chips recognized during the period continued to reflect inventories procured at relatively lower prices in earlier periods"
   }
  ],
  "because": [

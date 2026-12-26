@@ -11,6 +11,7 @@ import { mend, problems, SCHEMA } from "../core/schema.ts";
 import { search, splitAnswer } from "../core/search.ts";
 import { pick, TASKS, type TaskKey } from "../core/select.ts";
 import { simplified } from "../core/simplified.ts";
+import { looseIn } from "../core/told.ts";
 import type { Doc, Picture } from "./doc.ts";
 import { keepBook, keepResult, nameOf, type Book, type Result } from "./keep.ts";
 import { drawCover, drawPage, openPdf } from "./pdf.ts";
@@ -137,8 +138,12 @@ export async function answer(doc: Doc, q: string, lang: Lang, before: { q: strin
   on("write", "");
   const { text } = await sample(askPrompt(tpl, q, found, lang, before.slice(-3), names), { modelTier: "default", signal, onText: (u) => on("write", splitAnswer(u.text).answer) });
   const s = splitAnswer(text);
-  return { a: s.answer, refs: s.refs.map((r) => {
+  const refs: Answered["refs"] = s.refs.map((r) => {
     for (const n of [r.p, r.p + 1, r.p - 1]) { const h = pages[n - 1] && findQuote(pages[n - 1], r.q); if (h) return { n: r.n, cite: { p: n, q: r.q, boxes: h.boxes } }; }
     return { n: r.n, cite: null };
-  }) };
+  });
+  // figures that stand on none of its pages are named behind the last reference
+  const got = refs.filter((r) => r.cite), odd = looseIn(s.answer, got.map((r) => pages[r.cite!.p - 1])), end = [...s.answer.matchAll(/\[(\d+)\]/g)].map((m) => got.find((r) => r.n === Number(m[1]))).filter(Boolean).at(-1);
+  if (odd.length && end) end.cite!.odd = { zh: odd, en: odd };
+  return { a: s.answer, refs };
 }

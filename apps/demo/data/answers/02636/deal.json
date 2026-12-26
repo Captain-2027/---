@@ -63,7 +63,9 @@
    "before": "46.71%",
    "after": "43.44%",
    "p": 214,
-   "q": "Mr. Zhu Zhaojiang Interest in controlled 537,696,463 46.71% 46.71% 46.71% 43.44%"
+   "q": "Mr. Zhu Zhaojiang Interest in controlled 537,696,463 46.71% 46.71% 46.71% 43.44%",
+   "p2": 214,
+   "q2": "Mr. Zhu is entitled to exercise 67.00% of its voting rights, despite holding only 20.68% of its equity interests"
   },
   {
    "name": "MediaTek Inc.",
@@ -74,7 +76,9 @@
    "before": "6.22%",
    "after": "5.78%",
    "p": 214,
-   "q": "MediaTek Inc. Interest in controlled 71,573,109 6.22% 6.22% 6.22% 5.78%"
+   "q": "MediaTek Inc. Interest in controlled 71,573,109 6.22% 6.22% 6.22% 5.78%",
+   "p2": 214,
+   "q2": "1,905,100 H Shares – – 2.20% 0.15%"
   },
   {
    "name": "Mr. Xiao Ming",
@@ -85,7 +89,9 @@
    "before": "5.39%",
    "after": "5.01%",
    "p": 214,
-   "q": "Mr. Xiao Ming (肖明) Interest in controlled 62,005,336 5.39% 5.39% 5.39% 5.01%"
+   "q": "Mr. Xiao Ming (肖明) Interest in controlled 62,005,336 5.39% 5.39% 5.39% 5.01%",
+   "p2": 215,
+   "q2": "Beijing Chuanjiali was held as to approximately (i) 33.35% by Xiao Ming (肖明), our employee"
   }
  ],
  "investors": [
@@ -123,7 +129,9 @@
    },
    "who_p": 219,
    "who_q": "among the Cornerstone Investors, GIC, E Fund HK and E Fund Management are either existing minority Shareholders or their respective close associates.",
-   "holder": true
+   "holder": true,
+   "who_p2": 224,
+   "who_q2": "each holding 22.65% in E Fund Management and an Independent Third Party"
   },
   {
    "short": "E Fund HK",
