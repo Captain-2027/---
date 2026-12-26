@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import type { Analysis } from "../src/core/assemble.ts";
 import { Book, air } from "../src/app/book.ts";
-import { adjusted, flagCard, offer, say } from "../src/app/say.ts";
+import { adjusted, flagCard, named, offer, say, short as gapLine } from "../src/app/say.ts";
 import { amountText, isoOf, money, period, short, together } from "../src/app/format.ts";
 import { nameOf } from "../src/app/keep.ts";
 import { text } from "./helpers.ts";
@@ -111,4 +111,47 @@ test("a file's name depends on its content alone and fits the address", () => {
   assert.equal(of("one filing"), of("one filing"));
   assert.notEqual(of("one filing"), of("one filinh"));
   for (const s of ["", "a", "one filing"]) assert.match(of(s), /^u[0-9a-f]{14}$/);
+});
+
+test("marks between Chinese characters are full width; figures and English keep theirs", () => {
+  assert.equal(air("亏损扩大主要由于赎回负债变动2.85亿元(人民币,非现金)"), "亏损扩大主要由于赎回负债变动 2.85\u00a0亿元（人民币，非现金）");
+  assert.equal(air("仅收回28.1%,公司称多数未到期;另有1,234台"), "仅收回 28.1%，公司称多数未到期；另有 1,234\u00a0台");
+  assert.equal(air("本末动力(北京)科技股份有限公司"), "本末动力（北京）科技股份有限公司");
+  assert.equal(air("Sales rose 15.0% (2024: 14.0%), to 1,234 units"), "Sales rose 15.0% (2024: 14.0%), to 1,234 units");
+  assert.equal(air("Ms. Zhang Ning (張寧), our founder"), "Ms. Zhang Ning (張寧), our founder");
+});
+
+test("a part of a product is named with the product, unless its own name says it", () => {
+  const row = (zh: string, en: string) => ({ name: { zh, en } }) as any;
+  assert.equal(named({ row: row("消费应用", "Consumer applications"), of: row("直驱执行器模组", "Direct drive actuator modules") }, "zh"), "直驱执行器模组（消费应用）");
+  assert.equal(named({ row: row("消费应用", "Consumer applications"), of: row("直驱执行器模组", "Direct drive actuator modules") }, "en"), "Direct drive actuator modules (consumer applications)");
+  assert.equal(named({ row: row("智能手机", "Smartphones"), of: row("手机", "Mobile phones") }, "zh"), "智能手机");
+  assert.equal(named({ row: row("智能手机", "Smartphones"), of: row("手机", "Mobile phones") }, "en"), "Smartphones");
+  assert.equal(named({ row: row("树脂", "Resins") }, "zh"), "树脂");
+});
+
+test("more than fourfold is told as a multiple", () => {
+  const b = book({ statements: S({ revenue: ["100,000", "353,000", "1", "1"], profit: ["(93,735)", "(880,977)", "(32,566)", "(390,700)"] }) }), e = book(b.A.raw, "en");
+  assert.equal(b.change("pl", "revenue", 1)!.t, "+253.0%");
+  assert.deepEqual([b.change("pl", "profit", 1)!.t, b.change("pl", "profit", 3)!.t, e.change("pl", "profit", 1)!.t], ["扩至 9.4 倍", "扩至 12.0 倍", "9.4 times"]);
+  assert.equal(b.change("pl", "profit", 1)!.how, "(880,977) ÷ (93,735)");
+});
+
+test("commitments given in US dollars are added up in Hong Kong dollars, to stand beside the net proceeds", () => {
+  const inv = (hkd: string | null, c: number) => ({ short: "A", name: "A", group: null, amount: "US$10 million", currency: "USD", hkd_million: hkd, shares: null, pct_offer: "5.0%", p: 1, who: {}, who_p: 1, who_q: "", c });
+  const raw = (second: string | null) => ({ profile: { offer: [] }, deal: { net: null, uses: [], investors: [inv("156.8", 1), inv(second, 2)], total: { amount: "US$20.0 million", currency: "USD", p: 1, q: "", c: 4 } } });
+  assert.equal(text(say("money", book(raw("78.4")))), "基石投资者认购 2.35 亿港元，占发售股份 10.0%。");
+  const fig = say("money", book(raw("78.4"))).find((x) => typeof x === "object") as any;
+  assert.deepEqual([fig.how, fig.at], ["156.8 + 78.4", [{ c: 1 }, { c: 2 }]]);
+  assert.match(text(say("money", book(raw(null)))), /2,000 万美元/, "one amount missing: the printed total stays");
+});
+
+test("a rough share reads as about, and the gap behind a raised check is told", () => {
+  const row = (rank: string, name: string, share: string, self = false) => ({ rank, name, share, self, who: null, c: n++ });
+  const raw = { market: { size: null, rivals: [], ranking: [{ title: { zh: "树脂，全球", en: "Resins, global" }, measure: { zh: "收入", en: "Revenue" }, year: "2025", p: 1, rows: [row("1", "The issuer", "41.4%", true), row("2", "Company P", "~23.7%")] }] } };
+  assert.deepEqual(both("rivals", raw), ["全球树脂按收入第一，份额 41.4%，其后是 Company P 约 23.7%。", "Resins worldwide: No. 1 by revenue with 41.4%, ahead of Company P at about 23.7%."]);
+  const s = S({}, { cash: ["100", "100", "100,000"], borrowings_current: ["10", "10", "10,000"], current_assets: ["900,000", "900,000", "500,000"], current_liabilities: ["1", "1", "955,000"] });
+  assert.equal(text(gapLine(book({ statements: s }))), "2026 年 6 月末流动负债超过流动资产 4.55 亿元");
+  assert.equal(text(gapLine(book({ statements: s }, "en"))), "Current liabilities exceed current assets by RMB455m at the end of June 2026");
+  assert.deepEqual(gapLine(book({ statements: S({}, { current_assets: ["1", "1", "2"], current_liabilities: ["1", "1", "1"] }) })), []);
 });

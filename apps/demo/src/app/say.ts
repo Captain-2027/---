@@ -4,6 +4,7 @@ import { latestPart, latestYear, line, prior, printed, refs } from "../core/metr
 import { inMillion, num } from "../core/num.ts";
 import type { Book, Fig, Seg } from "./book.ts";
 import type { View } from "./i18n.ts";
+import type { Lang } from "../core/prompts.ts";
 import { amountText, loc, money, isoOf, day, count, periodOf, signed } from "./format.ts";
 
 /**
@@ -11,21 +12,32 @@ import { amountText, loc, money, isoOf, day, count, periodOf, signed } from "./f
  * "|" marks where a Chinese line may break.
  */
 const lower = (s: string) => (/^[A-Z][a-z]/.test(s) ? s[0].toLowerCase() + s.slice(1) : s);
+/** Places that take an article in a sentence. */
+const the = (s: string) => (/^(PRC|U\.?S\.?A?\.?$|U\.?K\.?$|UAE|EU$|European Union|United |Netherlands|Philippines|Americas|Middle East|Chinese Mainland|Mainland |Rest of |Asia[- ]Pacific)/i.test(s) ? `the ${s.replace(/^Rest /, "rest ")}` : s);
 const an = (s: string) => (/^[aeiou]/i.test(s) ? "An" : "A");
 type C = { c?: number };
 
 /** A company before its first sale: neither the revenue tables nor the income statement show any. */
 export const noRevenue = (b: Book) => { const R = b.A.raw.revenue; return !!b.S && !!R && !R.by_product && !R.by_region && !R.customers.top5.length && b.val("pl", "revenue", b.y) === null; };
 
-/** The largest line of a breakdown in the latest full year. When one line is nearly everything, the largest line inside it says more. */
-export function top(s: Split | null | undefined, periods: string[]): { i: number; row: Split["rows"][number]; fig: Fig } | null {
+type Row = Split["rows"][number];
+/** The largest line of a breakdown in the latest full year. When one line is nearly everything, the largest line inside it says more; `of` is then the line it belongs to. */
+export function top(s: Split | null | undefined, periods: string[]): { i: number; row: Row; fig: Fig; of?: Row } | null {
   if (!s) return null;
   const i = periods.reduce((b, p, n) => (p.startsWith("FY") ? n : b), -1);
   const best = (rows: Split["rows"]) => rows.map((row) => ({ row, fig: share(s, row, i) })).filter((x) => x.fig).sort((a, b) => num(b.fig!.t)! - num(a.fig!.t)!)[0];
   const main = best(s.rows.filter((r) => !r.sub));
   if (!main) return null;
   const at = s.rows.indexOf(main.row), end = s.rows.findIndex((r, n) => n > at && !r.sub), under = num(main.fig!.t)! >= 90 ? best(s.rows.slice(at + 1, end < 0 ? undefined : end)) : undefined;
-  return { i, row: (under ?? main).row, fig: (under ?? main).fig! };
+  return { i, row: (under ?? main).row, fig: (under ?? main).fig!, of: under && main.row };
+}
+/** The name of that line. "消费应用" says nothing without the product it is an application of; "智能手机" needs no "手机" beside it. */
+export function named(t: { row: Row; of?: Row }, lang: Lang): string {
+  const n = loc(t.row.name, lang), p = t.of ? loc(t.of.name, lang) : "";
+  if (!p) return n;
+  const alike = lang === "zh" ? [...p].some((_, i) => /^[\u4e00-\u9fff]{2}$/.test(p.slice(i, i + 2)) && n.includes(p.slice(i, i + 2)))
+    : p.toLowerCase().split(/[^a-z]+/).some((x) => x.length > 3 && n.toLowerCase().includes(x.replace(/s$/, "")));
+  return alike ? n : lang === "zh" ? `${p}（${n}）` : `${p} (${lower(n)})`;
 }
 /** A line's share of revenue: as printed, else worked out from the two amounts. */
 export function share(s: Split, r: Split["rows"][number] & C, i: number): Fig | null {
@@ -47,7 +59,7 @@ export function say(view: View, b: Book): Seg[] {
     const out: Seg[] = [];
     if (kind) out.push(zh ? `一家${kind}。|` : `${an(kind)} ${kind}. `);
     if (rev) out.push(...(zh ? [`${b.period(b.y)}收入 `, rev] : [`Revenue was `, rev, ` in ${b.period(b.y)}`]));
-    if (rev && t) out.push(...(zh ? [`，|`, t.fig, ` 来自${L(t.row.name)}`] : [`, `, t.fig, ` of it from ${lower(L(t.row.name))}`]));
+    if (rev && t) out.push(...(zh ? [`，|`, t.fig, ` 来自${named(t, b.lang)}`] : [`, `, t.fig, ` of it from ${lower(named(t, b.lang))}`]));
     if (rev) out.push(zh ? `。` : `.`);
     else if (noRevenue(b)) out.push(zh ? `还没有收入。` : `No revenue yet.`);
     if (!out.length && r.profile?.what) out.push(L(r.profile.what));
@@ -58,8 +70,8 @@ export function say(view: View, b: Book): Seg[] {
     const p = top(R.by_product, R.periods), g = top(R.by_region, R.periods), i = (p ?? g)?.i, key = i === undefined ? R.customers.top5.at(-1)?.period : R.periods[i];
     const c = pctFig(R.customers.top5.find((x) => x.period === key) as any), Y = key ? periodOf(key, b.lang) : "";
     const out: Seg[] = [];
-    if (p) out.push(...(zh ? [`${Y} `, p.fig, ` 的收入|来自${L(p.row.name)}`] : [`In ${Y}, `, p.fig, ` of revenue came from ${lower(L(p.row.name))}`]));
-    if (g) out.push(...(zh ? [p ? `，|` : `${Y} `, g.fig, p ? ` 来自${L(g.row.name)}` : ` 的收入|来自${L(g.row.name)}`] : [p ? ` and ` : `In ${Y}, `, g.fig, p ? ` from ${L(g.row.name)}` : ` of revenue came from ${L(g.row.name)}`]));
+    if (p) out.push(...(zh ? [`${Y} `, p.fig, ` 的收入|来自${named(p, b.lang)}`] : [`In ${Y}, `, p.fig, ` of revenue came from ${lower(named(p, b.lang))}`]));
+    if (g) out.push(...(zh ? [p ? `，|` : `${Y} `, g.fig, p ? ` 来自${L(g.row.name)}` : ` 的收入|来自${L(g.row.name)}`] : [p ? ` and ` : `In ${Y}, `, g.fig, p ? ` from ${the(L(g.row.name))}` : ` of revenue came from ${the(L(g.row.name))}`]));
     if (p || g) out.push(zh ? `。|` : `. `);
     else if (noRevenue(b)) return [zh ? "公司还没有收入。" : "The company has no revenue yet."];
     if (c) out.push(...(zh ? [`${p || g ? "" : Y}前五大客户占 `, c, `。`] : [`The five largest customers brought `, c, p || g ? `.` : ` in ${Y}.`]));
@@ -84,15 +96,22 @@ export function say(view: View, b: Book): Seg[] {
   if (net) out.push(...(zh ? [`所得款项净额 `, b.said(net.value, net.c)] : [`It raises `, b.said(net.value, net.c), ` net`]));
   if (use) out.push(...(zh ? [out.length ? `，|` : ``, { t: use.pct, at: [{ c: use.c }] }, ` 用于|${L(use.what)}`] : [out.length ? `, ` : ``, { t: use.pct, at: [{ c: use.c }] }, ` for ${lower(L(use.what))}`]));
   if (out.length) out.push(zh ? `。|` : `. `);
-  const T = D?.total as any, sum = offerShare(D);
+  const T = D?.total as any, sum = offerShare(D), all = T && committed(D!, b);
   if (D?.investors.length && T) {
-    out.push(...(zh ? [`基石投资者认购 `, b.said(T.amount, T.c)] : [`Cornerstone investors take `, b.said(T.amount, T.c)]));
+    out.push(...(zh ? [`基石投资者认购 `, all] : [`Cornerstone investors take `, all]));
     if (sum) out.push(...(zh ? [`，|占发售股份 `, sum] : [`, or `, sum, ` of the offer`]));
     out.push(zh ? `。` : `.`);
   }
   return out;
 }
 const cap = (p: Seg[]): Seg[] => (typeof p[0] === "string" ? [p[0][0].toUpperCase() + p[0].slice(1), ...p.slice(1)] : p);
+
+/** What the investors have committed: in Hong Kong dollars like the net proceeds beside it. When only US dollars are given in total, the amounts of the table add up. */
+function committed(D: Raw["deal"], b: Book): Fig {
+  const T = D.total as NonNullable<Raw["deal"]["total"]> & C, xs = D.investors as (Raw["deal"]["investors"][number] & C)[], hk = xs.map((x) => num(x.hkd_million));
+  if (T.currency === "HKD" || hk.some((v) => v === null) || xs.some((x) => x.c === undefined)) return b.said(T.amount, T.c);
+  return { t: money(hk.reduce((n: number, v) => n + v!, 0), "HKD", b.lang), at: xs.map((x) => ({ c: x.c! })), how: xs.length > 1 ? xs.map((x) => x.hkd_million).join(" + ") : undefined };
+}
 
 /** The investors' shares of the offer added up. */
 export function offerShare(D: Raw["deal"] | undefined): Fig | null {
@@ -168,6 +187,10 @@ function stock(f: Flag, b: Book): { from: Point; to: Point } | null {
 const days = (p: Point, b: Book): Fig => ({ t: `${Math.round(p.value!)}${b.zh ? " 天" : " days"}`, at: p.refs });
 const share1 = (p: Point): Fig => ({ t: `${Math.abs(p.value!).toFixed(1)}%`, at: p.refs });
 /** How far current liabilities exceed current assets at the latest date. */
+export function short(b: Book): Seg[] {
+  const g = gap(b);
+  return !g ? [] : b.zh ? [`${endOf(b, last(b)).replace("|", "")}流动负债超过流动资产 `, g] : [`Current liabilities exceed current assets by `, g, ` at ${endOf(b, last(b))}`];
+}
 function gap(b: Book): Fig | null {
   const S = b.S; if (!S) return null;
   const i = S.dates.length - 1, a = line(S, "bs", "current_assets")[i], l = line(S, "bs", "current_liabilities")[i];
@@ -276,8 +299,10 @@ function rivals(M: Raw["market"] | undefined, b: Book): Seg[] {
   const part = (x: (typeof own)[number], prev?: (typeof own)[number]): Seg[] => {
     const T = loc(x.r.title, b.lang), [m, q] = cut(loc(x.r.measure, b.lang)), t = market(T);
     const same = prev && loc(prev.r.title, b.lang) === T, sameProduct = prev && !same && market(loc(prev.r.title, b.lang)).product === t.product && loc(prev.r.measure, b.lang) === loc(x.r.measure, b.lang);
-    const sh = score(x.r, x.me, b), pct = !!x.me.share, lead = x.me.rank === "1";
-    const next = prev ? undefined : (x.r.rows as Ranked[]).filter((o) => !o.self).sort((a, c) => Number(a.rank) - Number(c.rank))[0], theirs = next ? score(x.r, next, b) : null;
+    // "~23.7%" in the table reads "about 23.7%" in a sentence
+    const told = (f: Fig | null) => f && { ...f, t: f.t.replace(/^[~∼～≈]\s*/, b.w.approx) };
+    const sh = told(score(x.r, x.me, b)), pct = !!x.me.share, lead = x.me.rank === "1";
+    const next = prev ? undefined : (x.r.rows as Ranked[]).filter((o) => !o.self).sort((a, c) => Number(a.rank) - Number(c.rank))[0], theirs = next ? told(score(x.r, next, b)) : null;
     if (zh) {
       const head = same ? `按${m}` : sameProduct ? t.place : `${t.place}${t.product}|按${m}`;
       return [`${head}第${count(Number(x.me.rank) || 0, "zh")}`, ...(q && !sameProduct ? [`|（${q}）`] : []), ...(sh ? [`，|${pct ? "份额 " : ""}`, sh] : []), ...(theirs ? [`，|${lead ? "其后" : "第一"}是 ${next!.name} `, theirs] : [])];

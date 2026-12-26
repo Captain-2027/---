@@ -13,8 +13,13 @@ export type Seg = string | Fig;
 type Part = "pl" | "bs" | "cf";
 
 export const isFig = (x: Seg | null | undefined): x is Fig => typeof x === "object" && x !== null;
+/** Full-width marks between Chinese characters: some answers come with "," and "(". Figures such as 1,234 and English text stay as they are. */
+const wide = (t: string) => (/[\u4e00-\u9fff]/.test(t) ? t
+  .replace(/([\u4e00-\u9fff\d%）”])\s*,\s*(?=[\u4e00-\u9fff“（])|([\u4e00-\u9fff）”])\s*,\s*(?=[A-Za-z\d])/g, "$1$2，")
+  .replace(/([\u4e00-\u9fff\d%）”])\s*([;:])\s*(?=[\u4e00-\u9fff“（])|([\u4e00-\u9fff）”])\s*([;:])\s*(?=[A-Za-z\d])/g, (_, a, p, c, q) => `${a ?? c}${(p ?? q) === ";" ? "；" : "："}`)
+  .replace(/([\u4e00-\u9fff\d%])\s*\(([^()]*)\)/g, (x, a, y) => (/[\u4e00-\u9fff]/.test(a + y) ? `${a}（${y}）` : x)) : t);
 /** Space between Chinese and Latin, the same everywhere, whatever the source did. A number holds on to its unit, and one before 亿 is cut to the digits our own figures have: 354.314 亿元 reads 354.3. */
-export const air = (t: string) => t.replace(/([\d,]*\d\.\d{2,})(?= ?亿)/g, (x) => { const v = Number(x.replaceAll(",", "")), d = v >= 10 ? 1 : 2; return (Math.round(v * 10 ** d + 1e-6) / 10 ** d).toLocaleString("en-US", { minimumFractionDigits: Math.min(d, 1), maximumFractionDigits: d }); }).replace(/([\u4e00-\u9fff])(?=[A-Za-z0-9$])/g, "$1 ").replace(/([A-Za-z0-9%+])(?=[\u4e00-\u9fff])/g, "$1 ")
+export const air = (t: string) => wide(t).replace(/([\d,]*\d\.\d{2,})(?= ?亿)/g, (x) => { const v = Number(x.replaceAll(",", "")), d = v >= 10 ? 1 : 2; return (Math.round(v * 10 ** d + 1e-6) / 10 ** d).toLocaleString("en-US", { minimumFractionDigits: Math.min(d, 1), maximumFractionDigits: d }); }).replace(/([\u4e00-\u9fff])(?=[A-Za-z0-9$])/g, "$1 ").replace(/([A-Za-z0-9%+])(?=[\u4e00-\u9fff])/g, "$1 ")
   .replace(/(\d) (?=[亿万千年月日元港美倍天个家项股部款台次名位份只支人条颗套处周岁吨米]|百万|平方米|小时|million\b|billion\b)/g, "$1\u00a0").replace(/第 (?=\d)/g, "第\u00a0").replace(/ {2,}/g, " ");
 
 /** Reads the analysis and writes figures. All wording that depends on a number is made here, by code. */
@@ -64,6 +69,8 @@ export class Book {
     if (x.a >= 0 && x.b < 0) return { t: flow ? w.turnedPos : w.turnedProfit, at: x.at, how: both };
     if (x.a < 0 && x.b > 0) return { t: flow ? w.turnedNeg : w.turnedLoss, at: x.at, how: both };
     const p = (x.a / x.b - 1) * 100;
+    // more than fourfold reads better as a multiple
+    if (p > 300) return { t: x.a < 0 ? w.grownTo((x.a / x.b).toFixed(1)) : w.risenTo((x.a / x.b).toFixed(1)), at: x.at, how: x.how.replace(/ − 1$/, "") };
     if (x.a < 0) return { t: `${p > 0 ? w.widened : w.narrowed} ${Math.abs(p).toFixed(1)}%`, at: x.at, how: x.how };
     return { t: `${signed(p)}%`, at: x.at, how: x.how };
   }
