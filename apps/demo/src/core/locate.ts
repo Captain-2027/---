@@ -148,12 +148,18 @@ export function findRow(p: Page, label: string, values: (string | null)[], below
       const beside = words([...around(-1, 4).reverse(), l, ...around(1, 2)].map(left).join(" "));
       const edge = first + toks[start].w, amount = (x: Line) => { const t = x.items.flatMap(splitItem).find((t) => Math.abs(t.x + t.w - edge) < 3 && isFigure(t.s)); return t ? Number(figure(t.s)) : 0; };
       const named = (name: string[]) => covers(group, name) === 1 && name.length <= group.length + 2;
+      /** The lines of the heading that ends in line `q`, when they carry the name of the group. Long names run over up to four lines. */
+      const titled = (q: number): Line[] | undefined => {
+        const out: Line[] = [];
+        for (let n = q; n >= 0 && n > q - 4 && bare(lines[n]); n--) { out.unshift(lines[n]); if (named(words(out.map(left).join(" ")))) return out; }
+        return undefined;
+      };
       /**
        * The heading a "Subtotal" adds up to: upwards past its own lines, and past every group inside it that has its own subtotal.
        * It is the one whose lines add up to this figure; where none do, the nearest.
        */
-      const heading = (): Line | undefined => {
-        let nearest: Line | undefined, fits = false;
+      const heading = (): Line[] | undefined => {
+        let nearest = -1, fits = false;
         for (let q = i - 1, inner = 0, sum = 0, rows = 0; q >= 0; q--) {
           const x = lines[q], name = words(left(x));
           if (!bare(x)) {
@@ -164,29 +170,33 @@ export function findRow(p: Page, label: string, values: (string | null)[], below
           }
           // the first half of a name that runs on in the next line is no heading
           if (!name.length || NOTE.test(left(x)) || (!bare(lines[q + 1]) && /^\s*\p{Ll}/u.test(left(lines[q + 1])))) continue;
-          if (inner) { inner--; continue; }
-          nearest ??= x;
+          // a line that starts small carries on the line above it: one heading
+          if (inner) { inner--; while (q > 0 && /^\s*\p{Ll}/u.test(left(lines[q])) && bare(lines[q - 1])) q--; continue; }
+          if (nearest < 0) nearest = q;
           fits ||= rows > 0 && Math.abs(sum - Number(need[0])) <= rows;
-          if (fits && named(name)) return x;
+          const t = fits && titled(q);
+          if (t) return t;
         }
-        return !fits && nearest && named(words(left(nearest))) ? nearest : undefined;
+        return !fits && nearest >= 0 ? titled(nearest) : undefined;
       };
       /** The heading of a group with this one line in it: what follows is another heading or a total. */
-      const alone = (): Line | undefined => {
-        const next = (step: number) => { let q = i + step; while (lines[q] && NOTE.test(lines[q].text)) q += step; return lines[q]; }, up = next(-1), down = next(1);
-        return bare(up) && named(words(left(up))) && (!down || (bare(down) && !!words(left(down)).length) || /^(sub ?)?totals?\b/.test(words(left(down)).join(" "))) ? up : undefined;
+      const alone = (): Line[] | undefined => {
+        const next = (step: number) => { let q = i + step; while (lines[q] && NOTE.test(lines[q].text)) q += step; return q; }, down = lines[next(1)];
+        return !down || (bare(down) && !!words(left(down)).length) || /^(sub ?)?totals?\b/.test(words(left(down)).join(" ")) ? titled(next(-1)) : undefined;
       };
-      let where: RowHit["label"] = null, score = 0, head: Line | undefined;
+      let where: RowHit["label"] = null, score = 0, head: Line[] | undefined;
+      // figures of a chart beside the table, or a rank, are not a name
+      const other = lab.some((w) => /\d/.test(w)) ? own : own.filter((w) => /\p{L}/u.test(w));
       if (covers(lab, tight) >= 0.99 && tight.length <= lab.length + 3) { where = "beside"; score = 4; }
-      else if (covers(lab, beside) >= 0.75 && (own.length === 0 || own.some((w) => lab.includes(w)))) { where = "beside"; score = 3; }
-      else if (own.length === 0 ? (head = lines.slice(0, i).reverse().find((x) => bare(x) && covers(lab, words(left(x))) === 1)) : group.length && (head = SUM.test(own.join("")) ? heading() : alone())) { where = "heading"; score = 2; }
+      else if (covers(lab, beside) >= 0.75 && (other.length === 0 || other.some((w) => lab.includes(w)))) { where = "beside"; score = 3; }
+      else if (own.length === 0 ? (head = lines.slice(0, i).reverse().filter((x) => bare(x) && covers(lab, words(left(x))) === 1).slice(0, 1)).length : group.length && (head = SUM.test(own.join("")) ? heading() : alone())) { where = "heading"; score = 2; }
       if (score && l.y / p.h >= below) score += 0.5;
       if (!best || score > best.score) {
         // keep to this table when another one stands on the same line
         const lone = near.length ? near[0].x : first;
         const last = cells.reduce((m, c) => Math.max(m, c ? c.x + c.w : 0), 0);
-        const other = toks.slice(k).some((t) => /\p{L}{2,}/u.test(t.s));
-        best = { i, cells, label: where, score, from: a >= 0 && score >= 4 ? lone : -1, to: other && score >= 4 ? last : Infinity, head: head?.items.filter((x) => x.x < first - 2) ?? [] };
+        const more = toks.slice(k).some((t) => /\p{L}{2,}/u.test(t.s));
+        best = { i, cells, label: where, score, from: a >= 0 && score >= 4 ? lone : -1, to: more && score >= 4 ? last : Infinity, head: head?.flatMap((x) => x.items).filter((x) => x.x < first - 2) ?? [] };
       }
     }
   });

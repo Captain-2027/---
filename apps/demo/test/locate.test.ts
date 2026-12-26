@@ -187,3 +187,30 @@ test("a longer figure in the next row is still a figure of that row", () => {
   assert.equal(findRow(p, "Total current liabilities", ["9,000", "9,500"])?.label, "beside");
   assert.equal(findRow(p, "Total current assets", ["9,000", "9,500"])?.label, null);
 });
+
+test("the heading of a group may run over four lines", () => {
+  const cells = (y: number, x: number, name: string, ...v: string[]): [number, [number, string][]] => [y, [[x, name], ...v.map((s, i) => [300 + 80 * i, s] as [number, string])]];
+  const p = page([
+    [40, [[50, "AI and big data"]]], [52, [[50, "infrastructure"]]], [64, [[50, "software and related"]]], [76, [[50, "technical services"]]],
+    cells(88, 60, "Infrastructure software", "20,000", "20.0"), [100, [[60, "Comprehensive software"]]], cells(112, 60, "and services", "40,000", "40.0"), cells(124, 60, "Sub-total", "60,000", "60.0"),
+    cells(136, 50, "Consulting services", "40,000", "40.0"), cells(148, 50, "Total", "100,000", "100.0"),
+  ]);
+  const h = findRow(p, "AI and big data infrastructure software and related technical services", ["60,000", "60.0"])!;
+  assert.equal(h.label, "heading");
+  assert.ok(Math.abs(h.row[1][1] - 40 / 800) < 0.01 && h.row[1][3] > 36 / 800, "all four lines are marked");
+  assert.equal(findRow(p, "Technical services and robots", ["60,000", "60.0"])?.label, null);
+});
+
+test("figures of a chart beside a ranking are not the name of the row", () => {
+  const p = page([
+    [40, [[120, "2030E-2035E"], [200, "3.0%"], [440, "Our Group"]]],
+    [50, [[60, "0.61"], [140, "0.62"], [380, "1."], [560, "12.0%"]]],
+    [60, [[400, "(Product: Tin Hee Pills)"]]],
+    [90, [[380, "2."], [440, "Company B"], [560, "11.6%"]]],
+  ]);
+  assert.equal(findRow(p, "Our Group", ["12.0%"])?.label, "beside");
+  assert.equal(findRow(p, "Company B", ["12.0%"])?.label ?? null, null);
+  // where the name is a number itself, another number is another name
+  const y = page([[40, [[50, "2024"]]], [52, [[50, "2025"], [300, "7,000"]]]]);
+  assert.notEqual(findRow(y, "2024", ["7,000"])?.label, "beside");
+});
