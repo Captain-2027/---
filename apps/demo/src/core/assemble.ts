@@ -1,0 +1,180 @@
+import type { Box, Chapter, Page } from "./types.ts";
+import type { Raw, Row } from "./schema.ts";
+import { findQuote, findRow } from "./locate.ts";
+import { num, toMillion } from "./num.ts";
+
+/** Where an item is printed. `boxes` mark the passage or the row, `cells` the single figures of a row. */
+export type Cite = { p: number; q: string; boxes: Box[]; cells?: (Box | null)[] };
+export type Check = { key: string; ok: boolean; detail: string; period?: string };
+export type Drop = { what: string; why: "not found" | "label" ; p: number; q: string };
+
+export type Filing = {
+  code: string; name: { en: string; zh: string }; short: { en: string; zh: string };
+  url: string | null; published: string | null; pages: number;
+  labels: (string | null)[]; chapters: Chapter[];
+};
+
+/** Every proven item gets `c`, an index into `cites`. Items without proof are removed and listed in `dropped`. */
+export type Analysis = { v: 1; filing: Filing; raw: Partial<Raw>; cites: Cite[]; checks: Check[]; dropped: Drop[]; moved: number };
+
+const near = (a: number, b: number, tol: number) => Math.abs(a - b) <= tol;
+
+export function assemble(input: Partial<Raw>, pages: Page[], filing: Filing): Analysis {
+  const raw = structuredClone(input) as Partial<Raw>;
+  const cites: Cite[] = [];
+  const dropped: Drop[] = [];
+  let moved = 0;
+
+  const at = (n: number) => pages[n - 1];
+  const order = (n: number) => [n, n + 1, n - 1, n + 2, n - 2].filter((x) => x >= 1 && x <= pages.length);
+
+  /** Quote on the stated page, else on a neighbour, else anywhere: models are sometimes one page off. */
+  function quote(p: number, q: string): number | null {
+    for (const n of order(p)) {
+      const h = at(n) && findQuote(at(n), q);
+      if (h) { if (n !== p) moved++; return cites.push({ p: n, q, boxes: h.boxes }) - 1; }
+    }
+    if (q.replace(/\W/g, "").length > 40) for (const pg of pages) {
+      const h = findQuote(pg, q);
+      if (h?.exact) { moved++; return cites.push({ p: pg.n, q, boxes: h.boxes }) - 1; }
+    }
+    return null;
+  }
+  function row(p: number, label: string, values: (string | null)[]): number | null {
+    for (const n of order(p)) {
+      const h = at(n) && findRow(at(n), label, values);
+      if (h?.label) { if (n !== p) moved++; return cites.push({ p: n, q: label, boxes: h.row, cells: h.cells }) - 1; }
+    }
+    return null;
+  }
+  const keepSaid = <T extends { p: number; q: string }>(x: T | null | undefined, what: string): (T & { c: number }) | null => {
+    if (!x) return null;
+    const c = quote(x.p, x.q);
+    if (c === null) { dropped.push({ what, why: "not found", p: x.p, q: x.q }); return null; }
+    return { ...x, c, p: cites[c].p };
+  };
+  const list = <T extends { p: number; q: string }>(xs: T[] | undefined, what: string) =>
+    (xs ?? []).map((x, i) => keepSaid(x, `${what}[${i}]`)).filter(Boolean) as (T & { c: number })[];
+  const rows = <T extends Row>(xs: T[] | undefined, what: string) =>
+    (xs ?? []).filter((x) => x.values.some(Boolean)).flatMap((x) => {
+      const c = row(x.p, x.row, x.values);
+      if (c === null) { dropped.push({ what: `${what}.${(x as any).key ?? x.row}`, why: "not found", p: x.p, q: `${x.row} | ${x.values.join(" ")}` }); return []; }
+      return [{ ...x, c, p: cites[c].p }];
+    }) as (T & { c: number })[];
+
+  const P = raw.profile as any;
+  if (P) {
+    P.what = keepSaid(P.what, "what"); P.model = keepSaid(P.model, "model");
+    P.products = list(P.products, "products"); P.edge = list(P.edge, "edge"); P.offer = list(P.offer, "offer");
+  }
+  const R = raw.revenue as any;
+  if (R) {
+    for (const k of ["by_product", "by_region"]) if (R[k]) {
+      // percentages stand between the amounts, so the row is found by amounts and shares interleaved
+      const mix = (x: any) => {
+        const v: (string | null)[] = [], hasPct = Array.isArray(x.pct) && x.pct.some(Boolean), hasVal = x.values.some(Boolean);
+        x.values.forEach((a: any, i: number) => { if (hasVal) v.push(a); if (hasPct) v.push(x.pct[i]); });
+        return { v, step: (hasVal ? 1 : 0) + (hasPct ? 1 : 0), off: 0 };
+      };
+      const keep: any[] = [];
+      for (const x of R[k].rows) {
+        const { v, step } = mix(x);
+        let c = row(x.p, x.row, v);
+        let st = step;
+        if (c === null && x.values.some(Boolean)) { c = row(x.p, x.row, x.values); st = 1; }
+        if (c === null) { dropped.push({ what: `${k}.${x.row}`, why: "not found", p: x.p, q: `${x.row} | ${v.join(" ")}` }); continue; }
+        if (st > 1) cites[c].cells = cites[c].cells!.filter((_, i) => i % st === 0);
+        keep.push({ ...x, c });
+      }
+      R[k].rows = keep;
+      const t = R[k].total;
+      if (t) R[k].total = rows([t], k)[0] ?? null;
+      if (!keep.length) R[k] = null;
+    }
+    for (const k of ["customers", "suppliers"]) if (R[k]) {
+      R[k].top1 = list(R[k].top1, `${k}.top1`); R[k].top5 = list(R[k].top5, `${k}.top5`); R[k].who = keepSaid(R[k].who, `${k}.who`);
+    }
+  }
+  const F = raw.statements as any;
+  if (F) { F.pl = rows(F.pl, "pl"); F.bs = rows(F.bs, "bs"); F.cf = rows(F.cf, "cf"); F.ratios = rows(F.ratios, "ratios"); }
+  const K = raw.risks as any;
+  if (K) { K.top = list(K.top, "risks"); K.recent = list(K.recent, "recent"); if (K.related) K.related.items = list(K.related.items, "related"); }
+  const M = raw.market as any;
+  if (M) {
+    M.size = keepSaid(M.size, "size"); M.rivals = list(M.rivals, "rivals");
+    M.ranking = (M.ranking ?? []).map((r: any) => ({ ...r, rows: r.rows.flatMap((x: any) => {
+      const c = row(r.p, x.name, [x.share]);
+      if (c === null) { dropped.push({ what: `ranking.${x.name}`, why: "not found", p: r.p, q: `${x.name} | ${x.share}` }); return []; }
+      return [{ ...x, c }];
+    }) })).filter((r: any) => r.rows.length);
+  }
+  const D = raw.deal as any;
+  if (D) {
+    D.net = keepSaid(D.net, "net"); D.control = keepSaid(D.control, "control"); D.uses = list(D.uses, "uses"); D.holders = list(D.holders, "holders"); D.total = keepSaid(D.total, "total");
+    D.investors = (D.investors ?? []).flatMap((x: any) => {
+      const c = row(x.p, x.short, [x.shares, x.pct_offer].filter(Boolean));
+      if (c === null) { dropped.push({ what: `investor.${x.short}`, why: "not found", p: x.p, q: `${x.short} | ${x.shares} ${x.pct_offer}` }); return []; }
+      const w = quote(x.who_p, x.who_q);
+      if (w === null) dropped.push({ what: `investor.${x.short}.who`, why: "not found", p: x.who_p, q: x.who_q });
+      return [{ ...x, c, wc: w }];
+    });
+  }
+  return { v: 1, filing, raw, cites, checks: sums(raw), dropped, moved };
+}
+
+/** Arithmetic the filing must satisfy. A failed check is shown to the user next to the figures. */
+export function sums(raw: Partial<Raw>): Check[] {
+  const out: Check[] = [];
+  const add = (key: string, period: string | undefined, a: number | null, b: number | null, tol: number) => {
+    if (a === null || b === null) return;
+    out.push({ key, period, ok: near(a, b, tol), detail: `${a.toLocaleString("en-US")} / ${b.toLocaleString("en-US")}` });
+  };
+  const S = raw.statements, R = raw.revenue;
+  if (S) {
+    const pl = (k: string, i: number) => num(S.pl.find((x) => x.key === k)?.values[i]);
+    const bs = (k: string, i: number) => num(S.bs.find((x) => x.key === k)?.values[i]);
+    S.periods.forEach((p, i) => {
+      const rev = pl("revenue", i), cost = pl("cost", i);
+      if (rev !== null && cost !== null) add("gross", p.key, rev - Math.abs(cost), pl("gross_profit", i), 2);
+      const pbt = pl("profit_before_tax", i), tax = pl("tax", i), profit = pl("profit", i);
+      if (pbt !== null && tax !== null && profit !== null) {
+        // tax is printed as a charge in brackets, or as a credit without
+        const sum = near(pbt + tax, profit, 2) ? pbt + tax : pbt - tax;
+        add("profit", p.key, sum, profit, 2);
+      }
+    });
+    S.dates.forEach((d, i) => {
+      const ca = bs("current_assets", i), na = bs("noncurrent_assets", i), ta = bs("total_assets", i);
+      if (ca !== null && na !== null) add("assets", d.key, ca + na, ta, 2);
+      const cl = bs("current_liabilities", i), nl = bs("noncurrent_liabilities", i), tl = bs("total_liabilities", i) ?? (cl !== null && nl !== null ? cl + nl : null);
+      if (cl !== null && nl !== null) add("liabilities", d.key, cl + nl, bs("total_liabilities", i), 2);
+      const eq = bs("total_equity", i);
+      const assets = ta ?? (ca !== null && na !== null ? ca + na : null);
+      if (assets !== null && tl !== null && eq !== null) add("balance", d.key, tl + eq, assets, 2);
+    });
+  }
+  if (R) for (const k of ["by_product", "by_region"] as const) {
+    const s = R[k]; if (!s) continue;
+    R.periods.forEach((p, i) => {
+      const main = s.rows.filter((r) => !r.sub).map((r) => num(r.values[i]));
+      const tot = num(s.total?.values[i]);
+      if (tot !== null && main.length && main.some((x) => x !== null)) add(k, p, main.reduce((a: number, b) => a + (b ?? 0), 0), tot, Math.max(2, Math.abs(tot) * 2e-5));
+      if (S && k === "by_product" && tot !== null) {
+        const j = S.periods.findIndex((x) => x.key === p);
+        const rev = j >= 0 ? num(S.pl.find((x) => x.key === "revenue")?.values[j]) : null;
+        if (rev !== null) add("revenue_match", p, tot * toMillion(R.unit), rev * toMillion(S.unit), Math.max(0.06, Math.abs(rev * toMillion(S.unit)) * 2e-5));
+      }
+    });
+  }
+  const D = raw.deal;
+  if (D?.investors?.length && D.total) {
+    const cur = D.total.currency;
+    const vals = D.investors.map((x) => (x.currency === cur ? num(x.amount) : cur === "HKD" ? num(x.hkd_million) : null));
+    const alt = D.investors.map((x) => num(x.hkd_million));
+    const use = vals.every((v) => v !== null) ? vals : cur === "HKD" && alt.every((v) => v !== null) ? alt : null;
+    const t = num(D.total.amount);
+    if (use && t !== null) add("investors", undefined, Math.round(use.reduce((a: number, b) => a + b!, 0) * 100) / 100, t, Math.max(0.2, t * 0.002));
+  }
+  if (D?.uses?.length && D.uses.every((u) => u.pct)) add("uses", undefined, Math.round(D.uses.reduce((a, u) => a + (num(u.pct) ?? 0), 0) * 10) / 10, 100, 0.6);
+  return out;
+}

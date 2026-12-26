@@ -1,0 +1,159 @@
+import type { Box, Item, Line, Page } from "./types.ts";
+import { toLines } from "./layout.ts";
+
+/** Letters and digits only, so quotes match across line breaks, hyphenation, ligatures and quote styles. */
+const LIG: Record<string, string> = { "ﬁ": "fi", "ﬂ": "fl", "ﬀ": "ff", "ﬃ": "ffi", "ﬄ": "ffl" };
+export function squash(s: string): string {
+  return s.normalize("NFKC").replace(/[ﬁﬂﬀﬃﬄ]/g, (c) => LIG[c]).toLowerCase().replace(/[^\p{L}\p{N}%.]/gu, "").replace(/\.(?!\d)/g, "");
+}
+
+type Stream = { text: string; at: { item: Item; from: number; to: number }[] };
+
+/** The page as one run of squashed characters, each knowing which part of which item it came from. */
+function stream(lines: Line[]): Stream {
+  let text = "";
+  const at: Stream["at"] = [];
+  for (const l of lines) for (const it of l.items) {
+    const chars = [...it.s];
+    chars.forEach((c, i) => {
+      // a full stop only counts between digits; look at the neighbours inside the item
+      const keep = c === "." ? /\d/.test(chars[i + 1] ?? "") && /\d/.test(chars[i - 1] ?? "") : true;
+      const q = keep ? c.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}%.]/gu, "") : "";
+      for (const k of q) { text += k; at.push({ item: it, from: i / chars.length, to: (i + 1) / chars.length }); }
+    });
+  }
+  return { text, at };
+}
+
+const cache = new WeakMap<Page, { lines: Line[]; s: Stream }>();
+function prep(p: Page) {
+  let c = cache.get(p);
+  if (!c) { const lines = toLines(p.items); cache.set(p, (c = { lines, s: stream(lines) })); }
+  return c;
+}
+
+const round = (n: number) => Math.round(n * 10000) / 10000;
+
+function boxes(p: Page, at: Stream["at"]): Box[] {
+  // merge the characters of each line into one box
+  const rows: { x0: number; x1: number; y0: number; y1: number }[] = [];
+  for (const a of at) {
+    const x0 = a.item.x + a.item.w * a.from, x1 = a.item.x + a.item.w * a.to;
+    const y0 = a.item.y, y1 = a.item.y + a.item.h;
+    const last = rows[rows.length - 1];
+    if (last && Math.abs((last.y0 + last.y1) / 2 - (y0 + y1) / 2) < Math.max(3, (y1 - y0) * 0.5) && x0 >= last.x0 - 2) {
+      last.x1 = Math.max(last.x1, x1); last.y0 = Math.min(last.y0, y0); last.y1 = Math.max(last.y1, y1);
+    } else rows.push({ x0, x1, y0, y1 });
+  }
+  return rows.map((r) => [round(r.x0 / p.w), round(r.y0 / p.h), round((r.x1 - r.x0) / p.w), round((r.y1 - r.y0) / p.h)]);
+}
+
+export type Hit = { boxes: Box[]; exact: boolean };
+
+/** Find a quote on a page. Null when it is not there: the caller must then treat the item as unproven. */
+export function findQuote(p: Page, quote: string): Hit | null {
+  const { s } = prep(p);
+  const q = squash(quote);
+  if (q.length < 4) return null;
+  const i = s.text.indexOf(q);
+  if (i >= 0) return { boxes: boxes(p, s.at.slice(i, i + q.length)), exact: true };
+  // allow small differences: anchor on the start and the end of the quote
+  const n = Math.min(24, Math.floor(q.length / 2));
+  if (n >= 12) {
+    const a = s.text.indexOf(q.slice(0, n)), b = s.text.indexOf(q.slice(-n), Math.max(0, a));
+    if (a >= 0 && b > a && b + n - a < q.length * 1.25 && b + n - a > q.length * 0.8) return { boxes: boxes(p, s.at.slice(a, b + n)), exact: false };
+  }
+  return null;
+}
+
+/** A printed figure without commas and units, its sign kept: "(206,885)" is -206885. */
+const figure = (v: string) => {
+  const t = v.replace(/[\s,]/g, "").replace(/^[-–—−]$/, "");
+  const minus = /^\(.*\)?%?$|^[-–—−]\d/.test(t);
+  const n = t.replace(/[()%–—−-]/g, "");
+  return n && minus ? "-" + n : n;
+};
+const isFigure = (v: string) => /^-?\d+(\.\d+)?$/.test(figure(v));
+
+export type RowHit = { row: Box[]; cells: (Box | null)[]; label: "beside" | "heading" | null };
+
+const words = (t: string): string[] => t.normalize("NFKC").toLowerCase().match(/[\p{L}]{2,}|[A-Z0-9]{1,}/gu) ?? [];
+/** Share of the label's words that stand in the given text. */
+function covers(label: string[], text: string[]): number {
+  if (!label.length) return 0;
+  const pool = new Map<string, number>();
+  for (const w of text) pool.set(w, (pool.get(w) ?? 0) + 1);
+  let hit = 0;
+  for (const w of label) { const n = pool.get(w) ?? 0; if (n) { hit++; pool.set(w, n - 1); } }
+  return hit / label.length;
+}
+
+/**
+ * Find a table row by its printed values: the line that carries them in order.
+ * `label` says where the row name stands: beside the figures (also wrapped above or below), or only as a heading
+ * higher up, as with subtotals that have no name of their own. Null means the name is not there: do not trust the row.
+ */
+export function findRow(p: Page, label: string, values: (string | null)[]): RowHit | null {
+  const { lines } = prep(p);
+  const want = values.map((v) => (v ? figure(v) : ""));
+  const need = want.filter(Boolean);
+  if (!need.length) return null;
+  type Best = { i: number; got: number; cells: (Item | null)[]; label: RowHit["label"] };
+  let best: Best | null = null;
+  const lab = words(label);
+  const score = (l: RowHit["label"]) => (l === "beside" ? 2 : l === "heading" ? 1 : 0);
+  lines.forEach((l, i) => {
+    const toks = l.items.flatMap((it) => splitItem(it));
+    let k = 0, got = 0, first = Infinity;
+    const cells: (Item | null)[] = want.map((w) => {
+      if (!w) return null;
+      for (let j = k; j < toks.length; j++) if (figure(toks[j].s) === w) { k = j + 1; got++; first = Math.min(first, toks[j].x); return toks[j]; }
+      return null;
+    });
+    if (got < need.length) return;
+    // A label may wrap to lines above or below, which carry no figures. Lines that do are other rows: their names do not count.
+    const left = (x: Line) => x.items.filter((it) => it.x < first - 2).map((it) => it.s).join(" ");
+    const bare = (x: Line | undefined): x is Line => !!x && !x.items.flatMap(splitItem).some((t) => t.x >= first - 2 && isFigure(t.s));
+    const own = words(left(l));
+    const near = (from: number, step: number, n: number) => {
+      const out: Line[] = [];
+      for (let k = 1; k <= n && bare(lines[from + step * k]); k++) out.push(lines[from + step * k]);
+      return out;
+    };
+    const beside = words([...near(i, -1, 4).reverse(), l, ...near(i, 1, 2)].map(left).join(" "));
+    let where: RowHit["label"] = null;
+    if (covers(lab, beside) >= 0.75 && (own.length === 0 || own.some((w) => lab.includes(w)))) where = "beside";
+    else if (own.length === 0 && lines.slice(0, i).some((x) => bare(x) && covers(lab, words(left(x))) === 1)) where = "heading";
+    if (!best || score(where) > score((best as Best).label)) best = { i, got, cells, label: where };
+  });
+  const b = best as Best | null;
+  if (!b) return null;
+  const l = lines[b.i];
+  const ink = l.items.filter((x) => !/^[\s.·]*$/.test(x.s));
+  const x0 = Math.min(...ink.map((x) => x.x)), x1 = Math.max(...ink.map((x) => x.x + x.w));
+  const y0 = Math.min(...ink.map((x) => x.y)), y1 = Math.max(...ink.map((x) => x.y + x.h));
+  const box = (it: Item): Box => [round(it.x / p.w), round(it.y / p.h), round(it.w / p.w), round(it.h / p.h)];
+  return { row: [[round(x0 / p.w), round(y0 / p.h), round((x1 - x0) / p.w), round((y1 - y0) / p.h)]], cells: b.cells.map((c) => (c ? box(c) : null)), label: b.label };
+}
+
+/** Some filings set several figures in one text run: cut it at the spaces. */
+function splitItem(it: Item): Item[] {
+  if (!/\s/.test(it.s.trim())) return [it];
+  const out: Item[] = [];
+  const re = /\S+/g;
+  for (let m; (m = re.exec(it.s)); ) out.push({ s: m[0], x: it.x + (it.w * m.index) / it.s.length, y: it.y, w: (it.w * m[0].length) / it.s.length, h: it.h });
+  return out;
+}
+
+/** The passage around a quote, as readable text: used when no page image can be shown. */
+export function passage(p: Page, quote: string, around = 2): string {
+  const { lines } = prep(p);
+  const q = squash(quote);
+  const all = lines.map((l) => squash(l.text));
+  let acc = "", start = 0, end = lines.length - 1;
+  const pos = all.join("").indexOf(q);
+  if (pos >= 0) {
+    for (let i = 0; i < all.length; i++) { if (acc.length <= pos) start = i; acc += all[i]; if (acc.length >= pos + q.length) { end = i; break; } }
+  }
+  return lines.slice(Math.max(0, start - around), Math.min(lines.length, end + around + 1)).map((l) => l.text).join(" ");
+}
