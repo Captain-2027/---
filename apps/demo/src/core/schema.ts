@@ -175,3 +175,20 @@ export function problems(v: any, s: S, at = "$", out: string[] = []): string[] {
   if (is === "array") v.forEach((x: any, i: number) => problems(x, s.items, `${at}[${i}]`, out));
   return out;
 }
+
+/** Leave out what does not fit the schema: a list item with a wrong field, or an optional field. One bad row must not cost a whole view. */
+export function mend(v: any, s: S): any {
+  if (s.anyOf) { const fit = s.anyOf.find((x: S) => !problems(v, x).length) ?? s.anyOf.find((x: S) => x.type !== "null"); return v === null ? v : mend(v, fit); }
+  if (Array.isArray(v) && s.items) return v.map((x) => mend(x, s.items)).filter((x) => !problems(x, s.items).length).slice(0, s.maxItems ?? Infinity);
+  if (v && typeof v === "object" && s.properties) {
+    const out: S = {};
+    for (const [k, x] of Object.entries(v)) {
+      const p = s.properties[k];
+      if (!p) continue;
+      const m = mend(x, p);
+      if (!problems(m, p).length || s.required?.includes(k)) out[k] = m;
+    }
+    return out;
+  }
+  return v;
+}

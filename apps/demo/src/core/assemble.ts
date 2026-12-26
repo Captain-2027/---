@@ -182,3 +182,12 @@ export function sums(raw: Partial<Raw>): Check[] {
   if (D?.uses?.length && D.uses.every((u) => u.pct)) add("uses", undefined, Math.round(D.uses.reduce((a, u) => a + (num(u.pct) ?? 0), 0) * 10) / 10, 100, 0.6);
   return out;
 }
+
+/** Add the result of one more task. Its references are moved behind those already there, so nothing on screen changes its number. */
+export function join(a: Analysis, b: Analysis): Analysis {
+  const n = a.cites.length;
+  const move = (x: any): any => (Array.isArray(x) ? x.map(move) : x && typeof x === "object"
+    ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, (k === "c" || k === "wc") && typeof v === "number" ? v + n : move(v)])) : x);
+  const raw = { ...a.raw, ...move(b.raw) };
+  return { ...a, raw, cites: [...a.cites, ...b.cites], checks: sums(raw), dropped: [...a.dropped, ...b.dropped], moved: a.moved + b.moved };
+}

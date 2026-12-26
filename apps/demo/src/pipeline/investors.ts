@@ -1,5 +1,6 @@
 // The investor index: every cornerstone investor in the filings listed in data/filings.json.
 //   node src/pipeline/investors.ts prompts   writes .cache/index/<code>.txt, one prompt for each cornerstone chapter
+//   node src/pipeline/investors.ts names     adds the Chinese company name to data/filings.json
 //   node src/pipeline/investors.ts build     checks the replies in .cache/index/<code>.json and writes data/investors.json
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
@@ -16,8 +17,9 @@ import type { Page } from "../core/types.ts";
 import type { Raw } from "../core/schema.ts";
 import { findRow } from "../core/locate.ts";
 import { match, nextId, type Investor } from "../core/entity.ts";
+import { cover } from "../core/cover.ts";
 
-type Listed = { code: string; name: string; published: string; pages: number; url: string; sha256: string };
+type Listed = { code: string; name: string; zh?: string; published: string; pages: number; url: string; sha256: string };
 const list: Listed[] = json(join(ROOT, "data", "filings.json"));
 const out = dir("index");
 
@@ -43,6 +45,28 @@ async function prompts() {
 }
 
 if (process.argv[2] === "prompts") await prompts();
+
+/** The Chinese legal name from the cover, or from the definitions when the cover shows it only as a picture. */
+async function companies() {
+  for (const f of list) {
+    const doc = await openPdf(join(dir(f.code), "prospectus.pdf"));
+    const pages: Page[] = [];
+    for (let n = 1; n <= 5; n++) pages.push(await readPage(doc, n));
+    const c = cover(pages);
+    if (c.code !== f.code) throw new Error(`${f.code}: the cover says ${c.code}`);
+    let zh = c.zh;
+    if (!zh && c.name) {
+      const chapters = toChapters(await readMarks(doc), doc.numPages), more: Page[] = [];
+      for (const k of chapters.filter((x) => ["definitions", "summary", "history", "corporate"].includes(x.key))) for (let n = k.from; n <= k.to; n++) more.push(await readPage(doc, n));
+      zh = zhName(readNames(more, chapters), c.name);
+    }
+    f.zh = zh ? simplified(zh) : undefined;
+    console.log(`${f.code} ${c.name} | ${f.zh ?? "no Chinese name found"}`);
+    doc.destroy();
+  }
+  writeFileSync(join(ROOT, "data", "filings.json"), "[\n" + list.map((f) => " " + JSON.stringify(f)).join(",\n") + "\n]\n");
+}
+if (process.argv[2] === "names") await companies();
 
 /** Merge the replies into one index. IDs already given in data/investors.json are kept; new entities get the next number. */
 function build() {

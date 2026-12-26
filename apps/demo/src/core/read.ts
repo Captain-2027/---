@@ -31,12 +31,12 @@ export async function readPage(doc: any, n: number): Promise<Page> {
   return { n, label: printedLabel(items, vp.height), w: vp.width, h: vp.height, items };
 }
 
-export async function readFiling(doc: any, onPage?: (n: number, total: number) => void): Promise<Filing> {
+export async function readFiling(doc: any, onPage?: (n: number, total: number) => unknown): Promise<Filing> {
   const marks = await readMarks(doc);
   const pages: Page[] = [];
   for (let n = 1; n <= doc.numPages; n++) {
     pages.push(await readPage(doc, n));
-    onPage?.(n, doc.numPages);
+    await onPage?.(n, doc.numPages);
   }
   const chapters = toChapters(marks, doc.numPages);
   return { pages, marks, chapters, names: readNames(pages, chapters) };

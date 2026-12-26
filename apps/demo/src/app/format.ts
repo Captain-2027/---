@@ -54,12 +54,12 @@ export function short(p: Pick<Period, "months" | "end">, lang: Lang): string {
   return p.months === 6 && m === 6 ? `${y} 上半年` : `${y} 前 ${p.months} 月`;
 }
 /** The same labels from a period key such as "6M2026", for tables that carry only keys. */
-export function shortKey(key: string, lang: Lang): string {
-  const m = key.match(/^(?:FY|(\d+)M)(\d{4})$/);
-  if (!m) return key;
-  const months = m[1] ? Number(m[1]) : 12;
-  return short({ months, end: `${m[2]}-${String(months).padStart(2, "0")}-30` }, lang);
-}
+const fromKey = (key: string) => {
+  const m = key.match(/^(?:FY|(\d+)M)(\d{4})$/), months = m?.[1] ? Number(m[1]) : 12;
+  return m && { months, end: `${m[2]}-${String(months).padStart(2, "0")}-30` };
+};
+export const shortKey = (key: string, lang: Lang) => { const p = fromKey(key); return p ? short(p, lang) : key; };
+export const periodOf = (key: string, lang: Lang) => { const p = fromKey(key); return p ? period(p, lang) : key; };
 const month = (m: number) => ["", "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"][m];
 export const day = (iso: string, lang: Lang) => {
   const [y, m, d] = iso.split("-").map(Number);

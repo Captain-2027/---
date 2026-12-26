@@ -4,7 +4,7 @@ import { prior } from "../core/metrics.ts";
 import { num } from "../core/num.ts";
 import type { Book, Fig, Seg } from "./book.ts";
 import type { View } from "./i18n.ts";
-import { loc, money, isoOf, day } from "./format.ts";
+import { loc, money, isoOf, day, count, periodOf } from "./format.ts";
 
 /**
  * The sentence at the top of each view. Written by code from proven figures, so it cannot say anything the filing does not.
@@ -44,12 +44,13 @@ export function say(view: View, b: Book): Seg[] {
   }
   if (view === "earns") {
     const R = r.revenue; if (!R) return [];
-    const p = top(R.by_product, R.periods), g = top(R.by_region, R.periods), c = pctFig(R.customers.top5.at(-1) as any);
+    const p = top(R.by_product, R.periods), g = top(R.by_region, R.periods), i = (p ?? g)?.i, key = i === undefined ? R.customers.top5.at(-1)?.period : R.periods[i];
+    const c = pctFig(R.customers.top5.find((x) => x.period === key) as any), Y = key ? periodOf(key, b.lang) : "";
     const out: Seg[] = [];
-    if (p) out.push(...(zh ? [p.fig, ` 的收入|来自${L(p.row.name)}`] : [p.fig, ` of revenue comes from ${lower(L(p.row.name))}`]));
-    if (g) out.push(...(zh ? [p ? `，|` : ``, g.fig, ` 来自${L(g.row.name)}`] : [p ? ` and ` : ``, g.fig, p ? ` from ${L(g.row.name)}` : ` of revenue comes from ${L(g.row.name)}`]));
+    if (p) out.push(...(zh ? [`${Y} `, p.fig, ` 的收入|来自${L(p.row.name)}`] : [`In ${Y}, `, p.fig, ` of revenue came from ${lower(L(p.row.name))}`]));
+    if (g) out.push(...(zh ? [p ? `，|` : `${Y} `, g.fig, p ? ` 来自${L(g.row.name)}` : ` 的收入|来自${L(g.row.name)}`] : [p ? ` and ` : `In ${Y}, `, g.fig, p ? ` from ${L(g.row.name)}` : ` of revenue came from ${L(g.row.name)}`]));
     if (p || g) out.push(zh ? `。|` : `. `);
-    if (c) out.push(...(zh ? [`前五大客户占 `, c, `。`] : [`The five largest customers bring `, c, `.`]));
+    if (c) out.push(...(zh ? [`${p || g ? "" : Y}前五大客户占 `, c, `。`] : [`The five largest customers brought `, c, p || g ? `.` : ` in ${Y}.`]));
     return out;
   }
   if (view === "results") return results(b);
@@ -62,7 +63,7 @@ export function say(view: View, b: Book): Seg[] {
   if (view === "rivals") return rivals(r.market, b);
   const D = r.deal, out: Seg[] = [];
   const net = r.profile?.offer.find((o) => o.key === "net_proceeds") as any, use = [...(D?.uses ?? [])].filter((u) => num(u.pct) !== null).sort((x, y) => num(y.pct)! - num(x.pct)!)[0] as any;
-  if (net) out.push(...(zh ? [`净筹 `, b.said(net.value, net.c)] : [`It raises `, b.said(net.value, net.c), ` net`]));
+  if (net) out.push(...(zh ? [`净募资 `, b.said(net.value, net.c)] : [`It raises `, b.said(net.value, net.c), ` net`]));
   if (use) out.push(...(zh ? [out.length ? `，|` : ``, { t: use.pct, at: [{ c: use.c }] }, ` 用于${L(use.what)}`] : [out.length ? `, ` : ``, { t: use.pct, at: [{ c: use.c }] }, ` for ${lower(L(use.what))}`]));
   if (out.length) out.push(zh ? `。|` : `. `);
   const T = D?.total as any, sum = offerShare(D);
@@ -95,11 +96,11 @@ function results(b: Book): Seg[] {
     const old = was === null ? null : b.amount("pl", "profit", prior(b.S, y), true);
     if (v >= 0) {
       if (was !== null && was < 0) out.push(...(zh ? [`扭亏为盈，|净利润 `, p] : [`It turned a profit of `, p]));
-      else if (pr) out.push(...(zh ? [`净利润${dir(pr.up)} `, pr.fig, `，|为 `, p] : [`Net profit ${dir(pr.up)} `, pr.fig, ` to `, p]));
+      else if (pr) out.push(...(zh ? [`净利润${dir(pr.up)} `, pr.fig, `|至 `, p] : [`Net profit ${dir(pr.up)} `, pr.fig, ` to `, p]));
       else if (old) out.push(...(zh ? [`净利润由 `, old, `|${v > was! ? "增" : "降"}至 `, p] : [`Net profit went from `, old, ` to `, p]));
       else out.push(...(zh ? [`净利润 `, p] : [`Net profit was `, p]));
     } else if (was !== null && was > 0) out.push(...(zh ? [`由盈转亏，|亏损 `, p] : [`It fell to a loss of `, p]));
-    else if (pr) out.push(...(zh ? [`亏损${pr.up ? w.widened : w.narrowed} `, pr.fig, `，|为 `, p] : [`The loss ${pr.up ? "grew" : "shrank"} `, pr.fig, ` to `, p]));
+    else if (pr) out.push(...(zh ? [`亏损${pr.up ? w.widened : w.narrowed} `, pr.fig, `|至 `, p] : [`The loss ${pr.up ? "grew" : "shrank"} `, pr.fig, ` to `, p]));
     else out.push(...(zh ? [`亏损 `, p] : [`The loss was `, p]));
     out.push(zh ? `。|` : `. `);
   }
@@ -138,28 +139,30 @@ export function worst(b: Book): number {
   const drop = (i: number) => { const j = b.S && i >= 0 ? prior(b.S, i) : -1; const x = g[i]?.value, y = g[j]?.value; return x == null || y == null ? -Infinity : y - x; };
   return drop(b.h) > drop(b.y) ? b.h : b.y;
 }
+const first = (s: string) => s && s[0].toUpperCase() + s.slice(1);
 /** Title, one line and the place to look for a check in the overview. */
 export function flagCard(f: Flag, b: Book): { title: string; why: Seg[] } {
   const zh = b.zh, p = turn(f, b), cur = b.S?.currency ?? "RMB";
   const amt = (): Fig => ({ t: money(Math.abs(p!.value!) * b.mul, cur, b.lang), at: p!.refs });
   const yearBad = p?.period.startsWith("FY");
   switch (f.key) {
-    case "loss": return { title: zh ? "还在亏损" : "Loss-making", why: p ? [`${period(b, p.period)}${zh ? "亏损 " : ": "}`, amt()] : [] };
-    case "cash": return { title: zh ? (yearBad ? "经营现金流为负" : "经营现金流转负") : yearBad ? "Operating cash outflow" : "Operating cash turned negative", why: p ? [`${period(b, p.period)}${zh ? "净流出 " : ": "}`, amt()] : [] };
+    case "loss": return { title: zh ? "还在亏损" : "Loss-making", why: p ? [`${first(period(b, p.period))}${zh ? "亏损 " : ": "}`, amt()] : [] };
+    case "cash": return { title: zh ? (yearBad ? "经营现金流为负" : "经营现金流转负") : yearBad ? "Operating cash outflow" : "Operating cash turned negative", why: p ? [`${first(period(b, p.period))}${zh ? "净流出 " : ": "}`, amt()] : [] };
     case "equity": return { title: zh ? "净负债" : "Net liabilities", why: p ? [zh ? "负债超过资产 " : "Liabilities exceed assets by ", amt()] : [] };
     case "margin": {
       const i = worst(b), r = b.ratio("gross_margin"), j = b.S ? prior(b.S, i) : -1, x = b.ratioFig(r, j), y = b.ratioFig(r, i);
       return { title: zh ? "毛利率下滑" : "Gross margin fell", why: x && y ? [`${b.short(j)} `, x, ` → ${b.short(i)} `, y] : [] };
     }
-    case "receivables": return { title: zh ? "回款慢" : "Slow to collect", why: p ? [zh ? `${period(b, p.period)}应收周转 ` : `${period(b, p.period)}: `, { t: zh ? `${Math.round(p.value!)} 天` : `${Math.round(p.value!)} days`, at: p.refs }] : [] };
-    case "customers": return { title: zh ? "客户集中" : "Few customers", why: p ? [zh ? "前五大客户占收入 " : "Five largest bring ", { t: `${p.value!.toFixed(1)}%`, at: p.refs }] : [] };
+    case "receivables": return { title: zh ? "回款慢" : "Slow to collect", why: p ? [zh ? `${period(b, p.period)}应收周转 ` : `${first(period(b, p.period))}: `, { t: zh ? `${Math.round(p.value!)} 天` : `${Math.round(p.value!)} days`, at: p.refs }] : [] };
+    case "customers": return { title: zh ? "客户集中" : "Few customers", why: p ? [zh ? "前五大占收入 " : "Five largest bring ", { t: `${p.value!.toFixed(1)}%`, at: p.refs }] : [] };
     case "related": {
       const it = b.A.raw.risks?.related.items as any[] | undefined;
-      return { title: zh ? "有持续关连交易" : "Connected transactions", why: it?.length ? [zh ? "上市后继续 " : "Continue after listing ", { t: zh ? `${it.length} 项` : `(${it.length})`, at: it.map((x) => ({ c: x.c })) }] : [zh ? "上市后继续" : "Continue after listing"] };
+      return { title: zh ? "有持续关连交易" : "Connected transactions", why: it?.length ? (zh ? ["上市后继续 ", { t: `${it.length} 项`, at: it.map((x) => ({ c: x.c })) }] : [{ t: `${it.length}`, at: it.map((x) => ({ c: x.c })) }, " continue after listing"]) : [zh ? "上市后继续" : "Continue after listing"] };
     }
   }
 }
 
+const where = (place: string) => (!place ? "" : /^global$/i.test(place) ? "worldwide" : `in ${place}`);
 /** Own position in the first market, and in the next one that adds something. */
 function rivals(M: Raw["market"] | undefined, b: Book): Seg[] {
   const zh = b.zh, own = (M?.ranking ?? []).flatMap((r) => { const me = r.rows.find((x) => x.self) as any; return me ? [{ r, me }] : []; });
@@ -172,9 +175,9 @@ function rivals(M: Raw["market"] | undefined, b: Book): Seg[] {
     const sh = x.me.share ? [{ t: x.me.share, at: [{ c: x.me.c, k: 0 }] } as Fig] : [];
     if (zh) {
       const head = same ? `按${m}` : sameProduct ? t.place : `${t.place}${t.product}|按${m}`;
-      return [`${head}第 ${x.me.rank}`, ...(q && !sameProduct ? [`（${q}）`] : []), ...(sh.length ? [`，|份额 `, ...sh] : [])];
+      return [`${head}第${count(Number(x.me.rank) || 0, "zh")}`, ...(q && !sameProduct ? [`（${q}）`] : []), ...(sh.length ? [`，|份额 `, ...sh] : [])];
     }
-    const head = same ? `No. ${x.me.rank} by ${lower(m)}` : sameProduct ? `No. ${x.me.rank} in ${t.place}` : `${T}: No. ${x.me.rank} by ${lower(m)}`;
+    const head = same ? `No. ${x.me.rank} by ${lower(m)}` : sameProduct ? `No. ${x.me.rank} ${where(t.place)}` : `${t.product} ${where(t.place)}: No. ${x.me.rank} by ${lower(m)}`;
     return [`${head}${q && !sameProduct ? ` (${q})` : ""}`, ...(sh.length ? [` with `, ...sh] : [])];
   };
   const out = part(own[0]);
