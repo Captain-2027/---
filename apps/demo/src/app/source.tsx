@@ -37,8 +37,8 @@ export function PageView({ doc, n, boxes, id, go, whole = false, near = false, l
     let w = W / (b - a);
     if (whole && !small) { w = Math.min((VH * p.w) / p.h, W); a = 0; }
     else if (whole) { w = W * 2.3; a = on.length ? Math.min(Math.max(0, on[0][0] - 0.02), 1 - W / w) : Math.max(0, p.x0 - 0.02); }
-    else if (w < p.w * 1.1) {
-      // a wide table: large enough to read, with the marks in the middle
+    else if (p.w > p.h && w < p.w * 1.1) {
+      // a table printed sideways: large enough to read, with the marks in the middle
       w = p.w * 1.1;
       const left = on.length ? Math.min(...on.map((b) => b[0])) : p.x0, part = W / w;
       a = Math.min(Math.max(0, right - left > part || !on.length ? left - 0.02 : (left + right - part) / 2), Math.max(0, 1 - part));

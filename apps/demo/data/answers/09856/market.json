@@ -7,9 +7,13 @@
  },
  "ranking": [
   {
-   "title": {
-    "zh": "光模块，全球市场",
-    "en": "Optical transceivers, global"
+   "product": {
+    "zh": "光模块",
+    "en": "Optical transceivers"
+   },
+   "region": {
+    "zh": "全球市场",
+    "en": "global"
    },
    "measure": {
     "zh": "销售收入（仅限专业光模块厂商）",
@@ -68,9 +72,13 @@
    ]
   },
   {
-   "title": {
-    "zh": "光模块，中国市场",
-    "en": "Optical transceivers, China"
+   "product": {
+    "zh": "光模块",
+    "en": "Optical transceivers"
+   },
+   "region": {
+    "zh": "中国市场",
+    "en": "China"
    },
    "measure": {
     "zh": "销售收入（仅限专业光模块厂商）",

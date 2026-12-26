@@ -5,7 +5,7 @@ import { inMillion, num } from "../core/num.ts";
 import type { Book, Fig, Seg } from "./book.ts";
 import type { View } from "./i18n.ts";
 import type { Lang } from "../core/prompts.ts";
-import { amountText, loc, money, isoOf, day, count, periodOf, signed } from "./format.ts";
+import { amountText, daysText, loc, money, isoOf, day, count, periodOf, signed } from "./format.ts";
 
 /**
  * The sentence at the top of each view. Written by code from proven figures, so it cannot say anything the filing does not.
@@ -184,7 +184,7 @@ function stock(f: Flag, b: Book): { from: Point; to: Point } | null {
   const pair = (i: number, j: number) => { const to = has(f, i, b), from = has(f, j, b); return to && from && from.value ? [{ from, to, up: to.value! / from.value }] : []; };
   return [...pair(b.y, b.S ? prior(b.S, b.y) : -1), ...pair(b.h, b.y)].sort((x, y) => y.up - x.up)[0] ?? null;
 }
-const days = (p: Point, b: Book): Fig => ({ t: `${Math.round(p.value!)}${b.zh ? " 天" : " days"}`, at: p.refs });
+const days = (p: Point, b: Book): Fig => ({ t: daysText(p.value!, b.lang), at: p.refs });
 const share1 = (p: Point): Fig => ({ t: `${Math.abs(p.value!).toFixed(1)}%`, at: p.refs });
 /** How far current liabilities exceed current assets at the latest date. */
 export function short(b: Book): Seg[] {
@@ -283,6 +283,8 @@ export const place = (s: string) => s.replace(/^(全球|中国|中国内地|国�
 const where = (place: string) => (!place ? "" : /^global$/i.test(place) ? "worldwide" : `in ${place}`);
 type Ranking = Raw["market"]["ranking"][number];
 type Ranked = Ranking["rows"][number] & C;
+/** What is ranked and where, in the reader's language. */
+export const market = (r: Ranking, lang: Lang) => ({ product: loc(r.product, lang), place: place(loc(r.region, lang)) });
 /** What a rank stands on: the printed share, else the amount or count in the table. */
 export function score(r: Ranking, x: Ranked, b: Book): Fig | null {
   const t = x.share ?? (x.value ? (r.unit && /RMB|HK\$|US\$|HKD|USD/i.test(r.unit) ? amountText(`${r.unit.match(/RMB|HK\$|US\$|HKD|USD/i)![0]}${x.value} ${/billion|bn/i.test(r.unit) ? "billion" : /million|mn/i.test(r.unit) ? "million" : ""}`.trim(), b.lang) : x.value) : null);
@@ -295,10 +297,9 @@ function rivals(M: Raw["market"] | undefined, b: Book): Seg[] {
   const zh = b.zh, own = (M?.ranking ?? []).flatMap((r) => { const me = r.rows.find((x) => x.self) as Ranked | undefined; return me ? [{ r, me }] : []; });
   if (!own.length) return [];
   const cut = (s: string) => { const m = s.match(/^(.*?)\s*[（(](.*)[)）]$/); return m ? [m[1], m[2]] : [s, ""]; };
-  const market = (t: string) => { const [p, g] = t.split(/[，,]\s*/); return { product: p, place: place(g ?? "") }; };
   const part = (x: (typeof own)[number], prev?: (typeof own)[number]): Seg[] => {
-    const T = loc(x.r.title, b.lang), [m, q] = cut(loc(x.r.measure, b.lang)), t = market(T);
-    const same = prev && loc(prev.r.title, b.lang) === T, sameProduct = prev && !same && market(loc(prev.r.title, b.lang)).product === t.product && loc(prev.r.measure, b.lang) === loc(x.r.measure, b.lang);
+    const [m, q] = cut(loc(x.r.measure, b.lang)), t = market(x.r, b.lang), p = prev && market(prev.r, b.lang);
+    const same = p?.product === t.product && p.place === t.place, sameProduct = prev && !same && p?.product === t.product && loc(prev.r.measure, b.lang) === loc(x.r.measure, b.lang);
     // "~23.7%" in the table reads "about 23.7%" in a sentence
     const told = (f: Fig | null) => f && { ...f, t: f.t.replace(/^[~∼～≈]\s*/, b.w.approx) };
     const sh = told(score(x.r, x.me, b)), pct = !!x.me.share, lead = x.me.rank === "1";

@@ -7,9 +7,13 @@
  },
  "ranking": [
   {
-   "title": {
-    "zh": "工业移动操作机器人，中国",
-    "en": "Industrial mobile manipulation robots, China"
+   "product": {
+    "zh": "工业移动操作机器人",
+    "en": "Industrial mobile manipulation robots"
+   },
+   "region": {
+    "zh": "中国",
+    "en": "China"
    },
    "measure": {
     "zh": "收入",
@@ -68,9 +72,13 @@
    ]
   },
   {
-   "title": {
-    "zh": "工业移动操作机器人，全球",
-    "en": "Industrial mobile manipulation robots, global"
+   "product": {
+    "zh": "工业移动操作机器人",
+    "en": "Industrial mobile manipulation robots"
+   },
+   "region": {
+    "zh": "全球",
+    "en": "global"
    },
    "measure": {
     "zh": "收入",
@@ -129,9 +137,13 @@
    ]
   },
   {
-   "title": {
-    "zh": "移动操作机器人（含非工业用途），中国",
-    "en": "All mobile manipulation robots (incl. non-industrial), China"
+   "product": {
+    "zh": "移动操作机器人（含非工业用途）",
+    "en": "All mobile manipulation robots (incl. non-industrial)"
+   },
+   "region": {
+    "zh": "中国",
+    "en": "China"
    },
    "measure": {
     "zh": "收入",
@@ -190,9 +202,13 @@
    ]
   },
   {
-   "title": {
-    "zh": "移动操作机器人（含非工业用途），全球",
-    "en": "All mobile manipulation robots (incl. non-industrial), global"
+   "product": {
+    "zh": "移动操作机器人（含非工业用途）",
+    "en": "All mobile manipulation robots (incl. non-industrial)"
+   },
+   "region": {
+    "zh": "全球",
+    "en": "global"
    },
    "measure": {
     "zh": "收入",

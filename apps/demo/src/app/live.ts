@@ -1,4 +1,4 @@
-import { assemble, join, type Analysis, type Filing } from "../core/assemble.ts";
+import { assemble, join, VERSION, type Analysis, type Filing } from "../core/assemble.ts";
 import { missing } from "../core/chapters.ts";
 import { cover } from "../core/cover.ts";
 import { frame } from "../core/frame.ts";
@@ -66,8 +66,8 @@ export { nameOf };
 export function reopen(k: Book & Result, emit: (d: Doc) => void): Run {
   let pdf: Promise<any> | null = null;
   const up: Upload = { code: k.code, stock: k.stock, name: k.name, zh: k.zh, file: k.file, read: k.read, prompts: {}, cost: 0, pdf: () => { pdf ??= k.file.arrayBuffer().then(openPdf); pdf.catch(() => { pdf = null; }); return pdf; } };
-  // a task that was cut off by closing the page waits to be asked for again
-  return analyse(up, null, emit, { ...k, state: Object.fromEntries(TASKS.map((t) => [t, k.state[t] === "done" ? "done" : "fail"])) as Doc["state"] });
+  // a task that was cut off by closing the page, or answered in an older shape, waits to be asked for again
+  return analyse(up, null, emit, { ...k, state: Object.fromEntries(TASKS.map((t) => [t, k.A.v === VERSION && k.state[t] === "done" ? "done" : "fail"])) as Doc["state"] });
 }
 
 const brief = (en: string) => en.replace(/,? ?(holdings?|group)?,? ?(co\.?,? ?ltd\.?|company limited|limited|ltd\.?|inc\.?|corporation|corp\.?)$/i, "").trim() || en;
@@ -79,9 +79,9 @@ export function analyse(up: Upload, sample: Sample | null, emit: (d: Doc) => voi
     code: up.stock ?? "", name: { en: up.name, zh: up.zh }, short: { en: brief(up.name), zh: shortZh(up.zh) },
     url: null, published: null, pages: up.read.pages.length, labels: up.read.pages.map((p) => p.label), chapters: up.read.chapters,
   };
-  const none: Analysis = { v: 1, filing, raw: {}, cites: [], checks: [], dropped: [], moved: 0 };
+  const none: Analysis = { v: VERSION, filing, raw: {}, cites: [], checks: [], dropped: [], moved: 0 };
   let doc: Doc = {
-    code: up.code, sample: false, A: from?.A ?? none, qa: [],
+    code: up.code, sample: false, A: from?.A.v === VERSION ? from.A : none, qa: [],
     error: from && "unfinished", state: from?.state ?? { profile: "wait", revenue: "wait", statements: "wait", risks: "wait", market: "wait", deal: "wait" },
     // drawn the way it was read: a filing kept by an earlier version of this page may hold a table that was not turned
     picture: (n) => { let p = pics.get(n); if (!p) { const page = up.read.pages[n - 1]; pics.set(n, (p = up.pdf().then((pdf) => drawPage(pdf, n, page.turn ?? 0)).then((x) => ({ ...x, ...frame(page) })))); p.catch(() => pics.delete(n)); } return p; },

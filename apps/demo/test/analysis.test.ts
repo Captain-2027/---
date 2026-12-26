@@ -78,7 +78,7 @@ test("a breakdown of one part of revenue is accepted when its percentages say so
 test("a ranking without shares keeps its rows", () => {
   const p = page(1, "Ranking  Company  GMV of dumplings, 2025 (RMB billion)", "1  The Company  5.6", "2  Company I  5.4", "3  Company J");
   const rows = [["1", "The Company", "5.6"], ["2", "Company I", "5.5"], ["3", "Company J", null]].map(([rank, name, value], i) => ({ rank, name, self: !i, share: null, value, who: null }));
-  const a = assemble({ market: { size: null, rivals: [], ranking: [{ title: { zh: "饺子，中国" }, measure: { zh: "GMV" }, year: "2025", p: 1, unit: "RMB billion", rows }] } } as any, [p], filing);
+  const a = assemble({ market: { size: null, rivals: [], ranking: [{ product: { zh: "饺子" }, region: { zh: "中国" }, measure: { zh: "GMV" }, year: "2025", p: 1, unit: "RMB billion", rows }] } } as any, [p], filing);
   assert.deepEqual(a.raw.market!.ranking[0].rows.map((r) => r.name), ["The Company", "Company J"]);
   assert.deepEqual(a.dropped.map((d) => d.what), ["ranking.Company I"]);
 });

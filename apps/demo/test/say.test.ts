@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import type { Analysis } from "../src/core/assemble.ts";
 import { Book, air } from "../src/app/book.ts";
 import { adjusted, flagCard, named, offer, say, short as gapLine } from "../src/app/say.ts";
-import { amountText, isoOf, money, period, short, together } from "../src/app/format.ts";
+import { amountText, daysText, isoOf, money, period, short, together } from "../src/app/format.ts";
 import { nameOf } from "../src/app/keep.ts";
 import { text } from "./helpers.ts";
 
@@ -63,7 +63,7 @@ test("the money headline: what it raises, the largest use, the cornerstone inves
 
 test("the rivals headline names the nearest rival, and says when it is behind", () => {
   const row = (rank: string, name: string, share: string, self = false) => ({ rank, name, share, self, who: null, c: n++ });
-  const market = (...rows: object[]) => ({ market: { size: null, rivals: [], ranking: [{ title: { zh: "光模块，全球", en: "Optical modules, global" }, measure: { zh: "收入", en: "Revenue" }, year: "2025", p: 1, rows }] } });
+  const market = (...rows: object[]) => ({ market: { size: null, rivals: [], ranking: [{ product: { zh: "光模块", en: "Optical modules" }, region: { zh: "全球市场", en: "global" }, measure: { zh: "收入", en: "Revenue" }, year: "2025", p: 1, rows }] } });
   assert.deepEqual(both("rivals", market(row("1", "Company A", "20.1%"), row("5", "The Company", "2.9%", true))), [
     "全球光模块按收入第五，份额 2.9%，第一是 Company A 20.1%。", "Optical modules worldwide: No. 5 by revenue with 2.9%, behind Company A at 20.1%.",
   ]);
@@ -137,6 +137,11 @@ test("more than fourfold is told as a multiple", () => {
   assert.equal(b.change("pl", "profit", 1)!.how, "(880,977) ÷ (93,735)");
 });
 
+test("turnover under ten days keeps its decimal", () => {
+  assert.deepEqual([0.5, 3, 9.4, 87.3].map((n) => daysText(n, "zh")), ["0.5 天", "3 天", "9.4 天", "87 天"]);
+  assert.equal(daysText(6.2, "en"), "6.2 days");
+});
+
 test("commitments given in US dollars are added up in Hong Kong dollars, to stand beside the net proceeds", () => {
   const inv = (hkd: string | null, c: number) => ({ short: "A", name: "A", group: null, amount: "US$10 million", currency: "USD", hkd_million: hkd, shares: null, pct_offer: "5.0%", p: 1, who: {}, who_p: 1, who_q: "", c });
   const raw = (second: string | null) => ({ profile: { offer: [] }, deal: { net: null, uses: [], investors: [inv("156.8", 1), inv(second, 2)], total: { amount: "US$20.0 million", currency: "USD", p: 1, q: "", c: 4 } } });
@@ -148,7 +153,7 @@ test("commitments given in US dollars are added up in Hong Kong dollars, to stan
 
 test("a rough share reads as about, and the gap behind a raised check is told", () => {
   const row = (rank: string, name: string, share: string, self = false) => ({ rank, name, share, self, who: null, c: n++ });
-  const raw = { market: { size: null, rivals: [], ranking: [{ title: { zh: "树脂，全球", en: "Resins, global" }, measure: { zh: "收入", en: "Revenue" }, year: "2025", p: 1, rows: [row("1", "The issuer", "41.4%", true), row("2", "Company P", "~23.7%")] }] } };
+  const raw = { market: { size: null, rivals: [], ranking: [{ product: { zh: "树脂", en: "Resins" }, region: { zh: "全球", en: "global" }, measure: { zh: "收入", en: "Revenue" }, year: "2025", p: 1, rows: [row("1", "The issuer", "41.4%", true), row("2", "Company P", "~23.7%")] }] } };
   assert.deepEqual(both("rivals", raw), ["全球树脂按收入第一，份额 41.4%，其后是 Company P 约 23.7%。", "Resins worldwide: No. 1 by revenue with 41.4%, ahead of Company P at about 23.7%."]);
   const s = S({}, { cash: ["100", "100", "100,000"], borrowings_current: ["10", "10", "10,000"], current_assets: ["900,000", "900,000", "500,000"], current_liabilities: ["1", "1", "955,000"] });
   assert.equal(text(gapLine(book({ statements: s }))), "2026 年 6 月末流动负债超过流动资产 4.55 亿元");

@@ -75,6 +75,9 @@ test("inventories: 20% more days is watched, 50% is high, against the year befor
   assert.equal(level("inventories", inv(50_000, 72_000, 72_000)), "watch");
   assert.equal(level("inventories", inv(50_000, 50_000, 120_000)), "high");
   assert.equal(level("inventories", S({ profit: ["1", "1", "1", "1"] })), undefined, "no stock, no check");
+  // from three days to seven is twice as long and means nothing
+  assert.equal(level("inventories", inv(3_000, 11_000, 11_000)), "clear");
+  assert.deepEqual(ratios(inv(500, 3_000, 60_000)).find((r) => r.key === "inventory_days")!.points.map((p) => p.value), [0.5, 1.8, null, 32]);
 });
 
 test("customers and suppliers: five largest, or one alone", () => {

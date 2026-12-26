@@ -7,9 +7,13 @@
  },
  "ranking": [
   {
-   "title": {
-    "zh": "手机，新兴市场",
-    "en": "Mobile phones, emerging markets"
+   "product": {
+    "zh": "手机",
+    "en": "Mobile phones"
+   },
+   "region": {
+    "zh": "新兴市场",
+    "en": "emerging markets"
    },
    "measure": {
     "zh": "销量",
@@ -68,9 +72,13 @@
    ]
   },
   {
-   "title": {
-    "zh": "手机，新兴市场",
-    "en": "Mobile phones, emerging markets"
+   "product": {
+    "zh": "手机",
+    "en": "Mobile phones"
+   },
+   "region": {
+    "zh": "新兴市场",
+    "en": "emerging markets"
    },
    "measure": {
     "zh": "收入",
@@ -129,9 +137,13 @@
    ]
   },
   {
-   "title": {
-    "zh": "手机，全球",
-    "en": "Mobile phones, global"
+   "product": {
+    "zh": "手机",
+    "en": "Mobile phones"
+   },
+   "region": {
+    "zh": "全球",
+    "en": "global"
    },
    "measure": {
     "zh": "销量",
@@ -190,9 +202,13 @@
    ]
   },
   {
-   "title": {
-    "zh": "手机，全球",
-    "en": "Mobile phones, global"
+   "product": {
+    "zh": "手机",
+    "en": "Mobile phones"
+   },
+   "region": {
+    "zh": "全球",
+    "en": "global"
    },
    "measure": {
     "zh": "收入",

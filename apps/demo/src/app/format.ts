@@ -47,6 +47,9 @@ export function amountText(text: string, lang: Lang, like?: number): string {
   return `${pre}${x === y ? x : `${x}–${y}`}${post}`;
 }
 
+/** Turnover in days. Under ten the first decimal matters: 0.5 days is not one day. */
+export const daysText = (n: number, lang: Lang) => `${n < 10 ? Math.round(n * 10) / 10 : Math.round(n)}${lang === "zh" ? " 天" : " days"}`;
+
 /** Table figures in millions, brackets for negatives as in the filing. */
 export function cell(million: number | null): string {
   if (million === null) return "–";

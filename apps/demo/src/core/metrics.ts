@@ -81,7 +81,8 @@ export function ratios(S: Statements): Ratio[] {
       const s = key === "roe" && p.months !== 12 ? null : said?.[i];
       if (s) return s;
       const v = own ? f(i) : null;
-      return { period: p.key, value: v === null || !Number.isFinite(v) ? null : round(v, d), refs: v === null ? [] : at(i), printed: false };
+      // a day more or less is nothing in ninety, and a lot in three
+      return { period: p.key, value: v === null || !Number.isFinite(v) ? null : round(v, unit === "days" && v >= 10 ? 0 : d), refs: v === null ? [] : at(i), printed: false };
     }) };
   };
   const all: Ratio[] = [
@@ -105,13 +106,13 @@ export function ratios(S: Statements): Ratio[] {
       if (d < 0 || a === null || !rev[i]) return null;
       const avg = o >= 0 && rec[o] !== null ? (a + rec[o]!) / 2 : a;
       return (avg / rev[i]!) * S.periods[i].months * (365 / 12);
-    }, (i) => [...refs(S, "bs", "receivables", openOf(S, i)), ...refs(S, "bs", "receivables", dateOf(S, i)), ...refs(S, "pl", "revenue", i)], 0),
+    }, (i) => [...refs(S, "bs", "receivables", openOf(S, i)), ...refs(S, "bs", "receivables", dateOf(S, i)), ...refs(S, "pl", "revenue", i)]),
     make("inventory_days", "days", (i) => {
       const d = dateOf(S, i), o = openOf(S, i), a = inv[d] ?? null, c = cost[i];
       if (d < 0 || a === null || !c) return null;
       const avg = o >= 0 && inv[o] !== null ? (a + inv[o]!) / 2 : a;
       return (avg / Math.abs(c)) * S.periods[i].months * (365 / 12);
-    }, (i) => [...refs(S, "bs", "inventories", openOf(S, i)), ...refs(S, "bs", "inventories", dateOf(S, i)), ...refs(S, "pl", "cost", i)], 0),
+    }, (i) => [...refs(S, "bs", "inventories", openOf(S, i)), ...refs(S, "bs", "inventories", dateOf(S, i)), ...refs(S, "pl", "cost", i)]),
     // these are shown only when the filing prints them
     make("current_ratio", "x", () => null, () => [], 1, false),
     make("gearing", "%", () => null, () => [], 1, false),
@@ -132,7 +133,7 @@ export const LIMITS = {
   margin: { watch: 2, high: 5 },          // points of gross margin lost against the year before
   oneoff: { watch: 20, high: 50 },        // % of profit before tax: either way, and from gains
   receivables: { watch: 90, high: 150 },  // days
-  inventories: { watch: 20, high: 50 },   // % more turnover days than a year before, or than in the last full year
+  inventories: { watch: 20, high: 50, days: 10 }, // % more turnover days than a year before, or than in the last full year; fewer than ten days more do not count
   customers: { watch: 30, high: 50, single: 30 }, // % of revenue: five largest, five largest, largest
   suppliers: { watch: 50, high: 70, single: 50 }, // % of purchases; makers of goods often buy from few
 };
@@ -196,7 +197,7 @@ export function flags(raw: Partial<Raw>): Flag[] {
     const rd = R.find((r) => r.key === "receivable_days")?.points ?? [];
     out.push({ key: "receivables", unit: "days", level: over(rd[last]?.value ?? rd[y]?.value, LIMITS.receivables), points: rd });
     const id = R.find((r) => r.key === "inventory_days")?.points ?? [];
-    const more = (i: number, j: number) => { const a = id[i]?.value, b = id[j]?.value; return a == null || !b ? null : round((a / b - 1) * 100); };
+    const more = (i: number, j: number) => { const a = id[i]?.value, b = id[j]?.value; return a == null || !b ? null : a - b < LIMITS.inventories.days ? 0 : round((a / b - 1) * 100); };
     const mores = [more(y, prior(S, y)), more(h, y)].filter((x): x is number => x !== null);
     if (id.length) out.push({ key: "inventories", unit: "days", level: over(mores.length ? Math.max(...mores) : null, LIMITS.inventories), points: id });
   }

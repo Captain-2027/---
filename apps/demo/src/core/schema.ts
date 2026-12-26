@@ -67,7 +67,8 @@ export type Risks = {
 export type Market = {
   size: Said | null;
   ranking: {
-    title: Loc; measure: Loc; year: string; p: number;
+    /** What is ranked, and where: 手机 / 新兴市场. */
+    product: Loc; region: Loc; measure: Loc; year: string; p: number;
     /** Only when the table ranks by an amount and prints no share: the unit of `value` ("RMB billion"), null for a plain count. */
     unit?: string | null;
     rows: { rank: string; name: string; self: boolean; share: string | null; value?: string | null; who: Loc | null }[];
@@ -162,9 +163,9 @@ export const SCHEMA: Record<TaskKey, S> = {
   market: obj({
     size: orNull(said),
     ranking: arr(obj({
-      title: loc, measure: loc, year: str, p: int, unit: strn,
+      product: loc, region: loc, measure: loc, year: str, p: int, unit: strn,
       rows: arr(obj({ rank: str, name: str, self: { type: "boolean" }, share: strn, value: strn, who: orNull(loc) }, ["rank", "name", "self", "share", "who"]), 10),
-    }, ["title", "measure", "year", "p", "rows"]), 4),
+    }, ["product", "region", "measure", "year", "p", "rows"]), 4),
     rivals: arr(cited({ name: str, what: loc }), 8),
   }),
   deal: obj({

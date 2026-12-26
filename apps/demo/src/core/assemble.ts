@@ -14,8 +14,10 @@ export type Filing = {
   labels: (string | null)[]; chapters: Chapter[];
 };
 
+/** Raised when answers change shape. An analysis kept in the browser from before that is made again, not shown in part. */
+export const VERSION = 2;
 /** Every proven item gets `c`, an index into `cites`, and `c2` if it needs a second place. Items without full proof are removed and listed in `dropped`. */
-export type Analysis = { v: 1; filing: Filing; raw: Partial<Raw>; cites: Cite[]; checks: Check[]; dropped: Drop[]; moved: number };
+export type Analysis = { v: typeof VERSION; filing: Filing; raw: Partial<Raw>; cites: Cite[]; checks: Check[]; dropped: Drop[]; moved: number };
 
 const near = (a: number, b: number, tol: number) => Math.abs(a - b) <= tol;
 
@@ -137,7 +139,7 @@ export function assemble(input: Partial<Raw>, pages: Page[], filing: Filing): An
       return [{ ...x, c, wc: w }];
     });
   }
-  return { v: 1, filing, raw, cites, checks: sums(raw), dropped, moved };
+  return { v: VERSION, filing, raw, cites, checks: sums(raw), dropped, moved };
 }
 
 /** Arithmetic the filing must satisfy. A failed check is shown to the user next to the figures. */

@@ -8,8 +8,8 @@ import { shortZh } from "../core/names.ts";
 import { air, type Fig } from "./book.ts";
 import type { Doc } from "./doc.ts";
 import type { View } from "./i18n.ts";
-import { cell, loc, money, shortKey, together, upper } from "./format.ts";
-import { adjusted, flagCard, moved, offer, oneoffs, place, say, score, share, short, top, weight } from "./say.ts";
+import { cell, daysText, loc, money, shortKey, together, upper } from "./format.ts";
+import { adjusted, flagCard, market, moved, offer, oneoffs, say, score, share, short, top, weight } from "./say.ts";
 import { Answer, Cited, F, keyOf, Mark, proof, Said, T, Tx, useUi } from "./ui.tsx";
 import { tell, useWords } from "./confirm.ts";
 import { get } from "./files.ts";
@@ -241,7 +241,7 @@ function Checks() {
     const p = point(f, i);
     if (!p || p.value === null) return null;
     const v = p.value, like = f.unit === "money" ? together(cols.map((j) => { const x = point(f, j)?.value; return x == null ? null : x * b.mul; }), lang) : undefined;
-    return { at: p.refs, t: f.unit === "money" ? money(v * b.mul, cur, lang, true, like) : f.unit === "days" ? `${Math.round(v)}${b.zh ? " 天" : " days"}` : f.unit === "x" ? w.times(v.toFixed(2)) : `${v < 0 ? "−" : ""}${Math.abs(v).toFixed(1)}%` };
+    return { at: p.refs, t: f.unit === "money" ? money(v * b.mul, cur, lang, true, like) : f.unit === "days" ? daysText(v, lang) : f.unit === "x" ? w.times(v.toFixed(2)) : `${v < 0 ? "−" : ""}${Math.abs(v).toFixed(1)}%` };
   };
   const rule = (f: Flag) => {
     const r = w.rule, L = LIMITS;
@@ -249,7 +249,7 @@ function Checks() {
       case "margin": return r.margin(L.margin.watch, L.margin.high);
       case "oneoff": return r.oneoff(L.oneoff.watch, L.oneoff.high);
       case "receivables": return r.receivables(L.receivables.watch, L.receivables.high);
-      case "inventories": return r.inventories(L.inventories.watch, L.inventories.high);
+      case "inventories": return r.inventories(L.inventories.watch, L.inventories.high, L.inventories.days);
       case "customers": return r.customers(L.customers.watch, L.customers.high, L.customers.single);
       case "suppliers": return r.suppliers(L.suppliers.watch, L.suppliers.high, L.suppliers.single);
       default: return r[f.key];
@@ -292,8 +292,9 @@ export function Rivals() {
   if (!M) return null;
   const s = say("rivals", b), R = M.ranking[i];
   const cut = (x: string) => x.match(/^(.*?)\s*[（(](.*)[)）]$/)?.slice(1) ?? [x, ""];
-  const label = (r: typeof R) => { const [p, g] = loc(r.title, u.lang).split(/[，,]\s*/); return [upper(place(g ?? "") || p), cut(loc(r.measure, u.lang))[0]]; };
-  const products = new Set(M.ranking.map((r) => loc(r.title, u.lang).split(/[，,]\s*/)[0]));
+  // the tab says where; and what, when the tables are not all about one product
+  const of = M.ranking.map((r) => market(r, u.lang)), many = new Set(of.map((x) => x.product)).size > 1;
+  const label = ({ product, place }: (typeof of)[number]) => upper(!place ? product : !many ? place : b.zh ? `${place}${product}` : `${product}, ${place}`), full = of[i] && [of[i].product, of[i].place].filter(Boolean).join(b.zh ? "，" : ", ");
   const nameless = (x: { name: string }) => /^(?:Company|Peer|Competitor) [A-Z]\d?$/.test(x.name), widest = R ? Math.max(...R.rows.map(weight)) : 0;
   const me = (b.zh ? b.A.filing.short.zh : b.A.filing.short.en) || w.self;
   return (
@@ -301,9 +302,9 @@ export function Rivals() {
       {s.length ? <Answer s={s} /> : <h1 className="ans" tabIndex={-1}>{w.noRivals}</h1>}
       {R && (
         <>
-          {M.ranking.length > 1 && <div className="tabs" role="tablist">{M.ranking.map((r, k) => { const [a, m] = label(r); return <button type="button" role="tab" key={k} aria-selected={k === i} aria-controls="ranking" onClick={() => setI(k)}>{air(products.size > 1 && u.lang === "zh" ? `${a}${loc(r.title, u.lang).split("，")[0]}` : a)}<small>{m}</small></button>; })}</div>}
-          <p className="unit over"><span>{[loc(R.title, u.lang), loc(R.measure, u.lang), b.zh ? `${R.year} 年` : R.year].filter(Boolean).map(air).join(b.zh ? " · " : ", ")}</span>{R.rows.some((r) => !r.self && nameless(r)) && <span>{w.others}</span>}</p>
-          <ol className="rank" id="ranking" role="tabpanel" aria-label={loc(R.title, u.lang)}>
+          {M.ranking.length > 1 && <div className="tabs" role="tablist">{M.ranking.map((r, k) => <button type="button" role="tab" key={k} aria-selected={k === i} aria-controls="ranking" onClick={() => setI(k)}>{air(label(of[k]))}<small>{cut(loc(r.measure, u.lang))[0]}</small></button>)}</div>}
+          <p className="unit over"><span>{[full, loc(R.measure, u.lang), b.zh ? `${R.year} 年` : R.year].filter(Boolean).map(air).join(b.zh ? " · " : ", ")}</span>{R.rows.some((r) => !r.self && nameless(r)) && <span>{w.others}</span>}</p>
+          <ol className="rank" id="ranking" role="tabpanel" aria-label={full}>
             {R.rows.map((r, k) => {
               // a rival the filing leaves unnamed is known by what it is
               const who = r.who ? air(loc(r.who, u.lang)) : "", swap = nameless(r) && who;
