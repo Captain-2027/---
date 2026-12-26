@@ -15,6 +15,8 @@ export type Row = { row: string; p: number; values: (string | null)[] };
 
 export type Profile = {
   name_en: string;
+  /** The kind of company in a few words: 手机厂商 / phone maker. A label for `what`, which carries the proof. */
+  kind?: Loc | null;
   what: Said;
   model: Said;
   products: { name: Loc; what: Loc; p: number; q: string }[];
@@ -40,6 +42,10 @@ export type Statements = {
   dates: { key: string; end: string }[]; // columns of the balance sheet
   pl: Keyed[]; bs: Keyed[]; cf: Keyed[];
   ratios: { key: string; row: string; p: number; periods: string[]; values: (string | null)[]; how: Loc | null }[];
+  /** Items that make the latest full year hard to compare: a disposal gain, revaluation of redeemable shares. */
+  special?: { period: string; amount: string; said: Said }[];
+  /** The adjusted (non-IFRS) profit or loss, when the company discloses one. */
+  adjusted?: (Row & { periods: string[] }) | null;
 };
 
 export type Risks = {
@@ -102,7 +108,7 @@ const keyed = (keys: string[]): S => arr(obj({ key: { type: "string", enum: keys
 
 export const SCHEMA: Record<TaskKey, S> = {
   profile: obj({
-    name_en: str,
+    name_en: str, kind: orNull(loc),
     what: said, model: said,
     products: arr(obj({ name: loc, what: loc, p: int, q: str }), 6),
     edge: arr(said, 4),
@@ -120,7 +126,9 @@ export const SCHEMA: Record<TaskKey, S> = {
     dates: arr(obj({ key: str, end: str })),
     pl: keyed(PL_KEYS), bs: keyed(BS_KEYS), cf: keyed(CF_KEYS),
     ratios: arr(obj({ key: str, row: str, p: int, periods: arr(str), values: vals, how: orNull(loc) }), 10),
-  }),
+    special: arr(obj({ period: str, amount: str, said }), 2),
+    adjusted: orNull(obj({ ...row, periods: arr(str) })),
+  }, ["unit", "currency", "periods", "dates", "pl", "bs", "cf", "ratios"]),
   risks: obj({
     top: arr(obj({ title: loc, why: loc, kind: { type: "string", enum: RISK_KINDS }, p: int, q: str }), 6),
     related: obj({ continuing: { type: "boolean" }, items: arr(said, 4) }),

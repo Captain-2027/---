@@ -1,5 +1,5 @@
 import type { Box, Item, Line, Page } from "./types.ts";
-import { toLines } from "./layout.ts";
+import { linesOf } from "./layout.ts";
 
 /** Letters and digits only, so quotes match across line breaks, hyphenation, ligatures and quote styles. */
 const LIG: Record<string, string> = { "ﬁ": "fi", "ﬂ": "fl", "ﬀ": "ff", "ﬃ": "ffi", "ﬄ": "ffl" };
@@ -28,7 +28,7 @@ function stream(lines: Line[]): Stream {
 const cache = new WeakMap<Page, { lines: Line[]; s: Stream }>();
 function prep(p: Page) {
   let c = cache.get(p);
-  if (!c) { const lines = toLines(p.items); cache.set(p, (c = { lines, s: stream(lines) })); }
+  if (!c) { const lines = linesOf(p); cache.set(p, (c = { lines, s: stream(lines) })); }
   return c;
 }
 
@@ -77,7 +77,7 @@ const isFigure = (v: string) => /^-?\d+(\.\d+)?$/.test(figure(v));
 
 export type RowHit = { row: Box[]; cells: (Box | null)[]; label: "beside" | "heading" | null };
 
-const words = (t: string): string[] => t.normalize("NFKC").toLowerCase().match(/[\p{L}]{2,}|[A-Z0-9]{1,}/gu) ?? [];
+const words = (t: string): string[] => t.normalize("NFKC").toLowerCase().match(/\p{L}+|\d+/gu) ?? [];
 /** Share of the label's words that stand in the given text. */
 function covers(label: string[], text: string[]): number {
   if (!label.length) return 0;
@@ -92,44 +92,66 @@ function covers(label: string[], text: string[]): number {
  * Find a table row by its printed values: the line that carries them in order.
  * `label` says where the row name stands: beside the figures (also wrapped above or below), or only as a heading
  * higher up, as with subtotals that have no name of their own. Null means the name is not there: do not trust the row.
+ * `below` (a fraction of the page) prefers rows under that height, for pages where two tables end in the same total.
  */
-export function findRow(p: Page, label: string, values: (string | null)[]): RowHit | null {
+export function findRow(p: Page, label: string, values: (string | null)[], below = 0): RowHit | null {
   const { lines } = prep(p);
   const want = values.map((v) => (v ? figure(v) : ""));
   const need = want.filter(Boolean);
   if (!need.length) return null;
-  type Best = { i: number; got: number; cells: (Item | null)[]; label: RowHit["label"] };
-  let best: Best | null = null;
   const lab = words(label);
-  const score = (l: RowHit["label"]) => (l === "beside" ? 2 : l === "heading" ? 1 : 0);
+  type Cand = { i: number; cells: (Item | null)[]; label: RowHit["label"]; score: number; from: number; to: number };
+  let best: Cand | null = null;
   lines.forEach((l, i) => {
     const toks = l.items.flatMap((it) => splitItem(it));
-    let k = 0, got = 0, first = Infinity;
-    const cells: (Item | null)[] = want.map((w) => {
-      if (!w) return null;
-      for (let j = k; j < toks.length; j++) if (figure(toks[j].s) === w) { k = j + 1; got++; first = Math.min(first, toks[j].x); return toks[j]; }
-      return null;
-    });
-    if (got < need.length) return;
-    // A label may wrap to lines above or below, which carry no figures. Lines that do are other rows: their names do not count.
-    const left = (x: Line) => x.items.filter((it) => it.x < first - 2).map((it) => it.s).join(" ");
-    const bare = (x: Line | undefined): x is Line => !!x && !x.items.flatMap(splitItem).some((t) => t.x >= first - 2 && isFigure(t.s));
-    const own = words(left(l));
-    const near = (from: number, step: number, n: number) => {
-      const out: Line[] = [];
-      for (let k = 1; k <= n && bare(lines[from + step * k]); k++) out.push(lines[from + step * k]);
-      return out;
-    };
-    const beside = words([...near(i, -1, 4).reverse(), l, ...near(i, 1, 2)].map(left).join(" "));
-    let where: RowHit["label"] = null;
-    if (covers(lab, beside) >= 0.75 && (own.length === 0 || own.some((w) => lab.includes(w)))) where = "beside";
-    else if (own.length === 0 && lines.slice(0, i).some((x) => bare(x) && covers(lab, words(left(x))) === 1)) where = "heading";
-    if (!best || score(where) > score((best as Best).label)) best = { i, got, cells, label: where };
+    // the figures may start at any token: two tables printed side by side share their lines
+    for (let start = 0; start < toks.length; start++) {
+      if (figure(toks[start].s) !== need[0]) continue;
+      let k = start;
+      const cells: (Item | null)[] = [];
+      let ok = true;
+      for (const w of want) {
+        if (!w) { cells.push(null); continue; }
+        let j = k;
+        while (j < toks.length && figure(toks[j].s) !== w) j++;
+        if (j === toks.length) { ok = false; break; }
+        cells.push(toks[j]); k = j + 1;
+      }
+      if (!ok) break; // starting further right cannot find more
+      const first = toks[start].x;
+      // the words right before the first figure, back to the figure of a neighbouring table
+      let a = start - 1;
+      const near: Item[] = [];
+      while (a >= 0 && !(isFigure(toks[a].s) && near.some((t) => /\p{L}/u.test(t.s)))) near.unshift(toks[a--]);
+      const tight = words(near.filter((t) => !isFigure(t.s)).map((t) => t.s).join(" "));
+      // A label may wrap to lines above or below, which carry no figures. Lines that do are other rows: their names do not count.
+      const left = (x: Line) => x.items.filter((it) => it.x < first - 2).map((it) => it.s).join(" ");
+      const bare = (x: Line | undefined): x is Line => !!x && !x.items.flatMap(splitItem).some((t) => t.x >= first - 2 && isFigure(t.s));
+      const own = words(left(l));
+      const around = (step: number, n: number) => {
+        const out: Line[] = [];
+        for (let q = 1; q <= n && bare(lines[i + step * q]); q++) out.push(lines[i + step * q]);
+        return out;
+      };
+      const beside = words([...around(-1, 4).reverse(), l, ...around(1, 2)].map(left).join(" "));
+      let where: RowHit["label"] = null, score = 0;
+      if (covers(lab, tight) >= 0.99 && tight.length <= lab.length + 3) { where = "beside"; score = 4; }
+      else if (covers(lab, beside) >= 0.75 && (own.length === 0 || own.some((w) => lab.includes(w)))) { where = "beside"; score = 3; }
+      else if (own.length === 0 && lines.slice(0, i).some((x) => bare(x) && covers(lab, words(left(x))) === 1)) { where = "heading"; score = 2; }
+      if (score && l.y / p.h >= below) score += 0.5;
+      if (!best || score > best.score) {
+        // keep to this table when another one stands on the same line
+        const lone = near.length ? near[0].x : first;
+        const last = cells.reduce((m, c) => Math.max(m, c ? c.x + c.w : 0), 0);
+        const other = toks.slice(k).some((t) => /\p{L}{2,}/u.test(t.s));
+        best = { i, cells, label: where, score, from: a >= 0 && score >= 4 ? lone : -1, to: other && score >= 4 ? last : Infinity };
+      }
+    }
   });
-  const b = best as Best | null;
+  const b = best as Cand | null;
   if (!b) return null;
   const l = lines[b.i];
-  const ink = l.items.filter((x) => !/^[\s.·]*$/.test(x.s));
+  const ink = l.items.flatMap(splitItem).filter((x) => !/^[\s.·]*$/.test(x.s) && x.x >= b.from - 1 && x.x + x.w <= b.to + 1);
   const x0 = Math.min(...ink.map((x) => x.x)), x1 = Math.max(...ink.map((x) => x.x + x.w));
   const y0 = Math.min(...ink.map((x) => x.y)), y1 = Math.max(...ink.map((x) => x.y + x.h));
   const box = (it: Item): Box => [round(it.x / p.w), round(it.y / p.h), round(it.w / p.w), round(it.h / p.h)];

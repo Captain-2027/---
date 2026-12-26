@@ -1,0 +1,1102 @@
+{
+ "filings": 34,
+ "with_cornerstone": 24,
+ "investors": [
+  {
+   "id": "INV-0001",
+   "name": "Electronic Channel Limited",
+   "zh": null,
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "06727", "amount": "HK$35 million", "hkd": null, "pct": "4.54%", "p": 210 } ]
+  },
+  {
+   "id": "INV-0002",
+   "name": "Luoyang Science Technology Innovate Group, Ltd.",
+   "zh": null,
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "06727", "amount": "US$4.95 million", "hkd": null, "pct": "5.04%", "p": 210 } ]
+  },
+  {
+   "id": "INV-0003",
+   "name": "Mr. Cheng Chi Heng",
+   "zh": "郑志恒",
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "06700", "amount": "HK$40 million", "hkd": null, "pct": "4.20%", "p": 217 } ]
+  },
+  {
+   "id": "INV-0004",
+   "name": "Successful Lotus Limited",
+   "zh": null,
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "06700", "amount": "HK$39.6 million", "hkd": null, "pct": "4.20%", "p": 217 } ]
+  },
+  {
+   "id": "INV-0005",
+   "name": "Thalassa Capital Dynamics SPC (acting for and on behalf of Thalassa Horizon SP)",
+   "zh": null,
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "06700", "amount": "HK$30 million", "hkd": null, "pct": "3.15%", "p": 217 } ]
+  },
+  {
+   "id": "INV-0006",
+   "name": "Yeebo Alpha Limited",
+   "zh": null,
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "06700", "amount": "HK$10 million", "hkd": null, "pct": "1.06%", "p": 217 } ]
+  },
+  {
+   "id": "INV-0007",
+   "name": "Primavera Cornflower Investment Fund L.P.",
+   "zh": null,
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "09856", "amount": "US$30.0 million", "hkd": null, "pct": "4.15%", "p": 282 } ]
+  },
+  {
+   "id": "INV-0008",
+   "name": "Mega Prime Development Limited",
+   "zh": null,
+   "also": [],
+   "group": "GBAHIL",
+   "seen": [ { "code": "09856", "amount": "US$15.0 million", "hkd": null, "pct": "2.07%", "p": 282 }, { "code": "01256", "amount": "HK$59 million", "hkd": "59", "pct": "2.44%", "p": 249 } ]
+  },
+  {
+   "id": "INV-0009",
+   "name": "Poly Platinum Enterprises Limited",
+   "zh": null,
+   "also": [],
+   "group": "GBAHIL",
+   "seen": [ { "code": "09856", "amount": "US$15.0 million", "hkd": null, "pct": "2.07%", "p": 282 }, { "code": "01256", "amount": "HK$59 million", "hkd": "59", "pct": "2.44%", "p": 249 } ]
+  },
+  {
+   "id": "INV-0010",
+   "name": "CFTC Summit Fund SPC (CFTC Paragon SP)",
+   "zh": null,
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "09856", "amount": "US$30.0 million", "hkd": null, "pct": "4.15%", "p": 282 } ]
+  },
+  {
+   "id": "INV-0011",
+   "name": "HK BVF I LPF",
+   "zh": null,
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "09856", "amount": "US$30.0 million", "hkd": null, "pct": "4.15%", "p": 282 } ]
+  },
+  {
+   "id": "INV-0012",
+   "name": "Orient Asset Management (Hong Kong) Limited",
+   "zh": "东方资产管理(香港)有限公司",
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "09856", "amount": "US$15.0 million", "hkd": null, "pct": "2.07%", "p": 282 }, { "code": "02384", "amount": "US$20.0 million", "hkd": null, "pct": "1.47%", "p": 289 } ]
+  },
+  {
+   "id": "INV-0013",
+   "name": "Mount Altai Investments Limited",
+   "zh": null,
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "09856", "amount": "US$15.0 million", "hkd": null, "pct": "2.07%", "p": 283 } ]
+  },
+  {
+   "id": "INV-0014",
+   "name": "Peak View Capital Limited",
+   "zh": null,
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "09856", "amount": "US$15.0 million", "hkd": null, "pct": "2.07%", "p": 283 } ]
+  },
+  {
+   "id": "INV-0015",
+   "name": "Sinofortune Fund SPC, acting for and on behalf of Sinofortune Nova SP",
+   "zh": null,
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "09856", "amount": "US$15.0 million", "hkd": null, "pct": "2.07%", "p": 283 } ]
+  },
+  {
+   "id": "INV-0016",
+   "name": "Ambre Lau Trade Limited",
+   "zh": null,
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "09856", "amount": "US$15.0 million", "hkd": null, "pct": "2.07%", "p": 283 } ]
+  },
+  {
+   "id": "INV-0017",
+   "name": "SCV Delta L.P.",
+   "zh": null,
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "09856", "amount": "US$10.0 million", "hkd": null, "pct": "1.38%", "p": 283 } ]
+  },
+  {
+   "id": "INV-0018",
+   "name": "Mirae Asset Securities (HK) Limited",
+   "zh": null,
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "09856", "amount": "US$10.0 million", "hkd": null, "pct": "1.38%", "p": 283 } ]
+  },
+  {
+   "id": "INV-0019",
+   "name": "PAG Capital Structure Opportunity Fund LP",
+   "zh": null,
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "09856", "amount": "US$10.0 million", "hkd": null, "pct": "1.38%", "p": 283 } ]
+  },
+  {
+   "id": "INV-0020",
+   "name": "TURQUOISE HIME, L.P.",
+   "zh": null,
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "09856", "amount": "US$10.0 million", "hkd": null, "pct": "1.38%", "p": 283 } ]
+  },
+  {
+   "id": "INV-0021",
+   "name": "GF Fund Management Co., Ltd.",
+   "zh": "广发基金管理有限公司",
+   "also": [],
+   "group": "GF Fund",
+   "seen": [ { "code": "09856", "amount": "US$9.5 million", "hkd": null, "pct": "1.31%", "p": 283 }, { "code": "00054", "amount": "US$9.5 million", "hkd": null, "pct": "7.81%", "p": 255 }, { "code": "07672", "amount": "US$15 million", "hkd": null, "pct": "12.14%", "p": 270 } ]
+  },
+  {
+   "id": "INV-0022",
+   "name": "GF International Investment Management Limited",
+   "zh": "广发国际资产管理有限公司",
+   "also": [],
+   "group": "GF Fund",
+   "seen": [ { "code": "09856", "amount": "US$0.5 million", "hkd": null, "pct": "0.07%", "p": 283 }, { "code": "00054", "amount": "US$0.5 million", "hkd": null, "pct": "0.41%", "p": 255 } ]
+  },
+  {
+   "id": "INV-0023",
+   "name": "E Fund Management (Hong Kong) Co., Ltd.",
+   "zh": "易方达资产管理(香港)有限公司",
+   "also": [ "E Fund Management (Hong Kong) Co., Limited" ],
+   "group": "E Fund",
+   "seen": [ { "code": "09856", "amount": "US$9.5 million", "hkd": null, "pct": "1.31%", "p": 283 }, { "code": "03228", "amount": "US$8.5 million", "hkd": null, "pct": "1.31%", "p": 204 }, { "code": "03757", "amount": "US$0.35 million", "hkd": null, "pct": "0.05%", "p": 259 }, { "code": "02636", "amount": "US$5 million", "hkd": "39.22", "pct": "1.22%", "p": 222 } ]
+  },
+  {
+   "id": "INV-0024",
+   "name": "E Fund Management Co., Ltd.",
+   "zh": "易方达基金管理有限公司",
+   "also": [],
+   "group": "E Fund",
+   "seen": [ { "code": "09856", "amount": "US$0.5 million", "hkd": null, "pct": "0.07%", "p": 283 }, { "code": "03228", "amount": "US$16.5 million", "hkd": null, "pct": "2.54%", "p": 204 }, { "code": "03757", "amount": "US$9.65 million", "hkd": null, "pct": "1.46%", "p": 259 }, { "code": "02636", "amount": "US$11 million", "hkd": "86.27", "pct": "2.69%", "p": 222 }, { "code": "00054", "amount": "US$3 million", "hkd": null, "pct": "2.46%", "p": 255 } ]
+  },
+  {
+   "id": "INV-0025",
+   "name": "China Securities (International) Investment Company Limited",
+   "zh": "建投(海外)投资有限公司",
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "09856", "amount": "US$10.0 million", "hkd": null, "pct": "1.38%", "p": 283 } ]
+  },
+  {
+   "id": "INV-0026",
+   "name": "First Seafront Asset Management Limited",
+   "zh": null,
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "09856", "amount": "US$10.0 million", "hkd": null, "pct": "1.38%", "p": 283 } ]
+  },
+  {
+   "id": "INV-0027",
+   "name": "GaoTeng Global Asset Management Limited",
+   "zh": "高腾国际资产管理有限公司",
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "09856", "amount": "US$10.0 million", "hkd": null, "pct": "1.38%", "p": 283 }, { "code": "06800", "amount": "HK$63.36 million", "hkd": "63.36", "pct": "6.06%", "p": 213 } ]
+  },
+  {
+   "id": "INV-0028",
+   "name": "GigaDevice Semiconductor (HK) Limited",
+   "zh": null,
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "09856", "amount": "US$10.0 million", "hkd": null, "pct": "1.38%", "p": 283 } ]
+  },
+  {
+   "id": "INV-0029",
+   "name": "Amlogic Co., Limited",
+   "zh": "晶晨香港有限公司",
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "09856", "amount": "US$10.0 million", "hkd": null, "pct": "1.38%", "p": 283 } ]
+  },
+  {
+   "id": "INV-0030",
+   "name": "Atlas Venture Limited",
+   "zh": null,
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "09856", "amount": "US$10.0 million", "hkd": null, "pct": "1.38%", "p": 283 } ]
+  },
+  {
+   "id": "INV-0031",
+   "name": "Alphahill Capital Limited",
+   "zh": null,
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "09856", "amount": "US$10.0 million", "hkd": null, "pct": "1.38%", "p": 283 } ]
+  },
+  {
+   "id": "INV-0032",
+   "name": "ODI TRUST LIMITED",
+   "zh": null,
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "09856", "amount": "US$10.0 million", "hkd": null, "pct": "1.38%", "p": 283 } ]
+  },
+  {
+   "id": "INV-0033",
+   "name": "Baring Asset Management (Asia) Limited",
+   "zh": "霸菱资产管理(亚洲)有限公司",
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "09856", "amount": "US$5.0 million", "hkd": null, "pct": "0.69%", "p": 283 }, { "code": "03228", "amount": "US$5 million", "hkd": null, "pct": "0.77%", "p": 204 } ]
+  },
+  {
+   "id": "INV-0034",
+   "name": "CPE Redwood Investment Limited",
+   "zh": null,
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "03228", "amount": "US$50 million", "hkd": null, "pct": "7.69%", "p": 204 } ]
+  },
+  {
+   "id": "INV-0035",
+   "name": "VERTEXVEST HOLDING PTE. LTD.",
+   "zh": null,
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "03228", "amount": "US$50 million", "hkd": null, "pct": "7.69%", "p": 204 } ]
+  },
+  {
+   "id": "INV-0036",
+   "name": "HONG KONG MASON ELECTRONICS CO., LIMITED",
+   "zh": "香港麦逊电子有限公司",
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "03228", "amount": "US$50 million", "hkd": null, "pct": "7.69%", "p": 204 } ]
+  },
+  {
+   "id": "INV-0037",
+   "name": "Cambridge Industries Group Telecommunication Limited",
+   "zh": null,
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "03228", "amount": "US$30 million", "hkd": null, "pct": "4.62%", "p": 204 }, { "code": "03757", "amount": "US$10.0 million", "hkd": null, "pct": "1.51%", "p": 259 } ]
+  },
+  {
+   "id": "INV-0038",
+   "name": "CloudAlpha Capital Management Limited",
+   "zh": "奇点资产管理有限公司",
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "03228", "amount": "US$25 million", "hkd": null, "pct": "3.85%", "p": 204 }, { "code": "02636", "amount": "US$15 million", "hkd": "117.65", "pct": "3.66%", "p": 222 } ]
+  },
+  {
+   "id": "INV-0039",
+   "name": "Bosera Asset Management (International) Co., Limited",
+   "zh": null,
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "03228", "amount": "US$20 million", "hkd": null, "pct": "3.08%", "p": 204 } ]
+  },
+  {
+   "id": "INV-0040",
+   "name": "Seven Grand Managers, LLC",
+   "zh": null,
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "03228", "amount": "US$15 million", "hkd": null, "pct": "2.31%", "p": 204 } ]
+  },
+  {
+   "id": "INV-0041",
+   "name": "3W Fund Management Limited",
+   "zh": null,
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "03228", "amount": "US$10 million", "hkd": null, "pct": "1.54%", "p": 204 } ]
+  },
+  {
+   "id": "INV-0042",
+   "name": "Tianhong Asset Management Co., Ltd.",
+   "zh": "天弘基金管理有限公司",
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "03228", "amount": "US$10 million", "hkd": null, "pct": "1.54%", "p": 204 }, { "code": "02384", "amount": "US$15.0 million", "hkd": null, "pct": "1.10%", "p": 289 } ]
+  },
+  {
+   "id": "INV-0043",
+   "name": "Ninety One Asia Pte. Limited",
+   "zh": null,
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "03228", "amount": "US$10 million", "hkd": null, "pct": "1.54%", "p": 204 } ]
+  },
+  {
+   "id": "INV-0044",
+   "name": "JPMorgan Asset Management (Asia Pacific) Limited",
+   "zh": null,
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "03228", "amount": "US$5 million", "hkd": null, "pct": "0.77%", "p": 204 }, { "code": "02384", "amount": "US$75.0 million", "hkd": null, "pct": "5.51%", "p": 289 } ]
+  },
+  {
+   "id": "INV-0045",
+   "name": "Kingboard Investments Limited",
+   "zh": "建滔投资有限公司",
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "03228", "amount": "US$5 million", "hkd": null, "pct": "0.77%", "p": 204 } ]
+  },
+  {
+   "id": "INV-0046",
+   "name": "Taibai Investments Pte. Ltd.",
+   "zh": null,
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "03757", "amount": "US$45.0 million", "hkd": null, "pct": "6.82%", "p": 259 } ]
+  },
+  {
+   "id": "INV-0047",
+   "name": "Sunpeak Asset Holdings (Hong Kong) Limited",
+   "zh": null,
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "03757", "amount": "US$40.0 million", "hkd": null, "pct": "6.06%", "p": 259 } ]
+  },
+  {
+   "id": "INV-0048",
+   "name": "IvyRock Asset Management (HK) Limited",
+   "zh": null,
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "03757", "amount": "US$30.0 million", "hkd": null, "pct": "4.54%", "p": 259 } ]
+  },
+  {
+   "id": "INV-0049",
+   "name": "Victory Privilege Fund OFC — Winner Global Fund",
+   "zh": null,
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "03757", "amount": "US$15.0 million", "hkd": null, "pct": "2.27%", "p": 259 } ]
+  },
+  {
+   "id": "INV-0050",
+   "name": "Wind Sabre Fund SPC",
+   "zh": null,
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "03757", "amount": "US$10.0 million", "hkd": null, "pct": "1.51%", "p": 259 } ]
+  },
+  {
+   "id": "INV-0051",
+   "name": "Vestide Lumir International Group Co., Limited",
+   "zh": null,
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "03757", "amount": "US$10.0 million", "hkd": null, "pct": "1.51%", "p": 259 } ]
+  },
+  {
+   "id": "INV-0052",
+   "name": "Arrowpoint Master Fund",
+   "zh": null,
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "03757", "amount": "US$7.5 million", "hkd": null, "pct": "1.14%", "p": 259 } ]
+  },
+  {
+   "id": "INV-0053",
+   "name": "Sino Opulence Multi-Value Strategy Fund SPC",
+   "zh": null,
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "03757", "amount": "US$4.0 million", "hkd": null, "pct": "0.61%", "p": 259 } ]
+  },
+  {
+   "id": "INV-0054",
+   "name": "Roofer Asset Management Limited",
+   "zh": null,
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "03757", "amount": "US$3.1 million", "hkd": null, "pct": "0.47%", "p": 259 } ]
+  },
+  {
+   "id": "INV-0055",
+   "name": "Bloom Capital Limited",
+   "zh": null,
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "03757", "amount": "US$3.0 million", "hkd": null, "pct": "0.45%", "p": 259 } ]
+  },
+  {
+   "id": "INV-0056",
+   "name": "Mr. Lai Pak Lam",
+   "zh": "赖柏霖",
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "03757", "amount": "US$30.0 million", "hkd": null, "pct": "4.54%", "p": 259 } ]
+  },
+  {
+   "id": "INV-0057",
+   "name": "Mr. Xia Shengli",
+   "zh": "夏胜利",
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "03757", "amount": "US$7.0 million", "hkd": null, "pct": "1.06%", "p": 259 } ]
+  },
+  {
+   "id": "INV-0058",
+   "name": "Mr. Zhu Guodong",
+   "zh": "朱国栋",
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "03757", "amount": "US$5.0 million", "hkd": null, "pct": "0.76%", "p": 259 } ]
+  },
+  {
+   "id": "INV-0059",
+   "name": "Mr. Zheng Xiaofeng",
+   "zh": "郑宵峰",
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "03757", "amount": "US$2.8 million", "hkd": null, "pct": "0.42%", "p": 259 } ]
+  },
+  {
+   "id": "INV-0060",
+   "name": "Hong Kong Technology Innovation Pioneer One Investment Limited",
+   "zh": "香港科创领航壹号投资有限公司",
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "06731", "amount": "HK$299 million", "hkd": null, "pct": "27.69%", "p": 253 } ]
+  },
+  {
+   "id": "INV-0061",
+   "name": "JSC International Investment Fund SPC",
+   "zh": null,
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "06731", "amount": "HK$173 million", "hkd": null, "pct": "15.86%", "p": 253 } ]
+  },
+  {
+   "id": "INV-0062",
+   "name": "CNCB (Hong Kong) Investment Limited",
+   "zh": "信银（香港）投资有限公司",
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "09607", "amount": "US$18.0 million", "hkd": "141.2", "pct": "5.0%", "p": 200 } ]
+  },
+  {
+   "id": "INV-0063",
+   "name": "Full Truck Alliance Co. Ltd.",
+   "zh": null,
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "09607", "amount": "US$20.0 million", "hkd": "156.8", "pct": "5.5%", "p": 200 } ]
+  },
+  {
+   "id": "INV-0064",
+   "name": "Golden Valley Value Select Master Fund",
+   "zh": null,
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "09607", "amount": "US$10.0 million", "hkd": "78.4", "pct": "2.8%", "p": 200 } ]
+  },
+  {
+   "id": "INV-0065",
+   "name": "Goldshore Company Limited",
+   "zh": null,
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "09607", "amount": "US$45.0 million", "hkd": "353.3", "pct": "12.5%", "p": 200 } ]
+  },
+  {
+   "id": "INV-0066",
+   "name": "Happy Wisdom Limited",
+   "zh": null,
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "09607", "amount": "US$15.0 million", "hkd": "117.8", "pct": "4.2%", "p": 200 } ]
+  },
+  {
+   "id": "INV-0067",
+   "name": "Prinx Chengshan (Hong Kong) Tire Limited",
+   "zh": null,
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "09607", "amount": "US$5.3 million", "hkd": "41.5", "pct": "1.5%", "p": 200 } ]
+  },
+  {
+   "id": "INV-0068",
+   "name": "Mr. Yang Quanhai",
+   "zh": "杨全海",
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "09607", "amount": "US$5.0 million", "hkd": "39.2", "pct": "1.4%", "p": 200 } ]
+  },
+  {
+   "id": "INV-0069",
+   "name": "Ms. Zhou Bo",
+   "zh": "周波",
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "09607", "amount": "US$8.0 million", "hkd": "62.8", "pct": "2.2%", "p": 200 } ]
+  },
+  {
+   "id": "INV-0070",
+   "name": "Golden Link Worldwide Limited",
+   "zh": null,
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "06802", "amount": "HK$100 million", "hkd": "100", "pct": "14.66%", "p": 225 }, { "code": "02636", "amount": "RMB150 million", "hkd": "172.58", "pct": "5.38%", "p": 222 } ]
+  },
+  {
+   "id": "INV-0071",
+   "name": "Taiwan ZMAX Optech Co., Ltd.",
+   "zh": null,
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "06802", "amount": "HK$10 million", "hkd": "10", "pct": "1.47%", "p": 225 } ]
+  },
+  {
+   "id": "INV-0072",
+   "name": "Beijing E-Town Shenghai Equity Investment Fund Partnership (Limited Partnership)",
+   "zh": "北京屹唐盛海股权投资基金合伙企业(有限合伙)",
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "01256", "amount": "HK$348 million", "hkd": "348", "pct": "14.43%", "p": 249 } ]
+  },
+  {
+   "id": "INV-0073",
+   "name": "Hefei Construction Investment Emerging Industry Equity Investment Fund Partnership Enterprise (L.P.)",
+   "zh": "合肥建投新兴产业股权投资基金合伙企业(有限合伙)",
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "01256", "amount": "HK$173 million", "hkd": "173", "pct": "7.18%", "p": 249 } ]
+  },
+  {
+   "id": "INV-0074",
+   "name": "Ocean Fine Industrial Limited",
+   "zh": null,
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "01256", "amount": "HK$155 million", "hkd": "155", "pct": "6.43%", "p": 249 } ]
+  },
+  {
+   "id": "INV-0075",
+   "name": "Chipmore International Trading Company Limited",
+   "zh": "颀中国际贸易有限公司",
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "01256", "amount": "HK$75 million", "hkd": "75", "pct": "3.11%", "p": 249 } ]
+  },
+  {
+   "id": "INV-0076",
+   "name": "CITIC Securities Asset Management (HK) Limited",
+   "zh": null,
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "01256", "amount": "HK$100 million", "hkd": "100", "pct": "4.15%", "p": 249 } ]
+  },
+  {
+   "id": "INV-0077",
+   "name": "Direct Link Resources (Hong Kong) Company Limited",
+   "zh": "德霖资源(香港)有限公司",
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "01256", "amount": "HK$100 million", "hkd": "100", "pct": "4.15%", "p": 249 } ]
+  },
+  {
+   "id": "INV-0078",
+   "name": "Eurus Holdings SPC, acting for and on behalf of OAAM Diversified Opportunities VI S.P.",
+   "zh": null,
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "01256", "amount": "HK$33 million", "hkd": "33", "pct": "1.37%", "p": 249 } ]
+  },
+  {
+   "id": "INV-0079",
+   "name": "Grit No.1 Family OFC-Grit No.1 Equity Fund",
+   "zh": null,
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "01256", "amount": "HK$60 million", "hkd": "60", "pct": "2.49%", "p": 249 } ]
+  },
+  {
+   "id": "INV-0080",
+   "name": "GIC Private Limited",
+   "zh": null,
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "02636", "amount": "US$17 million", "hkd": "133.33", "pct": "4.15%", "p": 222 } ]
+  },
+  {
+   "id": "INV-0081",
+   "name": "Integrated Core Strategies (Asia) Pte. Ltd.",
+   "zh": null,
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "02636", "amount": "US$15 million", "hkd": "117.65", "pct": "3.66%", "p": 222 } ]
+  },
+  {
+   "id": "INV-0082",
+   "name": "Brilliance Asset Management Limited",
+   "zh": null,
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "02636", "amount": "US$15 million", "hkd": "117.65", "pct": "3.66%", "p": 222 } ]
+  },
+  {
+   "id": "INV-0083",
+   "name": "Bank of China Wealth Management Co., Ltd.",
+   "zh": "中银理财有限责任公司",
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "02636", "amount": "US$10 million", "hkd": "78.43", "pct": "2.44%", "p": 222 } ]
+  },
+  {
+   "id": "INV-0084",
+   "name": "Longsys Investment Co., Limited",
+   "zh": null,
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "02636", "amount": "US$30 million", "hkd": "232.94", "pct": "7.26%", "p": 222 }, { "code": "02681", "amount": "HK$62.78 million", "hkd": "62.78", "pct": "5.44%", "p": 269 } ]
+  },
+  {
+   "id": "INV-0085",
+   "name": "Digimoc Holdings Limited",
+   "zh": null,
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "02636", "amount": "US$9 million", "hkd": "70.59", "pct": "2.20%", "p": 222 } ]
+  },
+  {
+   "id": "INV-0086",
+   "name": "HOSIN Global (HK) Electronics Co., Limited",
+   "zh": "宏芯宇电子有限公司",
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "02636", "amount": "HK$40 million", "hkd": "40", "pct": "1.25%", "p": 222 } ]
+  },
+  {
+   "id": "INV-0087",
+   "name": "Keysida Electronics Company (Hong Kong) Limited",
+   "zh": null,
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "02636", "amount": "US$5 million", "hkd": "39.22", "pct": "1.22%", "p": 222 } ]
+  },
+  {
+   "id": "INV-0088",
+   "name": "Aurora SF",
+   "zh": null,
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "02384", "amount": "US$150.0 million", "hkd": null, "pct": "11.03%", "p": 289 } ]
+  },
+  {
+   "id": "INV-0089",
+   "name": "HK Yonglian Investment Development Co., Limited",
+   "zh": null,
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "02384", "amount": "US$88.0 million", "hkd": null, "pct": "6.47%", "p": 289 } ]
+  },
+  {
+   "id": "INV-0090",
+   "name": "Alibaba Investment Limited",
+   "zh": null,
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "02384", "amount": "US$45.0 million", "hkd": null, "pct": "3.31%", "p": 289 } ]
+  },
+  {
+   "id": "INV-0091",
+   "name": "CPE Bodhi Investment Limited",
+   "zh": null,
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "02384", "amount": "US$38.0 million", "hkd": null, "pct": "2.79%", "p": 289 } ]
+  },
+  {
+   "id": "INV-0092",
+   "name": "LMR Multi-Strategy Master Fund Limited",
+   "zh": null,
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "02384", "amount": "US$30.0 million", "hkd": null, "pct": "2.21%", "p": 289 } ]
+  },
+  {
+   "id": "INV-0093",
+   "name": "Foresight Global Superior Choice SPC",
+   "zh": null,
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "02384", "amount": "US$30.0 million", "hkd": null, "pct": "2.21%", "p": 289 } ]
+  },
+  {
+   "id": "INV-0094",
+   "name": "Montage Hong Kong Holdings Company Limited",
+   "zh": null,
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "02384", "amount": "US$25.0 million", "hkd": null, "pct": "1.84%", "p": 289 } ]
+  },
+  {
+   "id": "INV-0095",
+   "name": "Spring River Greater China Fund",
+   "zh": null,
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "02384", "amount": "US$20.0 million", "hkd": null, "pct": "1.47%", "p": 289 } ]
+  },
+  {
+   "id": "INV-0096",
+   "name": "Jane Street Singapore Pte. Limited",
+   "zh": null,
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "02384", "amount": "US$20.0 million", "hkd": null, "pct": "1.47%", "p": 289 } ]
+  },
+  {
+   "id": "INV-0097",
+   "name": "Nexchip Semiconductor Hong Kong Corporation Limited",
+   "zh": "晶合集成香港有限公司",
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "02384", "amount": "US$19.0 million", "hkd": null, "pct": "1.40%", "p": 289 } ]
+  },
+  {
+   "id": "INV-0098",
+   "name": "Pinpoint Asset Management Limited",
+   "zh": null,
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "02384", "amount": "US$15.0 million", "hkd": null, "pct": "1.10%", "p": 289 } ]
+  },
+  {
+   "id": "INV-0099",
+   "name": "FS.COM HK LIMITED",
+   "zh": null,
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "02384", "amount": "US$15.0 million", "hkd": null, "pct": "1.10%", "p": 289 } ]
+  },
+  {
+   "id": "INV-0100",
+   "name": "New China Asset Management (Hong Kong) Limited",
+   "zh": null,
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "02384", "amount": "US$15.0 million", "hkd": null, "pct": "1.10%", "p": 289 } ]
+  },
+  {
+   "id": "INV-0101",
+   "name": "Ghisallo Fund Master Ltd",
+   "zh": null,
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "02384", "amount": "US$15.0 million", "hkd": null, "pct": "1.10%", "p": 289 } ]
+  },
+  {
+   "id": "INV-0102",
+   "name": "Jump Trading Pacific Pte. Ltd.",
+   "zh": null,
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "02384", "amount": "US$15.0 million", "hkd": null, "pct": "1.10%", "p": 289 } ]
+  },
+  {
+   "id": "INV-0103",
+   "name": "V-Capital International Holding Co., Limited",
+   "zh": null,
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "02384", "amount": "US$15.0 million", "hkd": null, "pct": "1.10%", "p": 289 } ]
+  },
+  {
+   "id": "INV-0104",
+   "name": "Mr. LUO Zhongli",
+   "zh": "罗仲立",
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "02384", "amount": "US$15.0 million", "hkd": null, "pct": "1.10%", "p": 289 } ]
+  },
+  {
+   "id": "INV-0105",
+   "name": "China Universal Asset Management Co., Ltd.",
+   "zh": "汇添富基金管理股份有限公司",
+   "also": [],
+   "group": "China Universal Entities",
+   "seen": [ { "code": "00054", "amount": "US$8 million", "hkd": null, "pct": "6.57%", "p": 255 } ]
+  },
+  {
+   "id": "INV-0106",
+   "name": "China Universal Asset Management (Hong Kong) Company Limited",
+   "zh": null,
+   "also": [],
+   "group": "China Universal Entities",
+   "seen": [ { "code": "00054", "amount": "US$1 million", "hkd": null, "pct": "0.82%", "p": 255 } ]
+  },
+  {
+   "id": "INV-0107",
+   "name": "Fullgoal Fund Management Co., Ltd.",
+   "zh": null,
+   "also": [],
+   "group": "Fullgoal Entities",
+   "seen": [ { "code": "00054", "amount": "US$5.37 million", "hkd": null, "pct": "4.41%", "p": 255 } ]
+  },
+  {
+   "id": "INV-0108",
+   "name": "Fullgoal Asset Management (HK) Limited",
+   "zh": null,
+   "also": [],
+   "group": "Fullgoal Entities",
+   "seen": [ { "code": "00054", "amount": "US$1.63 million", "hkd": null, "pct": "1.34%", "p": 255 } ]
+  },
+  {
+   "id": "INV-0109",
+   "name": "Digital Horizon GD Investment LP",
+   "zh": null,
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "02065", "amount": "HK$87.00 million", "hkd": "87.00", "pct": "11.52%", "p": 247 } ]
+  },
+  {
+   "id": "INV-0110",
+   "name": "Compro Lighting Co., Limited",
+   "zh": "光莆(香港)有限公司",
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "02065", "amount": "HK$12.00 million", "hkd": "12.00", "pct": "1.59%", "p": 247 } ]
+  },
+  {
+   "id": "INV-0111",
+   "name": "Flourish Holding Limited",
+   "zh": null,
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "02681", "amount": "HK$126.74 million", "hkd": "126.74", "pct": "10.99%", "p": 269 } ]
+  },
+  {
+   "id": "INV-0112",
+   "name": "Pine Vigor Capital Limited",
+   "zh": null,
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "02681", "amount": "HK$78.50 million", "hkd": "78.50", "pct": "6.87%", "p": 269 } ]
+  },
+  {
+   "id": "INV-0113",
+   "name": "Transsion International Limited",
+   "zh": null,
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "02681", "amount": "HK$78.48 million", "hkd": "78.48", "pct": "6.80%", "p": 269 } ]
+  },
+  {
+   "id": "INV-0114",
+   "name": "Gottfried (HK) Limited",
+   "zh": null,
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "02681", "amount": "HK$50.00 million", "hkd": "50.00", "pct": "4.33%", "p": 269 } ]
+  },
+  {
+   "id": "INV-0115",
+   "name": "STRONG LION LIMITED",
+   "zh": null,
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "02681", "amount": "HK$35.32 million", "hkd": "35.32", "pct": "3.06%", "p": 269 } ]
+  },
+  {
+   "id": "INV-0116",
+   "name": "Mr. Chen Chun-Cheng",
+   "zh": "陈俊成",
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "02681", "amount": "HK$23.50 million", "hkd": "23.50", "pct": "2.04%", "p": 269 } ]
+  },
+  {
+   "id": "INV-0117",
+   "name": "Guohui (HK) Holdings Co., Limited",
+   "zh": "国惠(香港)控股有限公司",
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "07672", "amount": "US$10 million", "hkd": null, "pct": "8.09%", "p": 270 } ]
+  },
+  {
+   "id": "INV-0118",
+   "name": "Maxwell Technology Pte. Ltd.",
+   "zh": null,
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "07672", "amount": "RMB100 million", "hkd": null, "pct": "12.04%", "p": 270 } ]
+  },
+  {
+   "id": "INV-0119",
+   "name": "CDH Global Frontier Ventures Limited",
+   "zh": null,
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "09621", "amount": "US$4.0 million", "hkd": "31.4", "pct": "5.56%", "p": 278 }, { "code": "06800", "amount": "US$12 million", "hkd": "94.02", "pct": "9.09%", "p": 213 } ]
+  },
+  {
+   "id": "INV-0120",
+   "name": "Hua Yuan International Limited",
+   "zh": null,
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "09917", "amount": "RMB300 million", "hkd": null, "pct": "22.04%", "p": 236 } ]
+  },
+  {
+   "id": "INV-0121",
+   "name": "Sky Giant Investment Limited",
+   "zh": null,
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "09917", "amount": "RMB200 million", "hkd": null, "pct": "14.55%", "p": 236 } ]
+  },
+  {
+   "id": "INV-0122",
+   "name": "Suzhou Chinese Consortium Holding Co., Ltd.",
+   "zh": "苏州中方财团控股股份有限公司",
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "09917", "amount": "RMB30 million", "hkd": null, "pct": "2.20%", "p": 236 } ]
+  },
+  {
+   "id": "INV-0123",
+   "name": "ZGD Capital Investments Pte. Ltd.",
+   "zh": null,
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "09917", "amount": "US$2 million", "hkd": null, "pct": "0.99%", "p": 236 } ]
+  },
+  {
+   "id": "INV-0124",
+   "name": "Everbright Wealth Management Co., Ltd.",
+   "zh": "光大理财有限责任公司",
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "09917", "amount": "US$1.8 million", "hkd": null, "pct": "0.89%", "p": 236 } ]
+  },
+  {
+   "id": "INV-0125",
+   "name": "JinkoSolar Investment Limited",
+   "zh": null,
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "06935", "amount": "HK$5.00 million", "hkd": "5.00", "pct": "0.6%", "p": 275 } ]
+  },
+  {
+   "id": "INV-0126",
+   "name": "Kamshin Oriental (HK) Limited",
+   "zh": null,
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "06935", "amount": "HK$55.00 million", "hkd": "55.00", "pct": "6.3%", "p": 275 } ]
+  },
+  {
+   "id": "INV-0127",
+   "name": "RICHFIRM (HONG KONG) DEVELOPMENT LIMITED",
+   "zh": "全顺(香港)发展有限公司",
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "03364", "amount": "RMB23.60 million", "hkd": "27.58", "pct": "6.6%", "p": 217 } ]
+  },
+  {
+   "id": "INV-0128",
+   "name": "Brightness Ocean Investment Ltd.",
+   "zh": null,
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "03364", "amount": "US$5 million", "hkd": "39.23", "pct": "9.4%", "p": 217 } ]
+  },
+  {
+   "id": "INV-0129",
+   "name": "Qingzhou GT Limited",
+   "zh": null,
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "02437", "amount": "RMB100 million", "hkd": "116.85", "pct": "20.74%", "p": 265 } ]
+  },
+  {
+   "id": "INV-0130",
+   "name": "Nova Kerry Inc.",
+   "zh": null,
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "02437", "amount": "HK$78.38 million", "hkd": "78.38", "pct": "14.05%", "p": 265 } ]
+  },
+  {
+   "id": "INV-0131",
+   "name": "Taikang Life Insurance Co., Ltd",
+   "zh": null,
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "02437", "amount": "HK$23.51 million", "hkd": "23.51", "pct": "4.22%", "p": 265 } ]
+  },
+  {
+   "id": "INV-0132",
+   "name": "New Heritage Healthcare Limited",
+   "zh": null,
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "07682", "amount": "HK$43.4 million", "hkd": null, "pct": "23.20%", "p": 209 } ]
+  },
+  {
+   "id": "INV-0133",
+   "name": "Activation Fund",
+   "zh": null,
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "07682", "amount": "HK$25 million", "hkd": null, "pct": "13.36%", "p": 209 } ]
+  },
+  {
+   "id": "INV-0134",
+   "name": "First Seafront Fund Series SPC",
+   "zh": null,
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "06800", "amount": "HK$100 million", "hkd": "100", "pct": "9.66%", "p": 213 } ]
+  },
+  {
+   "id": "INV-0135",
+   "name": "SinoFortune Fund SPC",
+   "zh": null,
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "06800", "amount": "HK$125 million", "hkd": "125", "pct": "12.08%", "p": 213 } ]
+  },
+  {
+   "id": "INV-0136",
+   "name": "DOWSTONE HK LIMITED",
+   "zh": "香港道氏技术有限公司",
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "03257", "amount": "HK$50 million", "hkd": "50", "pct": "13.89%", "p": 226 } ]
+  },
+  {
+   "id": "INV-0137",
+   "name": "Hefei Jianjing Dongtou Cornerstone Investment Limited",
+   "zh": null,
+   "also": [],
+   "group": null,
+   "seen": [ { "code": "03671", "amount": "RMB95.00 million", "hkd": "111.45", "pct": "19.61%", "p": 227 } ]
+  }
+ ]
+}

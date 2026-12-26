@@ -87,3 +87,23 @@ test("the sign counts: a charge in brackets is not a gain", () => {
   assert.equal(findRow(p, "Loss for the year", ["(206,885)", "(1,234)"])?.label, "beside");
   assert.equal(findRow(p, "Loss for the year", ["206,885", "1,234"]), null);
 });
+
+test("two tables printed side by side keep their own rows", () => {
+  const row = (y: number, a: string[], b: string[]): [number, [number, string][]] =>
+    [y, [...a.map((s, i) => [[60, 80, 180, 220][i], s] as [number, string]), ...b.map((s, i) => [[320, 340, 440, 480][i], s] as [number, string])]];
+  const p = page([
+    [60, [[60, "The Company ranked first with a share of 5.2% in China."]]],
+    row(100, ["3", "Company E", "156", "2.9%"], ["3", "Company C", "78", "3.0%"]),
+    row(114, ["4", "Company I", "151", "2.9%"], ["4", "The Company", "69", "5.2%"]),
+  ]);
+  const i = findRow(p, "Company I", ["2.9%"])!, own = findRow(p, "The Company", ["5.2%"])!;
+  assert.ok(Math.abs(i.row[0][1] - 114 / 800) < 1e-3, "same share, other line");
+  assert.ok(i.row[0][0] + i.row[0][2] < 0.5, "the box stops before the second table");
+  assert.ok(Math.abs(own.row[0][1] - 114 / 800) < 1e-3 && own.row[0][0] > 0.5, "the table row, not the sentence above it");
+});
+
+test("of two equal totals the one below the rows is taken", () => {
+  const p = page([[100, [[50, "Total"], [300, "138,896"]]], [400, [[50, "Total"], [300, "138,896"]]]]);
+  assert.ok(findRow(p, "Total", ["138,896"], 0.3)!.row[0][1] > 0.4);
+  assert.ok(findRow(p, "Total", ["138,896"])!.row[0][1] < 0.2);
+});

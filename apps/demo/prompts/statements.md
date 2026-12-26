@@ -11,6 +11,8 @@ Balance sheet keys: cash (cash and cash equivalents); receivables (trade receiva
 Cash flow keys: operating, investing, financing (the three net totals); capex (purchase of property, plant and equipment); cash_end (cash and cash equivalents at the end of the period).
 
 - `ratios`: ratios the company itself discloses, if they are among the pages. `key` one of gross_margin, net_margin, roe, roa, current_ratio, quick_ratio, gearing, receivable_days (turnover days of trade receivables), inventory_days, other. `periods` are the columns of that table. `how` is its definition in a few words, from the notes; null if not given.
+- `special`: at most 2 items that make the profit or loss of the latest full year hard to compare with other years: a one-off gain or loss such as a disposal, or changes in the carrying amount of redeemable shares that end on listing. Only items of at least 10% of that year's profit or loss before tax. One sentence with the amount, the year and what it is (at most 40 Chinese characters or 25 English words). `period` is the period key, `amount` as printed with its unit. Empty if there is none.
+- `adjusted`: the adjusted (non-IFRS or non-HKFRS) net profit or loss, if the company discloses one: the line as printed, with its columns. Null if not.
 
 Format
 {"unit": "RMB'000", "currency": "RMB",
@@ -18,4 +20,6 @@ Format
  "dates": [{"key": "FY2023", "end": "2023-12-31"}],
  "pl": [{"key": "revenue", "row": "Revenue", "p": 305, "values": ["62,294,877", "..."]}],
  "bs": [...], "cf": [...],
- "ratios": [{"key": "gearing", "row": "Gearing ratio", "p": 16, "periods": ["FY2023"], "values": ["12.4%"], "how": {{LOC}}}]}
+ "ratios": [{"key": "gearing", "row": "Gearing ratio", "p": 16, "periods": ["FY2023"], "values": ["12.4%"], "how": {{LOC}}}],
+ "special": [{"period": "FY2025", "amount": "RMB352.8 million", "said": {{SAID}}}],
+ "adjusted": {"row": "Adjusted net profit (non-IFRS measure)", "p": 18, "periods": ["FY2023"], "values": ["(1,234)"]}}

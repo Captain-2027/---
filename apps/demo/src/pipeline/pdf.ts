@@ -1,10 +1,15 @@
 import { createRequire } from "node:module";
 import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { openOptions } from "../core/open.ts";
 const require = createRequire(import.meta.url);
+// pdf.js looks for these when it loads; reading text needs neither
+(globalThis as any).DOMMatrix ??= class {};
+(globalThis as any).Path2D ??= class {};
 const pdfjs = require("pdfjs-dist/legacy/build/pdf.js");
+export const CMAPS = join(dirname(require.resolve("pdfjs-dist/package.json")), "cmaps");
 
 export async function openPdf(path: string) {
-  const data = new Uint8Array(readFileSync(path));
-  // isEvalSupported: false closes the font-program hole in pdf.js 3.x (CVE-2024-4367)
-  return pdfjs.getDocument({ data, isEvalSupported: false, disableFontFace: true, useSystemFonts: false, verbosity: 0 }).promise;
+  const cmap = async (name: string) => new Uint8Array(readFileSync(join(CMAPS, `${name}.bcmap`)));
+  return pdfjs.getDocument({ data: new Uint8Array(readFileSync(path)), ...openOptions(cmap) }).promise;
 }

@@ -1,4 +1,4 @@
-import type { Item, Line } from "./types.ts";
+import type { Item, Line, Page } from "./types.ts";
 
 type RawItem = { str: string; width: number; height: number; transform: number[] };
 
@@ -6,7 +6,9 @@ type RawItem = { str: string; width: number; height: number; transform: number[]
 export function toItems(raw: RawItem[], vt: number[]): Item[] {
   const out: Item[] = [];
   for (const r of raw) {
-    if (!r.str || !r.str.trim()) continue;
+    // fonts without a character map give control codes, most of them for the dots that lead to a figure
+    const str = r.str?.replace(/[\u0000-\u001f\u007f-\u009f\ufffd]+/g, " ") ?? "";
+    if (!str.trim()) continue;
     const [a, b, c, d, e, f] = r.transform;
     const x = vt[0] * e + vt[2] * f + vt[4];
     const y = vt[1] * e + vt[3] * f + vt[5];
@@ -15,9 +17,9 @@ export function toItems(raw: RawItem[], vt: number[]): Item[] {
     const size = Math.hypot(vt[0] * c + vt[2] * d, vt[1] * c + vt[3] * d) || Math.abs(r.height) || 8;
     if (Math.abs(uy) > Math.abs(ux)) {
       const up = uy < 0;
-      out.push({ s: r.str, x: x - (up ? size : 0), y: up ? y - r.width : y, w: size, h: r.width });
+      out.push({ s: str, x: x - (up ? size : 0), y: up ? y - r.width : y, w: size, h: r.width });
     } else {
-      out.push({ s: r.str, x, y: y - size * 0.82, w: r.width, h: size });
+      out.push({ s: str, x, y: y - size * 0.82, w: r.width, h: size });
     }
   }
   return out;
@@ -41,6 +43,14 @@ export function toLines(items: Item[]): Line[] {
     l.text = joinLine(l.items);
   }
   return lines;
+}
+
+const kept = new WeakMap<Page, Line[]>();
+/** The lines of a page, worked out once. */
+export function linesOf(p: Page): Line[] {
+  let l = kept.get(p);
+  if (!l) kept.set(p, (l = toLines(p.items)));
+  return l;
 }
 
 /** Plain text of a line: a space only where the page shows a gap. */

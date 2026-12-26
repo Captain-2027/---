@@ -1,8 +1,9 @@
 import type { Page, Chapter } from "./types.ts";
 import { toItems, printedLabel } from "./layout.ts";
 import { toChapters } from "./chapters.ts";
+import { readNames, type Name } from "./names.ts";
 
-export type Filing = { pages: Page[]; chapters: Chapter[]; marks: { title: string; page: number }[] };
+export type Filing = { pages: Page[]; chapters: Chapter[]; marks: { title: string; page: number }[]; names: Name[] };
 
 /** Bookmarks with physical pages. `doc` is a pdf.js document (same API in Node and in the browser). */
 export async function readMarks(doc: any): Promise<{ title: string; page: number }[]> {
@@ -37,5 +38,6 @@ export async function readFiling(doc: any, onPage?: (n: number, total: number) =
     pages.push(await readPage(doc, n));
     onPage?.(n, doc.numPages);
   }
-  return { pages, marks, chapters: toChapters(marks, doc.numPages) };
+  const chapters = toChapters(marks, doc.numPages);
+  return { pages, marks, chapters, names: readNames(pages, chapters) };
 }

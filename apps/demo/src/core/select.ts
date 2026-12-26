@@ -6,7 +6,7 @@ export const TASKS: TaskKey[] = ["profile", "revenue", "statements", "risks", "m
 
 /** Character budget per task. The page's Claude call takes at most 256 KB, and shorter prompts read better. */
 const BUDGET: Record<TaskKey, number> = {
-  profile: 80_000, revenue: 70_000, statements: 60_000, risks: 150_000, market: 80_000, deal: 90_000,
+  profile: 110_000, revenue: 70_000, statements: 90_000, risks: 190_000, market: 80_000, deal: 90_000,
 };
 
 const inChapter = (pages: Page[], ch: Chapter[], ...keys: ChapterKey[]) =>
@@ -59,6 +59,14 @@ const REVENUE: [RegExp, number][] = [
   [/% of (our )?total revenue/i, 1], [/geographic(al)? (region|location|market)/i, 1],
 ];
 
+/** Facts that show a risk has already happened. They stand in the business and financial chapters, not in the risk chapter. */
+const TROUBLE: [RegExp, number][] = [
+  [/third[- ]party payment/i, 5], [/(patent|legal|arbitration) (dispute|proceeding)s?.{0,200}(injunction|damages|pending|ongoing)/i, 5],
+  [/sanction(s|ed)? (risk|countr|region|activit)/i, 4], [/entity list/i, 3], [/non-compliance/i, 3],
+  [/gross profit margin (decreased|declined|dropped)/i, 4], [/net cash (flows )?used in operating activities/i, 4],
+  [/(receivables?|inventor(y|ies)) turnover days/i, 3], [/subsequent(ly)? settle/i, 2], [/redemption liabilit/i, 2], [/net (current )?liabilit/i, 2],
+];
+
 export type Pick = { task: TaskKey; pages: Page[]; chars: number; dropped: number };
 
 /** Which pages each task reads. Pages are kept in order; when over budget the least relevant go first. */
@@ -67,8 +75,11 @@ export function pick(task: TaskKey, pages: Page[], ch: Chapter[]): Pick {
   let sel: Page[] = [];
   let rank: (p: Page) => number = () => 0;
   if (task === "profile") {
-    sel = [...inChapter(pages, ch, "cover").slice(0, 3), ...inChapter(pages, ch, "timetable").slice(0, 3), ...inChapter(pages, ch, "summary")];
-    rank = (p) => -p.n; // drop from the end of the summary first
+    // the opening of the business chapter ranks the company in its main product; the summary often gives the flattering total only
+    const opening = [...inChapter(pages, ch, "business").slice(0, 3), ...inChapter(pages, ch, "history").slice(0, 1)];
+    sel = [...inChapter(pages, ch, "cover").slice(0, 3), ...inChapter(pages, ch, "timetable").slice(0, 3), ...inChapter(pages, ch, "summary"), ...opening];
+    const keep = new Set(opening);
+    rank = (p) => (keep.has(p) ? 1e6 : -p.n); // drop from the end of the summary first
   } else if (task === "revenue") {
     const pool = inChapter(pages, ch, "summary", "business", "financial");
     const scored = pool.map((p) => [p, score(p, REVENUE)] as const).filter(([, s]) => s >= 4);
@@ -77,16 +88,24 @@ export function pick(task: TaskKey, pages: Page[], ch: Chapter[]): Pick {
     sel = scored.sort((a, b) => b[1] - a[1] || a[0].n - b[0].n).slice(0, 16).map(([p]) => p);
   } else if (task === "statements") {
     const ratios = inChapter(pages, ch, "summary", "financial").filter((p) => /(key )?financial ratios/i.test(flat(p)) && /%/.test(flat(p))).slice(0, 2);
-    const days = inChapter(pages, ch, "financial").filter((p) => /(receivables?|average) turnover days/i.test(flat(p)) && /\btable\b/i.test(flat(p))).slice(0, 2);
-    sel = [...statementPages(pages, ch), ...ratios, ...days];
+    const days = (what: RegExp) => inChapter(pages, ch, "financial").filter((p) => what.test(flat(p)) && /\btable\b/i.test(flat(p))).slice(0, 2);
+    // what moved the profit: the paragraphs headed "Profit for the Year", and the adjusted figure if there is one
+    const why = inChapter(pages, ch, "financial").filter((p) => /^\s*(net )?(profit|loss)( [a-z/()-]+){0,6} for the year(\/period)?:?\s*(as a result|$)/im.test(pageText(p))).slice(0, 2);
+    const adjusted = inChapter(pages, ch, "summary", "financial").filter((p) => /adjusted net (profit|loss|income)/i.test(flat(p)) && /reconcil/i.test(flat(p))).slice(0, 1);
+    sel = [...statementPages(pages, ch), ...ratios, ...days(/(receivables?|average) turnover days/i), ...days(/inventor(y|ies) turnover days/i), ...why.flatMap((p) => [pages[p.n - 2], p]), ...adjusted];
   } else if (task === "risks") {
     // the chapter opens with a list of the agreements; the amounts are further in, under "annual caps"
     const chapter = inChapter(pages, ch, "connected");
     const caps = chapter.slice(1).filter((p) => /annual caps?/i.test(flat(p)) && /(RMB|HK\$|US\$) ?[\d,.]+/.test(flat(p)));
     const connected = uniq([...chapter.slice(0, 1), ...caps.slice(0, 6), ...(caps.length ? [] : chapter.slice(1, 4))]);
-    const recent = inChapter(pages, ch, "summary").filter((p) => /recent development|no material adverse change|connected transaction|legal proceeding/i.test(flat(p)));
-    sel = [...recent, ...inChapter(pages, ch, "risk"), ...connected];
-    const keep = new Set([...recent, ...connected]);
+    const recent = [
+      ...inChapter(pages, ch, "summary").filter((p) => /recent development|no material adverse change|connected transaction|legal proceeding/i.test(flat(p))),
+      ...inChapter(pages, ch, "financial").filter((p) => /^\s*(recent developments?|subsequent (events?|developments?))/im.test(pageText(p))).slice(0, 2),
+    ];
+    const facts = inChapter(pages, ch, "business", "financial").map((p) => [p, score(p, TROUBLE)] as const).filter(([, s]) => s >= 4)
+      .sort((a, b) => b[1] - a[1] || a[0].n - b[0].n).slice(0, 10).map(([p]) => p);
+    sel = [...recent, ...inChapter(pages, ch, "risk"), ...facts, ...connected];
+    const keep = new Set([...recent, ...facts, ...connected]);
     rank = (p) => (keep.has(p) ? 1e6 : -p.n);
   } else if (task === "market") {
     const comp = inChapter(pages, ch, "business", "summary").filter((p) => /^\s*(our )?compet(ition|itive landscape)\s*$/im.test(pageText(p))).slice(0, 3);

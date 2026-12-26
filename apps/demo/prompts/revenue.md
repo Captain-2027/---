@@ -5,7 +5,7 @@ Task: show where revenue comes from.
 - `by_region`: the same for the breakdown by geography; null if there is none.
 - If a table shows amounts and percentages side by side, split them correctly. If only percentages are printed, set `values` to nulls.
 - `customers.top5` and `top1`: share of total revenue from the five largest customers and from the largest one, one item for each period disclosed. `suppliers` likewise, as a share of total purchases (or cost of sales, as the page says).
-- `who`: one sentence on who these customers or suppliers are; null if not described.
+- `who`: one sentence on who these customers or suppliers are and what they buy or sell. If one of them is a shareholder, an associate or otherwise related to the company, say so: that comes first. Null if not described.
 
 Format
 {"unit": "RMB'000", "currency": "RMB", "periods": ["FY2023", "FY2024", "FY2025", "6M2025", "6M2026"],

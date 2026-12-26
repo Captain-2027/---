@@ -1,5 +1,6 @@
-// node src/pipeline/check.ts [code...]
-// Checks the model's replies in .cache/<code>/raw against the pages and prints what fails.
+// node src/pipeline/check.ts [code...] [--from=final]
+// Checks the model's replies in .cache/<code>/raw (or another folder) against the pages and prints what fails.
+// A star marks a ratio we calculated because the filing does not print it.
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { CACHE, sources, json, has } from "./files.ts";
@@ -28,7 +29,7 @@ for (const s of sources().filter((x) => !want.length || want.includes(x.code))) 
   for (const x of a.dropped) console.log(`   - ${x.what} p${x.p}: ${x.q.slice(0, 150)}`);
   const bad = a.checks.filter((c) => !c.ok);
   console.log(`  sums ${a.checks.length - bad.length}/${a.checks.length}`, bad.map((c) => `${c.key} ${c.period ?? ""} ${c.detail}`).join("; "));
-  if (raw.statements) for (const r of ratios(a.raw.statements!)) console.log(`   ${r.key.padEnd(16)}`, r.values.map((v) => (v === null ? "·" : v + (r.unit === "%" ? "%" : ""))).join("  "));
-  for (const x of flags(a.raw)) console.log(`   [${x.level}] ${x.key}`, x.series.map((v) => `${v.period}:${v.value}`).join(" "));
+  if (raw.statements) for (const r of ratios(a.raw.statements!)) console.log(`   ${r.key.padEnd(16)}`, r.points.map((v) => (v.value === null ? "·" : v.value + (r.unit === "%" ? "%" : "") + (v.printed ? "" : "*"))).join("  "));
+  for (const x of flags(a.raw)) console.log(`   [${x.level}] ${x.key}`, x.points.map((v) => `${v.period}:${v.value}`).join(" "));
   writeFileSync(join(d, `analysis.${sub}.json`), JSON.stringify(a));
 }

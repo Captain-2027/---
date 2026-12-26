@@ -3,8 +3,8 @@ import type { Raw, Row } from "./schema.ts";
 import { findQuote, findRow } from "./locate.ts";
 import { num, toMillion } from "./num.ts";
 
-/** Where an item is printed. `boxes` mark the passage or the row, `cells` the single figures of a row. */
-export type Cite = { p: number; q: string; boxes: Box[]; cells?: (Box | null)[] };
+/** Where an item is printed. `boxes` mark the passage or the row, `cells` the single figures of a row, `pct` the percentages printed between them. */
+export type Cite = { p: number; q: string; boxes: Box[]; cells?: (Box | null)[]; pct?: (Box | null)[] };
 export type Check = { key: string; ok: boolean; detail: string; period?: string };
 export type Drop = { what: string; why: "not found" | "label" ; p: number; q: string };
 
@@ -40,9 +40,9 @@ export function assemble(input: Partial<Raw>, pages: Page[], filing: Filing): An
     }
     return null;
   }
-  function row(p: number, label: string, values: (string | null)[]): number | null {
+  function row(p: number, label: string, values: (string | null)[], below = 0): number | null {
     for (const n of order(p)) {
-      const h = at(n) && findRow(at(n), label, values);
+      const h = at(n) && findRow(at(n), label, values, n === p ? below : 0);
       if (h?.label) { if (n !== p) moved++; return cites.push({ p: n, q: label, boxes: h.row, cells: h.cells }) - 1; }
     }
     return null;
@@ -55,9 +55,9 @@ export function assemble(input: Partial<Raw>, pages: Page[], filing: Filing): An
   };
   const list = <T extends { p: number; q: string }>(xs: T[] | undefined, what: string) =>
     (xs ?? []).map((x, i) => keepSaid(x, `${what}[${i}]`)).filter(Boolean) as (T & { c: number })[];
-  const rows = <T extends Row>(xs: T[] | undefined, what: string) =>
+  const rows = <T extends Row>(xs: T[] | undefined, what: string, below = 0) =>
     (xs ?? []).filter((x) => x.values.some(Boolean)).flatMap((x) => {
-      const c = row(x.p, x.row, x.values);
+      const c = row(x.p, x.row, x.values, below);
       if (c === null) { dropped.push({ what: `${what}.${(x as any).key ?? x.row}`, why: "not found", p: x.p, q: `${x.row} | ${x.values.join(" ")}` }); return []; }
       return [{ ...x, c, p: cites[c].p }];
     }) as (T & { c: number })[];
@@ -83,12 +83,16 @@ export function assemble(input: Partial<Raw>, pages: Page[], filing: Filing): An
         let st = step;
         if (c === null && x.values.some(Boolean)) { c = row(x.p, x.row, x.values); st = 1; }
         if (c === null) { dropped.push({ what: `${k}.${x.row}`, why: "not found", p: x.p, q: `${x.row} | ${v.join(" ")}` }); continue; }
-        if (st > 1) cites[c].cells = cites[c].cells!.filter((_, i) => i % st === 0);
+        const all = cites[c].cells!, amounts = x.values.some(Boolean);
+        if (st > 1) { cites[c].cells = all.filter((_, i) => i % 2 === 0); cites[c].pct = all.filter((_, i) => i % 2 === 1); }
+        else if (!amounts) cites[c].pct = all;
         keep.push({ ...x, c });
       }
       R[k].rows = keep;
       const t = R[k].total;
-      if (t) R[k].total = rows([t], k)[0] ?? null;
+      // two breakdowns on one page end in the same total: take the one under these rows
+      const last = keep.length ? cites[keep[keep.length - 1].c] : null;
+      if (t) R[k].total = rows([t], k, last && last.p === t.p ? last.boxes[0][1] : 0)[0] ?? null;
       if (!keep.length) R[k] = null;
     }
     for (const k of ["customers", "suppliers"]) if (R[k]) {
@@ -96,7 +100,7 @@ export function assemble(input: Partial<Raw>, pages: Page[], filing: Filing): An
     }
   }
   const F = raw.statements as any;
-  if (F) { F.pl = rows(F.pl, "pl"); F.bs = rows(F.bs, "bs"); F.cf = rows(F.cf, "cf"); F.ratios = rows(F.ratios, "ratios"); }
+  if (F) { F.pl = rows(F.pl, "pl"); F.bs = rows(F.bs, "bs"); F.cf = rows(F.cf, "cf"); F.ratios = rows(F.ratios, "ratios"); F.special = (F.special ?? []).map((x: any, i: number) => ({ ...x, said: keepSaid(x.said, `special[${i}]`) })).filter((x: any) => x.said); F.adjusted = F.adjusted ? rows([F.adjusted], "adjusted")[0] ?? null : null; }
   const K = raw.risks as any;
   if (K) { K.top = list(K.top, "risks"); K.recent = list(K.recent, "recent"); if (K.related) K.related.items = list(K.related.items, "related"); }
   const M = raw.market as any;

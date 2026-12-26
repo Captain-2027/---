@@ -1,0 +1,6 @@
+- `investors`: every cornerstone investor, one item for each entity that signs or subscribes. If the table shows a group with the entities below it (for example "E Fund" with "E Fund Management" and "E Fund HK"), list the entities, not the group line, and put the group's printed name in `group`.
+  - `short`: the name used in the table. `name`: the full legal name, from the description that follows the table, of the entity that signs the agreement or subscribes, not of its manager or parent.
+  - `amount`: the subscription amount as printed, with its unit ("US$17 million", "30.0" with a table heading "USD in millions" becomes "US$30.0 million"). `currency`: USD, HKD or RMB, of the amount committed. `hkd_million`: the amount in HK$ million if printed, digits only; null if not.
+  - `shares` and `pct_offer`: number of offer shares and share of the offer shares, over-allotment not exercised. If tables for several prices are given, use the mid-point price; if there is only one table, use that.
+  - `p`: the page of the table line used.
+  - `who`: who they are and who stands behind them, at most 40 Chinese characters or 25 English words. If they already hold shares or are connected to the company or its shareholders, say so with the stake. `who_p` and `who_q`: page and quote for that.

@@ -10,7 +10,7 @@ export type Source = { code: string; url: string; sha256: string; name: { en: st
 export const sources = (): Source[] => JSON.parse(readFileSync(join(ROOT, "data", "sources.json"), "utf8"));
 
 export function templates(): Templates {
-  const names = ["_rules", "profile", "revenue", "statements", "risks", "market", "deal", "route", "ask"] as const;
+  const names = ["_rules", "_investors", "investors", "profile", "revenue", "statements", "risks", "market", "deal", "route", "ask"] as const;
   return Object.fromEntries(names.map((n) => [n, readFileSync(join(ROOT, "prompts", `${n}.md`), "utf8").trim() + "\n"])) as Templates;
 }
 

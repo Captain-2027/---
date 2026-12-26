@@ -27,10 +27,10 @@ for (const s of sources().filter((x) => !want.length || want.includes(x.code))) 
   let chars = 0;
   for (const t of TASKS) {
     const p = pick(t, f.pages, f.chapters);
-    const text = taskPrompt(tpl, t, p.pages, "both");
+    const text = taskPrompt(tpl, t, p.pages, "both", f.names);
     chars += text.length;
     writeFileSync(join(dir(s.code, "prompts"), `${t}.txt`), text);
     if (p.dropped) console.log(`${s.code} ${t}: ${p.dropped} pages over budget were left out`);
   }
-  console.log(`${s.code} ${s.short.en}: ${f.pages.length} pages, ${f.chapters.length} chapters, prompts ${Math.round(chars / 1000)}K characters`);
+  console.log(`${s.code} ${s.short.en}: ${f.pages.length} pages, ${f.chapters.length} chapters, ${f.names.length} bilingual names, prompts ${Math.round(chars / 1000)}K characters`);
 }
