@@ -1,5 +1,5 @@
 import type { Box, Chapter, Page } from "./types.ts";
-import type { Raw, Row } from "./schema.ts";
+import type { Proof, Raw, Row } from "./schema.ts";
 import { findProse, findQuote, findRow } from "./locate.ts";
 import { inMillion, num, toMillion } from "./num.ts";
 
@@ -14,7 +14,7 @@ export type Filing = {
   labels: (string | null)[]; chapters: Chapter[];
 };
 
-/** Every proven item gets `c`, an index into `cites`. Items without proof are removed and listed in `dropped`. */
+/** Every proven item gets `c`, an index into `cites`, and `c2` if it needs a second place. Items without full proof are removed and listed in `dropped`. */
 export type Analysis = { v: 1; filing: Filing; raw: Partial<Raw>; cites: Cite[]; checks: Check[]; dropped: Drop[]; moved: number };
 
 const near = (a: number, b: number, tol: number) => Math.abs(a - b) <= tol;
@@ -47,14 +47,20 @@ export function assemble(input: Partial<Raw>, pages: Page[], filing: Filing): An
     }
     return null;
   }
-  const keepSaid = <T extends { p: number; q: string }>(x: T | null | undefined, what: string): (T & { c: number }) | null => {
+  const keepSaid = <T extends Proof>(x: T | null | undefined, what: string): (T & { c: number; c2?: number }) | null => {
     if (!x) return null;
-    const c = quote(x.p, x.q);
-    if (c === null) { dropped.push({ what, why: "not found", p: x.p, q: x.q }); return null; }
-    return { ...x, c, p: cites[c].p };
+    const before = cites.length, off = moved, c = quote(x.p, x.q);
+    // half a proof is none: a sentence whose second fact cannot be found goes as a whole
+    const more = c !== null && !!x.q2?.trim() && x.q2 !== x.q, c2 = more ? quote(x.p2 ?? x.p, x.q2!) : null;
+    if (c === null || (more && c2 === null)) {
+      cites.length = before; moved = off;
+      dropped.push({ what, why: "not found", p: c === null ? x.p : x.p2 ?? x.p, q: c === null ? x.q : x.q2! });
+      return null;
+    }
+    return { ...x, c, p: cites[c].p, ...(c2 === null ? {} : { c2, p2: cites[c2].p }) };
   };
-  const list = <T extends { p: number; q: string }>(xs: T[] | undefined, what: string) =>
-    (xs ?? []).map((x, i) => keepSaid(x, `${what}[${i}]`)).filter(Boolean) as (T & { c: number })[];
+  const list = <T extends Proof>(xs: T[] | undefined, what: string) =>
+    (xs ?? []).map((x, i) => keepSaid(x, `${what}[${i}]`)).filter(Boolean) as (T & { c: number; c2?: number })[];
   const rows = <T extends Row>(xs: T[] | undefined, what: string, below = 0, prose = false) =>
     (xs ?? []).filter((x) => x.values.some(Boolean)).flatMap((x) => {
       const c = row(x.p, x.row, x.values, below, prose);
@@ -201,7 +207,7 @@ export function sums(raw: Partial<Raw>): Check[] {
 export function join(a: Analysis, b: Analysis): Analysis {
   const n = a.cites.length;
   const move = (x: any): any => (Array.isArray(x) ? x.map(move) : x && typeof x === "object"
-    ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, (k === "c" || k === "wc") && typeof v === "number" ? v + n : move(v)])) : x);
+    ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, (k === "c" || k === "c2" || k === "wc") && typeof v === "number" ? v + n : move(v)])) : x);
   const raw = { ...a.raw, ...move(b.raw) };
   return { ...a, raw, cites: [...a.cites, ...b.cites], checks: sums(raw), dropped: [...a.dropped, ...b.dropped], moved: a.moved + b.moved };
 }

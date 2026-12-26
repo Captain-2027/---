@@ -20,21 +20,25 @@ const SKIP = new Set(["contents", "accountants", "interim", "proforma", "forecas
 
 /** The run of name words that ends right before the bracket. */
 function before(text: string): string {
-  const words = text.trimEnd().split("\n").at(-1)!.split(" ");
+  // the short name may stand between the two: Shenzhen Capital Group Co., Ltd. (“SCGC”) (深圳市創新投資集團有限公司)
+  const words = text.trimEnd().split("\n").at(-1)!.replace(/\s*\((?:the )?(?:[“"]|‘‘|'')[^()]{1,60}(?:[”"]|’’|'')\)$/, "").split(" ");
   const out: string[] = [];
   let depth = 0;
   for (let i = words.length - 1; i >= 0 && out.length < 14; i--) {
     const w = words[i];
-    if (/[”"“;:!?。，]$/.test(w) || HAN.test(w)) break;
+    // some filings set quotation marks as two single ones: ‘‘Media Co.’’
+    if (/(?:[”"“;:!?。，]|’’|'')\)?$/.test(w) || HAN.test(w)) break;
+    // "A Co. and B Center": the first name is complete before the "and"
+    if (/^(and|&)$/.test(w) && /^(?:Co|Ltd|Limited|Inc|LLC|Corp|L\.?P)\.?$/i.test(words[i - 1] ?? "")) break;
     if (/[.,]$/.test(w) && out.length && !ABBR.test(w) && !/^(?:Ltd|Limited|Inc|LLC|L\.?P|Corp|S\.A|Co)\b/i.test(out[0])) break;
     depth += (w.match(/[)]/g)?.length ?? 0) - (w.match(/[(]/g)?.length ?? 0);
-    const bare = w.replace(/^[(“"]+/, "");
+    const bare = w.replace(/^[(“"‘']+/, "");
     if (/^\(?\d+\)$/.test(w) || (!/^[A-Z0-9]/.test(bare) && !SMALL.has(bare.toLowerCase()) && depth <= 0)) break;
     out.unshift(w);
-    if (TITLE.test(w) || /^[“"]/.test(w)) break;
+    if (TITLE.test(w) || /^(?:[“"]|‘‘|'')/.test(w)) break;
   }
   while (out.length && (SMALL.has(out[0].toLowerCase()) || /^[)&-]/.test(out[0]))) out.shift();
-  return out.join(" ").replace(/^[“"(]+/, "").replace(/^(?:Refers? to|Our) /, "").replace(/[*,]+$/, "").trim();
+  return out.join(" ").replace(/^[“"‘'(]+/, "").replace(/^(?:Refers? to|Our) /, "").replace(/[*,]+$/, "").trim();
 }
 
 export function readNames(pages: Page[], chapters: Chapter[]): Name[] {

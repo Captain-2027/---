@@ -5,12 +5,14 @@ import type { TaskKey } from "./select.ts";
  * against it, and the future API can pass it as a structured output.
  *
  * Two kinds of evidence:
- *  - a statement carries `p` (physical page) and `q` (words copied from that page);
+ *  - a statement carries `p` (physical page) and `q` (words copied from that page), and a second pair if one place is not enough;
  *  - a table row carries `p`, the row label as printed, and the values as printed. Code finds the row on the page.
  */
 
 export type Loc = { zh?: string; en?: string };
-export type Said = Loc & { p: number; q: string };
+/** `p2` and `q2`: a second place, when one passage does not hold every fact of the item. */
+export type Proof = { p: number; q: string; p2?: number | null; q2?: string | null };
+export type Said = Loc & Proof;
 export type Row = { row: string; p: number; values: (string | null)[] };
 
 export type Profile = {
@@ -21,7 +23,7 @@ export type Profile = {
   /** What makes this more than a plain first listing: shares already traded elsewhere, a chapter for special companies, a spin-off. */
   status?: Said[];
   model: Said;
-  products: { name: Loc; what: Loc; p: number; q: string }[];
+  products: ({ name: Loc; what: Loc } & Proof)[];
   edge: Said[];
   offer: { key: OfferKey; value: string; p: number; q: string }[];
   business_since?: string | null;
@@ -55,7 +57,7 @@ export type Statements = {
 /** Classes of the Listing Rules for connected transactions: "none" needs the approval of independent shareholders or a waiver of it. */
 export type Exempt = "full" | "partial" | "none";
 export type Risks = {
-  top: { title: Loc; why: Loc; kind: string; p: number; q: string }[];
+  top: ({ title: Loc; why: Loc; kind: string } & Proof)[];
   /** The reason the filing gives for a weak spot that our checks look at. */
   because?: ({ key: string } & Said)[];
   related: { continuing: boolean; items: (Said & { exempt?: Exempt | null })[] };
@@ -70,7 +72,7 @@ export type Market = {
     unit?: string | null;
     rows: { rank: string; name: string; self: boolean; share: string | null; value?: string | null; who: Loc | null }[];
   }[];
-  rivals: { name: string; what: Loc; p: number; q: string }[];
+  rivals: ({ name: string; what: Loc } & Proof)[];
 };
 
 export type Investor = {
@@ -83,10 +85,10 @@ export type Investor = {
 };
 export type Deal = {
   net: Said | null;
-  uses: { what: Loc; pct: string | null; amount: string | null; p: number; q: string }[];
+  uses: ({ what: Loc; pct: string | null; amount: string | null } & Proof)[];
   control: Said | null;
   /** `zh` is added by code when the filing prints the Chinese name. */
-  holders: { name: string; zh?: string; role: Loc; before: string | null; after: string | null; p: number; q: string }[];
+  holders: ({ name: string; zh?: string; role: Loc; before: string | null; after: string | null } & Proof)[];
   /** What the last investors before the offering paid, against the offer price, and how long they are locked in. */
   preipo?: Said | null;
   investors: Investor[];
@@ -104,7 +106,10 @@ const obj = (properties: S, required = Object.keys(properties)): S => ({ type: "
 const arr = (items: S, maxItems?: number): S => (maxItems ? { type: "array", items, maxItems } : { type: "array", items });
 const orNull = (s: S): S => ({ anyOf: [s, { type: "null" }] });
 const loc: S = obj({ zh: str, en: str }, []);
-const said: S = obj({ zh: str, en: str, p: int, q: str }, ["p", "q"]);
+/** An item with its proof. `optional` lists the fields that may be missing. */
+const cited = (props: S, ...optional: string[]): S =>
+  obj({ ...props, p: int, q: str, p2: { type: ["integer", "null"] }, q2: strn }, [...Object.keys(props).filter((k) => !optional.includes(k)), "p", "q"]);
+const said: S = cited({ zh: str, en: str }, "zh", "en");
 const vals: S = arr(strn);
 const row = { row: str, p: int, values: vals };
 const split: S = obj({
@@ -129,7 +134,7 @@ export const SCHEMA: Record<TaskKey, S> = {
   profile: obj({
     name_en: str, kind: orNull(loc),
     what: said, status: arr(said, 3), model: said,
-    products: arr(obj({ name: loc, what: loc, p: int, q: str }), 6),
+    products: arr(cited({ name: loc, what: loc }), 6),
     edge: arr(said, 4),
     offer: arr(obj({ key: { type: "string", enum: OFFER_KEYS }, value: str, p: int, q: str }), 9),
     business_since: strn,
@@ -149,9 +154,9 @@ export const SCHEMA: Record<TaskKey, S> = {
     adjusted: orNull(obj({ ...row, periods: arr(str) })),
   }, ["unit", "currency", "periods", "dates", "pl", "bs", "cf", "ratios"]),
   risks: obj({
-    top: arr(obj({ title: loc, why: loc, kind: { type: "string", enum: RISK_KINDS }, p: int, q: str }), 6),
-    because: arr(obj({ key: { type: "string", enum: BECAUSE_KEYS }, zh: str, en: str, p: int, q: str }, ["key", "p", "q"]), 6),
-    related: obj({ continuing: { type: "boolean" }, items: arr(obj({ zh: str, en: str, exempt: { anyOf: [{ type: "string", enum: ["full", "partial", "none"] }, { type: "null" }] }, p: int, q: str }, ["p", "q"]), 4) }),
+    top: arr(cited({ title: loc, why: loc, kind: { type: "string", enum: RISK_KINDS } }), 6),
+    because: arr(cited({ key: { type: "string", enum: BECAUSE_KEYS }, zh: str, en: str }, "zh", "en"), 6),
+    related: obj({ continuing: { type: "boolean" }, items: arr(cited({ zh: str, en: str, exempt: { anyOf: [{ type: "string", enum: ["full", "partial", "none"] }, { type: "null" }] } }, "zh", "en", "exempt"), 4) }),
     recent: arr(said, 3),
   }, ["top", "related", "recent"]),
   market: obj({
@@ -160,13 +165,13 @@ export const SCHEMA: Record<TaskKey, S> = {
       title: loc, measure: loc, year: str, p: int, unit: strn,
       rows: arr(obj({ rank: str, name: str, self: { type: "boolean" }, share: strn, value: strn, who: orNull(loc) }, ["rank", "name", "self", "share", "who"]), 10),
     }, ["title", "measure", "year", "p", "rows"]), 4),
-    rivals: arr(obj({ name: str, what: loc, p: int, q: str }), 8),
+    rivals: arr(cited({ name: str, what: loc }), 8),
   }),
   deal: obj({
     net: orNull(said),
-    uses: arr(obj({ what: loc, pct: strn, amount: strn, p: int, q: str }), 8),
+    uses: arr(cited({ what: loc, pct: strn, amount: strn }), 8),
     control: orNull(said),
-    holders: arr(obj({ name: str, role: loc, before: strn, after: strn, p: int, q: str }), 8),
+    holders: arr(cited({ name: str, role: loc, before: strn, after: strn }), 8),
     investors: arr(obj({
       short: str, name: str, group: strn, amount: str, currency: str, hkd_million: strn, shares: strn, pct_offer: strn,
       p: int, who: loc, who_p: int, who_q: str, holder: { type: "boolean" },

@@ -10,11 +10,11 @@ import type { Doc } from "./doc.ts";
 import type { View } from "./i18n.ts";
 import { cell, loc, money, shortKey, together, upper } from "./format.ts";
 import { adjusted, flagCard, moved, offer, oneoffs, place, say, score, share, short, top, weight } from "./say.ts";
-import { Answer, Cited, F, keyOf, Mark, Said, T, Tx, useUi } from "./ui.tsx";
+import { Answer, Cited, F, keyOf, Mark, proof, Said, T, Tx, useUi } from "./ui.tsx";
 import { tell, useWords } from "./confirm.ts";
 import { get } from "./files.ts";
 
-type C = { c?: number };
+type C = { c?: number; c2?: number };
 const H = ({ children, side }: { children: ReactNode; side?: ReactNode }) => <div className="h"><h2>{children}</h2>{side}</div>;
 const raised = (f: Flag) => f.level === "high" || f.level === "watch";
 
@@ -26,7 +26,7 @@ export function Company({ doc }: { doc: Doc }) {
   return (
     <>
       <Answer s={say("company", b)} />
-      {P?.what && <p className="what"><b>{air(name ?? "")}</b> <Cited t={loc(P.what, u.lang)} c={(P.what as C).c} />{(P.status ?? []).map((x, i) => <Fragment key={i}> <Cited t={loc(x, u.lang)} c={(x as C).c} /></Fragment>)}</p>}
+      {P?.what && <p className="what"><b>{air(name ?? "")}</b> <Cited t={loc(P.what, u.lang)} at={proof(P.what as C)} />{(P.status ?? []).map((x, i) => <Fragment key={i}> <Cited t={loc(x, u.lang)} at={proof(x as C)} /></Fragment>)}</p>}
       {terms.length > 0 && <dl className="offer">{terms.map((o) => <div key={o.key} className={`o-${o.key}`}><dt>{o.label}</dt><dd title={o.full}><F f={o.fig} />{o.note && <small><T s={o.note} /></small>}</dd></div>)}</dl>}
       {(waiting || (b.S && b.y >= 0)) && <Key waiting={waiting} />}
       {on.length > 0 && (
@@ -62,7 +62,7 @@ function Key({ waiting }: { waiting: boolean }) {
           ))}
         </tbody>
       </table>
-      {once && <p className="foot"><sup>*</sup> <Cited t={loc(once, lang)} c={once.c} /></p>}
+      {once && <p className="foot"><sup>*</sup> <Cited t={loc(once, lang)} at={proof(once)} /></p>}
     </>
   );
 }
@@ -123,7 +123,7 @@ export function Results() {
   const u = useUi(), { b, w, lang } = u, S = b.S, [tab, setTab] = useState<Tab>("pl");
   if (!S) return null;
   const own = adjusted(b), once = S.special ?? [], news = b.A.raw.risks?.recent ?? [], gear = S.ratios.find((r) => r.key === "gearing" && r.how);
-  const note = (label: string, x: ReactNode, k: string) => <div key={k}><dt>{label}</dt><dd>{x}</dd></div>, cited = (x: Loc) => <Cited t={loc(x, lang)} c={(x as C).c} />;
+  const note = (label: string, x: ReactNode, k: string) => <div key={k}><dt>{label}</dt><dd>{x}</dd></div>, cited = (x: Loc) => <Cited t={loc(x, lang)} at={proof(x as C)} />;
   return (
     <>
       <Answer s={say("results", b)} />
@@ -227,7 +227,7 @@ export function Watch() {
     <>
       <Answer s={say("watch", b)} />
       <Checks />
-      {K && K.top.length > 0 && <><H>{w.risks}</H><ol className="risks">{K.top.map((r, i) => <li key={i}><h3>{air(loc(r.title, u.lang))}</h3><p><Cited t={loc(r.why, u.lang)} c={(r as C).c} /></p></li>)}</ol></>}
+      {K && K.top.length > 0 && <><H>{w.risks}</H><ol className="risks">{K.top.map((r, i) => <li key={i}><h3>{air(loc(r.title, u.lang))}</h3><p><Cited t={loc(r.why, u.lang)} at={proof(r as C)} /></p></li>)}</ol></>}
       {K && <><H>{w.related}</H>{related.length ? <ul className="links">{related.map((x, i) => <li key={i}><b className={x.exempt === "none" ? "red-t" : ""}>{x.exempt && w.exempt[x.exempt]}</b><Said x={x as Loc & C} /></li>)}</ul> : <p className="said">{chapter ? w.noRelated : w.noChapter}</p>}</>}
     </>
   );
@@ -277,7 +277,7 @@ function Checks() {
                 : cols.map((i) => { const m = moved(f, b, i); return <td key={i}><F f={at(f, i)} />{m && <small>{m}</small>}</td>; })}
               <td className="lv"><span>{w.level[f.level]}{raised(f) && <Mark kind="wave" />}</span></td>
             </tr>
-            {(y.length > 0 || wider.length > 0) && <tr className="why"><td colSpan={span}>{wider.length > 0 && <p><T s={wider} /></p>}{y.map((x, i) => <p key={i}><Cited t={loc(x, lang)} c={x.c} /></p>)}</td></tr>}
+            {(y.length > 0 || wider.length > 0) && <tr className="why"><td colSpan={span}>{wider.length > 0 && <p><T s={wider} /></p>}{y.map((x, i) => <p key={i}><Cited t={loc(x, lang)} at={proof(x)} /></p>)}</td></tr>}
           </tbody>
         );
       })}
@@ -321,7 +321,7 @@ export function Rivals() {
       )}
       {M.size && <><H>{w.size}</H><Said x={M.size as Loc & C} /></>}
       {P && P.edge.length > 0 && <><H>{w.edge}</H>{P.edge.map((x, k) => <Said key={k} x={x as Loc & C} />)}</>}
-      {M.rivals.length > 0 && <ul className="plain">{M.rivals.map((r, k) => <li key={k}><p className="said"><b>{r.name}</b> <Cited t={loc(r.what, u.lang)} c={(r as C).c} /></p></li>)}</ul>}
+      {M.rivals.length > 0 && <ul className="plain">{M.rivals.map((r, k) => <li key={k}><p className="said"><b>{r.name}</b> <Cited t={loc(r.what, u.lang)} at={proof(r as C)} /></p></li>)}</ul>}
     </>
   );
 }
@@ -340,16 +340,16 @@ export function Money({ doc }: { doc: Doc }) {
     <>
       {s.length > 0 && <Answer s={s} />}
       {D.uses.length > 0 && (
-        <><H>{w.uses}</H><ul className="bar">{D.uses.map((x, i) => { const at = [{ c: (x as C).c! }]; return (
+        <><H>{w.uses}</H><ul className="bar">{D.uses.map((x, i) => { const at = proof(x as C); return (
           <li key={i}><span>{air(loc(x.what, u.lang))}</span><span className="d">{x.amount && <F f={{ t: b.amountText(x.amount, like), at, id: "amount" }} />}</span><span className="r"><F f={x.pct ? { t: x.pct, at } : null} /></span><i style={{ width: `${num(x.pct) ?? 0}%` }} /></li>); })}</ul></>
       )}
       {D.investors.length ? <Investors doc={doc} /> : <><H>{w.investors}</H><p className="said">{w.noInvestors}</p></>}
       {D.holders.length > 0 && (
         <table className="grid hold"><thead><tr><th scope="col" className="ttl">{w.holders}</th><th scope="col">{w.before}</th><th scope="col">{w.after}</th></tr></thead>
-          <tbody>{D.holders.map((x, i) => { const at = [{ c: (x as C).c! }], zh = b.zh && x.zh, en = x.name.replace(/^(?:Mr|Ms|Mrs|Dr)\.? (?=\S+[ ,]\S)/, ""); return (
+          <tbody>{D.holders.map((x, i) => { const at = proof(x as C), zh = b.zh && x.zh, en = x.name.replace(/^(?:Mr|Ms|Mrs|Dr)\.? (?=\S+[ ,]\S)/, ""); return (
             <tr key={i}><th scope="row">{zh || en}{zh && <em>{en}</em>}<small><Tx t={loc(x.role, u.lang)} /></small></th><td><F f={x.before ? { t: x.before, at } : null} /></td><td><F f={x.after ? { t: x.after, at, id: "after" } : null} /></td></tr>); })}</tbody></table>
       )}
-      {terms.length > 0 && <dl className="notes">{terms.map(([k, x]) => <div key={k}><dt>{k}</dt><dd><Cited t={loc(x, u.lang)} c={x.c} /></dd></div>)}</dl>}
+      {terms.length > 0 && <dl className="notes">{terms.map(([k, x]) => <div key={k}><dt>{k}</dt><dd><Cited t={loc(x, u.lang)} at={proof(x)} /></dd></div>)}</dl>}
     </>
   );
 }
@@ -391,7 +391,7 @@ function Investors({ doc }: { doc: Doc }) {
         </button>
         {isOpen && (
           <div className="inside">
-            <p className="full"><b>{x.name}</b>{x.zh && b.zh && <span>{x.zh}</span>}<br /><Cited t={loc(x.who, u.lang)} c={x.wc} /></p>
+            <p className="full"><b>{x.name}</b>{x.zh && b.zh && <span>{x.zh}</span>}<br /><Cited t={loc(x.who, u.lang)} at={proof({ c: x.wc ?? undefined })} /></p>
             <p className="full fine">{b.amountText(x.amount) !== text([it]) && <span>{b.amountText(x.amount)}</span>}<span>{id || (ix ? w.fresh : "")}</span></p>
             {others.length > 0 && (
               <div className="also"><p>{w.alsoIn}</p><ul>{others.map((s, n) => { const f = ix!.names[s.code]; return <li key={n}><a href={f?.sample ? `#${s.code}-money` : `${f?.url}#page=${s.p}`} {...(f?.sample ? {} : { target: "_blank", rel: "noreferrer" })}>{filingName(s.code)}</a><span>{s.code}</span><span>{b.amountText(s.amount)}</span><span>{s.pct}</span></li>; })}</ul></div>

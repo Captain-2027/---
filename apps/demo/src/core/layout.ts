@@ -25,6 +25,17 @@ export function toItems(raw: RawItem[], vt: number[]): Item[] {
   return out;
 }
 
+/** How far a page has to be turned clockwise so that most of its text reads from left to right. */
+export function turnOf(raw: RawItem[], vt: number[]): 0 | 90 | 270 {
+  let flat = 0, up = 0, down = 0;
+  for (const r of raw) {
+    const n = r.str?.trim().length ?? 0, [a, b] = r.transform, ux = vt[0] * a + vt[2] * b, uy = vt[1] * a + vt[3] * b;
+    if (Math.abs(uy) <= Math.abs(ux)) flat += n; else if (uy < 0) up += n; else down += n;
+  }
+  // a few words beside a chart do not make a sideways page
+  return Math.max(up, down) <= Math.max(150, flat) ? 0 : up >= down ? 90 : 270;
+}
+
 /** Group items into reading lines, top to bottom, left to right. */
 export function toLines(items: Item[]): Line[] {
   const flat = items.filter((i) => i.w >= i.h * 0.2 || i.s.length <= 2);

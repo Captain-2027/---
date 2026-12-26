@@ -1,5 +1,6 @@
 import type { Picture } from "./doc.ts";
 import { openOptions } from "../core/open.ts";
+import { upright } from "../core/read.ts";
 import { get } from "./files.ts";
 
 /** pdf.js and its character maps are fetched only when a PDF has to be read. */
@@ -33,18 +34,17 @@ export async function openPdf(data: ArrayBuffer) {
   return l.getDocument({ data: new Uint8Array(data), ...openOptions(cmap) }).promise;
 }
 
-/** One page as an image. Pages are drawn one after another: pdf.js shares its canvas state between them. */
+/** One page as an image, sideways tables turned upright (by `turn` when it is known). Pages are drawn one after another: pdf.js shares its canvas state between them. */
 let queue: Promise<unknown> = Promise.resolve();
 const inTurn = <T,>(f: () => Promise<T>): Promise<T> => { const run = queue.then(f); queue = run.catch(() => {}); return run; };
-export const drawPage = (pdf: any, n: number): Promise<Picture> => inTurn(async () => {
-  const { blob, one } = await draw(pdf, n, 1240);
+export const drawPage = (pdf: any, n: number, turn?: number): Promise<Picture> => inTurn(async () => {
+  const { blob, one } = await draw(pdf, n, 1240, turn);
   return { url: URL.createObjectURL(blob), w: one.width, h: one.height, x0: 0.13, x1: 0.87, cuts: [] };
 });
 /** The first page, small. */
 export const drawCover = (pdf: any): Promise<Blob | null> => inTurn(async () => (await draw(pdf, 1, 540)).blob).catch(() => null);
-async function draw(pdf: any, n: number, width: number) {
-  const page = await pdf.getPage(n), one = page.getViewport({ scale: 1 });
-  const vp = page.getViewport({ scale: width / one.width });
+async function draw(pdf: any, n: number, width: number, turn?: number) {
+  const page = await pdf.getPage(n), { view } = await upright(page, turn), one = view(1), vp = view(width / Math.min(one.width, one.height));
   const c = document.createElement("canvas");
   c.width = Math.round(vp.width); c.height = Math.round(vp.height);
   await page.render({ canvasContext: c.getContext("2d")!, viewport: vp }).promise;

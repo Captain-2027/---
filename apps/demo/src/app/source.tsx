@@ -37,6 +37,12 @@ export function PageView({ doc, n, boxes, id, go, whole = false, near = false, l
     let w = W / (b - a);
     if (whole && !small) { w = Math.min((VH * p.w) / p.h, W); a = 0; }
     else if (whole) { w = W * 2.3; a = on.length ? Math.min(Math.max(0, on[0][0] - 0.02), 1 - W / w) : Math.max(0, p.x0 - 0.02); }
+    else if (w < p.w * 1.1) {
+      // a wide table: large enough to read, with the marks in the middle
+      w = p.w * 1.1;
+      const left = on.length ? Math.min(...on.map((b) => b[0])) : p.x0, part = W / w;
+      a = Math.min(Math.max(0, right - left > part || !on.length ? left - 0.02 : (left + right - part) / 2), Math.max(0, 1 - part));
+    }
     const h = (w * p.h) / p.w;
     s.style.width = `${w}px`; s.style.height = `${h}px`;
     s.classList.toggle("mid", whole && !small);
@@ -76,12 +82,12 @@ export function PageView({ doc, n, boxes, id, go, whole = false, near = false, l
   );
 }
 
-/** The words a pick stands for, as printed: a table figure, the sum behind a calculated one, or a quote. */
-function caption(b: Book, sel: Pick | null) {
+/** The words a pick stands for, as printed: a table figure, the sum behind a calculated one, or the passage on this page. */
+function caption(b: Book, sel: Pick | null, n: number) {
   if (!sel?.at.length) return null;
-  const one = sel.at.length === 1 ? printedAt(b.A, sel.at[0]) : null;
+  const one = sel.at.length === 1 ? printedAt(b.A, sel.at[0]) : null, here = sel.at.map((r) => b.A.cites[r.c]).filter((c) => c?.p === n);
   if (sel.how) return { label: "", value: sel.how };
-  return one ?? { label: b.A.cites[sel.at[0].c].q, value: "" };
+  return one ?? { label: (here.length ? here : [b.A.cites[sel.at[0].c]]).map((c) => c.q).join(" … "), value: "" };
 }
 
 /** The number of the page, which can be typed over. */
@@ -107,7 +113,7 @@ export function Source({ doc, onClose }: { doc: Doc; onClose(): void }) {
   const home = spots[0]?.n ?? 1, n = turned && turned.of === sel ? turned.n : home;
   const spot = spots.find((s) => s.n === n), F = doc.A.filing, last = F.pages;
   const turn = (to: number) => { setTurned({ of: sel, n: Math.min(last, Math.max(1, to)) }); setList(false); };
-  const ch = [...F.chapters].reverse().find((c) => n >= c.from && n <= c.to), said = caption(b, sel), label = F.labels[n - 1];
+  const ch = [...F.chapters].reverse().find((c) => n >= c.from && n <= c.to), said = caption(b, sel, n), label = F.labels[n - 1];
   const name = (c: typeof ch) => (c ? chapterTitle(c, u.lang) : "");
   const menu = useRef<HTMLDivElement>(null), opener = useRef<HTMLButtonElement>(null), was = useRef(false);
   useEffect(() => {

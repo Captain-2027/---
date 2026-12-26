@@ -147,6 +147,22 @@ test("a rough figure is the figure, however its mark is drawn", () => {
   assert.equal(findRow(p, "Company B", ["~23.7%"])?.label ?? null, null);
 });
 
+test("a subtotal finds its group past other headings when the lines add up", () => {
+  const cells = (y: number, name: string, ...v: string[]): [number, [number, string][]] => [y, [[60, name], ...v.map((s, i) => [300 + 80 * i, s] as [number, string])]];
+  const p = page([
+    [40, [[60, "West Lake Area"]]], [52, [[60, "Water service"]]], [60, [[400, "(1)"]]], cells(64, "standard boats", "40,000", "40.0"), cells(76, "chartered boats", "30,000", "30.0"),
+    [88, [[60, "Buses"]]], cells(100, "tour buses", "10,000", "10.0"), cells(112, "Sub-total", "80,000", "80.0"),
+    [124, [[60, "Canal Area"]]], [136, [[60, "Water service"]]], cells(148, "night show", "15,000", "15.0"), cells(160, "Sub-total", "15,000", "15.0"),
+    [172, [[60, "Lake Resort"]]], cells(184, "Management service", "5,000", "5.0"), [196, [[60, "Total"], [285, "1,100,000"], [380, "100.0"]]],
+  ]);
+  assert.equal(findRow(p, "West Lake Area", ["80,000", "80.0"])?.label, "heading");
+  assert.equal(findRow(p, "Buses", ["80,000", "80.0"])?.label, null, "the lines under it make up only part of this");
+  assert.equal(findRow(p, "Canal Area", ["15,000", "15.0"])?.label, "heading");
+  assert.equal(findRow(p, "West Lake Area", ["15,000", "15.0"])?.label, null, "the lines under it do not add up to this");
+  assert.equal(findRow(p, "Lake Resort", ["5,000", "5.0"])?.label, "heading", "a group of one line");
+  assert.equal(findRow(p, "Water service", ["40,000", "40.0"])?.label, null, "one line of several is not the group");
+});
+
 test("a line called Subtotal carries the name of its group", () => {
   const cells = (y: number, x: number, name: string, ...v: string[]): [number, [number, string][]] => [y, [[x, name], ...v.map((s, i) => [300 + 80 * i, s] as [number, string])]];
   const p = page([

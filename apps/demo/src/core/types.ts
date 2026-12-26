@@ -11,6 +11,8 @@ export type Page = {
   w: number;
   h: number;
   items: Item[];
+  /** Set when the page is printed sideways: it was turned clockwise by this much, and `w`, `h` and `items` are those of the turned page. */
+  turn?: 90 | 270;
 };
 
 export type ChapterKey =

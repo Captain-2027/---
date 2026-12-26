@@ -1,5 +1,5 @@
 import type { Page, Chapter } from "./types.ts";
-import { toItems, printedLabel } from "./layout.ts";
+import { toItems, turnOf, printedLabel } from "./layout.ts";
 import { toChapters } from "./chapters.ts";
 import { readNames, type Name } from "./names.ts";
 
@@ -22,13 +22,23 @@ export async function readMarks(doc: any): Promise<{ title: string; page: number
   return marks;
 }
 
+/**
+ * A page of pdf.js with its text, and the view in which that text stands upright. Tables too wide for the page are printed
+ * sideways, about seven pages in a filing: the terms of earlier rounds, the holders, rankings, breaches. Read as they lie
+ * they come out as single words. `as` gives the turn when it is known.
+ */
+export async function upright(page: any, as?: number) {
+  const raw = (await page.getTextContent({ includeMarkedContent: false })).items as any[], plain = page.getViewport({ scale: 1 }), turn = (as ?? turnOf(raw, plain.transform)) as 0 | 90 | 270;
+  return { raw, plain, turn, view: (scale: number) => (turn ? page.getViewport({ scale, rotation: (page.rotate + turn) % 360 }) : page.getViewport({ scale })) };
+}
+
 export async function readPage(doc: any, n: number): Promise<Page> {
-  const page = await doc.getPage(n);
-  const vp = page.getViewport({ scale: 1 });
-  const tc = await page.getTextContent({ includeMarkedContent: false });
-  const items = toItems(tc.items as any[], vp.transform);
+  const page = await doc.getPage(n), { raw, plain, turn, view } = await upright(page), vp = view(1);
+  const items = toItems(raw, vp.transform);
   page.cleanup?.();
-  return { n, label: printedLabel(items, vp.height), w: vp.width, h: vp.height, items };
+  // the number at the foot of a sideways table stands upright
+  const label = printedLabel(turn ? toItems(raw, plain.transform) : items, plain.height);
+  return { n, label, w: vp.width, h: vp.height, items, ...(turn ? { turn } : {}) };
 }
 
 export async function readFiling(doc: any, onPage?: (n: number, total: number) => unknown): Promise<Filing> {

@@ -53,6 +53,20 @@ test("items without proof are left out, and a wrong sum is reported", () => {
   assert.equal(a.checks.find((c) => c.key === "by_product")?.ok, false);
 });
 
+test("an item may need two places, and goes as a whole when one of them is not there", () => {
+  const pages = [page(1, "we used RMB12.3 million of cash a month in the first half of 2026"), page(2, "our cash and facilities will last for 48.8 months from June 30, 2026"), page(3, "nothing of note")];
+  const item = (q2: string | null, p2: number | null = 3) => ({ zh: "每月耗现", p: 1, q: "used RMB12.3 million of cash a month in the first half", p2, q2 });
+  const make = (...recent: object[]) => assemble({ risks: { top: [], related: { continuing: false, items: [] }, recent } } as any, pages, filing);
+  const a = make(item("our cash and facilities will last for 48.8 months"), item("will last for 60 months from June 30, 2026"), item(null, null));
+  const two = a.raw.risks!.recent as any[];
+  assert.deepEqual(two.map((x) => [x.c, x.c2, x.p2]), [[0, 1, 2], [2, undefined, null]]);
+  assert.deepEqual(a.dropped.map((d) => [d.p, d.q]), [[3, "will last for 60 months from June 30, 2026"]]);
+  assert.equal(a.cites.length, 3); // nothing is left of the item that went
+  const both = join(make(item(null, null)), a).raw.risks!.recent as any[];
+  assert.deepEqual([both[0].c, both[0].c2], [1, 2]);
+  assert.deepEqual(mend({ top: [], related: { continuing: false, items: [] }, recent: [item("x"), { zh: "a", p: 1, q: "b" }] }, SCHEMA.risks).recent.length, 2);
+});
+
 test("a breakdown of one part of revenue is accepted when its percentages say so", () => {
   const make = (total: string) => assemble({ statements: { ...statements(["1,000", "2,000"], ["10", "20"]), periods: periods.slice(0, 2) }, revenue: { unit: "RMB'000", currency: "RMB", periods: ["FY2024", "FY2025"], by_region: null, customers: none, suppliers: none,
     by_product: { p: 2, rows: [{ row: "Fillings", name: { zh: "馅料" }, p: 2, values: ["600", "1,100"], pct: ["60.0", "55.0"] }, { row: "Wrappers", name: { zh: "面皮" }, p: 2, values: ["350", "800"], pct: ["35.0", "40.0"] }], total: { row: "Total", p: 2, values: ["950", total] } } } } as any,

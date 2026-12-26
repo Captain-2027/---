@@ -91,7 +91,7 @@ export function Text({ a, at }: Reply) {
     let lost = false;
     for (const m of x.matchAll(/\[(\d+)\]/g)) { const c = at[Number(m[1])]; if (c === undefined) lost = true; else { const p = b.A.cites[c].p; by.set(p, [...(by.get(p) ?? []), c]); } }
     const [head, ...rest] = [...by];
-    return <Fragment key={i}><span className="nb">{tail}{head && <Page c={head[1]} />}</span>{rest.map(([p, c]) => <Page key={p} c={c} />)}{lost && <span className="lost">{w.noProof}</span>}</Fragment>;
+    return <Fragment key={i}><span className="nb">{tail}{head && <Page at={head[1].map((c) => ({ c }))} />}</span>{rest.map(([p, c]) => <Page key={p} at={c.map((c) => ({ c }))} />)}{lost && <span className="lost">{w.noProof}</span>}</Fragment>;
   });
   const out: React.ReactNode[] = [];
   let items: React.ReactNode[] = [];

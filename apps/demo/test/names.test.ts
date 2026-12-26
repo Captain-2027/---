@@ -28,6 +28,13 @@ test("names printed in both languages are read, laws and appendix tables are not
   assert.deepEqual(namesOn(n, [page(9, "Mr. Zhu holds shares through his company")]).map((x) => x.zh), ["竺兆江"]);
 });
 
+test("a name ends where the one before it is complete", () => {
+  const n = readNames([page(1, "‘‘Media Co.’’ Yangzhou Broadcasting Network Media Co., Ltd. (揚州廣電報網傳媒有限公司)"), page(2, "a group of Yangzhou Media Co. and Yangzhou Jingqu Media Center (揚州景區融媒體中心)"),
+    page(3, "‘‘Garden’’ ‘‘Yangzhou Garden Co., Ltd. (揚州園林有限公司)"), page(4, "Bank of China and Hong Kong Trust Co., Ltd. (中港信託有限公司)"),
+    page(5, "(“Qingdao Cowin”) and Wuxi Cowin Venture Capital Partnership (無錫同創創業投資合夥企業)"), page(6, "Shenzhen Capital Group Co., Ltd. (“SCGC”) (深圳市創新投資集團有限公司)")], []);
+  assert.deepEqual(n.map((x) => x.en), ["Yangzhou Broadcasting Network Media Co., Ltd.", "Yangzhou Jingqu Media Center", "Yangzhou Garden Co., Ltd.", "Bank of China and Hong Kong Trust Co., Ltd.", "Wuxi Cowin Venture Capital Partnership", "Shenzhen Capital Group Co., Ltd."]);
+});
+
 test("names in a table are read cell by cell", () => {
   const cell = (y: number, left: string, right: string) => [{ s: left, x: 50, y, w: left.length * 5, h: 10 }, { s: right, x: 330, y, w: right.length * 5, h: 10 }];
   const table: Page = { n: 7, label: "7", w: 600, h: 800, items: [

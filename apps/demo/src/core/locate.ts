@@ -85,6 +85,8 @@ export type RowHit = { row: Box[]; cells: (Box | null)[]; label: "beside" | "hea
 
 /** The name of a line that adds up others and says no more than that. */
 const SUM = /^(sub)?totals?$/;
+/** Marks of footnotes that stand in a line of their own, above the words they belong to. */
+const NOTE = /^(\s*[(（](\d{1,2}|[a-z]|[ivx]{1,4})[)）]\s*)+$/i;
 const words = (t: string): string[] => t.normalize("NFKC").toLowerCase().match(/\p{L}+|\d+/gu) ?? [];
 /** Share of the label's words that stand in the given text. */
 function covers(label: string[], text: string[]): number {
@@ -135,7 +137,7 @@ export function findRow(p: Page, label: string, values: (string | null)[], below
       const tight = words(near.filter((t) => !isFigure(t.s)).map((t) => t.s).join(" "));
       // A label may wrap to lines above or below, which carry no figures. Lines that do are other rows: their names do not count.
       // Figures are set flush right, so a longer one starts further left than ours: what counts is where it ends.
-      const left = (x: Line) => x.items.filter((it) => it.x < first - 2).map((it) => it.s).join(" ");
+      const left = (x: Line) => x.items.filter((it) => it.x < first - 2).flatMap(splitItem).filter((t) => !isFigure(t.s) || t.x + t.w <= first).map((t) => t.s).join(" ");
       const bare = (x: Line | undefined): x is Line => !!x && !x.items.flatMap(splitItem).some((t) => t.x + t.w > first && isFigure(t.s));
       const own = words(left(l));
       const around = (step: number, n: number) => {
@@ -144,21 +146,40 @@ export function findRow(p: Page, label: string, values: (string | null)[], below
         return out;
       };
       const beside = words([...around(-1, 4).reverse(), l, ...around(1, 2)].map(left).join(" "));
-      /** The heading a "Subtotal" adds up to: upwards past its own lines, and past every group inside it that has its own subtotal. */
+      const edge = first + toks[start].w, amount = (x: Line) => { const t = x.items.flatMap(splitItem).find((t) => Math.abs(t.x + t.w - edge) < 3 && isFigure(t.s)); return t ? Number(figure(t.s)) : 0; };
+      const named = (name: string[]) => covers(group, name) === 1 && name.length <= group.length + 2;
+      /**
+       * The heading a "Subtotal" adds up to: upwards past its own lines, and past every group inside it that has its own subtotal.
+       * It is the one whose lines add up to this figure; where none do, the nearest.
+       */
       const heading = (): Line | undefined => {
-        for (let q = i - 1, inner = 0; q >= 0; q--) {
+        let nearest: Line | undefined, fits = false;
+        for (let q = i - 1, inner = 0, sum = 0, rows = 0; q >= 0; q--) {
           const x = lines[q], name = words(left(x));
-          if (!bare(x)) { if (SUM.test(name.join(""))) inner++; continue; }
+          if (!bare(x)) {
+            if (fits) return undefined;
+            if (!inner) { sum += amount(x); rows++; }
+            if (SUM.test(name.join(""))) inner++;
+            continue;
+          }
           // the first half of a name that runs on in the next line is no heading
-          if (!name.length || (!bare(lines[q + 1]) && /^\s*\p{Ll}/u.test(left(lines[q + 1])))) continue;
+          if (!name.length || NOTE.test(left(x)) || (!bare(lines[q + 1]) && /^\s*\p{Ll}/u.test(left(lines[q + 1])))) continue;
           if (inner) { inner--; continue; }
-          return covers(group, name) === 1 && name.length <= group.length + 2 ? x : undefined;
+          nearest ??= x;
+          fits ||= rows > 0 && Math.abs(sum - Number(need[0])) <= rows;
+          if (fits && named(name)) return x;
         }
+        return !fits && nearest && named(words(left(nearest))) ? nearest : undefined;
+      };
+      /** The heading of a group with this one line in it: what follows is another heading or a total. */
+      const alone = (): Line | undefined => {
+        const next = (step: number) => { let q = i + step; while (lines[q] && NOTE.test(lines[q].text)) q += step; return lines[q]; }, up = next(-1), down = next(1);
+        return bare(up) && named(words(left(up))) && (!down || (bare(down) && !!words(left(down)).length) || /^(sub ?)?totals?\b/.test(words(left(down)).join(" "))) ? up : undefined;
       };
       let where: RowHit["label"] = null, score = 0, head: Line | undefined;
       if (covers(lab, tight) >= 0.99 && tight.length <= lab.length + 3) { where = "beside"; score = 4; }
       else if (covers(lab, beside) >= 0.75 && (own.length === 0 || own.some((w) => lab.includes(w)))) { where = "beside"; score = 3; }
-      else if (own.length === 0 ? (head = lines.slice(0, i).reverse().find((x) => bare(x) && covers(lab, words(left(x))) === 1)) : group.length && SUM.test(own.join("")) && (head = heading())) { where = "heading"; score = 2; }
+      else if (own.length === 0 ? (head = lines.slice(0, i).reverse().find((x) => bare(x) && covers(lab, words(left(x))) === 1)) : group.length && (head = SUM.test(own.join("")) ? heading() : alone())) { where = "heading"; score = 2; }
       if (score && l.y / p.h >= below) score += 0.5;
       if (!best || score > best.score) {
         // keep to this table when another one stands on the same line

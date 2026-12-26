@@ -40,7 +40,7 @@ function samples() {
     const pages = join(DIST, "pages", s.code);
     mkdirSync(pages, { recursive: true });
     for (const x of readdirSync(pages)) if (!info[parseInt(x)]) rmSync(join(pages, x));
-    py(pdf, pages, ...cited.map(String));
+    py(pdf, pages, ...cited.map((n) => { const t = f.pages[n - 1].turn; return t ? `${n}:${t}` : `${n}`; }));
     out(`covers/${s.code}.webp`);
     py("--cover", pdf, join(DIST, "covers", `${s.code}.webp`));
     copyFileSync(pdf, out(`pdf/${s.code}.pdf`));

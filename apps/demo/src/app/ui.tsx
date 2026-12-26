@@ -101,11 +101,14 @@ export function Answer({ s }: { s: Seg[] }) {
   return <h1 className="ans" tabIndex={-1}>{all.map((g, i) => <Fragment key={i}><span className="ph"><T s={g} big /></span>{ends(g) && i < all.length - 1 && <br />}</Fragment>)}</h1>;
 }
 
-/** The page a statement comes from. Clicking it marks the words there. */
-export function Page({ c }: { c: number | number[] | undefined | null }) {
-  const u = useUi(), all = (Array.isArray(c) ? c : [c]).filter((x): x is number => typeof x === "number");
-  if (!all.length) return null;
-  const at = all.map((x) => ({ c: x })), key = keyOf(at), on = u.sel?.key === key, n = u.b.A.cites[all[0]].p;
+/** The places that prove an item: one, or two when one passage does not hold every fact of it. */
+export const proof = (x: { c?: number; c2?: number } | null | undefined): Ref[] => [x?.c, x?.c2].flatMap((c) => (typeof c === "number" ? [{ c }] : []));
+
+/** The page a statement comes from, or both of its pages. Clicking it marks the words there. */
+export function Page({ at }: { at: Ref[] }) {
+  const u = useUi();
+  if (!at.length) return null;
+  const key = keyOf(at), on = u.sel?.key === key, n = [...new Set(at.map((r) => u.b.A.cites[r.c].p))].join(", ");
   return (
     <button type="button" className="pg" aria-pressed={on} aria-label={u.w.page(n)} onClick={() => u.pick({ key, at })}>
       <span>p.{n}{on && <Mark kind="full" id={key} go={u.fresh} />}</span>
@@ -120,18 +123,18 @@ export function tailAt(s: string): number {
   return k;
 }
 /** Words that end with their page. A click anywhere on them opens it; the tag is there for the keyboard. */
-export function Cited({ t, c }: { t: string; c: number | undefined | null }) {
+export function Cited({ t, at }: { t: string; at: Ref[] }) {
   // the page tag closes the sentence
-  const u = useUi(), s = air(t).trimEnd().replace(/。$|(?<!\b(?:Ltd|Inc|Co|Corp|No|[A-Z]))\.$/, ""), k = tailAt(s), at = typeof c === "number" ? [{ c }] : null;
+  const u = useUi(), s = air(t).trimEnd().replace(/。$|(?<!\b(?:Ltd|Inc|Co|Corp|No|[A-Z]))\.$/, ""), k = tailAt(s);
   return (
-    <span className={at ? "cite" : undefined} onClick={at ? (e) => { if (!(e.target as Element).closest("button") && getSelection()?.isCollapsed !== false) u.pick({ key: keyOf(at), at }); } : undefined}>
-      <Tx t={s.slice(0, k)} /><span className="nb">{s.slice(k)}<Page c={c} /></span>
+    <span className={at.length ? "cite" : undefined} onClick={at.length ? (e) => { if (!(e.target as Element).closest("button") && getSelection()?.isCollapsed !== false) u.pick({ key: keyOf(at), at }); } : undefined}>
+      <Tx t={s.slice(0, k)} /><span className="nb">{s.slice(k)}<Page at={at} /></span>
     </span>
   );
 }
 
 /** A statement of the model with its page. */
-export function Said({ x, className = "" }: { x: (Loc & { c?: number }) | null | undefined; className?: string }) {
+export function Said({ x, className = "" }: { x: (Loc & { c?: number; c2?: number }) | null | undefined; className?: string }) {
   const u = useUi();
-  return x ? <p className={`said ${className}`}><Cited t={loc(x, u.lang)} c={x.c} /></p> : null;
+  return x ? <p className={`said ${className}`}><Cited t={loc(x, u.lang)} at={proof(x)} /></p> : null;
 }

@@ -83,7 +83,8 @@ export function analyse(up: Upload, sample: Sample | null, emit: (d: Doc) => voi
   let doc: Doc = {
     code: up.code, sample: false, A: from?.A ?? none, qa: [],
     error: from && "unfinished", state: from?.state ?? { profile: "wait", revenue: "wait", statements: "wait", risks: "wait", market: "wait", deal: "wait" },
-    picture: (n) => { let p = pics.get(n); if (!p) { pics.set(n, (p = up.pdf().then((pdf) => drawPage(pdf, n)).then((x) => ({ ...x, ...frame(up.read.pages[n - 1]) })))); p.catch(() => pics.delete(n)); } return p; },
+    // drawn the way it was read: a filing kept by an earlier version of this page may hold a table that was not turned
+    picture: (n) => { let p = pics.get(n); if (!p) { const page = up.read.pages[n - 1]; pics.set(n, (p = up.pdf().then((pdf) => drawPage(pdf, n, page.turn ?? 0)).then((x) => ({ ...x, ...frame(page) })))); p.catch(() => pics.delete(n)); } return p; },
     text: async () => up.read,
   };
   let gone = false, busy = 0, refused = false;
