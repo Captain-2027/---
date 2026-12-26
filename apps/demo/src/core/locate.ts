@@ -72,9 +72,9 @@ function within(p: Page, s: Stream, q: string): Hit | null {
   return null;
 }
 
-/** A printed figure without commas and units, its sign kept: "(206,885)" is -206885. */
+/** A printed figure without commas and units, its sign kept: "(206,885)" is -206885. "~23.7%" is 23.7: on the page the mark often stands apart from the figure. */
 const figure = (v: string) => {
-  const t = v.replace(/[\s,]/g, "").replace(/^[-–—−]$/, "");
+  const t = v.replace(/[\s,~∼～≈<>≤≥]/g, "").replace(/^[-–—−]$/, "");
   const minus = /^\(.*\)?%?$|^[-–—−]\d/.test(t);
   const n = t.replace(/[()%–—−-]/g, "");
   return n && minus ? "-" + n : n;
@@ -83,6 +83,8 @@ const isFigure = (v: string) => /^-?\d+(\.\d+)?$/.test(figure(v));
 
 export type RowHit = { row: Box[]; cells: (Box | null)[]; label: "beside" | "heading" | null };
 
+/** The name of a line that adds up others and says no more than that. */
+const SUM = /^(sub)?totals?$/;
 const words = (t: string): string[] => t.normalize("NFKC").toLowerCase().match(/\p{L}+|\d+/gu) ?? [];
 /** Share of the label's words that stand in the given text. */
 function covers(label: string[], text: string[]): number {
@@ -97,7 +99,8 @@ function covers(label: string[], text: string[]): number {
 /**
  * Find a table row by its printed values: the line that carries them in order.
  * `label` says where the row name stands: beside the figures (also wrapped above or below), or only as a heading
- * higher up, as with subtotals that have no name of their own. Null means the name is not there: do not trust the row.
+ * higher up, as with subtotals that have no name of their own or are just called "Subtotal". The heading is then marked too.
+ * Null means the name is not there: do not trust the row.
  * `below` (a fraction of the page) prefers rows under that height, for pages where two tables end in the same total.
  */
 export function findRow(p: Page, label: string, values: (string | null)[], below = 0): RowHit | null {
@@ -105,8 +108,8 @@ export function findRow(p: Page, label: string, values: (string | null)[], below
   const want = values.map((v) => (v ? figure(v) : ""));
   const need = want.filter(Boolean);
   if (!need.length) return null;
-  const lab = words(label);
-  type Cand = { i: number; cells: (Item | null)[]; label: RowHit["label"]; score: number; from: number; to: number };
+  const lab = words(label), group = lab.filter((w) => !/^(sub|(sub)?totals?)$/.test(w));
+  type Cand = { i: number; cells: (Item | null)[]; label: RowHit["label"]; score: number; from: number; to: number; head: Item[] };
   let best: Cand | null = null;
   lines.forEach((l, i) => {
     const toks = l.items.flatMap((it) => splitItem(it));
@@ -131,8 +134,9 @@ export function findRow(p: Page, label: string, values: (string | null)[], below
       while (a >= 0 && !(isFigure(toks[a].s) && near.some((t) => /\p{L}/u.test(t.s)))) near.unshift(toks[a--]);
       const tight = words(near.filter((t) => !isFigure(t.s)).map((t) => t.s).join(" "));
       // A label may wrap to lines above or below, which carry no figures. Lines that do are other rows: their names do not count.
+      // Figures are set flush right, so a longer one starts further left than ours: what counts is where it ends.
       const left = (x: Line) => x.items.filter((it) => it.x < first - 2).map((it) => it.s).join(" ");
-      const bare = (x: Line | undefined): x is Line => !!x && !x.items.flatMap(splitItem).some((t) => t.x >= first - 2 && isFigure(t.s));
+      const bare = (x: Line | undefined): x is Line => !!x && !x.items.flatMap(splitItem).some((t) => t.x + t.w > first && isFigure(t.s));
       const own = words(left(l));
       const around = (step: number, n: number) => {
         const out: Line[] = [];
@@ -140,28 +144,41 @@ export function findRow(p: Page, label: string, values: (string | null)[], below
         return out;
       };
       const beside = words([...around(-1, 4).reverse(), l, ...around(1, 2)].map(left).join(" "));
-      let where: RowHit["label"] = null, score = 0;
+      /** The heading a "Subtotal" adds up to: upwards past its own lines, and past every group inside it that has its own subtotal. */
+      const heading = (): Line | undefined => {
+        for (let q = i - 1, inner = 0; q >= 0; q--) {
+          const x = lines[q], name = words(left(x));
+          if (!bare(x)) { if (SUM.test(name.join(""))) inner++; continue; }
+          // the first half of a name that runs on in the next line is no heading
+          if (!name.length || (!bare(lines[q + 1]) && /^\s*\p{Ll}/u.test(left(lines[q + 1])))) continue;
+          if (inner) { inner--; continue; }
+          return covers(group, name) === 1 && name.length <= group.length + 2 ? x : undefined;
+        }
+      };
+      let where: RowHit["label"] = null, score = 0, head: Line | undefined;
       if (covers(lab, tight) >= 0.99 && tight.length <= lab.length + 3) { where = "beside"; score = 4; }
       else if (covers(lab, beside) >= 0.75 && (own.length === 0 || own.some((w) => lab.includes(w)))) { where = "beside"; score = 3; }
-      else if (own.length === 0 && lines.slice(0, i).some((x) => bare(x) && covers(lab, words(left(x))) === 1)) { where = "heading"; score = 2; }
+      else if (own.length === 0 ? (head = lines.slice(0, i).reverse().find((x) => bare(x) && covers(lab, words(left(x))) === 1)) : group.length && SUM.test(own.join("")) && (head = heading())) { where = "heading"; score = 2; }
       if (score && l.y / p.h >= below) score += 0.5;
       if (!best || score > best.score) {
         // keep to this table when another one stands on the same line
         const lone = near.length ? near[0].x : first;
         const last = cells.reduce((m, c) => Math.max(m, c ? c.x + c.w : 0), 0);
         const other = toks.slice(k).some((t) => /\p{L}{2,}/u.test(t.s));
-        best = { i, cells, label: where, score, from: a >= 0 && score >= 4 ? lone : -1, to: other && score >= 4 ? last : Infinity };
+        best = { i, cells, label: where, score, from: a >= 0 && score >= 4 ? lone : -1, to: other && score >= 4 ? last : Infinity, head: head?.items.filter((x) => x.x < first - 2) ?? [] };
       }
     }
   });
   const b = best as Cand | null;
   if (!b) return null;
-  const l = lines[b.i];
-  const ink = l.items.flatMap(splitItem).filter((x) => !/^[\s.·]*$/.test(x.s) && x.x >= b.from - 1 && x.x + x.w <= b.to + 1);
-  const x0 = Math.min(...ink.map((x) => x.x)), x1 = Math.max(...ink.map((x) => x.x + x.w));
-  const y0 = Math.min(...ink.map((x) => x.y)), y1 = Math.max(...ink.map((x) => x.y + x.h));
+  const ink = lines[b.i].items.flatMap(splitItem).filter((x) => x.x >= b.from - 1 && x.x + x.w <= b.to + 1);
+  const hull = (items: Item[]): Box[] => {
+    const xs = items.filter((x) => !/^[\s.·]*$/.test(x.s)); if (!xs.length) return [];
+    const x0 = Math.min(...xs.map((x) => x.x)), x1 = Math.max(...xs.map((x) => x.x + x.w)), y0 = Math.min(...xs.map((x) => x.y)), y1 = Math.max(...xs.map((x) => x.y + x.h));
+    return [[round(x0 / p.w), round(y0 / p.h), round((x1 - x0) / p.w), round((y1 - y0) / p.h)]];
+  };
   const box = (it: Item): Box => [round(it.x / p.w), round(it.y / p.h), round(it.w / p.w), round(it.h / p.h)];
-  return { row: [[round(x0 / p.w), round(y0 / p.h), round((x1 - x0) / p.w), round((y1 - y0) / p.h)]], cells: b.cells.map((c) => (c ? box(c) : null)), label: b.label };
+  return { row: [...hull(ink), ...hull(b.head)], cells: b.cells.map((c) => (c ? box(c) : null)), label: b.label };
 }
 
 /**

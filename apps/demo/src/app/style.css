@@ -153,10 +153,10 @@ svg.s.go{animation:draw .34s cubic-bezier(.5,.1,.2,1) backwards}
 .done .say h1{margin-bottom:0}
 /* covers and names in rows of their own, and the box for a new file as tall as a cover */
 .done .pick{flex:1;grid-template-rows:auto auto;align-content:end;gap:14px 24px;--w:min(270px,34vh)}
-.done .f{display:grid;grid-row:span 2;grid-template-rows:subgrid;align-items:start;gap:14px}
-.done .f img{width:100%;max-width:var(--w);height:auto;aspect-ratio:3/4}
+.done .pick .f{display:grid;grid-row:span 2;grid-template-rows:subgrid;align-items:start;gap:14px}
+.done .pick .f img{width:100%;max-width:var(--w);height:auto;aspect-ratio:3/4}
 .done .drop{grid-row:1;height:100%;width:100%;max-width:360px}
-.done:has(.mine) .pick{--w:min(230px,28vh)}
+.done:has(.mine) .pick{--w:min(230px,25vh)}
 .opening{min-height:100vh;display:grid;place-items:center;font:600 24px/1.5 var(--serif)}
 .opening div{display:grid;justify-items:center;gap:14px}
 
@@ -180,7 +180,7 @@ svg.s.go{animation:draw .34s cubic-bezier(.5,.1,.2,1) backwards}
 .main{flex:1;padding-bottom:40px}
 .ans{font:600 clamp(27px,2.6vw,42px)/1.45 var(--serif);margin:14px 0 12px;text-wrap:balance;word-break:keep-all;overflow-wrap:break-word}
 :lang(en) .ans{text-wrap:balance;font-size:clamp(26px,2.45vw,38px);line-height:1.42;word-break:normal}
-.ans .ph{display:inline-block;max-width:100%;word-break:normal}
+.ans .ph{display:inline-block;max-width:100%}
 .what,.lead{font:400 16px/1.7 var(--serif);color:var(--soft);margin-bottom:16px}
 .what b{color:var(--ink);font-weight:600;margin-right:.4em}
 .said{font:400 16px/1.75 var(--serif);max-width:44em}
@@ -490,8 +490,8 @@ th small,h2 small{display:block;font:400 13px/1.3 var(--sans);color:var(--soft)}
   .done .fore,.done .say{padding-right:0}.done .fore{padding-right:var(--pad)}
   .pick{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
   .pick .f img{width:84px;height:112px}.f{gap:12px}
-  .done .pick{flex:none;grid-template-rows:none;gap:10px 22px}.done .f{gap:10px}
-  .done .f img{max-width:none;width:100%;height:auto}
+  .done .pick{flex:none;grid-template-rows:none;gap:10px 22px}.done .pick .f{gap:10px}
+  .done .pick .f img{max-width:none;width:100%;height:auto}
   .drop{grid-column:1/-1;height:84px;width:100%}
   .sheet{min-height:300px}
   .done .drop{grid-row:auto;height:110px;max-width:none;margin-top:14px}
@@ -525,7 +525,8 @@ th small,h2 small{display:block;font:400 13px/1.3 var(--sans);color:var(--soft)}
   .demo>.l p{display:inline}
   .d1{gap:22px;padding:24px}.d1 img,.slot{width:128px}.d1 .drop{height:170px}
   .d2,.d4{padding:22px 24px}.d2 dd{font-size:20px}.d2 dl div{padding:9px 0}
-  .d3{padding:14px 20px 12px;gap:8px}.d3 button{grid-template-columns:1fr;min-height:0;padding:7px 0 8px;font-size:17px}.d3 button>span{font-size:13px}.d3 p{font-size:13px}
+  .d3{padding:10px 18px;gap:6px}.d3 button{grid-template-columns:8.4em minmax(0,1fr);gap:0 10px;min-height:46px;font-size:16px;line-height:1.35}.d3 button>span{font-size:13px}.d3 p{font-size:13px}
+  .d4 .q1{font-size:17px}
   .pick,.done .pick{gap:14px;padding-bottom:20px}.pick .f{flex-direction:column;align-items:flex-start;gap:8px}.done .pick{gap:8px 14px}.done .drop{height:150px}
   .pick .f img{width:100%;height:auto;aspect-ratio:3/4}
   .f b{font-size:18px}
@@ -537,7 +538,7 @@ th small,h2 small{display:block;font:400 13px/1.3 var(--sans);color:var(--soft)}
   .tools .txt+.txt{margin-left:14px}
   .six{gap:22px;justify-content:flex-start;margin-inline:0!important;padding-inline:var(--pad);border-bottom:1px solid var(--rule);flex:none}
   .six a{min-height:48px;font-size:15px}.six a[aria-current]::after{bottom:0}
-  .ans,:lang(en) .ans{font-size:min(7.2vw,32px);line-height:1.52;margin:20px 0 14px}
+  .ans,:lang(en) .ans{font-size:min(6.7vw,30px);line-height:1.52;margin:20px 0 14px}
   :lang(en) .ans{font-size:min(6.6vw,29px);line-height:1.4}
   .what,.lead{font-size:15px;margin-bottom:18px}
   .what b{display:block}
@@ -566,9 +567,9 @@ th small,h2 small{display:block;font:400 13px/1.3 var(--sans);color:var(--soft)}
   .ttl{white-space:normal!important}.ttl small{display:block!important;margin:0}
   .mix thead th+th,.mix td{width:13%}
   .ch .n{font-size:13px}.ch .pt{font-size:13.5px}.bars .pt+.pt{font-size:13px}.bars .n small{margin-left:19px}
-  .checks{table-layout:fixed}.checks thead th+th{width:22%}.checks thead th:last-child{width:17%}.checks .lv,.checks .cl{font-size:14px}:lang(en) .checks td{font-size:13px}:lang(en) .checks .why td{font-size:15px}
+  .checks{table-layout:fixed}.checks thead th+th{width:24%}.checks thead th:last-child{width:15%}.checks .lv,.checks .cl{font-size:14px}:lang(en) .checks thead th+th{width:22%}:lang(en) .checks thead th:last-child{width:20%}:lang(en) .checks td{font-size:13px}:lang(en) .checks .why td{font-size:15px}
   .checks .ttl .txt{display:block;margin:0}
-  .checks td small{white-space:normal}
+  .checks td small{font-size:12px;margin-left:-8px}
   .row .nm small:not(.tag){display:none}.row .nm{white-space:normal}
   .ih,.row{grid-template-columns:minmax(0,1fr) 92px 68px}.row{min-height:52px;font-size:16px}.h small{font-size:13px}
   .inv li.in{margin-left:.9em}
@@ -586,7 +587,7 @@ th small,h2 small{display:block;font:400 13px/1.3 var(--sans);color:var(--soft)}
   .fore{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:none}
   .say{display:flex;flex-direction:column;align-items:flex-start}
   .steps{align-self:stretch;margin:0 0 8px}
-  .say h1,.start:not(:lang(zh)) .say h1{font-size:36px}
+  .say h1,.start:not(:lang(zh)) .say h1{font-size:36px;margin:0 0 20px}.intro .say h1{min-height:0}
   .sheet{min-height:280px}.d1{gap:24px;padding:20px}.d1 img,.slot{width:120px}
   .src{height:min(78dvh,580px)}
 }

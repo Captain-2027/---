@@ -48,3 +48,72 @@ test("over budget, the least relevant pages go and the order stays", () => {
   assert.ok(p.pages.some((x) => x.n === 26));
   assert.deepEqual(p.pages.map((x) => x.n), p.pages.map((x) => x.n).sort((a, b) => a - b));
 });
+
+const got = (task: Parameters<typeof pick>[0], pages: ReturnType<typeof page>[], ...c: Chapter[]) => pick(task, pages, c).pages.map((p) => p.n);
+
+test("the profile reads the sponsor, the code at home and the size of the company wherever they stand", () => {
+  const pages = [
+    page(1, "GLOBAL OFFERING"), page(2, "OVERVIEW", "We make phones."), page(3, "OFFERING STATISTICS", "Market capitalization of our Shares  HK$76,531 million"),
+    page(4, "In this Prospectus the following expressions have the meanings set out below."), page(5, "A Share(s)", "listed on the Shanghai Stock Exchange (stock code: 688036)"),
+    page(6, "DIRECTORS", "Name  Address"), page(7, "PARTIES INVOLVED", "Sole Sponsor", "Some Capital Limited"),
+    page(8, "OUR HISTORY"), page(9, "The A Shares and H Shares held by them count towards the public float."), page(10, "OUR BUSINESS"),
+  ];
+  const c = [ch("cover", 1, 1), ch("summary", 2, 3), ch("definitions", 4, 5), ch("parties", 6, 7), ch("history", 8, 9), ch("business", 10, 10)];
+  assert.deepEqual(got("profile", pages, ...c), [1, 2, 3, 5, 7, 8, 9, 10]);
+});
+
+test("the risks read the amounts and the class of connected transactions, not the whole chapter", () => {
+  const pages = [
+    page(1, "OUR RISKS"), page(2, "CONNECTED TRANSACTIONS", "The table below lists our agreements."), page(3, "Reasons for the transactions, told at length."), page(4, "The proposed annual caps are RMB12.0 million and RMB15.0 million."),
+    page(5, "Background of the parties."), page(6, "The following transactions are non-exempt continuing connected transactions."), page(7, "Views of the directors."),
+  ];
+  assert.deepEqual(got("risks", pages, ch("risk", 1, 1), ch("connected", 2, 7)), [1, 2, 4, 6]);
+  // without amounts the opening pages stand in
+  assert.deepEqual(got("risks", pages.map((p) => (p.n === 4 ? page(4, "No amounts here.") : p)), ch("risk", 1, 1), ch("connected", 2, 7)), [1, 2, 3, 4, 5, 6]);
+});
+
+test("the deal reads who owns the company before and after, and what the last investors before the offering paid", () => {
+  const holders = Array.from({ length: 8 }, (_, i) => `Holder ${i}  1,000,000  ${10 - i}.00%  1,000,000  ${9 - i}.00%`);
+  const pages = [
+    page(1, "OUR HISTORY", "We were founded in 2006."), page(2, "Discount to the Offer Price  12.0%  34.5%"), page(3, "The shares are subject to a lock-up of twelve months."), page(4, "A page about awards."),
+    page(5, "CAPITALIZATION", "As of the Latest Practicable Date  Immediately following completion of the Global Offering", ...holders), page(6, "USE OF PROCEEDS"), page(7, "A page about the founder, who controls us.", "Our founder"),
+  ];
+  const c = [ch("history", 1, 5), ch("proceeds", 6, 6), ch("directors", 7, 7)];
+  assert.deepEqual(got("deal", pages, ...c), [2, 3, 5, 6, 7]);
+});
+
+test("customers and suppliers listed one by one are read up to the latest period, with the notes that follow", () => {
+  const list = (who: string) => ["A", "B", "C", "D", "E"].map((x, i) => `${i + 1}  ${who} ${x}  107,${100 + i}  1${i}.6  Panels  2019`);
+  const pages = [
+    page(1, "OUR BUSINESS"), page(2, "FY2023", ...list("Customer")), page(3, "FY2024", ...list("Customer")), page(4, "FY2025", ...list("Customer")), page(5, "(1) Customer E is owned as to 40% by our founder."),
+    page(6, "A page about awards."), page(7, "FY2025", ...list("Supplier")), page(8, "Supplier A is a company that has 5 plants.", "Supplier B is one that has 6.", "Supplier C was founded in 1990."), page(9, "More about awards."),
+  ];
+  assert.deepEqual(got("revenue", pages, ch("business", 1, 9)), [2, 3, 4, 5, 7, 8]);
+});
+
+test("a cause is found although a figure with a point stands before it; leases do not count as breaches", () => {
+  const pages = [
+    page(1, "OUR RISKS"),
+    page(2, "Our net cash used in operating activities was RMB36.5 million, primarily due to an increase in inventories of RMB12.4 million."),
+    page(3, "We operated the plant without the required permits, which represented 12.5% of our production capacity."),
+    page(4, "We may be fined for leases that are not registered, up to RMB10,000 for each lease."),
+    page(5, "We accept payments through third-party payment platforms."), page(6, "Third-party payments made up 38.2% of our revenue."), page(7, "A page about awards."),
+  ];
+  assert.deepEqual(got("risks", pages, ch("risk", 1, 1), ch("business", 2, 7)), [1, 2, 3, 6]);
+});
+
+test("the profile reads the full table in which the company is ranked, not every table of the industry", () => {
+  const table = (...names: string[]) => names.map((n, i) => `${i + 1}  ${n}  1,${100 - i}  ${20 - i}.1%`);
+  const pages = [
+    page(1, "OUR BUSINESS"), page(2, "MARKET SIZE"), page(3, "Global makers", ...table("Company A", "Company B", "Our Company", "Company C")), page(4, "Panel makers", ...table("Company D", "Company E", "Company F")),
+  ];
+  assert.deepEqual(got("profile", pages, ch("business", 1, 1), ch("industry", 2, 4)), [1, 3]);
+});
+
+test("the statements come with the page that says how a ratio is worked out", () => {
+  const pages = [
+    page(1, "KEY FINANCIAL RATIOS", "Gearing ratio  12.4%  14.0%"), page(2, "A page about tax."), page(3, "Gearing ratio is calculated as total debt divided by total equity."),
+    page(4, "CONSOLIDATED STATEMENTS OF PROFIT OR LOSS", ...rows()),
+  ];
+  assert.deepEqual(got("statements", pages, ch("financial", 1, 3), ch("accountants", 4, 4)), [1, 3, 4]);
+});

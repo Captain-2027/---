@@ -62,9 +62,16 @@ const Unit = ({ t }: { t: string }) => {
   return m && (m[2] || m[4]) ? <>{m[1]}{m[2] && <u>{m[2]}</u>}{m[3]}{m[4] && <u>{m[4]}</u>}</> : <>{t}</>;
 };
 
+const words = typeof Intl !== "undefined" && "Segmenter" in Intl ? new Intl.Segmenter("zh", { granularity: "word" }) : null;
+/** Chinese with a place to break between words, for lines that would otherwise break inside one. */
+const loose = (t: string): ReactNode => {
+  if (!words || !/[\u4e00-\u9fff]{5}/.test(t)) return t;
+  const all = [...words.segment(t)];
+  return all.map((x, i) => <Fragment key={i}>{i > 0 && x.isWordLike && all[i - 1].isWordLike && <wbr />}{x.segment}</Fragment>);
+};
 /** Running text. A number never leaves its unit at the end of a line. */
-export function Tx({ t }: { t: string }) {
-  return <>{air(t).split(/((?:人民币 )?\d[\d,.]*\u00a0(?:[亿万千]+(?:[港美]?元|部|台|股|人|次|个|家|套|件|颗|吨|平方米)?|[港美]元|百万元|平方米|小时|[\u4e00-\u9fff]))/).map((x, i) => (i % 2 ? <span className="nb" key={i}>{x}</span> : x))}</>;
+export function Tx({ t, big }: { t: string; big?: boolean }) {
+  return <>{air(t).split(/((?:人民币 )?\d[\d,.]*\u00a0(?:[亿万千]+(?:[港美]?元|部|台|股|人|次|个|家|套|件|颗|吨|平方米)?|[港美]元|百万元|平方米|小时|[\u4e00-\u9fff]))/).map((x, i) => (i % 2 ? <span className="nb" key={i}>{x}</span> : big ? <Fragment key={i}>{loose(x)}</Fragment> : x))}</>;
 }
 
 /** Text with figures in it. A figure keeps the punctuation that follows it. */
@@ -72,10 +79,10 @@ export function T({ s, big }: { s: Seg[]; big?: boolean }) {
   const out: ReactNode[] = [];
   for (let i = 0; i < s.length; i++) {
     const x = s[i], next = s[i + 1];
-    if (!isFig(x)) { out.push(<Tx key={i} t={x.replaceAll("|", "")} />); continue; }
+    if (!isFig(x)) { out.push(<Tx key={i} t={x.replaceAll("|", "")} big={big} />); continue; }
     const stop = typeof next === "string" ? next.match(/^[，。；、：,.;:!?）)]+/)?.[0] : undefined;
     if (!stop) { out.push(<F key={i} f={x} big={big} />); continue; }
-    out.push(<span className="nb" key={i}><F f={x} big={big} />{stop}</span>, <Tx key={`t${i}`} t={(next as string).slice(stop.length).replaceAll("|", "")} />);
+    out.push(<span className="nb" key={i}><F f={x} big={big} />{stop}</span>, <Tx key={`t${i}`} t={(next as string).slice(stop.length).replaceAll("|", "")} big={big} />);
     i++;
   }
   return <>{out}</>;

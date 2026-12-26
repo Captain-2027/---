@@ -40,7 +40,7 @@ export function Start({ lang, onLang, samples, mine, demo, seen, notice, failed,
   const drag = (on: boolean) => (e: React.DragEvent) => { if (![...e.dataTransfer.types].includes("Files")) return; e.preventDefault(); setOver(on); };
   const go = (n: number) => { if (n > 3) onSeen(true); else { onSeen(false); setStep(n); } head.current?.focus({ preventScroll: true }); };
   const mode = read ? "reads" : seen || notice ? "done" : "intro";
-  const title = read ? (read.at === "reading" ? w.readingIt : read.at === "ready" ? w.agreeFirst : w[read.why]) : notice ? w[notice] : seen ? w.pick : w.steps[step];
+  const title = read ? (read.at === "reading" ? w.readingIt : read.at === "ready" ? (fn === null ? w.signIn : w.agreeFirst) : w[read.why]) : notice ? w[notice] : seen ? w.pick : w.steps[step];
   const file = (
     <label className={`drop${over ? " on" : ""}`}>
       <span>{over ? w.dropHere : w.drop}<small>{w.dropHint}</small></span>
@@ -72,7 +72,7 @@ export function Start({ lang, onLang, samples, mine, demo, seen, notice, failed,
           {samples.map((s) => (
             <button type="button" className="f" key={s.code} disabled={busy !== null} onClick={() => onOpen(s.code)}>
               <img src={path(`covers/${s.code}.webp`)} alt="" width="450" height="600" />
-              <span><b>{loc(s.short, lang)}</b><span>{busy === s.code ? w.opening : failed === s.code ? w.openFail : upper(loc(s.line, lang))}</span><span>{w.pages(s.pages)}</span></span>
+              <span><b>{loc(s.short, lang)}</b><span>{busy === s.code ? w.opening : failed === s.code ? w.openFail : upper(loc(s.line, lang)).replace(/公司$/, "")}</span><span>{w.pages(s.pages)}</span></span>
             </button>
           ))}
           {file}

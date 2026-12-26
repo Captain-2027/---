@@ -82,11 +82,11 @@ export function say(view: View, b: Book): Seg[] {
   const D = r.deal, out: Seg[] = [];
   const net = r.profile?.offer.find((o) => o.key === "net_proceeds") as any, use = [...(D?.uses ?? [])].filter((u) => num(u.pct) !== null).sort((x, y) => num(y.pct)! - num(x.pct)!)[0] as any;
   if (net) out.push(...(zh ? [`所得款项净额 `, b.said(net.value, net.c)] : [`It raises `, b.said(net.value, net.c), ` net`]));
-  if (use) out.push(...(zh ? [out.length ? `，|` : ``, { t: use.pct, at: [{ c: use.c }] }, `\u00a0|用于${L(use.what)}`] : [out.length ? `, ` : ``, { t: use.pct, at: [{ c: use.c }] }, ` for ${lower(L(use.what))}`]));
+  if (use) out.push(...(zh ? [out.length ? `，|` : ``, { t: use.pct, at: [{ c: use.c }] }, ` 用于|${L(use.what)}`] : [out.length ? `, ` : ``, { t: use.pct, at: [{ c: use.c }] }, ` for ${lower(L(use.what))}`]));
   if (out.length) out.push(zh ? `。|` : `. `);
   const T = D?.total as any, sum = offerShare(D);
   if (D?.investors.length && T) {
-    out.push(...(zh ? [`基石投资者|认购 `, b.said(T.amount, T.c)] : [`Cornerstone investors take `, b.said(T.amount, T.c)]));
+    out.push(...(zh ? [`基石投资者认购 `, b.said(T.amount, T.c)] : [`Cornerstone investors take `, b.said(T.amount, T.c)]));
     if (sum) out.push(...(zh ? [`，|占发售股份 `, sum] : [`, or `, sum, ` of the offer`]));
     out.push(zh ? `。` : `.`);
   }
@@ -294,6 +294,7 @@ export type Term = { key: string; label: string; fig: Fig; note?: Seg[]; full?: 
 /** Offer terms for the overview, in a fixed order. */
 export function offer(b: Book, now = new Date()): Term[] {
   const O = (b.A.raw.profile?.offer ?? []) as any[], out: Term[] = [], zh = b.zh, today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+  const net = b.A.raw.deal?.net as (NonNullable<Raw["deal"]["net"]> & C) | null | undefined, home = (b.A.raw.profile?.status ?? []).find((x) => /\bA Shares?\b/.test(x.q) && /closing price/i.test(x.q)) as C | undefined;
   const of = (key: string) => O.find((x) => x.key === key), yet = (iso: string | null | undefined): iso is string => !!iso && iso >= today;
   for (const key of ["price", "market_cap", "shares", "net_proceeds", "sponsor", "listing_date"]) {
     const o = of(key); if (!o) continue;
@@ -308,6 +309,9 @@ export function offer(b: Book, now = new Date()): Term[] {
       if (zh) t = `${t} 股`;
     }
     if (key === "net_proceeds" || key === "market_cap") t = b.amountText(t);
+    // what the figure rests on: the middle of a price range, or the market price of the shares already traded at home
+    if (key === "net_proceeds" && net?.c !== undefined && /mid-?point/i.test(`${net.q} ${net.en ?? ""}`)) note = [{ t: b.w.midPrice, at: [{ c: net.c }] }];
+    if (key === "market_cap" && home?.c !== undefined) note = [{ t: b.w.aShares, at: [{ c: home.c }] }];
     if (key === "sponsor") { full = t; t = t.split(/;\s*/).map((s) => s.replace(/,? (?:Company )?(?:Limited|Ltd\.?|L\.?L\.?C\.?)$/i, "")).join(zh ? "；" : "; "); }
     if (key === "listing_date") {
       const iso = isoOf(t), end = isoOf(of("apply_until")?.value ?? "");

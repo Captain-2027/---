@@ -144,7 +144,7 @@ function Reader({ doc, view, sheet, lang, onLang, wash, onWashed, again, cite }:
                   : <><div className="cells" aria-hidden="true">{VIEWS.map((v) => <i key={v} className={`s-${doc.state[TASK_OF[v]]}`} />)}</div><p className="lead">{w.doneOf(done, tasks.length)}</p></>}
               </div>
             )}
-            {next && <a className="next" href={`#${doc.code}-${next}`}>{w.nextQ}{lang === "zh" ? "：" : ": "}{w.views[next]}</a>}
+            {next && state === "done" && <a className="next" href={`#${doc.code}-${next}`}>{w.nextQ}{lang === "zh" ? "：" : ": "}{w.views[next]}</a>}
             <footer className="end">
               {view === "company" && done === tasks.length && doc.A.cites.length > 0 && <span>{w.proof(doc.A.cites.length, ok, doc.A.checks.length)}</span>}
               {view === "company" && !doc.sample && doc.A.dropped.length > 0 && <span>{w.dropped(doc.A.dropped.length)}</span>}

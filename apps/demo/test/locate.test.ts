@@ -130,3 +130,44 @@ test("of two equal totals the one below the rows is taken", () => {
   assert.ok(findRow(p, "Total", ["138,896"], 0.3)!.row[0][1] > 0.4);
   assert.ok(findRow(p, "Total", ["138,896"])!.row[0][1] < 0.2);
 });
+
+test("words of a narrow cell are found although other cells stand between them on the page", () => {
+  // drawn cell by cell: the left cell runs over two lines, and so does the right one
+  const p = page([[100, [[50, "Fund managed by"]]], [114, [[50, "Orient Capital"]]], [100, [[300, "a licensed manager"]]], [114, [[300, "based in Hong Kong"]]]]);
+  assert.ok(findQuote(p, "Fund managed by Orient Capital"), "in the order the file draws the page");
+  assert.ok(findQuote(p, "a licensed manager based in Hong Kong"));
+  assert.ok(findQuote(p, "Fund managed by a licensed manager"), "line by line still works");
+  assert.equal(findQuote(p, "Orient Capital manages the fund"), null);
+});
+
+test("a rough figure is the figure, however its mark is drawn", () => {
+  const p = page([[100, [[50, "1"], [70, "Company A"], [300, "~"], [308, "23.7%"]]], [114, [[50, "2"], [70, "Company B"], [300, "~21.0%"]]]]);
+  for (const v of ["~23.7%", "23.7%", "～23.7%"]) assert.equal(findRow(p, "Company A", [v])?.label, "beside", v);
+  assert.equal(findRow(p, "Company B", ["~21.0%"])?.label, "beside");
+  assert.equal(findRow(p, "Company B", ["~23.7%"])?.label ?? null, null);
+});
+
+test("a line called Subtotal carries the name of its group", () => {
+  const cells = (y: number, x: number, name: string, ...v: string[]): [number, [number, string][]] => [y, [[x, name], ...v.map((s, i) => [300 + 80 * i, s] as [number, string])]];
+  const p = page([
+    [40, [[50, "Actuator modules"]]],
+    cells(52, 60, "Direct drive", "10,000", "20.0"), cells(64, 60, "Quasi-direct drive", "5,000", "10.0"), cells(76, 60, "Subtotal", "15,000", "30.0"),
+    [88, [[50, "Robots"]]],
+    cells(100, 60, "Wheeled", "20,000", "40.0"), cells(112, 60, "Legged", "15,000", "30.0"), cells(124, 60, "Subtotal", "35,000", "70.0"),
+    cells(136, 50, "Total", "50,000", "100.0"),
+  ]);
+  const a = findRow(p, "Actuator modules", ["15,000", "30.0"])!, b = findRow(p, "Robots", ["35,000", "70.0"])!;
+  assert.equal(a.label, "heading");
+  assert.equal(b.label, "heading");
+  assert.equal(b.row.length, 2, "the line and the heading are both marked");
+  assert.ok(Math.abs(b.row[0][1] - 124 / 800) < 0.01 && Math.abs(b.row[1][1] - 88 / 800) < 0.01);
+  assert.equal(findRow(p, "Actuator modules", ["35,000", "70.0"])?.label, null, "not the subtotal of the next group");
+  assert.equal(findRow(p, "Wheeled", ["35,000", "70.0"])?.label, null, "not one of its own lines");
+});
+
+test("a longer figure in the next row is still a figure of that row", () => {
+  // set flush right: 9,000 starts further right than 120,000
+  const p = page([[40, [[50, "Total current assets"], [300, "120,000"], [400, "140,000"]]], [54, [[50, "Total current liabilities"], [310, "9,000"], [410, "9,500"]]]]);
+  assert.equal(findRow(p, "Total current liabilities", ["9,000", "9,500"])?.label, "beside");
+  assert.equal(findRow(p, "Total current assets", ["9,000", "9,500"])?.label, null);
+});

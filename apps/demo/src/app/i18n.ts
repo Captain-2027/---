@@ -14,7 +14,7 @@ const zh = {
   name: "招股书分析助手",
   other: "EN", otherTitle: "Switch to English",
   views: { company: "这是家什么公司？", earns: "靠什么赚钱？", results: "赚得怎么样？", watch: "要小心什么？", rivals: "和谁竞争？", money: "钱去哪、谁在投？" } as Record<View, string>,
-  steps: ["挑一份示例，|或放入 PDF", "六个问题，|点着看", "点任何数字，|看原文", "有问题，|直接问"], agreeFirst: "先看费用，|再点同意",
+  steps: ["挑一份示例，|或放入 PDF", "六个问题，|点着看", "点任何数字，|看原文", "有问题，|直接问"], agreeFirst: "先看费用，|再点同意", signIn: "登录 Claude，|才能分析",
   /** What is behind each of the six questions. */
   inside: { company: "业务、发售条款、关键数字", earns: "产品、地区、客户、供应商", results: "三张报表、比率、一次性项目", watch: "逐项检查、主要风险", rivals: "排名、份额", money: "募资用途、股东、基石投资者" } as Record<View, string>, redMeans: "红线是要小心的地方",
   stepNo: (i: number, t: string) => `第 ${i} 步：${t}`, readingIt: "正在读|这份招股书", opening: "正在打开", start: "开始用",
@@ -37,7 +37,7 @@ const zh = {
   unaudited: "未经审计",
   up: "增", down: "降", narrowed: "收窄", widened: "扩大", turnedLoss: "转亏", turnedProfit: "扭亏", turnedNeg: "转负", turnedPos: "转正",
   offer: { price: "发售价", market_cap: "市值", shares: "发售股数", net_proceeds: "所得款项净额", sponsor: "保荐人", listing_date: "上市日", soon: "预计上市日" } as Record<string, string>,
-  hkPart: "香港公开发售", closes: (d: string) => `${d}截止认购`,
+  hkPart: "香港公开发售", midPrice: "按发售价中位数", aShares: "A 股按市价计", closes: (d: string) => `${d}截止认购`,
   products: "产品", regions: "地区", customers: "客户", suppliers: "供应商", top5: "前五大合计", top1: "最大一家", ofRevenue: "占收入", ofPurchases: "占采购额",
   flag: { loss: "净利润", cash: "经营现金流", equity: "净资产", debt: "现金对短期借款", margin: "毛利率", oneoff: "一次性项目占税前损益", receivables: "应收周转天数", inventories: "存货周转天数", customers: "前五大客户占收入", suppliers: "前五大供应商占采购", related: "关连交易" } as Record<FlagKey, string>,
   level: { high: "警示", watch: "留意", clear: "未见异常", unknown: "没有数据" } as Record<Level, string>,
@@ -63,7 +63,7 @@ const zh = {
   dropped: (n: number) => `${n} 条没有找到原文，已去掉`,
   reading: "正在读", read: (n: number, all: number) => `${n} / ${all} 页`,
   company: "公司", pagesN: "页数", chaptersN: "章节", cost: "费用", time: "时间", minutes: "几分钟", about: (s: string) => `约 ${s}`, costHint: "按 API 价估算。演示版用你自己的 Claude 额度。", agree: "同意并开始", cancel: "换一份",
-  badPdf: "这个文件|打不开", noText: "这份 PDF 是扫描件，|读不到文字", noChapters: "没有找到章节，|不像港股招股书", needClaude: "在 Claude 里登录后打开这个页面，才能分析新的招股书。示例可以直接看。",
+  badPdf: "这个文件|打不开", noText: "这份 PDF 是扫描件，|读不到文字", noChapters: "没有找到章节，|不像港股招股书", needClaude: "请在 Claude 里登录后打开这个页面。示例不用登录就能看。",
   wait: "排队中", running: "正在分析", doneOf: (n: number, all: number) => `已完成 ${n} / ${all}`, failed: "没有成功", retry: "再试一次", unfinished: "上次没有分析完", resume: "接着分析", denied: "没有得到使用 Claude 的许可", limited: "请求太多，过一会儿再试",
 };
 export type Words = typeof zh;
@@ -72,7 +72,7 @@ const en: Words = {
   name: "Prospectus Assistant",
   other: "中文", otherTitle: "切换到中文",
   views: { company: "What is it?", earns: "How does it earn?", results: "How well?", watch: "What to watch?", rivals: "Against whom?", money: "Whose money?" },
-  steps: ["Pick a sample, or add a PDF", "Six questions, one click each", "Click any figure to see its page", "Have a question? Just ask"], agreeFirst: "See the cost, then agree",
+  steps: ["Pick a sample, or add a PDF", "Six questions, one click each", "Click any figure to see its page", "Have a question? Just ask"], agreeFirst: "See the cost, then agree", signIn: "Sign in to Claude to analyse it",
   inside: { company: "Business, offer terms, key figures", earns: "Products, regions, customers, suppliers", results: "Statements, ratios, one-off items", watch: "Checks, main risks", rivals: "Rank and share", money: "Use of proceeds, shareholders, cornerstones" }, redMeans: "A red line marks what needs care",
   stepNo: (i, t) => `Step ${i}: ${t}`, readingIt: "Reading the prospectus", opening: "Opening", start: "Start",
   next: "Next", skip: "Skip", again: "Show the intro again", pick: "Choose a prospectus", samples: "The samples are already analysed. Open one to look around.", mine: "Your own are kept only in this browser", remove: "Delete", removeSure: "Click again to delete", lostUpload: "This analysis was not kept. Please add the PDF again", notHere: "This prospectus is not here. Add its PDF",
@@ -94,7 +94,7 @@ const en: Words = {
   unaudited: "unaudited",
   up: "up", down: "down", narrowed: "narrower by", widened: "wider by", turnedLoss: "turned to a loss", turnedProfit: "turned to a profit", turnedNeg: "turned negative", turnedPos: "turned positive",
   offer: { price: "Offer price", market_cap: "Market value", shares: "Offer shares", net_proceeds: "Net proceeds", sponsor: "Sponsor", listing_date: "Listed", soon: "Expected listing" },
-  hkPart: "Hong Kong offering", closes: (d) => `Applications close ${d}`,
+  hkPart: "Hong Kong offering", midPrice: "At the mid-point price", aShares: "A shares at market price", closes: (d) => `Applications close ${d}`,
   products: "By product", regions: "By region", customers: "Customers", suppliers: "Suppliers", top5: "Five largest", top1: "Largest", ofRevenue: "of revenue", ofPurchases: "of purchases",
   flag: { loss: "Net profit", cash: "Operating cash flow", equity: "Net assets", debt: "Cash to short-term loans", margin: "Gross margin", oneoff: "One-offs to pre-tax result", receivables: "Receivable days", inventories: "Inventory days", customers: "Five largest customers", suppliers: "Five largest suppliers", related: "Connected transactions" },
   level: { high: "Warning", watch: "Watch", clear: "Clear", unknown: "No data" },
@@ -120,7 +120,7 @@ const en: Words = {
   dropped: (n) => `${n} removed for lack of proof`,
   reading: "Reading", read: (n, all) => `${n} of ${all} pages`,
   company: "Company", pagesN: "Pages", chaptersN: "Chapters", cost: "Cost", time: "Time", minutes: "a few minutes", about: (s) => `about ${s}`, costHint: "Estimated at API prices. This demo runs on your own Claude plan.", agree: "Agree and start", cancel: "Choose another",
-  badPdf: "This file does not open", noText: "This PDF is a scan without text", noChapters: "No chapters found. It does not look like a Hong Kong prospectus", needClaude: "Open this page signed in to Claude to analyse a new prospectus. The samples work without it.",
+  badPdf: "This file does not open", noText: "This PDF is a scan without text", noChapters: "No chapters found. It does not look like a Hong Kong prospectus", needClaude: "Open this page while signed in to Claude. The samples work without it.",
   wait: "Waiting", running: "Working", doneOf: (n, all) => `${n} of ${all} done`, failed: "Did not work", retry: "Try again", unfinished: "Not finished last time", resume: "Continue", denied: "Permission to use Claude was not given", limited: "Too many requests. Try again in a while.",
 };
 export const words: Record<Lang, Words> = { zh, en };

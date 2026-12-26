@@ -128,7 +128,7 @@ const keyed = (keys: string[]): S => arr(obj({ key: { type: "string", enum: keys
 export const SCHEMA: Record<TaskKey, S> = {
   profile: obj({
     name_en: str, kind: orNull(loc),
-    what: said, status: arr(said, 2), model: said,
+    what: said, status: arr(said, 3), model: said,
     products: arr(obj({ name: loc, what: loc, p: int, q: str }), 6),
     edge: arr(said, 4),
     offer: arr(obj({ key: { type: "string", enum: OFFER_KEYS }, value: str, p: int, q: str }), 9),

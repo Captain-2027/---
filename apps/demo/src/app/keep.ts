@@ -23,8 +23,9 @@ const store = async (name: string, mode: IDBTransactionMode) => (await open()).t
 const calm = async <T,>(f: () => Promise<T>, none: T): Promise<T> => { try { return await f(); } catch { base = null; return none; } };
 export const covers = () => calm(async () => (await wait<Cover[]>((await store("cover", "readonly")).getAll())).sort((a, b) => b.at - a.at), []);
 export const take = (code: string) => calm(async () => {
-  const b = await wait<Book | undefined>((await store("book", "readonly")).get(code)), r = await wait<Result | undefined>((await store("result", "readonly")).get(code));
-  return b && r ? { ...b, ...r } : null;
+  const get = async <T,>(name: string) => wait<T | undefined>((await store(name, "readonly")).get(code));
+  const c = await get<Cover>("cover"), b = await get<Omit<Book, keyof Cover>>("book"), r = await get<Result>("result");
+  return c && b && r ? { ...c, ...b, ...r } : null;
 }, null);
 export const keepBook = ({ stock, file, read, ...cover }: Book) => calm(async () => { await wait((await store("book", "readwrite")).put({ code: cover.code, stock, file, read })); await wait((await store("cover", "readwrite")).put(cover)); }, undefined);
 export const keepResult = (r: Result) => calm(async () => { await wait((await store("result", "readwrite")).put(r)); }, undefined);
