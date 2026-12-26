@@ -1,0 +1,439 @@
+[
+ {
+  "code": "06731",
+  "checked": 128,
+  "verdict": "The figures can be relied on: every row of the revenue, income statement, balance sheet, cash flow, ratio, ranking, use-of-proceeds and cornerstone tables matched its page, periods and signs were right, and apart from one garbled table row every quote is on the page it cites. The sentences need a second reader: one claim is stronger than the filing (\"most\" receivables not yet due), several drop the half of the fact that changes its meaning (July shipments, working capital, redemption liabilities ending on listing), and the main product has two Chinese names, one of which collides with another product. The weakest parts are risks and the shareholder/pre-IPO part of deal: they miss the U.S. Treasury notification duty for U.S. buyers, the 22-month cash runway and the RMB62.7 million share-based payment, a holder above 5% (Legend Investment), and the Series C date and lock-up, partly because the pages that carry them (106, 122, 124, 180, 185, 230) were not given to the task.",
+  "issues": [
+   {
+    "task": "risks",
+    "item": "recent[1]: \"2026年7月直驱执行器模组出货约50万台,机器人41台。\" / \"July 2026 shipments were about 0.5 million direct drive actuator modules and 41 robots.\"",
+    "kind": "misleading",
+    "page": 28,
+    "what": "The page gives \"approximately 0.5 million units and 41 units\" for July alone. The item shows no earlier figure, although p12 (also given to the task) prints 5,758,040 direct drive modules for the six months to June 2026, i.e. close to 1 million a month. July therefore ran at roughly half the first-half pace, which is the only news in this item. The likely context is on p230 (not given to the task): stock was built up \"in preparation for the planned relocation of our production facilities in July and August\".",
+    "fix": "zh: 2026年7月直驱执行器模组出货约50万件、机器人41台；2026年上半年六个月合计分别为5,758,040件及230台。 en: July 2026 shipments were about 0.5 million direct drive modules and 41 robots, against 5,758,040 and 230 in the whole six months to June 2026.",
+    "rule": "A volume or sales figure for a month after the accounting date is never given alone: put beside it the printed figure of the last reported period with its number of months, so the reader sees whether the pace rose or fell."
+   },
+   {
+    "task": "risks",
+    "item": "top[5].why: \"公司称多数未到期\" / \"the company says most were not yet due\"",
+    "kind": "wrong",
+    "page": 231,
+    "what": "The page says \"a substantial portion of our trade and bills receivables as of June 30, 2026 had not yet fallen due as of August 31, 2026\". A substantial portion is not \"most\" (多数). The credit terms are \"generally 30 to 90 days\" and August 31 is 62 days after June 30, so the difference matters.",
+    "fix": "zh: 2026年6月末贸易应收款项及应收票据截至8月31日仅收回28.1%，公司称相当部分尚未到期（信贷期一般30至90天）。 en: Only 28.1% of June 30, 2026 receivables were settled by August 31; the company says a substantial portion was not yet due (terms generally 30 to 90 days).",
+    "rule": "Keep the strength of quantity words: \"a substantial portion\", \"a number of\", \"certain\" must not become \"most\", \"many\" or \"all\" in either language."
+   },
+   {
+    "task": "risks",
+    "item": "top[]: no risk on U.S. investment and trade rules",
+    "kind": "missing",
+    "page": 49,
+    "what": "\"our Directors are of the view that we are a 'Covered Foreign Person' in the context of 'notifiable transactions' within the artificial intelligence sector ... U.S. persons would be subject to notification requirements to the Department of Treasury if they participate in the Global Offering prior to the public listing\". This directly affects who can buy in this offering and is specific to this issuer. In addition p48: on July 28, 2026 the FCC added \"foreign-produced advanced robotic devices\" to its Covered List and \"Certain of our products may fall within the scope\", with U.S. revenue of only about RMB0.5 million over the track record. It is a dated event after the accounting date and could also stand in recent. Both pages were given to the task.",
+    "fix": "Add a risk (kind regulation): zh: 公司属美国财政部对外投资规则下的“受涵盖外国人士”；美国人士在上市前参与全球发售须向财政部申报。 en: The company is a \"Covered Foreign Person\" under the U.S. outbound investment rule; U.S. persons joining the Global Offering before listing must notify the Treasury. It is stronger than top[4] (reliance on consumer modules), which overlaps with customer concentration.",
+    "rule": "Always check whether the filing says that the issuer, its products or its buyers fall under a sanctions, export-control or outbound-investment rule; if it does, this is one of the six risks, with who has to do what."
+   },
+   {
+    "task": "risks",
+    "item": "top[2] \"经营现金持续流出 / Operations keep burning cash\": gives only the half-year operating outflow",
+    "kind": "missing",
+    "page": 25,
+    "what": "The page gives what a reader of a loss-making company asks first: average monthly cash burn of \"RMB5.1 million, RMB6.1 million, RMB7.4 million and RMB13.2 million in 2023, 2024, 2025 and the six months ended June 30, 2026\", and cash as of June 30, 2026 lasts \"approximately 22 months from June 30, 2026 to April 30, 2028 without taking into account proceeds from the Global Offering\" (about 87 months with all of the proceeds). Neither figure appears anywhere in the six replies.",
+    "fix": "zh: 月均现金消耗由2025年740万元增至2026年上半年1,320万元；不计发售所得，现金自2026年6月30日起可用约22个月。 en: Average monthly cash burn rose from RMB7.4 million in 2025 to RMB13.2 million in first-half 2026; without the proceeds, cash lasts about 22 months from June 30, 2026.",
+    "rule": "If the filing prints a monthly cash burn or a number of months its cash will last, the cash risk must give it, with the start date and whether offering proceeds are counted."
+   },
+   {
+    "task": "statements",
+    "item": "special[]: only the two redemption-liability items; no share-based payment for 6M2026",
+    "kind": "missing",
+    "page": 20,
+    "what": "The table prints \"Share-based payment expenses 2,051 15,350 58,758 1,730 62,704\". RMB62.7 million is 16% of the first-half 2026 loss before tax of RMB390.7 million, above the 10% threshold, against RMB1.7 million a year earlier. It explains why administrative expenses go from RMB13.2 million to RMB83.0 million. As it stands, a reader takes the redemption liabilities as the only distortion and sees the jump in administrative expenses unexplained.",
+    "fix": "Add {periods:[\"6M2026\"], amount:\"62,704\" (RMB'000), gain:false}: zh: 2026年上半年股份支付开支（非现金）6,270.4万元，上年同期173.0万元。 en: First-half 2026 loss includes RMB62.7 million of non-cash share-based payments, against RMB1.7 million a year earlier.",
+    "rule": "Go through every add-back in the reconciliation to the adjusted profit and test each against the 10% threshold for the latest full year and the latest part year; list each one that passes, not only the largest."
+   },
+   {
+    "task": "statements",
+    "item": "special[0] and special[1] (and risks because.loss): \"赎回负债账面值变动(非现金)造成亏损…\"",
+    "kind": "misleading",
+    "page": 20,
+    "what": "The sentence on the page goes on, for both amounts: \"which will be re-designated from liabilities to equity upon Listing\". Both items leave this out, so the reader is not told that this source of loss ends on listing, which is the reason for showing it.",
+    "fix": "zh: 2025年亏损含赎回负债账面值变动7.701亿元（非现金，上市时该负债转为权益）。 en: 2025 loss includes a non-cash RMB770.1 million change in redemption liabilities, which turn into equity on listing. Same for RMB284.6 million in first-half 2026.",
+    "rule": "When an item that distorts profit stops or changes on listing, say so in the same sentence."
+   },
+   {
+    "task": "risks",
+    "item": "because.cash: \"2026年上半年应收款项增加9,380万元、存货增加5,260万元(人民币),占用现金。\"",
+    "kind": "misleading",
+    "page": 24,
+    "what": "The same sentence on the page ends \"partially offset by an increase in trade payables of RMB88.4 million\". Suppliers financed more than half of the RMB146.4 million of receivables and stock, so the item overstates the cash tied up and hides that payables were stretched (RMB62.4 million to RMB150.8 million, p306).",
+    "fix": "zh: 2026年上半年应收款项增加9,380万元、存货增加5,260万元，部分被贸易应付款项增加8,840万元抵销。 en: In first-half 2026 receivables rose RMB93.8 million and inventories RMB52.6 million, partly offset by RMB88.4 million more trade payables.",
+    "rule": "When the page says a movement was \"partially offset by\" a large amount, carry that amount too."
+   },
+   {
+    "task": "risks",
+    "item": "recent[0]: \"预计2026年录得净亏损,主要由于股份支付开支、研发投入及上市开支。\"",
+    "kind": "misleading",
+    "page": 29,
+    "what": "The next sentence on the page is \"We also expect our financial performance in 2026 to continue to be affected by non-cash changes in the carrying amount of our redemption liabilities.\" That item was RMB284.6 million of the RMB390.7 million loss in the first half, so the list of reasons omits the largest one.",
+    "fix": "zh: 预计2026年录得净亏损，因股份支付、研发投入及上市开支；赎回负债账面值变动（非现金）亦将继续影响业绩。 en: A net loss is expected for 2026 from share-based payments, R&D and listing expenses; non-cash changes in redemption liabilities will also continue to weigh.",
+    "rule": "For an expected loss, read to the end of the paragraph and include every cause the page names, the largest first."
+   },
+   {
+    "task": "deal",
+    "item": "uses[0].what.zh \"优化机器人直驱关节模组性能\"; also market size and both ranking titles (\"关节模组\")",
+    "kind": "wording",
+    "page": 10,
+    "what": "The page has two different products: \"Robotic Direct Drive Actuator Modules\" (95.0% of 2025 revenue) and \"Embodied Joint Modules\" (2.4%). profile, revenue and risks call the first 执行器模组 and the second 具身关节模组; deal and market call the first 关节模组. A Chinese reader will take the largest use of proceeds and the market tables to be about the small joint-module business.",
+    "fix": "Use 直驱执行器模组 for \"direct drive actuator module\" and 执行器模组 for \"actuator module\" in all replies; keep 关节模组 for \"embodied joint module\" only. deal: 优化机器人直驱执行器模组性能; market: 消费级机器人直驱执行器模组，中国 / 消费级机器人执行器模组，中国.",
+    "rule": "Fix one Chinese name for each product before the tasks run and pass it to every task; never use for one product a word that is part of the name of another."
+   },
+   {
+    "task": "deal",
+    "item": "holders[]: only Mr. Zhang and Beijing State-owned Capital",
+    "kind": "missing",
+    "page": 124,
+    "what": "The capitalization table prints \"Legend Investment 1,861,948 5.83% 18,619,480 5.04%\", above 5% of the total issued shares before and after the offering, and the group \"Legend Star and Lenovo Venture Capital\" with a sub-total of \"7.91%\" before and \"6.84%\" after. The task asks for anyone with 5% or more. It only saw the substantial-shareholders pages 248-249, which list holders of 10% of voting shares and SFO interests.",
+    "fix": "Add Legend Investment (5.83% / 5.04%, p124) and Legend Star and Lenovo Venture Capital (7.91% / 6.84% together, p124).",
+    "rule": "Take holders of 5% or more from the capitalization table in the history chapter, which lists every shareholder before and after the offering, and not only from the substantial-shareholders table."
+   },
+   {
+    "task": "deal",
+    "item": "preipo: \"C轮投资者每股成本人民币9.97元，较发售价折让46.56%。\"",
+    "kind": "missing",
+    "page": 122,
+    "what": "The task asks for when they invested and how long they may not sell; both are missing. p108 gives December 26, 2025 as the date of the Series C agreement and January 27, 2026 as full settlement, only months before the September 2026 listing. p122: \"within the 12 months following the Listing Date, all existing Shareholders (including our Pre-IPO Investors) are prohibited from disposing of any of the Shares held by them\". p122 was not among the pages given.",
+    "fix": "zh: C轮投资者于2025年12月签约，每股人民币9.97元，较发售价折让46.56%；上市后12个月内不得出售。 en: Series C investors signed in December 2025 at RMB9.97 per share, a 46.56% discount to the Offer Price; no sales for 12 months after listing.",
+    "rule": "The pre-IPO sentence needs four parts: date, price, discount, lock-up. Look for the lock-up in the paragraph headed \"Lock-up Period\" in the history chapter."
+   },
+   {
+    "task": "deal",
+    "item": "control and holders[0]: Mr. Zhang \"可行使35.71%投票权\", \"经持股平台控制投票权\"",
+    "kind": "misleading",
+    "page": 106,
+    "what": "The 35.71% is voting control through partnerships he only partly owns, and the reply does not say so. p106: in Worang Zhongchuang (13.77% after the offering) \"Mr. Zhang, holding 20% partnership interest\", the rest mostly employee platforms; the note on p126 says he holds 60% of Worang Zhonghe (18.99%). The before/after columns are headed as shares of issued capital, so the reader takes 35.71% as his own stake.",
+    "fix": "role zh: 创始人、董事长兼CEO；35.71%为投票权，仅持Worang Zhonghe 60%权益。 en: Founder, chairman and CEO; figure is votes, he owns 60% of Worang Zhonghe. Give pages 106 and 126 to the task.",
+    "rule": "When control runs through partnerships, state that the percentage is voting power and give the controller's own partnership share in the largest vehicle."
+   },
+   {
+    "task": "deal",
+    "item": "investors[0].who: \"东莞国资背景；母公司由松山湖科学城投资持有60%\"",
+    "kind": "missing",
+    "page": 252,
+    "what": "The page names a second holder above 30%: the parent is held \"(i) 40% by its general partner, Dongguan Science and Technology Innovation Capital Industrial Development Investment Co., Ltd. ... ultimately wholly owned by\" the Dongguan SASAC, and \"each partner is entitled to a veto right\". Naming only the 60% limited partner suggests that it alone decides.",
+    "fix": "zh: 东莞国资：母公司由东莞松山湖科学城投资持60%、东莞市科创资本产业发展投资（普通合伙人）持40%，各有否决权。 en: Dongguan state capital: parent held 60% by Songshan Lake Science City Investment and 40% by its general partner, Dongguan Science and Technology Innovation Capital; each has a veto.",
+    "rule": "Name every holder of 30% or more of a cornerstone investor, with the percentages, and the general partner if there is one."
+   },
+   {
+    "task": "deal",
+    "item": "investors[1].who: \"北京国资背景基金；现有股东的紧密联系人及核心关连人士\"",
+    "kind": "missing",
+    "page": 251,
+    "what": "The stake of the connected shareholders is left out. p250-251: they \"collectively hold approximately 21.06% of the Unlisted Shares ... and approximately 18.21% of the total issued share capital of the Company immediately following the completion of the Global Offering\", and the Exchange granted a waiver to allow this subscription. Nor does the item name JSC Yizhi Phase II, which \"has subscribed for all the participating interests in Shenghai SP and controls Shenghai SP\" (p252). So 36.7% of the cornerstone money comes from the same Beijing state owners as the second-largest holder, and the reader cannot see that.",
+    "fix": "zh: 由璟泉亦智二期全资认购并控制，北京国资；其紧密联系人为现有股东，发售后合共持股18.21%（获豁免认购）。 en: Controlled by JSC Yizhi Phase II, Beijing state capital; close associate of existing shareholders that will hold 18.21% after the offering (waiver granted).",
+    "rule": "If a cornerstone investor is linked to existing shareholders, give the combined stake of those shareholders after the offering and mention the waiver."
+   },
+   {
+    "task": "deal",
+    "item": "investors[].amount \"HK$299,000,000\" and \"HK$173,002,500\"",
+    "kind": "misleading",
+    "page": 253,
+    "what": "The two amounts are on different bases: note (1) to 299,000,000 is \"Exclusive of brokerage, the SFC transaction levy, the Stock Exchange trading fee and the AFRC transaction levy\", note (2) to 173,002,500 is \"Inclusive of\" the same. 7,929,400 shares at HK$21.60 are not HK$173.0 million, so a reader who checks the figures finds a mismatch.",
+    "fix": "Say it in basis: zh: 发售价21.60港元，超额配股权未行使；HK Technology Innovation金额不含、JSC International金额含经纪佣金及征费。 en: Offer Price HK$21.60, Over-allotment Option not exercised; HK Technology Innovation's amount excludes, JSC International's includes brokerage and levies.",
+    "rule": "Read the footnotes to the cornerstone table; if amounts include or exclude brokerage and levies, or differ between investors, say so in basis."
+   },
+   {
+    "task": "revenue",
+    "item": "customers.who: describes the 2023 top five (\"最大客户为深圳一家清洁机器人民营企业\")",
+    "kind": "poor_choice",
+    "page": 180,
+    "what": "The table for the six months to June 2026 shows a different largest customer: \"Customer C 107,312 53.6\", also first in 2024 (62.1%) and 2025 (42.8%). Page 179 describes it as \"a private company headquartered in Suzhou ... smart home appliances and consumer robots\". The Shenzhen company bought only RMB3.9 million in 2023 and is not in the top five of 2024, 2025 or 2026. Shown beside the 53.6%, the sentence points to the wrong company. p180-181 were not given to the task.",
+    "fix": "zh: 独立第三方；2026年上半年最大客户为苏州一家智能家电及消费机器人未上市公司（占53.6%），其次为上交所上市的北京清洁机器人公司（13.1%）；前五大中四家采购直驱执行器模组，一家采购机器人。 en: Independent third parties. In first-half 2026 the largest was a private Suzhou smart appliance and consumer robot maker (53.6%), then a Shanghai-listed Beijing cleaning robot maker (13.1%); four of the five bought direct drive modules, one bought robots.",
+    "rule": "Describe the largest customers and suppliers of the latest period, never of an earlier year; if the table runs over several pages, all of them must be supplied."
+   },
+   {
+    "task": "revenue",
+    "item": "suppliers.who: describes the 2024 top five (\"最大供应商为东莞一家电子元件及PCBA民营企业\")",
+    "kind": "poor_choice",
+    "page": 185,
+    "what": "In the latest period the largest are \"Supplier I 21,830 11.3% Magnets\" (Dongguan, listed on NEEQ) and \"Supplier H 21,711 11.2% Enameled copper wire\" (Huzhou, listed on NEEQ). The Dongguan electronics company is only fourth with 4.7%. The sentence stands next to the 11.3% for 6M2026 and names the wrong supplier.",
+    "fix": "zh: 独立第三方；2026年上半年前五大供应磁材、漆包线及电子元件，最大为东莞一家新三板挂牌磁材企业（11.3%），其次为湖州一家新三板挂牌电磁线企业（11.2%）。 en: Independent third parties. The first-half 2026 top five supplied magnets, enameled copper wire and electronic components; the largest was a NEEQ-quoted Dongguan magnet maker (11.3%), then a NEEQ-quoted Huzhou wire maker (11.2%).",
+    "rule": ""
+   },
+   {
+    "task": "revenue",
+    "item": "customers.who and suppliers.who zh: \"清洁机器人民营企业\", \"PCBA民营企业\" for \"a private company\"",
+    "kind": "wording",
+    "page": 179,
+    "what": "The filing uses \"private company\" in contrast to \"public company ... listed on\" (Customer A \"is a private company\", Customer B \"is a public company\"). It means unlisted. 民营企业 says not state-owned, which the page does not state. The English \"private\" and the Chinese therefore say different things; market already uses 未上市 for the same idea.",
+    "fix": "未上市公司 / 私人公司 in both sentences.",
+    "rule": "In descriptions of customers and suppliers \"private company\" set against \"public company\" means unlisted: 未上市公司. Use 民营企业 only for \"privately-owned enterprise\"."
+   },
+   {
+    "task": "market",
+    "item": "size: consumer robotic actuator modules, RMB4.1 billion (2021) to RMB10.3 billion (2025), RMB26.1 billion by 2030",
+    "kind": "poor_choice",
+    "page": 76,
+    "what": "The company sells direct drive modules, and the first ranking (61.1% share) is of the direct drive segment, which p9 calls \"a sub-segment representing 3.9% of the PRC consumer robotic actuator module industry\". The task asks for the size of the part the company sells in. p76 prints it with certain labels for direct drive: \"from RMB0.1 billion to RMB1.9 billion\" between 2021 and 2025, \"projected to hit RMB12.9 billion by the decade's end\"; p77 adds that consumer uses are 21.5% of it. Beside the 61.1% rank, RMB10.3 billion makes the led market look about 25 times larger than it is.",
+    "fix": "zh: 中国机器人直驱执行器模组市场收入由2021年1亿元增至2025年19亿元，预计2030年达129亿元。 en: China's robotic direct drive actuator module market grew from RMB0.1 billion in 2021 to RMB1.9 billion in 2025 and is forecast to reach RMB12.9 billion by 2030. Keep the consumer figure only if both sizes are shown and labelled.",
+    "rule": "The market size must be that of the segment in the first ranking table, or the nearest printed one; if a wider market is given, say what share of it the company's segment makes up."
+   },
+   {
+    "task": "market",
+    "item": "ranking[0].rows[2].who (Company J): \"南京通用具身智能机器人公司\"",
+    "kind": "missing",
+    "page": 81,
+    "what": "The note begins \"founded in Nanjing in 2022, is a portfolio company of a Shenzhen- and Hong Kong-listed industrial robotics group\". The listed backer is what makes this small rival relevant, and it is the only row without a listing status although the page gives one for its group.",
+    "fix": "zh: 南京具身机器人公司，深港上市工业机器人集团所投 en: Nanjing embodied-AI robot developer backed by a Shenzhen- and Hong Kong-listed robotics group",
+    "rule": "In `who`, a listed parent or backer named in the notes comes before the product description."
+   },
+   {
+    "task": "profile",
+    "item": "products[0].what: \"无外部传动部件的一体化动力单元\" / \"Integrated motion units delivering torque without external transmission parts\"; also what and model",
+    "kind": "missing",
+    "page": 10,
+    "what": "For the product that makes 95.0% of 2025 revenue, no text in profile says where it is used. The page lists \"Household cleaning robot\" first among its consumer uses, and p12 says growth was \"primarily driven by growing market recognition of direct drive technology in the household cleaning robotics sector\". That this is in effect a supplier of drive motors to robot vacuum makers is the first thing an analyst needs, and it is missing.",
+    "fix": "zh: 直驱电机一体化单元，主要用于家用清洁机器人等消费机器人 en: Gearless drive units, used mainly in household cleaning and other consumer robots",
+    "rule": "For a component maker, the main product line must name the end product it goes into, not only how it is built."
+   },
+   {
+    "task": "profile",
+    "item": "edge[1]: fourth in PRC wheel-legged robots (4.7%), second in PRC dual-wheel-legged robots (18.6%)",
+    "kind": "misleading",
+    "page": 19,
+    "what": "Two ranks in a tiny segment are given without its size. p9: these are \"sub-segments representing less than 1.0% of the PRC robot industry\"; p19: the rank rests on \"a revenue of RMB7.3 million from wheel-legged robot in 2025\", and worldwide the company \"ranked sixth ... with a market share of 3.3%\". The task requires the share of the wider market when the rank holds only within a narrow segment.",
+    "fix": "zh: 2025年按收入计，中国轮足机器人第四（4.7%）、双轮足机器人第二（18.6%），全球轮足机器人第六（3.3%）；该业务收入仅730万元。 en: 2025 by revenue: fourth in PRC wheel-legged robots (4.7%), second in dual-wheel-legged (18.6%), sixth globally in wheel-legged (3.3%), on revenue of only RMB7.3 million.",
+    "rule": "A rank in a segment that is under 1% of its industry, or that rests on a very small revenue, must carry that share or revenue in the same sentence."
+   },
+   {
+    "task": "profile",
+    "item": "model: \"机器人厂商购买模组及机器人付款，以线下直销为主\", cited to p11",
+    "kind": "wrong",
+    "page": 14,
+    "what": "The citation does not support the claim about the channel: p11 and the quote (\"We sell robotic actuator modules to consumer robot providers, commercial and industrial robot providers.\") say nothing about offline direct sales. The evidence is the sales-channel table on p14: offline direct sales of modules 97.2% and of robots 2.3% of 2025 revenue. The Chinese is also clumsy (购买…付款).",
+    "fix": "zh: 向机器人厂商销售模组及机器人取得收入，以线下直销为主 with p 14 and a quote of the table line \"Offline direct sales 273,900 97.2\" (as printed on that page).",
+    "rule": "If a sentence names the customers and the channel, the quote must prove the channel; choose the page of the channel table."
+   },
+   {
+    "task": "risks",
+    "item": "top[1].why, top[2].why, because.loss, because.cash: \"由2025年上半年1,960万元增至2026年上半年2,750万元(人民币)\"",
+    "kind": "wording",
+    "page": 20,
+    "what": "The currency is put in brackets after the last amount, with half-width commas and brackets inside Chinese text. The instructions and Chinese financial usage put it before the amount (人民币3.528亿元). The page reads \"from RMB19.6 million ... to RMB27.5 million\".",
+    "fix": "经调整净亏损（非国际财务报告准则）由2025年上半年人民币1,960万元增至2026年上半年人民币2,750万元。",
+    "rule": "In zh write 人民币 or 港元 directly with the first amount, never as a bracket at the end, and use full-width Chinese punctuation."
+   }
+  ]
+ },
+ {
+  "code": "09607",
+  "checked": 420,
+  "verdict": "The copied numbers can be relied on: every figure I compared in the financial statements, ratios, revenue tables, use of proceeds, cornerstone table and rankings matches the filing, and I found no wrong digit, sign or unit. The sentences cannot be used unchecked, because they repeatedly drop what changes the meaning: the two largest customers have equity ties with the company, the photoresist 'No. 1' is second in China's TFT array market and ninth globally in semiconductor photoresists, and the market capitalisation values the A Shares at about HK$72 against an offer price of HK$39 to HK$44. The weakest part is the risk page, which mixes half years with full years, misstates the printed cause of the margin fall and omits the reasons and limits printed in the financial and licences sections, several of them on pages this task was not given; the market page follows its instructions but therefore shows no competitors for electronic materials, already 32.5% of revenue.",
+  "issues": [
+   {
+    "task": "revenue",
+    "item": "customers.who: \"均为独立第三方；2026年上半年前五大中两家购买电子化学品…\" / \"All independent third parties; in 6M2026 two of the five bought electronic chemicals...\"",
+    "kind": "misleading",
+    "page": 141,
+    "what": "The two largest customers have ownership ties with the company. p141 note 1 on Customer Group A (largest in FY2023, FY2024 and FY2025, second in 6M2026): \"we held 8.03% in the shares in a member of Customer Group A\" and \"Ms. Zhang ... was also indirectly interested in approximately 1.13% of the total issued share capital, and acted as a director of Customer Group A Holdco\". p334 names it as Zhongce Rubber with the same revenue (333,107 / 382,584 / 368,158 / 215,971), and p389 lists it as \"An associate\". p141 note 2: \"RA Oriental (one of our non-wholly owned subsidiary) was indirectly owned as to 20% by a member of Customer Group B\", the largest customer of 6M2026. The sentence opens with 'independent third parties' and drops the \"Save as disclosed\" that follows on p143. The instruction says such ties come first.",
+    "fix": "zh: 前两大客户均与公司有股权关系：轮胎集团（2023至2025年最大客户）的控股公司由本公司持股8.03%，张宁任其董事；显示面板集团（2026年上半年最大客户）间接持有本公司子公司RA Oriental 20%。招股书仍将五大客户均列为独立第三方。 / en: The two largest customers have equity ties: the company holds 8.03% of the tyre group's holding company (largest customer FY2023-FY2025), where Ms. Zhang is a director; the display group (largest in 6M2026) indirectly owns 20% of subsidiary RA Oriental. The filing still classes all five as Independent Third Parties.",
+    "rule": "Read the notes under every top-five customer and supplier table, including the first year's table where each party is described, and report any shareholding, directorship or joint venture in either direction before writing 'independent third parties'; 'save as disclosed' means there is something to report."
+   },
+   {
+    "task": "profile",
+    "item": "edge[1]: \"在中国本土供应商中半导体光刻胶及TFT阵列光刻胶均第一，市场份额5.8%及26.2%\" / \"No. 1 local supplier ... with 5.8% and 26.2% market share\"",
+    "kind": "misleading",
+    "page": 90,
+    "what": "The rank holds only among local suppliers, and the overall ranks are printed but left out. p90: \"the issuer ranks second in the Chinese market in terms of TFT array photoresist sales value\", behind Company H with 44.8%. p83-84: in semiconductor photoresists \"the company ranks as the ninth largest overall\" globally with 1.8%, and the market \"is dominated by leading suppliers from Japan\". The Chinese text also does not say that 5.8% and 26.2% are shares of the whole PRC market, so they can be read as shares among local suppliers.",
+    "fix": "zh: 2025年按销售收入计，TFT阵列光刻胶在中国市场第二（份额26.2%，第一名44.8%），本土供应商中第一；半导体光刻胶在中国市场份额5.8%，本土供应商中第一，全球第九（1.8%）。 / en: By 2025 sales revenue, No. 2 in China's TFT array photoresist market (26.2% v 44.8% for the leader), No. 1 among local suppliers; in semiconductor photoresists 5.8% of the PRC market, No. 1 among local suppliers, No. 9 globally (1.8%).",
+    "rule": "When the summary claims 'first among local/domestic suppliers', look up the full table in the industry chapter and give the overall rank and the leader's share in the same item; say of which market the share is."
+   },
+   {
+    "task": "profile",
+    "item": "offer market_cap \"HK$46,700.0 million to HK$47,040.6 million\" and status[0] (A股…603650)",
+    "kind": "misleading",
+    "page": 19,
+    "what": "The figure is not the company valued at the offer price. Note 2 on p19 values the 616,069,636 A Shares at \"the average closing price of RMB62.22 (equivalent to approximately HK$72.03) for the five trading days preceding the Latest Practicable Date\", and only the 68.1 million H Shares at HK$39.00 to HK$44.00. Beside the offer price range the reader will take it as the valuation at that price. The A Share price of HK$72.03 against an offer of HK$39.00 to HK$44.00, the first thing a banker looks at in an A+H deal, appears nowhere in the six replies.",
+    "fix": "Label it: total of A and H Shares, with A Shares at the five-day average close of RMB62.22 (about HK$72.03); H Shares alone HK$2,656.6 million to HK$2,997.2 million. Add to status: \"A股五日平均收市价人民币62.22元（约72.03港元），H股发售价39.00至44.00港元\" / \"A Shares averaged RMB62.22 (about HK$72.03) over five trading days, against an H Share offer price of HK$39.00 to HK$44.00\".",
+    "rule": "For a company with A shares, say at which price the A shares are valued in the market capitalisation, and give the printed A share price beside the H share offer price."
+   },
+   {
+    "task": "profile",
+    "item": "offer net_proceeds \"HK$2,706.1 million\"",
+    "kind": "misleading",
+    "page": 21,
+    "what": "The price assumption is dropped, although all other price-dependent terms are shown as a range. p21: \"Assuming an Offer Price of HK$41.50 per H Share (being the mid-point of the indicative Offer Price range), we estimate that we will receive net proceeds of approximately HK$2,706.1 million\". p270 adds that the amount moves by about HK$165.2 million at either end of the range.",
+    "fix": "HK$2,706.1 million (at the mid-point Offer Price of HK$41.50)",
+    "rule": "Put the price assumption in the value of net proceeds when the offer price is a range."
+   },
+   {
+    "task": "profile",
+    "item": "what: zh \"向轮胎、半导体及显示面板厂商供应橡胶助剂和光刻胶\" / en \"Makes rubber additives and photoresists for ... producers, mainly in China.\"",
+    "kind": "wording",
+    "page": 11,
+    "what": "The two languages differ: English says the company makes the products and sells mainly in China; Chinese says only that it supplies them and does not name the market. The market is on p11: \"our revenue was primarily derived from the PRC\". The quote given (p10) covers neither 'rubber additives' nor 'mainly in China'.",
+    "fix": "zh: 生产橡胶助剂和光刻胶，主要售予中国的轮胎、半导体及显示面板厂商",
+    "rule": "Before replying, compare zh and en clause by clause: verb, product, customer, market and condition must appear in both."
+   },
+   {
+    "task": "profile",
+    "item": "products[0].what zh: \"酚醛树脂、PTBP等及其他化工品\"",
+    "kind": "wording",
+    "page": 10,
+    "what": "\"等及其他\" is not correct Chinese, and the use given in English (\"for tyres and rubber\") is missing in Chinese. p10: \"These products are primarily used in the production of automobile tyres and other rubber products\".",
+    "fix": "zh: 用于轮胎及橡胶制品的酚醛树脂、PTBP等化工品",
+    "rule": ""
+   },
+   {
+    "task": "revenue",
+    "item": "by_region, row PRC and total: 6M2025 value null",
+    "kind": "missing",
+    "page": 333,
+    "what": "The 6M2025 figures are printed on p333, a page supplied to this task: \"Chinese Mainland 2,388,611 2,644,288 2,787,095 1,318,649 1,754,367\", \"Overseas 548,723 619,092 633,482 331,868 378,697\", total 1,650,517 (unaudited). The other four columns are identical to the table used. With nulls the reader cannot see half-year growth by region, the only like-for-like comparison for 6M2026.",
+    "fix": "PRC 6M2025 = 1,318,649 and total 6M2025 = 1,650,517 (p333), leaving the overseas sub-regions null; or add the Chinese Mainland/Overseas table of p333, which has all five periods.",
+    "rule": "If the regional table lacks a period that a second table prints for the same line with otherwise identical figures, fill that cell from the second table and cite its page."
+   },
+   {
+    "task": "revenue",
+    "item": "suppliers.who: \"两家供应电子材料（含最大供应商及一家日本公司）\" / \"two of the five supplied electronic materials (the largest, and a Japanese company)\"",
+    "kind": "missing",
+    "page": 146,
+    "what": "The largest supplier, whose share rose to 9.5%, is not described. p146 note: \"Supplier Group G comprises five companies representing Asia-pacific offices of a multinational group engaging in the fields of high-performance materials, electronic materials and industrial chemicals which is listed on the New York Stock Exchange\". A New York-listed source for the electronic business matters to a reader who thinks about export controls.",
+    "fix": "zh: 均为独立第三方；2026年上半年最大供应商为一家纽交所上市跨国集团，供应电子材料，另一家日本上市公司亦供应电子材料；其余三家供应化工原料。 / en: All independent third parties; in 6M2026 the largest, a multinational group listed in New York, and a Tokyo-listed Japanese company supplied electronic materials; the other three supplied chemical materials.",
+    "rule": "Always say what the largest customer and supplier is; if the latest table has no note for it, find the note under an earlier year's table."
+   },
+   {
+    "task": "statements",
+    "item": "ratios roe, roa, current_ratio, quick_ratio, gearing, receivable_days: \"how\": null",
+    "kind": "missing",
+    "page": 253,
+    "what": "The definitions are printed. p253 note 7: \"Gearing ratio is calculated by dividing our net debt (being the total of interest-bearing bank and other borrowings and lease liabilities, net of cash and cash equivalents) ... by equity attributable to owners of our Company\"; notes 1 to 6 define the others, and p239 defines trade receivables turnover days. Without this, 87.7% may be read as total debt to equity. Net debt here also does not deduct the time deposits of RMB599.8 million.",
+    "fix": "gearing.how: zh \"（计息借款＋租赁负债－现金及现金等价物）÷ 归属于公司拥有人的权益\"; en \"(Interest-bearing borrowings + lease liabilities - cash and cash equivalents) / equity attributable to owners\". Fill the others from p253 and p239.",
+    "rule": "Take ratio definitions from the notes of the ratio table in the financial chapter, not from the summary; gearing always needs its definition because companies define it differently."
+   },
+   {
+    "task": "risks",
+    "item": "top[0].why: \"应占联营公司利润占期内利润：2025年66.2%，2026年上半年52.9%；公司无控股权。\"",
+    "kind": "misleading",
+    "page": 46,
+    "what": "A full year stands beside a half year, which the instructions forbid, and it suggests a fall from 66.2% to 52.9%. The same line prints the comparable figure: \"representing 56.1%, 58.9%, 66.2%, 61.3% and 52.9%\", so 61.3% for 6M2025. The text also does not say who the associates are. p225 gives the event: the share of profits fell from RMB219.5 million to RMB206.0 million \"as a result of the dilution we suffered due to the initial public offering and listing of A shares of Zhongce Rubber in June 2025\". Zhongce Rubber is also one of the two largest customers.",
+    "fix": "zh: 应占联营公司利润占期内利润52.9%（2025年上半年61.3%），主要来自中策橡胶及浦林成山，两者亦为客户；公司均无控股权。 / en: Associates, mainly Zhongce Rubber and Prinx Chengshan, both also customers, gave 52.9% of 6M2026 profit (61.3% in 6M2025); the company controls neither.",
+    "rule": "Beside a half-year ratio put only the same half of the year before; when profit depends on associates, name them and say whether they are also customers."
+   },
+   {
+    "task": "risks",
+    "item": "top[1] \"出现流动负债净额\" and because (no \"debt\" key)",
+    "kind": "missing",
+    "page": 233,
+    "what": "The size of the short-term debt, the cause and the limiting facts are missing. p233: net current liabilities of RMB455.0 million \"as compared with net current assets of RMB63.1 million as at 31 December 2025 ... primarily attributable to the increase in the current portion of interest-bearing bank and other borrowings\" to RMB2,770.6 million. Against that, cash and cash equivalents were RMB435.7 million and time deposits RMB599.8 million. p234 gives the reason: \"we proactively increased utilisation of short-term borrowings in place of long-term borrowings\". p259 gives the limit: \"bank facilities of approximately RMB6.5 billion, of which RMB2.2 billion remained unutilised\" at 31 July 2026. Short-term debt above cash is a listed key for `because`.",
+    "fix": "why: zh \"由2025年末流动资产净值6,310万元转为2026年6月30日流动负债净额4.550亿元；尚有22亿元未动用银行授信（7月31日）。\" Add because.debt: zh \"公司以利率较低的短期借款替代长期借款，流动借款由2025年末21.147亿元增至2026年6月30日27.706亿元。\" with p 233.",
+    "rule": "When net current liabilities or short-term debt above cash appear, give the previous balance, the short-term debt, the reason printed in the discussion of current assets and liabilities, and the unused bank facilities."
+   },
+   {
+    "task": "risks",
+    "item": "because[0] (margin) and top[2].why: \"苯酚降价带动酚醛树脂售价下调，加上价格竞争，拉低毛利率\" / \"on price cuts and price competition\"",
+    "kind": "misleading",
+    "page": 223,
+    "what": "The page gives the lower selling price as a reason why gross PROFIT stayed flat, not why the margin fell: \"The gross profit stayed flat notwithstanding the increase in sales volume, which was primarily attributable to (a) the reduction in the average selling prices ... and (b) the drop in gross profit margin as a result of, among other things, price competition\". For 6M2026 the only cause printed for the lower margin is price competition. The quote given does not mention the margin.",
+    "fix": "zh: 橡胶助剂分部毛利率由25.6%降至22.6%，招股书称主要因价格竞争等因素；酚醛树脂售价随苯酚降价下调，使毛利额持平。 / en: The filing attributes the fall in rubber additives margin, from 25.6% to 22.6%, to price competition among other things; lower phenolic resin prices, following phenol, kept gross profit flat. Quote: \"the drop in gross profit margin as a result of, among other things, price competition\".",
+    "rule": "Attach a cause only to the measure the sentence attaches it to; gross profit and gross margin are different measures, and the quote must contain the measure explained."
+   },
+   {
+    "task": "risks",
+    "item": "top / because: nothing on the margin of electronic materials",
+    "kind": "missing",
+    "page": 223,
+    "what": "The growth segment (32.5% of 6M2026 revenue, the use of much of the proceeds) also lost margin, and the reason is printed: \"the gross profit margin decreased slightly from 30.6% for 6M2025 to 28.3% for 6M2026 ... the increase in depreciation expenses, as a number of relevant new production lines were recently completed and put into use and had been running below the designed production capacity\". p133 shows utilisation of 41.8% for semiconductor photoresists at the RA Electronic factory in 6M2026. The group margin fell from 25.5% to 22.9%. The reply presents the fall as a rubber additives matter only.",
+    "fix": "Add to because (margin): zh \"电子材料分部毛利率由2025年上半年30.6%降至2026年上半年28.3%，因新产线投产初期产能未满、折旧增加。\" / en \"Electronic materials margin fell from 30.6% in 6M2025 to 28.3% in 6M2026 as new lines ran below capacity and depreciation rose.\"",
+    "rule": "When the group margin falls, give the reason for each large segment whose margin fell, not only for the largest one."
+   },
+   {
+    "task": "risks",
+    "item": "top[3] \"经营现金流大幅减少\"",
+    "kind": "missing",
+    "page": 255,
+    "what": "The drop is given without the reason or the contrast that makes it serious. p255: for 6M2026 the profit before tax of RMB404.0 million was negatively adjusted for \"share of profits of associates of RMB206.0 million\" and \"the increase in trade and bills receivables of RMB263.7 million\". Trade and bills receivables rose from RMB1,073.0 million to RMB1,333.1 million (p238). The 6M2025 figure is also unaudited (p17) and this is not said.",
+    "fix": "zh: 2026年上半年经营现金流量净额3,654.6万元，2025年上半年（未经审计）为1.357亿元；应收贸易款项及票据增加2.637亿元，联营公司利润2.060亿元为非现金项目。",
+    "rule": "When operating cash flow falls, name the largest working-capital item printed in the cash flow discussion."
+   },
+   {
+    "task": "risks",
+    "item": "top[3].why \"1.35708亿元…3,654.6万元\"; recent[1] \"27.70663亿元…28.56201亿元\"",
+    "kind": "wording",
+    "page": 233,
+    "what": "Table figures in RMB'000 were turned into 亿 with five decimals, and one comparison mixes 亿 and 万. No Chinese analyst writes amounts this way, and the English (\"RMB2,770,663,000\") is equally hard to read. The filing's own prose has the readable form: \"RMB2,770.7 million as at 30 June 2026 to RMB2,856.2 million as at 31 July 2026\" (p233).",
+    "fix": "27.707亿元、28.562亿元 / RMB2,770.7 million, RMB2,856.2 million; 1.357亿元降至0.365亿元 / RMB135.7 million to RMB36.5 million",
+    "rule": "In sentences use the figure in millions from the filing's prose where printed; otherwise shorten a thousands figure to one decimal in RMB million (three decimals in 亿), and use one unit for both ends of a comparison."
+   },
+   {
+    "task": "risks",
+    "item": "top[4] \"光刻胶工厂缺安全生产许可\" / \"Photoresist plant lacks safety permit\"",
+    "kind": "misleading",
+    "page": 170,
+    "what": "The fact is right, but its scale and the conditions that limit it are missing, and the title reads as if it were the only photoresist plant. p170: Kempur has 320 tonnes of capacity, \"approximately ... 24.2% of our total production capacity of semiconductor photoresists\"; the competent authority confirmed that it \"would not suspend the operation of Kempur or impose any administrative penalty on Kempur\". p171: production is being moved to the RA Electronic factory, \"substantially completed in the second half of 2027\". p47 gives the sanction: an order to cease production and a fine of RMB100,000 to RMB500,000.",
+    "fix": "title zh: 一家光刻胶工厂无安全许可证. why zh: Kempur工厂占半导体光刻胶产能24.2%，未取得安全生产许可证；主管部门确认不会停产或处罚，产能拟于2027年下半年前后基本转移。 / en: Kempur, 24.2% of semiconductor photoresist capacity, has no Production Safety Permit; the authority confirmed no suspension or penalty; relocation due largely complete in 2H2027.",
+    "rule": "For a missing licence, give the share of capacity or revenue affected, what the authority has confirmed and the date of the remedy, from the licences section of the business chapter."
+   },
+   {
+    "task": "risks",
+    "item": "top[5].why: \"该分部毛损2024年5,640万元，2025年3,080万元，2026年上半年670万元，已收窄。\"",
+    "kind": "misleading",
+    "page": 224,
+    "what": "'Narrowing' rests on a half year set against full years, which the instructions forbid. The proper pair is printed on p224: \"decreased by approximately RMB3.6 million or 34.7% from RMB10.3 million for 6M2025 to RMB6.7 million for 6M2026, where the gross loss margin decreased from 19.1% ... to 5.6%\". The reason (PBAT line suspended at times for low demand, 30.9% utilisation in 6M2026, p133) is not given. The English title \"still lose money\" is also looser than the Chinese 毛损 (gross loss).",
+    "fix": "zh: 2026年上半年毛损670万元，2025年上半年为1,030万元；2025年全年3,080万元；PBAT产线2026年上半年利用率30.9%。 / en title: Biodegradables still at a gross loss",
+    "rule": "Never write 'narrowing', 'rising' or 'falling' on a series that mixes full years and a part year; use the same months of the year before."
+   },
+   {
+    "task": "risks",
+    "item": "recent[1]: \"流动计息银行及其他借款由…27.70663亿元增至7月31日的28.56201亿元\"",
+    "kind": "misleading",
+    "page": 259,
+    "what": "Only the current part is given, so the reader concludes that debt is rising. The same table shows total interest-bearing bank and other borrowings falling from 4,081,271 at 30 June to 4,029,559 at 31 July 2026; p259: \"RMB4,081.3 million as at 30 June 2026 and RMB4,029.6 million as at 31 July 2026\". The increase is a shift from non-current (1,310,608 to 1,173,358) to current.",
+    "fix": "zh: 计息借款总额由2026年6月30日的40.813亿元降至7月31日的40.296亿元（未经审计），其中一年内到期部分由27.707亿元增至28.562亿元。 / en: Total borrowings fell from RMB4,081.3 million at 30 June 2026 to RMB4,029.6 million at 31 July 2026 (unaudited), while the current part rose from RMB2,770.7 million to RMB2,856.2 million.",
+    "rule": "When you report a change in current borrowings, give total borrowings at the same two dates in the same sentence."
+   },
+   {
+    "task": "risks",
+    "item": "recent[0] and top[1].why: 7月31日流动负债净额5.722亿元",
+    "kind": "misleading",
+    "page": 233,
+    "what": "The 31 July 2026 column is headed \"(unaudited)\" on p233; the reply marks this for borrowings but not for net current liabilities. The reason is printed and missing: \"the increase in trade and bills payables of approximately RMB119.8 million\" and the rise of RMB85.5 million in current borrowings. The item also repeats the figures of top[1].",
+    "fix": "zh: 流动负债净额由2026年6月30日4.550亿元增至7月31日5.722亿元（未经审计），因应付贸易款项及票据增加1.198亿元及流动借款增加8,550万元。",
+    "rule": "Figures dated after the last audited balance sheet are unaudited unless the page says otherwise: say so each time, and give the printed reason for the change."
+   },
+   {
+    "task": "market",
+    "item": "size: \"…由2021年的人民币49亿元增至2025年的人民币56亿元，复合年增长率3.4%。\"",
+    "kind": "missing",
+    "page": 76,
+    "what": "The instruction asks for the forecast as well, and it follows directly on the same page: \"By 2030, the output value is projected to reach RMB6.7 billion, with a CAGR of approximately 3.6% from 2025 to 2030\". The PRC market, where 81.5% of FY2025 revenue arises, is also sized there: RMB3.7 billion in 2025, RMB4.5 billion in 2030.",
+    "fix": "zh: 按产值计，全球轮胎用酚醛树脂橡胶助剂市场由2021年49亿元增至2025年56亿元（复合年增长率3.4%），预计2030年达67亿元（约3.6%）。 / en: ... from RMB4.9 billion in 2021 to RMB5.6 billion in 2025 (CAGR 3.4%), projected to reach RMB6.7 billion by 2030 (CAGR about 3.6%).",
+    "rule": "The market size sentence is complete only with three figures: start year, latest year and forecast year, each with its growth rate."
+   },
+   {
+    "task": "market",
+    "item": "ranking[0] and ranking[1], all rows: \"value\": null, \"unit\": null",
+    "kind": "missing",
+    "page": 78,
+    "what": "Both tables print sales revenue beside the share: \"1 The issuer 41.4% 23.3\" and \"2 Company P ~23.7% ~13.3\" (unit RMB100 Million, p78); \"1 The issuer 45.9% 17.0\" (p79). The amount matters here: RMB2.33 billion of phenolic resin additives for tyres exceeds the company's whole FY2025 revenue from self-manufactured phenolic resins, RMB1,675.8 million (p213), and is about the revenue of the whole rubber additives segment, RMB2,321.3 million. A professional would question the basis of the 41.4%.",
+    "fix": "Set unit \"RMB100 million\" and value 23.3, ~13.3, ~10.2, ~4.8, ~2.0 (global) and 17.0, ~3.8, ~2.5, ~2.0, ~1.0 (China).",
+    "rule": "If a ranking table prints both the share and the amount, copy both for every row, with the unit."
+   },
+   {
+    "task": "market",
+    "item": "ranking who for Company P: zh \"总部在美国，产品含性能添加剂等\" / en \"US-headquartered; performance additives, process solutions, chemical intermediates\"",
+    "kind": "wording",
+    "page": 78,
+    "what": "The languages do not say the same: English lists three product lines, Chinese one. p78: \"Its products include performance additives, process solutions, pharmaceuticals and chemical intermediates\".",
+    "fix": "zh: 总部在美国，产品含性能添加剂、化学中间体 / en: US-headquartered; performance additives, chemical intermediates",
+    "rule": ""
+   },
+   {
+    "task": "deal",
+    "item": "investors[5] Prinx Chengshan HK, who: \"浦林成山全资子公司；公司持浦林成山约5.12%，后者为客户，双方有同一独董\"",
+    "kind": "missing",
+    "page": 217,
+    "what": "The 5.12% looks like a small passive stake. Prinx Chengshan is an equity-accounted associate in which the company appointed a director: \"we acquired additional shares in Prinx Chengshan in FY2024 with the power to participate in its financial and operating policy decisions by appointing a non-executive director to its board of directors, as a result of which it became classified as an associate of us\". A cornerstone that is the issuer's own associate and customer is the most important tie in the list. The people behind it are also printed and omitted (p201): \"The ultimate beneficial owners of Prinx Chengshan include Ms. Li Xiuxiang and Mr. Che Baozhen\".",
+    "fix": "zh: 浦林成山全资子公司；浦林成山为本公司联营公司（持股约5.12%并委派董事）及客户，最终受益人包括Ms. Li Xiuxiang及Mr. Che Baozhen / en: Wholly owned by Prinx Chengshan, the company's associate (about 5.12% held, one board seat) and customer; ultimate owners include Ms. Li Xiuxiang and Mr. Che Baozhen",
+    "rule": "Check each cornerstone's name against the company's associates, customers and suppliers in the financial and business chapters, and use the accounting term (associate, joint venture) when it applies."
+   }
+  ]
+ }
+]

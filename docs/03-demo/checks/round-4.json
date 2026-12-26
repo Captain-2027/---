@@ -1,0 +1,633 @@
+[
+ {
+  "code": "06157",
+  "checked": 150,
+  "verdict": "The figures can be relied on: every line of the revenue tables, the three statements, the ratios, the competitor tables, the offer terms and the use of proceeds that I compared matches the cited page, and I found no contradicted number. The weakest part is the risks task: it misses the contractual buy-out of the night-show subsidiary's minority holders (RMB47.7 million, by January 31, 2030), sets a peak-season half-year margin against full years, and drops limiting facts on the concessions and the past licensing breach. A professional can use the tables as they stand, but should not repeat the risk, connected-party and market-share sentences (91.0% of Yangzhou) without reading the pages behind them.",
+  "issues": [
+   {
+    "task": "risks",
+    "item": "top (whole list): the obligation to buy out the minority shareholders of the night-show subsidiary Yangzhou Yuntong does not appear anywhere in the six files",
+    "kind": "missing",
+    "weight": "high",
+    "page": 94,
+    "what": "p94: \"our Company has agreed and is contractually obliged to acquire the equity interests held by Yangzhou Garden, Yao Youguang, Yangzhou Media Co. and Jiangsu Yimi before January 31, 2030 at a purchase price determined based on the valuation of Yangzhou Yuntong at the date of the acquisition\". p253: \"Our redemption liability amounted to RMB25.0 million, RMB47.6 million and RMB47.7 million as of December 31, 2024 and 2025 and June 30, 2026\". These holders own 47.37% of the subsidiary. The liability is about half of total liabilities and close to one year's profit. The task names \"a duty to buy back shares or buy out other shareholders\" as a first-rank risk. The file given to the task has p252 (current portion of the liability) but not p94 or p253.",
+    "fix": "zh: 须于2030年1月31日前按届时估值收购夜游子公司扬州运通其余股东的股权(合计47.37%);2026年6月末赎回负债4,770万元。 en: Must buy out the other holders (47.37%) of night-show subsidiary Yangzhou Yuntong before January 31, 2030 at valuation; redemption liability RMB47.7 million at June 30, 2026. It should replace the ticket-price item or the standard-boat item.",
+    "rule": "Search the balance sheet notes for a redemption liability, put option or duty to buy out minority shareholders of a subsidiary; if there is one, it must be among the top risks with amount, deadline and price basis."
+   },
+   {
+    "task": "risks",
+    "item": "because[0] margin: 毛利率由2023年59.0%降至2024年54.4%…2026年上半年回升至63.9% / \"it was 63.9% in first-half 2026\"",
+    "kind": "misleading",
+    "weight": "medium",
+    "page": 233,
+    "what": "A half year that contains the March to May peak is set against full years, so the margin seems to have recovered well above 2023. p233 gives the like-for-like figures: \"Our overall gross profit margin remained relatively stable at 63.4% for the six months ended June 30, 2025 and 63.9% for the six months ended June 30, 2026\", and the last full year was \"58.2% in 2025\", still below 59.0%. The Chinese also says 回升至 (recovered to) where the English says only \"it was\".",
+    "fix": "zh: 毛利率由2023年59.0%降至2024年54.4%,主因大运扬州夜游的开发及推出成本增加;2025年回升至58.2%。 en: Gross margin fell from 59.0% in 2023 to 54.4% in 2024 on night show development and launch costs; it recovered to 58.2% in 2025.",
+    "rule": "When a full-year figure has recovered, show the recovery with the latest full year; use a half-year figure only beside the same half of the year before."
+   },
+   {
+    "task": "statements",
+    "item": "ratios gross_margin: periods FY2023, FY2024, FY2025, 6M2026 (59.0%, 54.4%, 58.2%, 63.9%)",
+    "kind": "poor_choice",
+    "weight": "medium",
+    "page": 233,
+    "what": "The four-column table on p259 was used although p233, which was among the pages supplied, prints five periods: \"approximately 59.0%, 54.4%, 58.2%, 63.4% and 63.9%, respectively\". Without 63.4% for the first half of 2025, the reader sees a jump from 58.2% to 63.9% that is only seasonal.",
+    "fix": "Take gross margin from p233 with periods FY2023, FY2024, FY2025, 6M2025, 6M2026 and values 59.0%, 54.4%, 58.2%, 63.4%, 63.9%.",
+    "rule": "For each ratio look for the table or sentence that also has the same part year of the year before, and prefer it to the table of key ratios."
+   },
+   {
+    "task": "risks",
+    "item": "top[2] 依赖瘦西湖经营权: 占2026年上半年收入72.8%;当地游船独家经营权2035年9月到期 / \"72.8% of first-half 2026 revenue; the exclusive boat right there ends September 2035\"",
+    "kind": "misleading",
+    "weight": "medium",
+    "page": 14,
+    "what": "The 72.8% is set beside the 2035 expiry of the boat right, but it includes tour buses: p14 \"sightseeing tour bus service ... 8,895 10.7\" is inside the \"Sub-total ... 60,630 72.8\". The buses run under another concession: p12 \"exclusive operation right of sightseeing tour bus ... from August 1, 2022 to July 31, 2042\". So not all of the 72.8% rests on the right that ends in 2035.",
+    "fix": "zh: 蜀冈—瘦西湖风景名胜区占2026年上半年收入72.8%(含观光车10.7%);游船独家经营权2035年9月到期,观光车经营权2042年7月到期,续期均须经公开招标。 en: Shugang-Slender West Lake Scenic Area gave 72.8% of first-half 2026 revenue (10.7% from tour buses); the boat right ends September 2035, the bus right July 2042, both renewable by public tender.",
+    "rule": "Beside the expiry of a licence give only the revenue that rests on that licence; if the printed share covers several licences, name each with its end date."
+   },
+   {
+    "task": "risks",
+    "item": "top[2] 续期须经公开招标 / \"with renewal through public tender\"",
+    "kind": "misleading",
+    "weight": "low",
+    "page": 11,
+    "what": "The renewal terms are cut short. p11: \"our Company is entitled to renew the concession agreement subject to the satisfaction of the same terms and conditions through a public tender process\" and \"Our Company shall be the first choice during the public tender process if we are more or equally qualified\". The quote given covers only the dates, so the tender statement has no proof either.",
+    "fix": "Add 同等条件下公司优先 / \"the company has first choice if equally qualified\", and quote the renewal sentence on p11.",
+    "rule": "For a concession that ends, state any preference or right of renewal the holder has, and quote the renewal clause, not only the dates."
+   },
+   {
+    "task": "risks",
+    "item": "top[0] 夜游演出曾无牌经营 / \"Night show ran unlicensed\": 期间收入3,260万元;停演或重罚可能性低",
+    "kind": "missing",
+    "weight": "medium",
+    "page": 183,
+    "what": "Two parts the reader needs are dropped. The share of revenue is printed in the same sentence, and q2 stops just before it: \"was RMB32.6 million, accounting for 22.1% of the total revenue of our Company for the same period\". It also does not say whose opinion \"low\" is: p183 \"Our PRC Legal Adviser is of the view that ... the likelihood ... is low\", supported by the Yangzhou culture and tourism bureau's confirmation that no administrative penalties would follow. In addition two approvals were missing (Performance Brokerage Agency License and Performance Organization Permit), not one.",
+    "fix": "zh: 大运扬州夜游2024年10月至2025年10月缺两项演出许可,期间收入3,260万元(占同期22.1%);已补齐,中国法律顾问认为停演或重罚可能性低。 en: Grand Canal Yangzhou night show lacked two performance permits from October 2024 to October 2025 (RMB32.6 million, 22.1% of revenue then); since obtained; PRC legal adviser sees closure or material fines as unlikely.",
+    "rule": "For a breach always give the share of revenue printed beside the amount, and say who judges the risk to be low (authority, legal adviser or directors)."
+   },
+   {
+    "task": "risks",
+    "item": "top[4] 标准游船收入下滑 / \"Standard boat revenue shrinking\"",
+    "kind": "misleading",
+    "weight": "medium",
+    "page": 226,
+    "what": "The item omits that customers moved to the company's own night show, and that boat revenue as a whole grew. p226: the fall from 2024 to 2025 was \"a result of the launch of the Grand Canal Yangzhou night show ... which attracted visitors to visit during night time for the show from the standard sightseeing boat service during day time\". p14: the night show rose from 3,386 to 29,489 and all boat services from 95,099 (2023) to 118,197 (2025). The first-half decline is put down to rain and heat, which risk 2 already covers.",
+    "fix": "zh: 标准游船收入由2023年5,731.2万元降至2025年4,887.4万元,部分游客转向大运扬州夜游,后者由2024年338.6万元增至2025年2,948.9万元。 en: Standard boat revenue fell from RMB57.3 million in 2023 to RMB48.9 million in 2025 as visitors moved to the night show, which rose from RMB3.4 million in 2024 to RMB29.5 million in 2025.",
+    "rule": "When one product shrinks, check whether a newer product of the same company took its customers, and give that product's two figures in the same sentence."
+   },
+   {
+    "task": "profile",
+    "item": "edge[1] 2025年按船票收入计占扬州水上旅游市场91.0% / \"Held 91.0% of Yangzhou's water tourism market by boat ticket revenue in 2025\"",
+    "kind": "misleading",
+    "weight": "medium",
+    "page": 76,
+    "what": "The 91.0% is not a share of boat ticket revenue. It is the group's boat ticket revenue of RMB118.2 million over the city's whole water-based tourism revenue of RMB130.0 million (p70). For boat tickets alone p71 gives a city market of only \"RMB117.0 million\" in 2025, less than the group's own figure. p76 says only \"generating RMB118.2 million in boat ticket revenue and capturing 91.0% of the market\". A professional who checks it against p71 will find that it does not fit.",
+    "fix": "zh: 2025年船票收入1.182亿元,占扬州水上旅游市场91.0%。 en: Boat ticket revenue of RMB118.2 million in 2025, 91.0% of Yangzhou's water tourism market.",
+    "rule": "Before writing 'share by measure X', check that the market total used for the share is in measure X; if the page does not say so, give the revenue and the share without joining them."
+   },
+   {
+    "task": "profile",
+    "item": "status[0] NEEQ quotation (only item)",
+    "kind": "missing",
+    "weight": "medium",
+    "page": 97,
+    "what": "The task asks what part of the enlarged capital the H Shares are. It is printed on p97: \"the total number of Shares of our Company will be 179,025,816 (including 44,760,000 Offer Shares and 134,265,816 Domestic Shares which are and will remain quoted on the NEEQ) ... representing 25.0% of the total number of our issued shares\". The reader is also not told that the market capitalisation counts all 179,025,816 shares, NEEQ-quoted ones included, at the Hong Kong offer price (p18 note 1).",
+    "fix": "Add: zh H股占发行后总股本25.0%,其余1.343亿股内资股继续在新三板挂牌(未行使超额配股权)。 en: H Shares will be 25.0% of enlarged capital; the other 134.3 million Domestic Shares stay on the NEEQ (over-allotment not exercised).",
+    "rule": "For a company already quoted elsewhere always give the H Shares' share of the enlarged capital; look in the public float paragraph."
+   },
+   {
+    "task": "revenue",
+    "item": "customers.who: 高邮清水谭旅游度假区; by_region name 高邮清水谭度假区",
+    "kind": "wording",
+    "weight": "medium",
+    "page": 20,
+    "what": "The resort is spelled 清水谭 in this task but 清水潭 in the risks task (高邮清水潭度假区), so one product page shows two names for the same place. The filing prints 潭 in both cooperation agreements on p20 (高郵清水潭旅遊度假區) and in the owner's company name on p23 (高郵市清水潭旅遊投資開發有限公司). 譚 appears only once, on p22, and is evidently a misprint.",
+    "fix": "Use 高邮清水潭旅游度假区 everywhere.",
+    "rule": "If the name list or the filing gives two spellings of one name, use the one in the legal names and agreements, and the same one everywhere."
+   },
+   {
+    "task": "revenue",
+    "item": "suppliers.who: 耀有光…和Yangzhou Media Group并非独立第三方 / \"were not independent third parties\"",
+    "kind": "missing",
+    "weight": "medium",
+    "page": 94,
+    "what": "The sentence says they are not independent but not why, and gives no stake. p94: Yao Youguang and Yangzhou Media Co. each hold 10.53% of Yangzhou Yuntong, the company's night-show subsidiary, and \"Each of Yangzhou Garden, Yao Youguang and Yangzhou Media Co. is a substantial shareholder of Yangzhou Yuntong, and therefore a connected person\". The related-party items in the risks file have the same gap: 主要股东 without the 10.53%. Yangzhou Media Group's 7.4% of purchases in 2025 (p165) is missing too.",
+    "fix": "zh: 耀有光(2024年最大供应商,占采购额49.4%)持有公司夜游子公司10.53%股权,并非独立第三方…… en: Yao Youguang, largest supplier in 2024 at 49.4% of purchases, owns 10.53% of the company's night-show subsidiary and is not independent...",
+    "rule": "Never stop at 'not an independent third party': say what the link is and the percentage held, from the corporate structure notes or the history chapter."
+   },
+   {
+    "task": "risks",
+    "item": "related.items[2] Gaoyou cooperation: caps RMB1.1 million a year, no actual amount",
+    "kind": "missing",
+    "weight": "medium",
+    "page": 198,
+    "what": "The latest actual amount, which the task requires beside the caps, is missing. p198 prints the total paid to Yangzhou Media Co.: \"Total 630 995 783 414\" (RMB'000) for 2023, 2024, 2025 and the six months ended June 30, 2026. The other two items give actual amounts. Page 198 was not in the pages supplied (197 and 199 were).",
+    "fix": "Add: zh 2025年实际78.3万元,2026年上半年41.4万元。 en: actual RMB783,000 in 2025 and RMB414,000 in first-half 2026.",
+    "rule": "Give the latest actual amount for every connected transaction; supply all pages of the connected transactions chapter without gaps."
+   },
+   {
+    "task": "deal",
+    "item": "holders[1] Quanyu Tourism Company role: 扬州市政府控制;扬州商旅集团持76.60% / \"76.60% held by Yangzhou Business Tourism Group\"",
+    "kind": "misleading",
+    "weight": "medium",
+    "page": 17,
+    "what": "The two largest holders look like separate state bodies. p17: Quanyu is \"owned as to (i) 76.60% by Yangzhou Business Tourism Group, a wholly-owned subsidiary of Tourism Development Group\". So holder no. 2 is controlled by holder no. 1, which directs both stakes (48.93% + 18.56%). The role names an intermediate company the reader does not know.",
+    "fix": "zh: Tourism Development Group间接持股76.60%的国企。 en: State-owned; 76.60% held indirectly by Tourism Development Group, the largest shareholder.",
+    "rule": "If one listed holder controls another listed holder, say so in the role of the smaller one, instead of naming an unknown intermediate company."
+   },
+   {
+    "task": "risks",
+    "item": "top[3] 古运河并无法定独家权: 政府可终止、收费或引入他人 / \"authorities may end it, charge fees or admit rivals\"",
+    "kind": "misleading",
+    "weight": "low",
+    "page": 110,
+    "what": "The limits are dropped. p36: the authorities' power is \"subject to applicable PRC laws and regulations\" and the approval letter is \"a legally binding beneficial administrative act\". p110: the Transportation Bureau of Yangzhou, the competent authority, confirmed that the operation right \"has no time limitation\" and that there were \"no discussions or plans to introduce any other operator\".",
+    "fix": "zh: ……政府依法可终止、收费或引入他人;主管部门2025年9月确认经营权无期限、无引入他人计划。 en: ...authorities may, subject to law, end it, charge fees or admit rivals; in September 2025 the transport bureau confirmed no time limit and no plan for another operator.",
+    "rule": "Where a right rests on an approval only, also give what the competent authority has confirmed about it, with the date."
+   },
+   {
+    "task": "risks",
+    "item": "recent[0] 其中约630万元计入损益 / \"about RMB6.3 million is to be charged to profit or loss\"",
+    "kind": "misleading",
+    "weight": "low",
+    "page": 18,
+    "what": "Placed under developments after June 30, 2026, this reads as RMB6.3 million still to come. p18: \"As of June 30, 2026, a total of approximately RMB3.1 million ... has already been recognized in the consolidated statements of profit or loss. The remaining amount of RMB3.2 million ... will be recognized ... in 2026.\"",
+    "fix": "zh: ……约630万元计入损益,其中310万元截至2026年6月末已确认,余下320万元将于2026年内确认。 en: ...about RMB6.3 million charged to profit or loss, of which RMB3.1 million was booked by June 30, 2026 and RMB3.2 million will follow in 2026.",
+    "rule": "For listing expenses split the amount charged to profit into what is already booked and what is still to come."
+   },
+   {
+    "task": "risks",
+    "item": "recent[1] 2026年7月售出水上游船票约4.2万张…观光车票约4.6万张",
+    "kind": "poor_choice",
+    "weight": "low",
+    "page": 19,
+    "what": "p19 gives only the July 2026 ticket counts (\"approximately 42,000 tickets were sold ... approximately 46,000 tickets\"). No ticket count for an earlier period stands beside them, so the reader cannot tell whether trading is better or worse. The item breaks the task's rule that a single month stands beside the last reported period.",
+    "fix": "Drop the item, or say that no figure for the same month of the year before is given.",
+    "rule": "Leave out a post-period sales count when the filing prints no earlier figure of the same measure to compare it with."
+   },
+   {
+    "task": "deal",
+    "item": "preipo zh: 折合每股人民币2.1元,较发售价中位数折让46.1%",
+    "kind": "wording",
+    "weight": "low",
+    "page": 95,
+    "what": "The Chinese and the English differ. The English says \"RMB2.1 a share after capitalisation, 46.1% below the HK$4.5 mid-point\"; the Chinese drops both the capitalisation and the HK$4.5. p95: the shares were subscribed \"at a cost of RMB10.21 per Share\" and \"The cost per Share upon the completion of the Capitalization will be RMB2.1\". Without that condition a Chinese reader will take RMB2.1 for the price paid.",
+    "fix": "zh: Grand Canal Fund入股款2023年6月付清,资本化发行后折合每股人民币2.1元,较发售价中位数4.5港元折让46.1%;上市起禁售一年。",
+    "rule": "Conditions such as 'after capitalisation' and the reference price must stand in both languages."
+   },
+   {
+    "task": "deal",
+    "item": "uses[2] zh 开发扬州新水上游线及项目",
+    "kind": "wording",
+    "weight": "low",
+    "page": 266,
+    "what": "水上游线 is clumsy and easily misread. p266: \"develop new water tour routes and water-based tourism project in Yangzhou\". The name list supplied has the filing's own term for such a route, 水上游览线.",
+    "fix": "zh: 开发扬州水上游览新线路及旅游项目",
+    "rule": ""
+   },
+   {
+    "task": "profile",
+    "item": "what / kind: 在扬州瘦西湖及古运河区域为游客提供游船和观光车服务; 游船运营商",
+    "kind": "missing",
+    "weight": "low",
+    "page": 9,
+    "what": "The filing's first description of itself is \"We are a state-owned water-based tourism service provider headquartered in Yangzhou\" (p9). State ownership explains the concessions and the control, yet the profile never mentions it; it appears only in the deal section.",
+    "fix": "zh: 国有企业,在扬州瘦西湖及古运河区域提供游船和观光车服务。 en: State-owned; runs sightseeing boats and tour buses for visitors around Yangzhou's Slender West Lake and Ancient Canal.",
+    "rule": "If the company is state-owned, say so in the first sentence about it."
+   }
+  ]
+ },
+ {
+  "code": "06727",
+  "checked": 186,
+  "verdict": "The copied figures are reliable: every row and total of the product, region, income statement, balance sheet and cash flow tables matches the filing, as do the offer terms, proceeds, cornerstone and ranking data, and I found no wrong number. The words are less safe, because several true sentences flatter the company or drop the condition that matters: the narrower first-half loss, the 29-month cash runway, 'direct customers', the falling R&D expense and the 2.7% share. The weakest part is the risks reply on recent developments and cash: it never reached pages 265-267, so it misses the RMB25.7 million rise in fair value gains, the larger operating cash outflow and the fall in cash to RMB151.3 million at June 30, 2026.",
+  "issues": [
+   {
+    "task": "risks",
+    "item": "recent[0]: \"亏损1.128亿元，上年同期1.429亿元\" / \"loss RMB112.8 million (RMB142.9 million)\", given beside revenue growth \"driven mainly by AI and big data infrastructure software\"",
+    "kind": "misleading",
+    "weight": "high",
+    "page": 266,
+    "what": "The reader concludes that the business narrowed the loss. Page 266: \"Our other gains increased significantly from RMB2.7 million for the six months ended June 30, 2025 to RMB27.1 million for the six months ended June 30, 2026, primarily due to an increase of RMB25.7 million in fair value of financial assets measured at FVTPL, in line with the increase of the balance of unlisted fund investment.\" That gain is most of the RMB30.1 million improvement. The instruction asks to name such a gain; pages 265 to 267 were not among the pages supplied to this task.",
+    "fix": "Unaudited first-half 2026 loss was RMB112.8 million (RMB142.9 million a year earlier), helped by other gains of RMB27.1 million (RMB2.7 million), mainly fair value gains on an unlisted fund. / 2026年上半年（未经审计）亏损1.128亿元，上年同期1.429亿元；其中其他收益2,705万元（上年同期274万元），主要来自未上市基金投资的公允价值收益。",
+    "rule": "When a loss narrows or a profit rises after the last accounting date, read the interim income statement line by line and name any fair value gain, grant or disposal that explains much of the change; always supply the full 'recent developments' section with its tables."
+   },
+   {
+    "task": "risks",
+    "item": "recent (whole list) and top[0]: nothing on first-half 2026 operating cash flow or on cash at June 30, 2026",
+    "kind": "missing",
+    "weight": "high",
+    "page": 267,
+    "what": "Page 267: \"Net cash used in operating activities (132,777) (155,855)\" and \"Cash and cash equivalents at the end of the period 506,742 151,330\", down from 353,951 at the start of 2026. For a company whose first risk is cash burn, this is the most important new fact. The reply gives borrowings rising to RMB50.0 million instead, and the page shows cash of RMB242.9 million at March 2026 as the latest.",
+    "fix": "Replace the bank borrowings item or join it: in the first half of 2026 (unaudited) operations used RMB155.9 million of cash (RMB132.8 million a year earlier); cash and cash equivalents fell from RMB354.0 million at end-2025 to RMB151.3 million at June 30, 2026.",
+    "rule": "For a loss-making company, 'recent' must give the latest operating cash outflow against the same period a year earlier and the latest cash balance, if printed, before any other item."
+   },
+   {
+    "task": "risks",
+    "item": "top[0].why: \"按月均耗现1,600万元、不计募资…约够29个月\" / \"last about 29 months from March 31, 2026, at RMB16.0 million monthly burn\"",
+    "kind": "misleading",
+    "weight": "high",
+    "page": 23,
+    "what": "RMB16.0 million is the company's assumption for the future, an average over 15 months. Page 23: \"monthly average cash burn rate was RMB43.5 million, RMB32.2 million, RMB14.2 million and RMB23.6 million, in 2023, 2024 and 2025 and for the three months ended March 31, 2026\" and \"the historical average monthly rate of RMB16.0 million during the year ended December 31, 2025 and the three months ended March 31, 2026\". The quote was cut before \"and the three months ended March 31, 2026\", so it reads as the 2025 rate. The latest actual rate of RMB23.6 million is not mentioned. The title also says \"持续亏损 / Losses\", but no loss is given.",
+    "fix": "The company assumes a burn of RMB16.0 million a month, which gives about 29 months from March 31, 2026 without IPO proceeds but with unused bank facilities; actual burn in the first quarter of 2026 was RMB23.6 million a month. / 公司假设月均耗现1,600万元，不计募资、含未动用银行授信，自2026年3月31日起约够29个月；2026年第一季度实际月均耗现2,360万元。",
+    "rule": "When a cash runway rests on an assumed burn rate, call it the company's assumption and give the actual burn of the latest period beside it; never cut a quote before the period a figure covers is complete."
+   },
+   {
+    "task": "risks",
+    "item": "top[5]: \"基础设施软件收入萎缩\" / \"Infrastructure software sales shrank\", from RMB132.4 million to RMB54.0 million",
+    "kind": "misleading",
+    "weight": "medium",
+    "page": 229,
+    "what": "The place customers moved to is left out, although the instruction requires it. Page 229: \"decreased further by 6.7% to RMB54.0 million in 2025 primarily because more of our key customers opted for our comprehensive software and services to meet their integrated needs, resulting in lower revenue from standalone infrastructure software\"; comprehensive software and services rose \"from RMB145.2 million in 2024 to RMB211.5 million in 2025\". Beside a market called \"AI infrastructure software\", the title also reads as if the core business collapsed. It is only the standalone licence line, although it has the highest gross margin (88.0% in 2025, against 53.7% for the bundle).",
+    "fix": "Title: 单独销售的软件收入下降 / Standalone software sales fell. Why: standalone infrastructure software fell from RMB132.4 million in 2023 to RMB54.0 million in 2025, partly because key customers chose comprehensive software and services, which rose from RMB184.3 million to RMB211.5 million.",
+    "rule": "Before calling a product line shrinking, look in the revenue discussion for the line its customers moved to and give both ends of that line too."
+   },
+   {
+    "task": "risks",
+    "item": "top (list): no item on dependence on government budgets",
+    "kind": "poor_choice",
+    "weight": "medium",
+    "page": 19,
+    "what": "The filing names the cause of the 24% fall in 2024 revenue. Page 19: \"slower economic growth and tightened fiscal budgets across many local governments in 2024, which was particularly concentrated in the government, transportation, and healthcare sectors\". Page 230: Government was 27.6% of revenue in 2025 and 35.2% in the first quarter of 2026, by then the largest sector. The reply reports only that revenue is below 2023, without this cause, and gives the last place to the product mix shift.",
+    "fix": "Government budgets drive sales: revenue fell from RMB490.5 million in 2023 to RMB370.8 million in 2024, mainly on tightened local government budgets; government customers were 27.6% of revenue in 2025.",
+    "rule": "When revenue fell in a reported year, the risk item must name the cause the filing gives and the customer group it depends on, with that group's share of revenue."
+   },
+   {
+    "task": "risks",
+    "item": "top[2]: \"收入未复原、新客减少\" / \"new customers fell from 198 to 130\"",
+    "kind": "misleading",
+    "weight": "medium",
+    "page": 174,
+    "what": "The same table on page 174 shows the offsetting facts: \"Customer retention rate 66% 71% 77% 99%\" and \"Number of revenue-generating customers 575 521 558 310\". So retention rose and paying customers recovered in 2025. The low point of 2024 (RMB370.8 million) and the 20.6% rebound in 2025 are also left out. The instruction asks to say so when something has eased or recovered since.",
+    "fix": "2025 revenue of RMB447.1 million recovered from RMB370.8 million in 2024 but stayed below RMB490.5 million in 2023; new customers fell from 198 in 2023 to 130 in 2025, while the retention rate rose from 66% to 77%.",
+    "rule": "If the table that proves a negative also prints a line that moved the other way (retention, total customers), give it in the same sentence."
+   },
+   {
+    "task": "risks",
+    "item": "top[4].why: \"因涉嫌串标，2026年5月9日至2027年5月9日被禁参与部分军队后勤采购；相关项目仅占2025年收入0.38%\"; title \"军队采购资格暂停\"",
+    "kind": "misleading",
+    "weight": "medium",
+    "page": 52,
+    "what": "It does not say that this is a final ruling. Page 52: \"in August 2026, our Company received the final decision (the 'Decision') from NUDT following its investigation\", and it covers \"our Company and entities controlled or managed by Mr. Sun\". The 0.38% is hypothetical: \"Assuming the Suspension had been in effect throughout the Track Record Period… there is no assurance that the actual impact… will be limited to a similar extent\". The Chinese title says all military procurement; the English says \"some\".",
+    "fix": "The National University of Defence Technology ruled finally in August 2026: the company and entities run by Mr. Sun are barred from certain military logistics procurement from May 9, 2026 to May 9, 2027, over suspected bid rigging in 2021. Projects of this kind were 0.38% of 2025 revenue. Title: 部分军队后勤采购被禁.",
+    "rule": "For a ban or breach, say which authority decided, whether the decision is final and whom it covers, and keep 'certain' in the title in both languages."
+   },
+   {
+    "task": "profile",
+    "item": "model: \"2025年直销占收入97.5%\" / \"direct customers gave 97.5% of 2025 revenue\"",
+    "kind": "misleading",
+    "weight": "high",
+    "page": 230,
+    "what": "The 97.5% includes resale through integrators. Page 16: \"direct customers, including (a) end users purchasing our products and solutions directly and (b) ISVs and SIs that embed our products and solutions into their offering\". The table on page 230 splits 2025 revenue: Direct customers 64.3%, ISV 7.2%, SI 26.0%; distributors 2.5% (page 231). A reader of \"直销97.5%\" believes that almost all revenue comes straight from end users.",
+    "fix": "Enterprises and governments pay perpetual licence and service fees; in 2025, 64.3% of revenue came from customers buying directly, 33.2% through software vendors and system integrators, 2.5% through distributors. If nothing may be added up: direct 64.3%, system integrators 26.0%, independent software vendors 7.2%, distributors 2.5%.",
+    "rule": "Before quoting a 'direct sales' share, check how the filing defines direct customers; if it includes integrators or resellers, say so and use the finer split where a table prints it."
+   },
+   {
+    "task": "profile",
+    "item": "offer.market_cap: \"HK$15,931.8 million to HK$16,100.0 million\"",
+    "kind": "misleading",
+    "weight": "medium",
+    "page": 26,
+    "what": "Only the H Shares are valued at the offer price. Page 26 note (2): 121,135,916 A Shares are counted \"with an average closing price of our Company for the five trading days immediately preceding the Latest Practicable Date at RMB108.82 (or approximately HK$125.85) per A Share\", about twice the offer price. The basis stands only in q2, and the status items show only the closing price of RMB105.88. The H Shares themselves are worth \"HK$686.5 million\" to \"HK$854.7 million\". Used with the offer price, the shown value gives wrong multiples.",
+    "fix": "HK$15,931.8 million to HK$16,100.0 million (A Shares at their five-day average close of RMB108.82, H Shares at the offer price); H Shares alone HK$686.5 million to HK$854.7 million.",
+    "rule": "If the market capitalisation values existing listed shares at their market price and not at the offer price, say this in the value itself and add the market capitalisation of the new class alone."
+   },
+   {
+    "task": "profile",
+    "item": "offer: no net_proceeds",
+    "kind": "missing",
+    "weight": "low",
+    "page": 27,
+    "what": "The key is on the list of the task and the figure is printed on page 27: \"We estimate that we will receive net proceeds from the Global Offering of approximately HK$700.9 million, assuming an Offer Price of HK$55.00 per Offer Share\". Page 27 was not among the pages supplied. The deal reply does have it.",
+    "fix": "{\"key\":\"net_proceeds\",\"value\":\"HK$700.9 million (at the mid-point price of HK$55.00)\",\"p\":27}",
+    "rule": ""
+   },
+   {
+    "task": "profile",
+    "item": "kind: zh \"AI基础设施软件商\", en \"AI software company\"",
+    "kind": "wording",
+    "weight": "low",
+    "page": 84,
+    "what": "The two languages name different trades. Page 84 separates \"AI infrastructure software providers, where we belong\" from \"AI application software providers\"; \"AI software company\" covers both.",
+    "fix": "en: \"AI infrastructure software provider\"",
+    "rule": "Check that the short label in the two languages names the same trade; do not drop the word that separates it from a neighbouring segment."
+   },
+   {
+    "task": "statements",
+    "item": "pl rnd: 223,065 / 227,328 / 204,061, with nothing on capitalised development costs",
+    "kind": "misleading",
+    "weight": "medium",
+    "page": 261,
+    "what": "The expense line falls in 2025, but part of the spending moved to the balance sheet. Page 261: \"Add: Development costs capitalized 21,752 35,146 46,472 11,979 9,588\" and \"Annual R&D expenditure 244,817 262,474 250,533 60,735 55,748\". R&D expense fell by RMB19.0 million from 2023 to 2025, while total R&D expenditure rose by RMB5.7 million. Page 261 also prints the R&D expenditure ratio used for Chapter 18C (47.8% in 2025), which is not among the ratios. Pages 260 and 261 were not supplied.",
+    "fix": "Add beside the R&D line: development costs capitalised of RMB21.8 million, RMB35.1 million and RMB46.5 million in 2023, 2024 and 2025. Add to ratios (key other): Annual R&D expenditure ratio 40.2%, 44.9%, 47.8%, 47.3%, 51.7%.",
+    "rule": "If the filing prints capitalised development costs or total R&D expenditure, give them next to the R&D expense line, and for a Chapter 18C issuer include the R&D expenditure ratio."
+   },
+   {
+    "task": "statements",
+    "item": "cf capex: (133,285) (37,727) (4,158) (2,047) (280)",
+    "kind": "misleading",
+    "weight": "medium",
+    "page": 259,
+    "what": "Capital expenditure seems almost to vanish in 2025. Page 259: \"we recorded capital expenditures of RMB133.3 million, RMB38.5 million, RMB47.4 million, and RMB7.7 million\", because the company includes intangible assets. Page 311 prints directly below the copied line \"Purchase of intangible assets – (276) (39,993) (360) (7,418)\".",
+    "fix": "Keep the line but label it as property and equipment only, and add the line \"Purchase of intangible assets\": null, (276), (39,993), (360), (7,418).",
+    "rule": "When purchases of intangible assets have a line of their own in the investing cash flows, copy that line too, so that capital expenditure is not understated."
+   },
+   {
+    "task": "statements",
+    "item": "special[0].said: zh \"2025年预期信用损失减值净额为人民币4,370万元，2024年为1,320万元。\"",
+    "kind": "wording",
+    "weight": "low",
+    "page": 243,
+    "what": "The English adds \"mainly on trade receivables\" (page 243: \"primarily due to an increase in provision for impairment losses on trade receivables\"); the Chinese drops it, so the two texts do not say the same and the Chinese reader does not learn what was impaired. \"减值净额\" is also unclear for \"impairment losses… net of reversal\".",
+    "fix": "2025年预期信用损失模型下的减值损失（扣除拨回）为人民币4,370万元，2024年为1,320万元，主要来自贸易应收款项。",
+    "rule": "Compare the two language versions clause by clause before answering; a cause given in one must stand in the other."
+   },
+   {
+    "task": "market",
+    "item": "ranking[0] self row: share 2.7% of the AI infrastructure software market",
+    "kind": "misleading",
+    "weight": "medium",
+    "page": 87,
+    "what": "The share rests on the whole revenue of the company. Page 87 prints \"The Company 447 2.7%\" (RMB million), which equals total 2025 revenue of 447,069 (page 20). That total includes consulting services of 69,559, which \"do not involve the delivery of our proprietary software products\" (page 13), and other business of 15,488, mainly sale of third-party hardware and software. AI and big data infrastructure software and related services were 362,022. The task says that the company's revenue from the product must fit the market size.",
+    "fix": "Note on the row: ranked on RMB447 million, the company's total revenue in 2025, including consulting services and other business; AI and big data infrastructure software and related services were RMB362.0 million.",
+    "rule": "Compare the company's figure in the ranking table with its own revenue table; if it equals total revenue although only part of it belongs to that market, say so beside the share."
+   },
+   {
+    "task": "market",
+    "item": "ranking[0].rows[1].who.zh: \"上市公司，平台型企业AI解决方案\"",
+    "kind": "wording",
+    "weight": "low",
+    "page": 88,
+    "what": "Page 88: \"a public company which primarily provides platform-centric AI solutions for enterprises\". \"平台型企业AI解决方案\" reads as AI solutions for platform companies, or as a platform company.",
+    "fix": "上市公司，为企业提供以平台为核心的AI解决方案",
+    "rule": ""
+   },
+   {
+    "task": "deal",
+    "item": "holders[0].role: \"含一致行动人；持股平台Shanghai Zanxing普通合伙人\" / \"With concert parties; general partner of employee platform Shanghai Zanxing\"",
+    "kind": "missing",
+    "weight": "medium",
+    "page": 123,
+    "what": "The role does not say who he is, although the instruction puts that first. Page 123: \"Mr. SUN Yuanhao Founder, executive Director, chairman of the Board, general manager and Core R&D Member\". It is also not shown that his own direct stake is only 9.22% before and 8.26% after the offering (page 206), while 22.42% and 20.10% belong to the whole group of five.",
+    "fix": "创始人、董事长兼总经理；含一致行动人，本人直接持股8.26%（发行后） / Founder, chairman and general manager; includes concert parties, own direct stake 8.26% after",
+    "rule": "For a person who controls the company, the role starts with founder, chairman or chief executive; when the stake is that of a group acting together, add the person's own direct stake."
+   },
+   {
+    "task": "deal",
+    "item": "holders[1].role: \"投资基金；直接实益持有A股\" / \"Investment fund; holds A Shares directly as beneficial owner\"",
+    "kind": "missing",
+    "weight": "medium",
+    "page": 112,
+    "what": "The second largest holder is not identified as state-owned. Page 112: \"Industry Investment Fund Co. Ltd. (產業投資基金有限責任公司) ('Industry Investment Fund') is a state-owned investment fund\". The instruction asks who stands behind a fund. Page 112 was not supplied. The name is also only the defined short form; <names> gives 产业投资基金有限责任公司.",
+    "fix": "name: Industry Investment Fund Co. Ltd.; role: 国有投资基金（产业投资基金有限责任公司），直接持有A股 / State-owned investment fund; holds A Shares directly",
+    "rule": "Look up every holder of 5% or more in the history chapter and the definitions for its full legal name and for who owns it, above all whether it is a state fund."
+   },
+   {
+    "task": "deal",
+    "item": "investors[0].who: \"IEIT SYSTEMS（深交所000977）全资子公司，山东省国资委间接持后者逾30%…\"",
+    "kind": "poor_choice",
+    "weight": "low",
+    "page": 210,
+    "what": "The text does not say what the investor's parent does. Page 210: \"IEIT SYSTEMS is a provider of innovative IT products and solutions in cloud computing, big data, artificial intelligence… with its principal business covering data centre solutions including servers, storage, and switches\". That it is an industry player explains the investment.",
+    "fix": "服务器及数据中心厂商IEIT SYSTEMS（深交所000977）全资子公司，山东省国资委间接持后者逾30%；公司曾向该委控制的部分企业供货。",
+    "rule": "For a corporate cornerstone investor, say in a few words what its business is before who owns it."
+   },
+   {
+    "task": "revenue",
+    "item": "by_product.rows[2].name.en \"Software and services\" (zh \"综合软件及服务\") and rows[0].name \"AI及大数据软件与服务\" / \"AI and big data software and services\"",
+    "kind": "wording",
+    "weight": "low",
+    "page": 228,
+    "what": "Page 228 prints \"Comprehensive software and services\" and \"AI and big data infrastructure software and related technical services\". The English label drops \"Comprehensive\", so the part looks almost like its parent line \"AI and big data software and services\". It also differs from the Chinese and from the profile reply, which says \"Comprehensive software and services\".",
+    "fix": "\"Comprehensive software and services\"; parent line \"AI and big data infrastructure software and services\" / \"AI及大数据基础设施软件与服务\", or shorter in the same way in both languages.",
+    "rule": "A short label must stay different from the label of its parent line and use the same words in both languages and in every reply."
+   },
+   {
+    "task": "revenue",
+    "item": "customers.who: no mention of the customer controlled by a former director",
+    "kind": "missing",
+    "weight": "low",
+    "page": 178,
+    "what": "The instruction asks to look for \"save for\" and to put related parties first. Page 178: \"one of our customers was ultimately controlled by a former director of our Company, who resigned in April 2021. Revenue generated from such customer amounted to RMB0.6 million, RMB0.06 million, RMB0.7 million and nil… approximately 0.1%, 0.02%, 0.2% and nil of our total revenue\". The amount is small, but the supplier sentence does open with an equally small overlap (RMB0.9 million).",
+    "fix": "Add in a few words: one customer was controlled by a former director who resigned in April 2021 (0.2% of 2025 revenue).",
+    "rule": "Read the paragraph after the notes to the customer tables for customers controlled by former directors or employees, and state the share of revenue even when it is small."
+   }
+  ]
+ },
+ {
+  "code": "07682",
+  "checked": 131,
+  "verdict": "The copied figures can be relied on: every revenue, income statement, balance sheet, cash flow and ratio row I compared matches the filing, as do the market shares, use of proceeds, annual caps and offer terms, and all quotes stand on the pages cited. The sentences need a second look, because the Chinese and English differ on what the company makes, the lawsuit item blurs two cases, and total bank debt and the retail-price basis of the market shares are not explained. The weakest part is the choice of risks: two of the six rest on the same temporary Singapore pause, while the jump in sales to Tycoon to 26.8% of revenue, the HK$12.3 million loan cost expected for the year to March 2027 and the acquisition-led growth are missing.",
+  "issues": [
+   {
+    "task": "risks",
+    "item": "top (absent): no risk on Tycoon, the largest customer",
+    "kind": "missing",
+    "weight": "high",
+    "page": 158,
+    "what": "p157-158: Tycoon rose from \"56,449 15.7\" (HK$'000, % of revenue) in the year to March 2025 to \"124,257 26.8\" in the year to March 2026, with a credit period of \"30 to 285 days\". Total revenue rose from 360,570 to 463,814 over the same year, so this one distributor accounts for most of the growth. p159: Tycoon is \"owned as to 17.04% by Jacobson Group Treasury Limited (a wholly-owned subsidiary of Jacobson Pharma)\", which the chairman controls. The fact appears only in revenue.customers.who, without the jump. The task asks for dependence on named customers with their share.",
+    "fix": "Title: 依赖最大客户Tycoon / Heavy reliance on distributor Tycoon. Why: Tycoon（联交所3390）占收入由2025年15.7%升至2026年26.8%，销售额由5,645万增至1.243亿港元；Jacobson Pharma旗下公司持股17.04%。 / Tycoon (HKEX: 3390) rose from 15.7% of revenue (HK$56.4 million) in 2025 to 26.8% (HK$124.3 million) in 2026; a Jacobson Pharma unit owns 17.04% of it. It should replace one of the two items that rest on the same Singapore pause.",
+    "rule": "Check the top-customer tables year by year: if the largest customer's share jumped by more than 5 points or it is related to the controlling shareholder, it is one of the six risks, with both ends."
+   },
+   {
+    "task": "risks",
+    "item": "top (absent): the coming rise in finance costs from the new HK$350.0 million bank loans",
+    "kind": "missing",
+    "weight": "high",
+    "page": 53,
+    "what": "\"Our finance costs for the year ending March 31, 2027 are expected to increase substantially as compared to HK$4.2 million for the year ended March 31, 2026 ... the finance costs in respect of these two bank loans are estimated to be approximately HK$12.3 million for the year ending March 31, 2027.\" The page adds that the costs \"were not fully reflected in our results of operations for the Track Record Period\". Nothing in the analysis tells the reader this, and the recent item names only listing expenses as the cause of lower profit. Page 53 was not among the pages given to the risks task.",
+    "fix": "Add to the bank debt risk: 两笔银行贷款预计令截至2027年3月止年度产生融资成本约1,230万港元，上年度融资成本总额为420万港元。 / The two bank loans are expected to cost about HK$12.3 million in the year to March 2027, against total finance costs of HK$4.2 million the year before.",
+    "rule": "If borrowings changed greatly near the end of the last period, look for the printed estimate of the coming year's finance costs and give it beside the last year's; always include the whole risk chapter's pages on debt."
+   },
+   {
+    "task": "risks",
+    "item": "top[1] \"短期银行贷款超过现金 / Short-term bank debt exceeds cash\"",
+    "kind": "misleading",
+    "weight": "medium",
+    "page": 252,
+    "what": "The item gives only the current part (HK$175.0 million). Page 252: \"we recorded bank loans of nil, nil, HK$0.4 million, HK$350.0 million and HK$335.0 million\", the last at October 31, 2026. The reader is not told that total bank debt is nearly twice the figure shown, nor that it was almost nil in March 2026, nor that net current liabilities fell from HK$506.8 million (March 2026) to HK$47.9 million (October 2026, p242). The task asks what happened to total borrowings meanwhile. The Chinese \"另借款偿还集团款项\" is also unclear.",
+    "fix": "2026年10月末银行贷款共3.35亿港元（3月末仅40万港元），其中1.75亿港元为短期，现金6,218万港元（未经审计）；贷款用于偿还JBM集团欠款。 / Bank loans were HK$335.0 million at 31 October 2026 (HK$0.4 million in March), HK$175.0 million of it current, against HK$62.2 million cash (unaudited); they replaced amounts owed to JBM Group.",
+    "rule": "For a short-term debt risk give total borrowings at both ends first, then the short-term part and cash at the same date."
+   },
+   {
+    "task": "risks",
+    "item": "top[5] \"药油包装及商标诉讼\": 香港及内地两案；内地索赔增至人民币1,260万元，已拨备500万港元及人民币100万元",
+    "kind": "misleading",
+    "weight": "high",
+    "page": 177,
+    "what": "In Chinese, both provisions read as if made against the Mainland claim; the English \"against provisions of HK$5.0 million and RMB1.0 million\" does the same. The provisions are one per case: HK$5.0 million for Hong Kong, RMB1.0 million for the PRC case. The state of the cases is dropped: in Hong Kong \"our sanctioned offers had been accepted by the Competitor ... Both parties are negotiating settlement on financial liability\"; the PRC claim started at \"RMB1.0 million\". Also dropped are the sales touched: \"HK$4.1 million, HK$3.8 million and HK$1.8 million, or 1.2%, 1.1% and 0.4% of our total revenue\" in the Hong Kong case, with the packaging changed after August 2025.",
+    "fix": "内地案索赔由人民币100万元增至1,260万元，拨备100万元；香港案正商讨和解金额，拨备500万港元，涉案产品占2026年收入0.4%。 / Mainland claim raised from RMB1.0 million to RMB12.6 million, RMB1.0 million provided; Hong Kong case is settling, HK$5.0 million provided, products 0.4% of 2026 revenue.",
+    "rule": "With several lawsuits, tie each claim, provision and stage to its own case; never list provisions of different cases after the claim of one."
+   },
+   {
+    "task": "risks",
+    "item": "top[0] \"依赖保济丸且销量下跌 / Po Chai Pills reliance, volume down\"",
+    "kind": "misleading",
+    "weight": "medium",
+    "page": 233,
+    "what": "The item says the price rise \"largely offset\" the volume fall, which reads as falling sales. Revenue rose slightly: \"HK$52.6 million and HK$52.9 million revenue for the four months ended July 31, 2025 and 2026\". The reason is dropped: \"mainly attributable to lower sales to overseas markets\"; p131 adds \"in particular the absence of sales to Singapore\", which resumed in November 2026. Over full years Po Chai Pills grew from 111,690 to 168,248 (HK$'000, p224).",
+    "fix": "占2026年前四个月收入31.1%；期内新加坡停售等令销量同比由210万件降至180万件，但提价12.6%后收入由5,260万微升至5,290万港元。 / 31.1% of revenue in the first four months of 2026; units fell from 2.1 million to 1.8 million on lower overseas sales, though revenue edged up from HK$52.6 million to HK$52.9 million on a 12.6% price rise.",
+    "rule": "When volume falls and price rises, always give the resulting revenue at both ends and the printed reason."
+   },
+   {
+    "task": "risks",
+    "item": "top[2] \"品牌中成药收入下跌 / Branded PCM sales have fallen\"",
+    "kind": "poor_choice",
+    "weight": "medium",
+    "page": 20,
+    "what": "This rests on the same event as top[0]: \"no sales were made to Singapore during the six months ended September 30, 2026 pending registration of our new registered address in Singapore ... which was completed in August 2026, and sales to Singapore resumed in November 2026\". The cause, an address registration, is omitted, so a one-off administrative pause looks like falling demand. Two of six places go to one cause, while customer concentration, finance costs and acquisition-led growth have none. The Chinese also lacks 同比/上年同期 for the first figure.",
+    "fix": "Merge with top[0], or write: 2026年4至9月收入由上年同期2.23亿降至2.092亿港元（未经审计）；新加坡因地址登记变更停售，11月恢复。 / Unaudited April–September revenue fell from HK$223.0 million to HK$209.2 million; Singapore sales stopped pending an address registration and resumed in November 2026.",
+    "rule": "Two risks with the same cause are one item; when a fall has a temporary printed cause, name the cause."
+   },
+   {
+    "task": "risks",
+    "item": "top[4] \"无形资产占比高 / Heavy intangible assets\": no mention that growth is bought",
+    "kind": "missing",
+    "weight": "medium",
+    "page": 36,
+    "what": "The filing's second risk is that growth depends on acquisitions: \"aggregate consideration of HK$264.0 million, with the newly acquired subsidiaries contributing HK$59.5 million and HK$33.5 million, or 12.8% and 19.7%, of our revenue for the year ended March 31, 2026 and the four months ended July 31, 2026\". This is why intangibles rose from HK$313.1 million (March 2025) to HK$542.8 million (p305). The item shows only the balance, so the reader does not learn that recent growth came largely from purchases.",
+    "fix": "Title: 增长靠收购，无形资产高. Why: 四项收购作价2.64亿港元，占2026年前四个月收入19.7%；无形资产5.428亿港元，占总资产59.4%。 / Four acquisitions for HK$264.0 million brought 19.7% of revenue in the first four months of 2026; intangible assets are HK$542.8 million, 59.4% of total assets.",
+    "rule": "If businesses bought in the reporting period bring more than 10% of revenue, say so with the price paid and their share of revenue."
+   },
+   {
+    "task": "profile",
+    "item": "what: \"在香港产销保济丸等品牌中成药、浓缩中药配方颗粒并经营中医诊所\"",
+    "kind": "wrong",
+    "weight": "medium",
+    "page": 12,
+    "what": "The Chinese says the company makes and sells the granules. Page 12: \"CCMG products, including own brand CCMG products manufactured by third-party manufacturers and third-party brand CCMG products\". The English omits the granules altogether, although they were 44.2% of revenue in 2026, so the two languages do not say the same.",
+    "fix": "在香港销售保济丸等中成药及外购浓缩中药配方颗粒，并经营中医诊所 / Sells Po Chai Pills, other Chinese medicines and outsourced concentrated granules, and runs Chinese medicine clinics in Hong Kong.",
+    "rule": "Write 产销 or \"makes\" only for products the company manufactures itself; if a main line is made by others, use 销售 / \"sells\" in both languages."
+   },
+   {
+    "task": "profile",
+    "item": "products: Chinese medicine clinic services are absent",
+    "kind": "missing",
+    "weight": "medium",
+    "page": 15,
+    "what": "\"Chinese medicine clinic services . . . . — — — — 39,955 8.6 3,752 2.7 30,093 17.7\". The line is 17.7% of revenue in the latest period, second pillar of the business and the source of nearly all recent growth, yet the list has only the two product lines.",
+    "fix": "Add {name: 中医诊所服务 / Chinese medicine clinics; what: 40家诊所，提供内科、骨伤及针灸诊疗 / 40 clinics offering internal medicine, orthopaedic, traumatology and acupuncture treatment}, p 15, with p2 11 for \"we operated 40 clinics\".",
+    "rule": "List every revenue line that is at least 10% of revenue in the latest full year or in the latest part year."
+   },
+   {
+    "task": "profile",
+    "item": "edge[1]: \"2025年为香港浓缩中药配方颗粒市场第二大供应商 / Second-largest supplier in Hong Kong's CCMG market\"",
+    "kind": "missing",
+    "weight": "medium",
+    "page": 80,
+    "what": "The item carries no share, though the table prints it: \"1. Company E 26.2%\", \"2. Our Group 25.4%\". The gap to the leader is under one point, which is the interesting part. The industry page 80 was not among the pages given to the profile task.",
+    "fix": "按终端市场销售额计，2025年香港浓缩中药配方颗粒市场第二，份额25.4%，第一名为26.2% / Second in Hong Kong's CCMG market by end-market sales in 2025, with 25.4% against the leader's 26.2%.",
+    "rule": "A rank without its share is incomplete: take the share and the leader's share from the industry table."
+   },
+   {
+    "task": "profile",
+    "item": "edge[2]: holds 2 of 21 GMP accreditations among 195 manufacturers",
+    "kind": "poor_choice",
+    "weight": "low",
+    "page": 80,
+    "what": "A count of certificates is used while a stronger rank for the main product is left out: \"1. Our Group (Product: Po Chai Pills) 20.5%\" in the Hong Kong gastrointestinal PCM market, with Company H second at 14.2%.",
+    "fix": "按终端市场销售额计，2025年香港胃肠类中成药市场第一（保济丸），份额20.5%，第二名14.2% / First in Hong Kong's gastrointestinal PCM market by end-market sales in 2025 (Po Chai Pills), 20.5% against 14.2% for the second.",
+    "rule": "Before using a count of certificates or patents, use the rank and share of the best-selling product in its own segment."
+   },
+   {
+    "task": "profile",
+    "item": "model: \"直销及服务占收入65.0%（2026年前四个月）\" / \"direct sales and services were 65.0% in 4M2026\"",
+    "kind": "poor_choice",
+    "weight": "medium",
+    "page": 142,
+    "what": "The 65.0% is a subtotal of unlike channels. The main payer is not named: \"Chinese medicine practitioners . . . 188,824 55.7 188,073 52.2 192,444 41.5 61,858 43.8 61,801 36.4\", followed by distributors at 35.0% and clinic patients at 17.7%. The reader cannot see that practitioners buying granules are the largest customer group, nor that their share is falling. \"4M2026\" is also a period key that the instructions forbid in English text.",
+    "fix": "向中医师、零售商及经销商销售品牌中成药，并收取诊金；2026年前四个月中医师占收入36.4%，经销商占35.0% / Sells medicines to practitioners, retailers and distributors, plus clinic fees; practitioners were 36.4% and distributors 35.0% of revenue in the first four months of 2026.",
+    "rule": "For the main channel name the largest single payer group, not a subtotal such as \"direct sales\"; in English text never use period keys such as 4M2026."
+   },
+   {
+    "task": "profile",
+    "item": "kind: \"中成药公司\" / \"Chinese medicine company\"",
+    "kind": "wording",
+    "weight": "low",
+    "page": 10,
+    "what": "The two languages differ: 中成药 means proprietary Chinese medicine only, while the English covers all Chinese medicine. Page 10: \"two complementary pillars — branded PCM products and Chinese medicine clinic services\".",
+    "fix": "中医药公司 / Chinese medicine company",
+    "rule": ""
+   },
+   {
+    "task": "profile",
+    "item": "status[0]: spin-off from JBM",
+    "kind": "missing",
+    "weight": "low",
+    "page": 2,
+    "what": "The preferential tranche for the parent's shareholders is not mentioned: \"130,500,000 Shares (including 7,250,000 Reserved Shares under the Preferential Offering)\". For a spin-off this is one of the first things a banker or a JBM holder asks.",
+    "fix": "Add an item: 另预留725万股发售股份，供JBM合资格股东优先认购 / 7,250,000 Offer Shares are reserved for qualifying JBM shareholders under a Preferential Offering.",
+    "rule": "For a spin-off, say whether the parent's shareholders get an assured entitlement or preferential offering, with the number of shares."
+   },
+   {
+    "task": "revenue",
+    "item": "customers.who: \"其余为上市连锁零售商、贸易商及分销商\" / \"others being retail, trading and distribution firms\"",
+    "kind": "wrong",
+    "weight": "low",
+    "page": 159,
+    "what": "In Chinese, 上市 can be read as covering all the others; the English says nothing about listing. In the latest period only Customer I (\"Operating chain retail store of beauty, health and pharmaceutical products\") and Customer J are described as \"A group listed on the Hong Kong Stock Exchange\"; Customers K and F are not. Tycoon also lacks its code although it is listed (p31: \"stock code: 3390\").",
+    "fix": "最大客户Tycoon（联交所3390）……其余包括两家港股上市公司（连锁零售、商品贸易）及保健品贸易商、药品分销商 / Tycoon (HKEX: 3390) ... the others include two Hong Kong-listed groups (chain retail, commodity trading) plus a health product trader and a medicine distributor.",
+    "rule": "An adjective before a list must be true of every member; otherwise attach it to the one it describes."
+   },
+   {
+    "task": "statements",
+    "item": "special: only listing expenses for 4M2026",
+    "kind": "missing",
+    "weight": "medium",
+    "page": 229,
+    "what": "\"Net foreign exchange gain/(loss) 6,544 9,081 (2,046) 3,087 (3,987)\". The swing from a gain of HK$3.1 million to a loss of HK$4.0 million is larger than the whole HK$6.0 million fall in profit for the period, and the loss is over 10% of the profit before tax of 28,467. A reader will put the entire drop down to listing expenses.",
+    "fix": "Add: 2026年前四个月汇兑亏损399万港元，上年同期为汇兑收益309万港元。 / A net foreign exchange loss of HK$4.0 million in the first four months of 2026, against a gain of HK$3.1 million a year earlier. gain: false, periods: [4M2026].",
+    "rule": "Check the note on other income: an exchange gain that turned into a loss (or the reverse) of at least 10% of profit before tax belongs in special, with both figures."
+   },
+   {
+    "task": "market",
+    "item": "size and ranking[].measure: \"终端市场销售额 / End-market sales\" without the price basis",
+    "kind": "misleading",
+    "weight": "medium",
+    "page": 79,
+    "what": "A 9.3% share of HK$11.79 billion is about HK$1.1 billion, more than twice the company's whole revenue of HK$463.8 million, so size, share and revenue do not seem to fit. The page explains it: sales are \"estimated by distribution channel, converted to end-market prices by applying channel-specific mark-ups from the relevant selling prices\"; p77: \"the retail sales value of PCM products measured based on the prices paid by end consumers\". Neither text says so.",
+    "fix": "measure: 终端市场销售额（按消费者零售价估算） / End-market sales (estimated at retail prices). Size: 香港中成药市场按消费者零售价计…… / Hong Kong's PCM market at retail prices paid by consumers ...",
+    "rule": "If market size and shares are measured at retail or end-user prices while the company books wholesale revenue, say so in the measure."
+   },
+   {
+    "task": "market",
+    "item": "ranking: only the four markets where the company is first or second",
+    "kind": "misleading",
+    "weight": "low",
+    "page": 81,
+    "what": "The company's weak segments are printed but absent: \"our Group ranked ninth in the Hong Kong topical pain relief PCM market by end-market sales, with a market share of approximately 2.3%\". That segment is 12.4% of the PCM market, against 3.8% for the gynecological market that is shown. The format allows only tables that include the company, so the picture is one-sided.",
+    "fix": "Add one line beside the tables: 香港外用镇痛中成药市场排名第九，份额约2.3%（2025年，终端市场销售额） / Ninth in Hong Kong's topical pain relief PCM market, about 2.3% share (2025, end-market sales).",
+    "rule": "If the text gives the company's rank in a segment whose table does not list it, state that rank and share too."
+   },
+   {
+    "task": "deal",
+    "item": "holders[0]: \"Mr. Sum\", role \"创始人；持JBM约71.62%，经JBM BVI持股\"",
+    "kind": "wording",
+    "weight": "medium",
+    "page": 198,
+    "what": "The filing gives the full name and Chinese name: \"Sum Kwong Yip Derek (岑廣業), aged 63, is the Chairman and a non-executive Director.\" The instructions ask for the name in full, yet the Chinese page shows \"Mr. Sum\" here, in control, in the related items and in customers.who. The role leaves out that he is chairman. Pages 68 and 198 were not given to the task and the name is missing from <names>.",
+    "fix": "name: Sum Kwong Yip Derek (岑广业); role: 创始人、董事会主席；经JBM持股，持JBM约71.62% / Founder and chairman; holds through JBM, of which he has about 71.62%.",
+    "rule": "Take the full and Chinese names of directors and controlling persons from the directors' pages into <names>, and use them everywhere."
+   },
+   {
+    "task": "deal",
+    "item": "investors / total: no combined figure for the cornerstone tranche",
+    "kind": "missing",
+    "weight": "low",
+    "page": 208,
+    "what": "The combined share is printed for each price: \"53,022,000 Shares, representing approximately 36.57% of the Offer Shares\" at HK$1.29 and \"48,168,000 Shares, representing approximately 33.22%\" at HK$1.42. The reply has total null, which is right for the amount, but the reader does not see that about a third of the offering is taken up.",
+    "fix": "Add to basis: 两名基石投资者合计认购发售股份的36.57%（按每股1.42港元计为33.22%） / The two cornerstones together take 36.57% of the Offer Shares (33.22% at HK$1.42).",
+    "rule": "Give the cornerstones' combined share of the offer shares when printed, even if no total amount is."
+   },
+   {
+    "task": "deal",
+    "item": "investors[0].who: \"BVI投资控股公司，由Mr. Richard Tao、Mr. Paul Tao及其家族全资拥有\"",
+    "kind": "missing",
+    "weight": "low",
+    "page": 209,
+    "what": "What identifies the family to a Hong Kong reader is left out: \"The Tao Family used to be the controlling shareholder of New Heritage Holdings Ltd. (stock code: 0095) ... before the Tao Family subsequently divested its controlling interests in 2014.\" The Chinese also drops the healthcare focus that the English has.",
+    "fix": "专注医疗投资的BVI公司，由Tao氏家族全资拥有；该家族2014年前控股New Heritage Holdings（联交所0095） / BVI healthcare investment company wholly owned by the Tao family, controlling shareholder of New Heritage Holdings (HKEX: 0095) until 2014.",
+    "rule": "For an investor owned by a private person or family, add the listed company they are or were known for, if the page names it."
+   }
+  ]
+ }
+]

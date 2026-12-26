@@ -1,0 +1,44 @@
+{"unit": "HK$'000", "currency": "HKD", "periods": ["FY2024", "FY2025", "FY2026", "4M2025", "4M2026"],
+"by_product": {"p": 222, "rows": [
+{"row": "Branded PCM products", "name": {"zh": "品牌中成药", "en": "Branded PCM"}, "p": 222, "values": ["339,256", "360,570", "423,859", "137,506", "139,611"], "pct": ["100.0", "100.0", "91.4", "97.3", "82.3"]},
+{"row": "Traditional Chinese medicine products", "name": {"zh": "传统中药产品", "en": "TCM products"}, "p": 222, "values": ["145,892", "167,186", "218,912", "70,635", "72,720"], "pct": ["43.0", "46.4", "47.2", "50.0", "42.9"], "sub": true},
+{"row": "CCMG products", "name": {"zh": "浓缩中药配方颗粒", "en": "CCMG"}, "p": 222, "values": ["193,364", "193,384", "204,947", "66,871", "66,891"], "pct": ["57.0", "53.6", "44.2", "47.3", "39.4"], "sub": true},
+{"row": "Chinese medicine clinic services", "name": {"zh": "中医诊所服务", "en": "TCM clinics"}, "p": 222, "values": [null, null, "39,955", "3,752", "30,093"], "pct": [null, null, "8.6", "2.7", "17.7"]}
+], "total": {"row": "Total", "p": 222, "values": ["339,256", "360,570", "463,814", "141,258", "169,704"]}},
+"by_region": {"p": 223, "rows": [
+{"row": "Hong Kong", "name": {"zh": "香港", "en": "Hong Kong"}, "p": 223, "values": ["294,593", "294,380", "398,828", "126,545", "155,065"], "pct": ["86.8", "81.6", "86.0", "89.6", "91.4"]},
+{"row": "Singapore", "name": {"zh": "新加坡", "en": "Singapore"}, "p": 223, "values": ["10,870", "13,385", "23,695", "5,834", null], "pct": ["3.2", "3.7", "5.1", "4.1", null]},
+{"row": "Chinese Mainland", "name": {"zh": "中国内地", "en": "Chinese Mainland"}, "p": 223, "values": ["10,245", "10,825", "13,698", "2,820", "2,895"], "pct": ["3.0", "3.0", "3.0", "2.0", "1.7"]},
+{"row": "Macau", "name": {"zh": "澳门", "en": "Macau"}, "p": 223, "values": ["14,477", "29,091", "11,668", "358", "7,084"], "pct": ["4.3", "8.1", "2.5", "0.3", "4.2"]},
+{"row": "Others", "name": {"zh": "其他", "en": "Others"}, "p": 223, "values": ["9,071", "12,889", "15,925", "5,701", "4,660"], "pct": ["2.7", "3.6", "3.4", "4.0", "2.7"]}
+], "total": {"row": "Total", "p": 223, "values": ["339,256", "360,570", "463,814", "141,258", "169,704"]}},
+"customers": {
+"top5": [
+{"period": "FY2024", "pct": "24.3%", "p": 157, "q": "For each of the years ended March 31, 2024, 2025 and 2026 and the four months ended July 31, 2026, our five largest customers accounted for 24.3%, 22.8%, 35.2% and 31.4%"},
+{"period": "FY2025", "pct": "22.8%", "p": 157, "q": "For each of the years ended March 31, 2024, 2025 and 2026 and the four months ended July 31, 2026, our five largest customers accounted for 24.3%, 22.8%, 35.2% and 31.4%"},
+{"period": "FY2026", "pct": "35.2%", "p": 157, "q": "For each of the years ended March 31, 2024, 2025 and 2026 and the four months ended July 31, 2026, our five largest customers accounted for 24.3%, 22.8%, 35.2% and 31.4%"},
+{"period": "4M2026", "pct": "31.4%", "p": 157, "q": "For each of the years ended March 31, 2024, 2025 and 2026 and the four months ended July 31, 2026, our five largest customers accounted for 24.3%, 22.8%, 35.2% and 31.4%"}
+],
+"top1": [
+{"period": "FY2024", "pct": "15.8%", "p": 157, "q": "Tycoon . . . . . . Branded PCM products 53,595 15.8 A company listed on the Hong Kong"},
+{"period": "FY2025", "pct": "15.7%", "p": 157, "q": "Tycoon . . . . . . Branded PCM products 56,449 15.7 A group listed on the Hong Kong"},
+{"period": "FY2026", "pct": "26.8%", "p": 158, "q": "Tycoon . . . . . . Branded PCM products 124,257 26.8 A group listed on the Hong Kong"},
+{"period": "4M2026", "pct": "25.3%", "p": 159, "q": "Tycoon . . . . . . Branded PCM products 42,870 25.3 A group listed on the Hong Kong"}
+],
+"who": {"zh": "最大客户Tycoon为港股上市的药品及保健品经销商，2026年占收入26.8%，Jacobson Pharma旗下公司持有其17.04%（Mr. Sum于Jacobson Pharma及本公司持股均超50%）；控股股东JBM集团亦曾为五大客户，其余为上市连锁零售商、贸易商及分销商", "en": "Largest is Tycoon, a listed medicine distributor (26.8% in 2026), 17.04% owned by a Jacobson Pharma unit (Mr. Sum holds over 50% of Jacobson Pharma and the company); parent JBM Group has also ranked top five, others being retail, trading and distribution firms.", "p": 159, "q": "As of the Latest Practicable Date, Tycoon was owned as to 17.04% by Jacobson Group Treasury Limited (a wholly-owned subsidiary of Jacobson Pharma) and Mr. Sum was interested in more than 50% shares in each of Jacobson Pharma, JBM and our Company.", "p2": 158, "q2": "Tycoon . . . . . . Branded PCM products 124,257 26.8 A group listed on the Hong Kong"}
+},
+"suppliers": {
+"top5": [
+{"period": "FY2024", "pct": "84.8%", "p": 153, "q": "our five largest suppliers accounted for 84.8%, 85.9%, 84.5% and 86.1% of our total purchases, respectively."},
+{"period": "FY2025", "pct": "85.9%", "p": 153, "q": "our five largest suppliers accounted for 84.8%, 85.9%, 84.5% and 86.1% of our total purchases, respectively."},
+{"period": "FY2026", "pct": "84.5%", "p": 153, "q": "our five largest suppliers accounted for 84.8%, 85.9%, 84.5% and 86.1% of our total purchases, respectively."},
+{"period": "4M2026", "pct": "86.1%", "p": 153, "q": "our five largest suppliers accounted for 84.8%, 85.9%, 84.5% and 86.1% of our total purchases, respectively."}
+],
+"top1": [
+{"period": "FY2024", "pct": "61.5%", "p": 153, "q": "Supplier A . . . . Own brand CCMG 89,034 61.5 A group listed on the Shenzhen Stock"},
+{"period": "FY2025", "pct": "62.2%", "p": 154, "q": "Supplier A . . . . Own brand CCMG 83,359 62.2 A group listed on the Shenzhen Stock"},
+{"period": "FY2026", "pct": "63.0%", "p": 154, "q": "Supplier A . . . . Own brand CCMG 97,699 63.0 A group listed on the Shenzhen Stock"},
+{"period": "4M2026", "pct": "69.3%", "p": 155, "q": "Supplier A . . . . Own brand CCMG 34,983 69.3 A group listed on the Shenzhen Stock"}
+],
+"who": {"zh": "最大供应商为深交所上市的中成药及保健品生产商，供应自有品牌浓缩中药配方颗粒，2026年前四个月占采购额69.3%；其余四大供应原材料及包装材料", "en": "The largest is a Shenzhen-listed PCM and health product maker supplying own-brand CCMG (69.3% of purchases in 4M2026); the other four supply raw materials and packaging.", "p": 155, "q": "Supplier A . . . . Own brand CCMG 34,983 69.3 A group listed on the Shenzhen Stock", "p2": 155, "q2": "2,624 5.2 Sales of raw materials and ingredients 6 30 days PCM of Chinese medicines 4 Supplier C . . . . Packaging materials 2,013 4.0 Trading of packaging materials"}
+}}

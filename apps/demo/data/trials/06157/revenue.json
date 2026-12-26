@@ -1,0 +1,38 @@
+{"unit":"RMB'000","currency":"RMB","periods":["FY2023","FY2024","FY2025","6M2025","6M2026"],
+"by_product":{"p":14,"rows":[
+{"row":"Water sightseeing boat service","name":{"zh":"水上游船服务","en":"Sightseeing boats"},"p":14,"values":["95,099","96,046","118,197","72,342","71,576"],"pct":["87.2","86.2","83.7","85.6","86.0"]},
+{"row":"— Standard sightseeing boat service","name":{"zh":"标准游船","en":"Standard boat"},"p":14,"values":["57,312","53,730","48,874","29,264","27,663"],"pct":["52.5","48.2","34.6","34.6","33.2"],"sub":true},
+{"row":"— ‘‘Boat+’’ service","name":{"zh":"“船+”服务","en":"Boat+"},"p":14,"values":["9,261","7,034","6,324","4,295","3,732"],"pct":["8.5","6.3","4.5","5.1","4.5"],"sub":true},
+{"row":"— chartered boat service","name":{"zh":"包船服务","en":"Chartered boats"},"p":14,"values":["28,526","31,896","33,510","20,142","22,090"],"pct":["26.2","28.6","23.7","23.8","26.5"],"sub":true},
+{"row":"— Grand Canal Yangzhou","name":{"zh":"大运扬州","en":"Grand Canal Yangzhou"},"p":14,"values":[null,"3,386","29,489","18,641","18,091"],"pct":[null,"3.1","20.9","22.1","21.8"],"sub":true},
+{"row":"Sightseeing tour bus service","name":{"zh":"观光车服务","en":"Tour buses"},"p":14,"values":["7,570","9,230","17,677","9,784","8,895"],"pct":["6.9","8.3","12.5","11.6","10.7"]},
+{"row":"Management service","name":{"zh":"管理服务","en":"Management"},"p":14,"values":["5,343","5,718","5,168","2,416","2,577"],"pct":["4.9","5.1","3.7","2.9","3.1"]},
+{"row":"Others","name":{"zh":"其他","en":"Others"},"p":14,"values":["1,084","434","154",null,"179"],"pct":["1.0","0.4","0.1",null,"0.2"]}
+],"total":{"row":"Total","p":14,"values":["109,096","111,428","141,196","84,542","83,227"]}},
+"by_region":{"p":229,"rows":[
+{"row":"Shugang-Slender West Lake Scenic Area","name":{"zh":"蜀冈—瘦西湖景区","en":"Slender West Lake"},"p":229,"values":["86,965","87,467","99,744","61,050","60,630"],"pct":["79.7","78.5","70.6","72.2","72.8"]},
+{"row":"Ancient Canal Area","name":{"zh":"古运河区域","en":"Ancient Canal Area"},"p":229,"values":["16,788","18,243","36,284","21,076","20,020"],"pct":["15.4","16.4","25.7","24.9","24.1"]},
+{"row":"Other — Gaoyou City Lake Tourism Resort","name":{"zh":"高邮清水谭度假区","en":"Gaoyou Lake Resort"},"p":229,"values":["5,343","5,718","5,168","2,416","2,577"],"pct":["4.9","5.1","3.7","2.8","3.1"]}
+],"total":{"row":"Total","p":229,"values":["109,096","111,428","141,196","84,542","83,227"]}},
+"customers":{"top5":[
+{"period":"FY2023","pct":"7.0%","p":162,"q":"In 2023, 2024 and 2025 and the six months ended June 30, 2026, our top five customers in each period accounted for approximately 7.0%, 7.5%, 5.8% and 5.5% of our total revenue"},
+{"period":"FY2024","pct":"7.5%","p":162,"q":"In 2023, 2024 and 2025 and the six months ended June 30, 2026, our top five customers in each period accounted for approximately 7.0%, 7.5%, 5.8% and 5.5% of our total revenue"},
+{"period":"FY2025","pct":"5.8%","p":162,"q":"In 2023, 2024 and 2025 and the six months ended June 30, 2026, our top five customers in each period accounted for approximately 7.0%, 7.5%, 5.8% and 5.5% of our total revenue"},
+{"period":"6M2026","pct":"5.5%","p":162,"q":"In 2023, 2024 and 2025 and the six months ended June 30, 2026, our top five customers in each period accounted for approximately 7.0%, 7.5%, 5.8% and 5.5% of our total revenue"}
+],"top1":[
+{"period":"FY2023","pct":"4.9%","p":162,"q":"Our largest customer accounted for approximately 4.9%, 5.1%, 3.7% and 3.1%, of our revenue in 2023, 2024 and 2025 and the six months ended June 30, 2026, respectively."},
+{"period":"FY2024","pct":"5.1%","p":162,"q":"Our largest customer accounted for approximately 4.9%, 5.1%, 3.7% and 3.1%, of our revenue in 2023, 2024 and 2025 and the six months ended June 30, 2026, respectively."},
+{"period":"FY2025","pct":"3.7%","p":162,"q":"Our largest customer accounted for approximately 4.9%, 5.1%, 3.7% and 3.1%, of our revenue in 2023, 2024 and 2025 and the six months ended June 30, 2026, respectively."},
+{"period":"6M2026","pct":"3.1%","p":162,"q":"Our largest customer accounted for approximately 4.9%, 5.1%, 3.7% and 3.1%, of our revenue in 2023, 2024 and 2025 and the six months ended June 30, 2026, respectively."}
+],"who":{"zh":"最大客户是高邮清水谭旅游度假区的业主，向公司购买度假区管理服务；2026年上半年其余四大客户均为民营旅行社，购买船票、观光车票及度假区门票。","en":"The largest customer owns Gaoyou City Lake Tourism Resort and buys management services for it; the other four of the top five in the first half of 2026 were private travel agencies buying boat, tour bus and resort entrance tickets.","p":12,"q":"customer of our management service business which was Gaoyou Tourism Investment Co., the owner of Gaoyou City Lake Tourism Resort.","p2":163,"q2":"Boat and tour bus tickets for the Shugang-Slender West Lake Scenic Area and the Ancient Canal Area, and boat and tour bus tickets and the entrance tickets for Gaoyou City Lake Tourism Resort"}},
+"suppliers":{"top5":[
+{"period":"FY2023","pct":"56.9%","p":163,"q":"In 2023, 2024 and 2025 and the six months ended June 30, 2026, our purchases from our five largest suppliers in aggregate accounted for approximately 56.9%, 84.1%, 62.3% and 61.1%"},
+{"period":"FY2024","pct":"84.1%","p":163,"q":"In 2023, 2024 and 2025 and the six months ended June 30, 2026, our purchases from our five largest suppliers in aggregate accounted for approximately 56.9%, 84.1%, 62.3% and 61.1%"},
+{"period":"FY2025","pct":"62.3%","p":163,"q":"In 2023, 2024 and 2025 and the six months ended June 30, 2026, our purchases from our five largest suppliers in aggregate accounted for approximately 56.9%, 84.1%, 62.3% and 61.1%"},
+{"period":"6M2026","pct":"61.1%","p":163,"q":"In 2023, 2024 and 2025 and the six months ended June 30, 2026, our purchases from our five largest suppliers in aggregate accounted for approximately 56.9%, 84.1%, 62.3% and 61.1%"}
+],"top1":[
+{"period":"FY2023","pct":"28.8%","p":13,"q":"our purchases from our largest supplier accounted for approximately 28.8%, 49.4%, 28.7% and 24.8% of our total purchases for each period, respectively."},
+{"period":"FY2024","pct":"49.4%","p":13,"q":"our purchases from our largest supplier accounted for approximately 28.8%, 49.4%, 28.7% and 24.8% of our total purchases for each period, respectively."},
+{"period":"FY2025","pct":"28.7%","p":13,"q":"our purchases from our largest supplier accounted for approximately 28.8%, 49.4%, 28.7% and 24.8% of our total purchases for each period, respectively."},
+{"period":"6M2026","pct":"24.8%","p":13,"q":"our purchases from our largest supplier accounted for approximately 28.8%, 49.4%, 28.7% and 24.8% of our total purchases for each period, respectively."}
+],"who":{"zh":"耀有光(2024年最大供应商，占采购额49.4%，提供大运扬州夜游演艺策划及设备)和Yangzhou Media Group并非独立第三方；2026年上半年五大供应商为造船商(最大)、数字投影服务商、演员提供商、劳务派遣商及收取经营权费用的景区管委会。","en":"Yao Youguang (largest in 2024 at 49.4% of purchases, for the Grand Canal Yangzhou night show) and Yangzhou Media Group were not independent third parties; the top five in the first half of 2026 were a boat maker (largest), a digital projection firm, a performer provider, a dispatched-staff provider and the scenic area committee charging operation right fees.","p":165,"q":"except for Yao Youguang and Yangzhou Media Group, all of our five largest suppliers in each period were independent third parties of the Group.","p2":164,"q2":"Yao Youguang A private company Performance planning services, 2024 — Bank transfer 45,435 49.4"}}}

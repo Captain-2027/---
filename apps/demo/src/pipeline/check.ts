@@ -1,10 +1,11 @@
-// node src/pipeline/check.ts [code...] [--from=raw]
-// Checks the answers of the samples in data/answers/<code>, or the model's replies in .cache/<code>/<folder>, against the pages.
+// node src/pipeline/check.ts [code...] [--from=<folder>]
+// Checks answers against the pages: the samples in data/answers/<code>, trials on other filings in data/trials/<code>, or
+// replies in .cache/<code>/<folder>.
 // Prints what fails and writes .cache/<code>/analysis.json, which the build reads (analysis.<folder>.json for a folder).
 // A star marks a ratio we calculated because the filing does not print it.
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { ANSWERS, CACHE, sources, json, has } from "./files.ts";
+import { ANSWERS, CACHE, TRIALS, chosen, json, has } from "./files.ts";
 import { SCHEMA, problems } from "../core/schema.ts";
 import { TASKS } from "../core/select.ts";
 import { assemble } from "../core/assemble.ts";
@@ -14,13 +15,13 @@ import { addZh } from "../core/names.ts";
 const args = process.argv.slice(2);
 const sub = args.find((a) => a.startsWith("--from="))?.slice(7);
 const want = args.filter((a) => !a.startsWith("--"));
-for (const s of sources().filter((x) => !want.length || want.includes(x.code))) {
+for (const s of chosen(want)) {
   const d = join(CACHE, s.code);
   const f = json(join(d, "filing.json"));
   const raw: any = {};
   console.log(`\n== ${s.code} ${s.short.en}`);
   for (const t of TASKS) {
-    const p = join(sub ? join(d, sub) : join(ANSWERS, s.code), `${t}.json`);
+    const p = join(sub ? join(d, sub) : has(join(ANSWERS, s.code)) ? join(ANSWERS, s.code) : join(TRIALS, s.code), `${t}.json`);
     if (!has(p)) { console.log(`  ${t}: no reply`); continue; }
     try { raw[t] = json(p); } catch (e) { console.log(`  ${t}: not JSON: ${(e as Error).message}`); continue; }
     const bad = problems(raw[t], SCHEMA[t]);

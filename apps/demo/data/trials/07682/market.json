@@ -1,0 +1,297 @@
+{
+ "size": {
+  "zh": "香港中成药市场按终端市场销售额计，由2020年的94.2亿港元增至2025年的117.9亿港元，预计2030年达150.9亿港元",
+  "en": "Hong Kong's PCM market by end-market sales grew from HK$9.42 billion in 2020 to HK$11.79 billion in 2025 and is forecast at HK$15.09 billion in 2030.",
+  "p": 77,
+  "q": "14.40 15.09 13.09 13.73 11.79 12.42 10.28 10.87 9.42 9.17 9.06",
+  "p2": 77,
+  "q2": "Market size of Hong Kong PCM by end-market sales, 2020 to 2035E Unit: Billion HK$"
+ },
+ "ranking": [
+  {
+   "product": {
+    "zh": "中成药",
+    "en": "PCM"
+   },
+   "region": {
+    "zh": "香港",
+    "en": "Hong Kong"
+   },
+   "measure": {
+    "zh": "终端市场销售额",
+    "en": "End-market sales"
+   },
+   "year": "2025",
+   "p": 79,
+   "unit": null,
+   "rows": [
+    {
+     "rank": "1",
+     "name": "Our Group",
+     "self": true,
+     "share": "9.3%",
+     "value": null,
+     "who": null
+    },
+    {
+     "rank": "2",
+     "name": "Company A",
+     "self": false,
+     "share": "8.2%",
+     "value": null,
+     "who": {
+      "zh": "港股上市中药生产、零售及批发商",
+      "en": "HK-listed Chinese medicine maker, retailer and wholesaler"
+     }
+    },
+    {
+     "rank": "3",
+     "name": "Company B",
+     "self": false,
+     "share": "6.4%",
+     "value": null,
+     "who": {
+      "zh": "未上市中药及草本保健品生产出口商",
+      "en": "Private maker and exporter of Chinese medicine and herbal products"
+     }
+    },
+    {
+     "rank": "4",
+     "name": "Company C",
+     "self": false,
+     "share": "4.2%",
+     "value": null,
+     "who": {
+      "zh": "港股上市中西药及保健品公司",
+      "en": "HK-listed Chinese and Western pharmaceutical and healthcare company"
+     }
+    },
+    {
+     "rank": "5",
+     "name": "Company D",
+     "self": false,
+     "share": "3.9%",
+     "value": null,
+     "who": {
+      "zh": "港股上市中药生产经营公司",
+      "en": "HK-listed Chinese medicine producer and operator"
+     }
+    }
+   ]
+  },
+  {
+   "product": {
+    "zh": "浓缩中药配方颗粒",
+    "en": "CCMG"
+   },
+   "region": {
+    "zh": "香港",
+    "en": "Hong Kong"
+   },
+   "measure": {
+    "zh": "终端市场销售额",
+    "en": "End-market sales"
+   },
+   "year": "2025",
+   "p": 80,
+   "unit": null,
+   "rows": [
+    {
+     "rank": "1",
+     "name": "Company E",
+     "self": false,
+     "share": "26.2%",
+     "value": null,
+     "who": {
+      "zh": "港股上市浓缩中药配方颗粒公司",
+      "en": "HK-listed CCMG developer and maker"
+     }
+    },
+    {
+     "rank": "2",
+     "name": "Our Group",
+     "self": true,
+     "share": "25.4%",
+     "value": null,
+     "who": null
+    },
+    {
+     "rank": "3",
+     "name": "Company F",
+     "self": false,
+     "share": "11.9%",
+     "value": null,
+     "who": {
+      "zh": "未上市配方颗粒及中药产品供应商",
+      "en": "Private provider of CCMG and Chinese medicine products"
+     }
+    },
+    {
+     "rank": "4",
+     "name": "Company D",
+     "self": false,
+     "share": "8.3%",
+     "value": null,
+     "who": {
+      "zh": "港股上市中药生产经营公司",
+      "en": "HK-listed Chinese medicine producer and operator"
+     }
+    },
+    {
+     "rank": "5",
+     "name": "Company G",
+     "self": false,
+     "share": "6.0%",
+     "value": null,
+     "who": {
+      "zh": "未上市配方颗粒研发生产及分销商",
+      "en": "Private CCMG developer, maker and distributor"
+     }
+    }
+   ]
+  },
+  {
+   "product": {
+    "zh": "胃肠类中成药",
+    "en": "gastrointestinal PCM"
+   },
+   "region": {
+    "zh": "香港",
+    "en": "Hong Kong"
+   },
+   "measure": {
+    "zh": "终端市场销售额",
+    "en": "End-market sales"
+   },
+   "year": "2025",
+   "p": 80,
+   "unit": null,
+   "rows": [
+    {
+     "rank": "1",
+     "name": "Our Group",
+     "self": true,
+     "share": "20.5%",
+     "value": null,
+     "who": null
+    },
+    {
+     "rank": "2",
+     "name": "Company H",
+     "self": false,
+     "share": "14.2%",
+     "value": null,
+     "who": {
+      "zh": "未上市中药生产、零售及诊所公司",
+      "en": "Private Chinese medicine maker, retailer and clinic operator"
+     }
+    },
+    {
+     "rank": "3",
+     "name": "Company C",
+     "self": false,
+     "share": "14.0%",
+     "value": null,
+     "who": {
+      "zh": "港股上市中西药及保健品公司",
+      "en": "HK-listed Chinese and Western pharmaceutical and healthcare company"
+     }
+    },
+    {
+     "rank": "4",
+     "name": "Company B",
+     "self": false,
+     "share": "8.1%",
+     "value": null,
+     "who": {
+      "zh": "未上市中药及草本保健品生产出口商",
+      "en": "Private maker and exporter of Chinese medicine and herbal products"
+     }
+    },
+    {
+     "rank": "5",
+     "name": "Company I",
+     "self": false,
+     "share": "7.6%",
+     "value": null,
+     "who": {
+      "zh": "未上市中成药及中草药生产商",
+      "en": "Private maker of PCM and Chinese herbal medicines"
+     }
+    }
+   ]
+  },
+  {
+   "product": {
+    "zh": "妇科中成药",
+    "en": "gynecological PCM"
+   },
+   "region": {
+    "zh": "香港",
+    "en": "Hong Kong"
+   },
+   "measure": {
+    "zh": "终端市场销售额",
+    "en": "End-market sales"
+   },
+   "year": "2025",
+   "p": 81,
+   "unit": null,
+   "rows": [
+    {
+     "rank": "1",
+     "name": "Our Group",
+     "self": true,
+     "share": "12.0%",
+     "value": null,
+     "who": null
+    },
+    {
+     "rank": "2",
+     "name": "Company B",
+     "self": false,
+     "share": "11.6%",
+     "value": null,
+     "who": {
+      "zh": "未上市中药及草本保健品生产出口商",
+      "en": "Private maker and exporter of Chinese medicine and herbal products"
+     }
+    },
+    {
+     "rank": "3",
+     "name": "Company C",
+     "self": false,
+     "share": "10.9%",
+     "value": null,
+     "who": {
+      "zh": "港股上市中西药及保健品公司",
+      "en": "HK-listed Chinese and Western pharmaceutical and healthcare company"
+     }
+    },
+    {
+     "rank": "4",
+     "name": "Company J",
+     "self": false,
+     "share": "7.2%",
+     "value": null,
+     "who": {
+      "zh": "未上市中成药及中药保健品生产商",
+      "en": "Private PCM and Chinese medicine healthcare product maker"
+     }
+    },
+    {
+     "rank": "5",
+     "name": "Company H",
+     "self": false,
+     "share": "7.0%",
+     "value": null,
+     "who": {
+      "zh": "未上市中药生产、零售及诊所公司",
+      "en": "Private Chinese medicine maker, retailer and clinic operator"
+     }
+    }
+   ]
+  }
+ ],
+ "rivals": []
+}

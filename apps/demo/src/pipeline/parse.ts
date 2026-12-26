@@ -1,11 +1,12 @@
 // node src/pipeline/parse.ts [code...]
-// Downloads each filing in data/sources.json (checked by sha256), reads it with pdf.js and writes the prompts.
+// Downloads the samples, or the filings of data/filings.json given by code (checked by sha256), reads them with pdf.js and
+// writes the six prompts to .cache/<code>/prompts.
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { join } from "node:path";
 import { openPdf } from "./pdf.ts";
-import { sources, templates, dir, has } from "./files.ts";
+import { chosen, templates, dir, has } from "./files.ts";
 import { readFiling } from "../core/read.ts";
 import { missing } from "../core/chapters.ts";
 import { pick, TASKS } from "../core/select.ts";
@@ -13,7 +14,7 @@ import { taskPrompt } from "../core/prompts.ts";
 
 const want = process.argv.slice(2);
 const tpl = templates();
-for (const s of sources().filter((x) => !want.length || want.includes(x.code))) {
+for (const s of chosen(want)) {
   const d = dir(s.code);
   const pdf = join(d, "prospectus.pdf");
   if (!has(pdf)) execFileSync("curl", ["-sSf", "-m", "300", "--retry", "3", "-o", pdf, s.url]);

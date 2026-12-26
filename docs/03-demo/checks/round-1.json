@@ -1,0 +1,457 @@
+[
+ {
+  "code": "03364",
+  "checked": 137,
+  "verdict": "Copied figures are reliable: every quote is verbatim on its page and every table value I compared matches, so a professional can use the statements, offer terms, use of proceeds and cornerstone amounts, apart from one wrong page citation and a few labels that change the meaning (a product subtotal shown as total revenue, voting rights shown as ownership). The selection cannot be relied on alone: it misses adjusted net profit, the first place in dumplings by GMV, and the match showing that the largest customer's owner holds shares through an incentive platform. The weakest part is the risk list, which restates the business model and use of proceeds while leaving out the unprovided social insurance shortfall, falling sales per store, more closures and a lower renewal rate, and does not say that current margins benefit from low pork prices.",
+  "issues": [
+   {
+    "task": "revenue",
+    "item": "customers.who: \"五大客户均为公司的加盟商和经销商。\"",
+    "kind": "missing",
+    "page": 154,
+    "what": "The largest customer is related through equity and the reply is silent. p154: \"revenue from the Southwestern Regional Franchisee contributed 5.4%, 5.0%, 4.9% and 4.8% of our total revenue\". These are exactly the largest-customer shares on p169, so the identification rests on matching figures. p153: \"the shareholder of the Southwestern Regional Franchisee ... owned 4.1% ... in Foshan Tanweizhi ... which in turn owned 8.4% of the Group\". Foshan Tanweizhi is a controlling-shareholder vehicle whose general partner is Mr. Yuan. The task says a shareholder or related link comes first.",
+    "fix": "西南区域加盟商各期收入占比(5.4%、5.0%、4.9%、4.8%)与最大客户披露数字一致；其股东持有股权激励平台佛山探未知4.1%权益，该平台持公司8.4%。五大客户均为加盟商和经销商，采购食材并支付加盟服务费。(p154、p153)",
+    "rule": "Before writing who the largest customer or supplier is, match its percentage series against named counterparties elsewhere in the business chapter, and report any shareholding, incentive-platform or family link first."
+   },
+   {
+    "task": "risks",
+    "item": "top: no item on social insurance and housing provident fund shortfall",
+    "kind": "missing",
+    "page": 184,
+    "what": "p184: \"our shortfall for social insurance and housing provident fund amounted to RMB41.6 million, RMB36.0 million, RMB31.6 million, and RMB11.4 million\". p185: \"we had not made any provision for the shortfall\". A fine of one to three times the overdue amount is possible if a payment order is not met. This is a quantified, existing non-compliance (FY2025 shortfall is about 16% of FY2025 profit), and the reply gives its slots to generic competition and overseas items. Limiting condition: PRC counsel calls the likelihood of being required to pay \"remote\".",
+    "fix": "社保及公积金未足额缴纳：2023至2025年及2026年前五个月缺口人民币4,160万、3,600万、3,160万、1,140万元，未计提拨备；中国法律顾问认为被追缴可能性极低。(kind: legal, p184)",
+    "rule": "Always check the legal proceedings and compliance pages of the business chapter for quantified non-compliance (social insurance, licences, property titles) and prefer it to a generic risk; say whether it is provided for."
+   },
+   {
+    "task": "risks",
+    "item": "top: no item on falling sales per store",
+    "kind": "missing",
+    "page": 15,
+    "what": "p15 table: \"Average GMV per store per day (in RMB) 5,394.4 5,010.8 4,687.6 4,126.0 4,627.3\" and \"Total average GMV per order (in RMB) 26.1 24.7 22.5 23.8 22.7\". Daily sales per store fell 13% from 2023 to 2025. p143: offline GMV fell from RMB3,708.6 million in 2024 to RMB3,210.8 million in 2025. p16 attributes the decline to delivery orders rising from 32.7% to 45.3% of GMV. This is the core operating weakness of a franchise chain, and no reply mentions it.",
+    "fix": "单店日均销售下滑：由2023年人民币5,394元降至2025年4,688元，因低客单价外卖占比升至45.3%；2026年前五个月回升至4,627元(上年同期4,126元)。(kind: demand, p15)",
+    "rule": "For a store or franchise chain, always check per-store sales, order value, closures and renewal rates; if any has worsened, it belongs among the top risks with its figures and any later recovery."
+   },
+   {
+    "task": "risks",
+    "item": "top[0].why: \"2026年5月31日加盟店4,750家，占门店逾90%，收入主要来自向加盟商销货\"",
+    "kind": "poor_choice",
+    "page": 141,
+    "what": "The fact chosen only restates the business model. The filing shows the dependence already hurting. p141: \"Number of franchised stores closed 81 254 216 110\", while openings fell 1,226, 1,057, 771. p149: \"the renewal rate of franchisee agreements was 89.3%, 86.6%, 88.1% and 84.4%\", with the decline reflecting \"increasingly intense market competition and rising labor costs, food delivery platform fee rates\". The scale is also available: p11 shows franchised stores at 93.5% of 2025 revenue and 91.7% in the five months to May 2026.",
+    "fix": "加盟店贡献2025年收入93.5%；关店由2023年81家增至2024年254家、2025年216家，协议续约率由2023年89.3%降至2026年前五个月84.4%。(p141、p149)",
+    "rule": "A dependence risk must show the size of the dependence as a share of revenue and any sign that it is weakening (closures, non-renewals), not a sentence that describes the business model."
+   },
+   {
+    "task": "risks",
+    "item": "top[2].why: \"猪价波动使货品销售毛利率由2023年23.5%降至2024年19.6%；其后整体毛利率回升\"",
+    "kind": "misleading",
+    "page": 232,
+    "what": "It compares the margin on goods with a different measure, the overall margin, and gives no figure for the recovery. The same measure is printed. p234: goods margin \"increased from 19.6% in 2024 to 21.9% in 2025\". p232: \"increased from 20.1% in the five months ended May 31, 2025 to 25.5% in the five months ended May 31, 2026, primarily due to (i) a decrease in unit raw material cost as a result of decreased market prices of various raw materials, such as pork\". The reader misses that today's high margin partly depends on low pork prices.",
+    "fix": "货品销售毛利率因猪价由2023年23.5%降至2024年19.6%；猪价回落后2025年升至21.9%、2026年前五个月25.5%，猪价反弹将压缩利润。",
+    "rule": "When a risk has eased, give the later value of the same measure, never a different one, and say if the improvement rests on the same volatile factor."
+   },
+   {
+    "task": "risks",
+    "item": "top[3].why: \"按发售价中位数，约52.0%募资净额（约1.802亿港元）投向海外扩张及并购\"",
+    "kind": "poor_choice",
+    "page": 257,
+    "what": "A use of proceeds is a plan, not a fact that makes the risk real, and it repeats the deal screen. The filing has results. p320: revenue outside Chinese mainland was RMB58,854 thousand of RMB2,795,104 thousand in 2025. p231: the Thailand joint venture \"was still at a loss-making stage in 2025\". p257 and p258: expansion runs through joint ventures in which the company aims to hold only \"49% to 60%\".",
+    "fix": "海外扩张尚未验证：2025年中国内地以外收入仅人民币5,885万元(约占2%)，泰国合营公司2025年仍亏损；约52.0%募资净额(发售价中位数)将投向海外。",
+    "rule": "Do not use planned use of proceeds as proof of a risk; use results already recorded in that activity, such as its revenue, losses or closures."
+   },
+   {
+    "task": "risks",
+    "item": "top[5].why: \"加盟商经第三方代付款曾占2023年收入21.6%；已于2025年12月停止，仍有追索风险\"",
+    "kind": "misleading",
+    "page": 170,
+    "what": "It gives only the peak year. The same sentence on p170 says \"representing 21.6%, 9.6% and 5.5% of our total revenue\" for 2023, 2024 and 2025. The task requires saying when a risk has eased. p171 also has PRC counsel calling the money-laundering risk \"remote\", and reports no refund requests or disputes.",
+    "fix": "加盟商经第三方代付款占收入由2023年21.6%降至2025年5.5%，2025年12月1日起全部停止；理论上仍有付款人追索风险，至今未发生纠纷。",
+    "rule": "If the page prints a series for a risk, give the first and the latest value, not only the worst one."
+   },
+   {
+    "task": "risks",
+    "item": "related.items[0-3]: \"袁先生配偶间接持股\"",
+    "kind": "misleading",
+    "page": 199,
+    "what": "The size of the stake is dropped, so the reader cannot tell a minority holding from control. p199: \"Fanlaizhiwei is held as to 35% by Miyuan, which in turn is held as to 95% by Ms. Yang Yu (楊煜), the spouse of Mr. Yuan\". Huifengyuan and Left-Right Color are also 35%, Heshun is 33%. \"袁先生\" is also not introduced in this reply; he is the controlling shareholder 袁亮宏.",
+    "fix": "控股股东袁亮宏配偶杨煜持95%的公司，持有梵来之味35%、汇丰园35%、合顺33%、左右色彩35%。",
+    "rule": "For each connected party give the percentage held and by whom, and identify the individual by full name and role (controlling shareholder, director) at first mention."
+   },
+   {
+    "task": "risks",
+    "item": "related.items[1]: \"向广东汇丰园食品有限公司…2026至2028年上限为人民币2,400万元、2,800万元、3,200万元\"",
+    "kind": "missing",
+    "page": 203,
+    "what": "The caps are shown without past amounts, which hides a sharp planned rise in related-party purchases. p203: \"were nil, RMB24.9 thousand, RMB7.1 million and RMB5.2 million for the years ended December 31, 2023, 2024, 2025 and the five months ended May 31, 2026\". The 2026 cap is more than three times the 2025 amount.",
+    "fix": "…2025年实际采购人民币710万元、2026年前五个月520万元；2026至2028年上限为2,400万、2,800万、3,200万元。",
+    "rule": "With annual caps for connected transactions, also give the latest full-year actual amount, so that the reader can see the planned increase."
+   },
+   {
+    "task": "risks",
+    "item": "recent[0]: \"袁记云饺在新加坡有53家、泰国16家、马来西亚7家、英国1家门店\"",
+    "kind": "missing",
+    "page": 11,
+    "what": "This is a level without a base, so it does not show a development. p11: \"As of May 31, 2026, we operated 41 overseas stores, including 36 in Singapore, three in Thailand, one in Malaysia and one in the United Kingdom\". The four countries went from 41 to 77 stores.",
+    "fix": "海外门店由2026年5月31日的41家增至最后实际可行日期的77家：新加坡36→53、泰国3→16、马来西亚1→7、英国1家不变。",
+    "rule": "A recent development must show the change since the last accounting date: give the earlier figure beside the new one."
+   },
+   {
+    "task": "profile",
+    "item": "edge: four items (stores no. 1, QSR 8th and Chinese-style QSR 3rd, 4,773 stores, 82% within 200 km)",
+    "kind": "missing",
+    "page": 128,
+    "what": "The first place in the company's own main product is absent, although the page was supplied. p128: \"In terms of GMV of dumplings and wontons industry, we are the largest company in China in 2025, according to CIC\". p92 gives RMB5.6 billion against RMB5.4 billion for Company I. The warehouse-distance item took the slot of a rank in the main product.",
+    "fix": "按2025年饺子及云吞商品交易总额计，为中国最大饺子及云吞企业(人民币56亿元，第二名54亿元)。(p128、p92) 以此替换\"200公里\"一条。",
+    "rule": "The first item in edge must be the rank in the company's own core product category; look for it on every page supplied before using operational facts."
+   },
+   {
+    "task": "profile",
+    "item": "products: 馅料、面皮、包装材料、调味料、袁记味享、加盟服务",
+    "kind": "missing",
+    "page": 20,
+    "what": "The list is meant to be the largest first, but it omits the ingredient line \"Others 92,109 4.5 131,543 5.1 174,543 6.3 53,068 5.7 103,582 7.9\". p13 describes it as \"various small bites such as beef brisket and pork knuckles, snacks and other miscellaneous items\". In 2025 it exceeded both franchise services (RMB132.5 million, p19) and Yuen Kee Taste (RMB96.1 million). These two are also in the wrong order for 2025.",
+    "fix": "在调味料之后加入\"小吃及其他食材\"(2025年人民币1.745亿元，占6.3%)，其后为加盟服务(1.325亿元)、袁记味享(9,613万元)；可将面皮与馅料合并以保持六项。",
+    "rule": "Rank products by latest full-year revenue, and do not skip a line labelled Others when it is larger than a listed product and the notes say what it contains."
+   },
+   {
+    "task": "profile",
+    "item": "offer.net_proceeds: \"HK$346.6 million\", q ends at \"we estimate that we will receive net proceeds\"",
+    "kind": "misleading",
+    "page": 24,
+    "what": "The value is shown without its price condition, and the quote stops just before the figure, so the evidence shown does not contain the amount. p24 continues: \"of approximately HK$346.6 million from the Global Offering after deducting the underwriting commissions\". p260: at the top or bottom of the range the proceeds change \"by approximately HK$38.9 million\".",
+    "fix": "value: \"HK$346.6 million (at the mid-point HK$25.5)\"; q: \"we estimate that we will receive net proceeds of approximately HK$346.6 million from the Global Offering after deducting the underwriting commissions\"",
+    "rule": "The quote must contain the value itself: if the sentence is too long, start later rather than cutting before the number, and keep the price assumption in the value."
+   },
+   {
+    "task": "profile",
+    "item": "business_since: absent",
+    "kind": "missing",
+    "page": 108,
+    "what": "p108 was supplied and says \"Our Company was established as a limited liability company in the PRC on April 11, 2017\". p187 says Mr. Yuan has been \"responsible for the Group's overall operations since April 2017\".",
+    "fix": "\"business_since\": \"2017\"",
+    "rule": "Fill business_since from the history chapter; if only the establishment date is printed, use that year."
+   },
+   {
+    "task": "revenue",
+    "item": "by_product.total: \"Total\" 1,938,273 / 2,444,516 / 2,662,649 / 888,795 / 1,242,091",
+    "kind": "misleading",
+    "page": 226,
+    "what": "This is not total revenue. The note to the table (p227) says \"Represent the total of sales of goods and others from the table above\", and the page prints 95.7%, 95.4%, 95.3%, 95.2% and 95.1% beside it. The missing line is on the same page: \"Provision of franchising services 87,847 4.3 116,601 4.6 132,455 4.7 45,212 4.8 63,431 4.9\". That line earned RMB111.3 million, 16% of 2025 gross profit (p227). The product total also conflicts with the regional total of 2,795,104 shown beside it.",
+    "fix": "加入一行\"加盟服务\" 87,847 / 116,601 / 132,455 / 45,212 / 63,431 (4.3/4.6/4.7/4.8/4.9%)，合计用总收入 2,026,120 / 2,561,117 / 2,795,104 / 934,007 / 1,305,522；否则合计须标为\"货品销售及其他小计\"。",
+    "rule": "Check that the product table's total equals total revenue; if it is a subtotal, add the missing business line printed on the same page or label the total as a subtotal and name what is left out."
+   },
+   {
+    "task": "revenue",
+    "item": "by_region: rows \"袁记味享\" and \"其他\", and unlabelled city tiers",
+    "kind": "misleading",
+    "page": 14,
+    "what": "The table is not a pure geographic split. On p14 the city tiers and regions sit under \"Yuen Kee Dumpling (袁記雲餃)\" only, while \"Yuen Kee Taste\" and \"Others\" are other businesses. Shown as geography, a retail brand appears as a region and the city tiers look like all revenue there. A true split is in the accountants' report, p320: \"Chinese mainland 2,018,678 2,539,012 2,736,250 917,821 1,261,189\" and \"Outside Chinese mainland 7,442 22,105 58,854 16,186 44,333\".",
+    "fix": "用p320的地区表：中国内地 / 中国内地以外；或保留p14但标为\"袁记云饺门店收入，按城市级别\"，并注明袁记味享及其他不按地区划分。",
+    "rule": "For by_region use a table in which every line is a place; if the best table mixes places with brands or channels, prefer the geographical information note in the accountants' report."
+   },
+   {
+    "task": "revenue",
+    "item": "suppliers.who: \"供应商主要为肉类供应商、面粉生产商及其他原材料供应商。\"",
+    "kind": "poor_choice",
+    "page": 166,
+    "what": "This is the general sentence on all suppliers, not on the five largest. The table on the same page names them: \"Bayan Wanrun Heilongjiang, the PRC 180,234 12.8% Pork Since 2017\", followed by three more pork suppliers and one packaging supplier. Bayan Wanrun is the largest in every period (p167 and p168). Pork concentration is what links this to the margin risk; no flour producer is among the five.",
+    "fix": "2023至2025年五大供应商中四家供应猪肉、一家供应包装材料；各期最大供应商均为巴彦万润(猪肉，2017年起合作)。",
+    "rule": "Describe the five largest suppliers or customers from their own table (what they sell, who is the largest), not from the general sentence about all suppliers."
+   },
+   {
+    "task": "statements",
+    "item": "adjusted: null",
+    "kind": "missing",
+    "page": 19,
+    "what": "The company discloses it. p19 (and p224): \"Adjusted net profit (non-IFRS measure) 178,552 180,045 262,353 69,970 184,552\". The reply lists the adjusted net profit margin (8.8%, 7.0%, 9.4%, 14.1%) but says there is no adjusted profit. The add-backs are share-based payments and listing expenses. They matter: reported profit fell 15.0% in 2024 while adjusted profit was flat.",
+    "fix": "\"adjusted\": {\"row\": \"Adjusted net profit (non-IFRS measure)\", \"p\": 19, \"periods\": [\"FY2023\",\"FY2024\",\"FY2025\",\"5M2025\",\"5M2026\"], \"values\": [\"178,552\",\"180,045\",\"262,353\",\"69,970\",\"184,552\"]}",
+    "rule": "If an adjusted margin is disclosed, an adjusted profit exists: always supply the page after the summary income statement and the Non-IFRS section, and never return null when a ratio refers to the measure."
+   },
+   {
+    "task": "statements",
+    "item": "special: [] (nothing on the latest part year)",
+    "kind": "missing",
+    "page": 303,
+    "what": "The jump in profit for the five months to May 2026 includes a gain that is hard to repeat. p303: \"Fair value changes of financial investments at fair value through profit or loss (638) (867) (9,835) (2,780) (26,195)\", which is 12% of that period's profit before tax of 216,302. p232: other income rose from RMB7.0 million to RMB32.8 million \"primarily due to an increase in fair value gain\". The full-year rule left it out, so profit before tax of 82,907 to 216,302 stands unexplained.",
+    "fix": "{\"period\":\"5M2026\",\"amount\":\"RMB26,195 thousand\",\"said\":{\"zh\":\"2026年前五个月金融投资公允价值收益人民币2,620万元，约占税前利润12%，上年同期为278万元\",\"p\":303}}",
+    "rule": "Apply the special-items test to the latest part-year period as well as the latest full year."
+   },
+   {
+    "task": "statements",
+    "item": "bs.cash: 1,108,598 → 812,501; cf.investing (481,068)",
+    "kind": "misleading",
+    "page": 296,
+    "what": "Read alone, the two lines suggest that RMB296 million of cash was used up in five months. The page shows it was moved into wealth management products: \"Financial investments at fair value through profit or loss 19 – – – 400,260\" in current assets. p305: \"Purchase of structured deposits and wealth management products ... (1,176,000)\". Cash plus these products rose to about RMB1,213 million. The cash line also includes RMB98,703 thousand of restricted cash (p306), which is why it differs from cash_end of 701,298.",
+    "fix": "加注：2026年5月31日另有理财产品等流动金融投资人民币4.003亿元；现金及银行结余含受限制现金9,870万元。",
+    "rule": "When cash falls and current financial assets at fair value (wealth management products, structured deposits) appear or rise, report that line next to cash, and note restricted cash included in the balance."
+   },
+   {
+    "task": "market",
+    "item": "ranking[0], ranking[1]: share null for all ten rows, no amounts",
+    "kind": "missing",
+    "page": 92,
+    "what": "The two most relevant tables show names in order and nothing else, although the pages print the measured values. p92: \"1 The Company 5.6\", \"2 Company I 5.4\", then 4.1, 2.6 and 2.3 (RMB billion). p91: 4,446, 3,387, 3,069, 3,009 and 2,611 stores. The reader cannot see that the lead in dumplings is only 5.6 against 5.4, while the lead in stores is about 1,000.",
+    "fix": "为每行加入数值：饺子及云吞56亿、54亿、41亿、26亿、23亿元；门店4,446、3,387、3,069、3,009、2,611家。",
+    "rule": "Give each ranking row its printed measured value with unit (revenue, GMV, stores), above all when no market share is printed; a rank without a figure hides how close the race is."
+   },
+   {
+    "task": "market",
+    "item": "size: \"中国饺子及云吞行业2025年规模为人民币1,893亿元，2020至2025年复合年增长率10.8%…\"",
+    "kind": "misleading",
+    "page": 88,
+    "what": "The total mixes two very different markets and the company is almost entirely in one of them. p88: the catering segment rises \"from RMB129.2 billion in 2025 to RMB223.6 billion in 2030 at a CAGR of 11.6%\", while retail grows \"from RMB60.1 billion to RMB72.7 billion at a CAGR of 3.9%\". Retail is frozen pre-packaged food, only 3.4% of the company's 2025 revenue. Without the split, the size and growth of its actual market are not visible, nor why frozen food makers appear in the ranking.",
+    "fix": "按商品交易总额计，中国饺子及云吞市场2025年为人民币1,893亿元，其中餐饮1,292亿元(2020至2025年复合年增长率14.3%，至2030年预计11.6%)、零售601亿元(5.0%、3.9%)；公司收入主要来自餐饮。",
+    "rule": "If the market total is split into segments, give the size and growth of the segment that brings most of the company's revenue, next to the total."
+   },
+   {
+    "task": "market",
+    "item": "ranking[0].rows: \"郑州公众速冻食品公司\"、\"美国公众公司旗下预包装饺子云吞企业\"",
+    "kind": "wording",
+    "page": 92,
+    "what": "The page says \"a public Chinese frozen food company\" and \"owned by a public company headquartered in Minnesota, the U.S.\". The usual finance term is 上市公司; 公众公司 is a literal translation, and the same reply uses \"上海上市公司\" for Company L.",
+    "fix": "\"郑州上市速冻食品公司\"；\"美国上市公司旗下预包装饺子云吞企业\"",
+    "rule": "In Chinese write \"public company\" as 上市公司 and \"privately-owned\" as 民营企业, the same way in every row."
+   },
+   {
+    "task": "deal",
+    "item": "holders[0]: Mr. Yuan 82.54% → 72.47%, role \"创始人兼董事长；直持及经99%公司和合伙\"",
+    "kind": "misleading",
+    "page": 123,
+    "what": "72.47% is voting control, but it is placed in a column for share of issued capital. The role does not say that part of it is held only as general partner. p196: \"control the exercise of the voting rights attached to 21.21% of the issued share capital held by Foshan Tanweizhi, Foshan Yueshanhe, Foshan Yuanyunjiao and Foshan Xinxiangyuan as each of its general partner\". p123 gives his partnership interests as 71.38%, 81.12%, 56.35% and 35.23%. The phrase \"经99%公司和合伙\" is also not understandable.",
+    "fix": "role: \"创始人兼董事长；直接持股、持99%的控股公司，及任普通合伙人的四家激励平台\"；注明82.54%/72.47%为表决权，直接持股为22.23%/19.52%。",
+    "rule": "Keep voting control and share ownership apart: when a stake includes partnerships controlled as general partner, say that the figure is voting rights and give the holder's own interest."
+   },
+   {
+    "task": "deal",
+    "item": "holders[1]: Mr. He Yu, before \"6.06%\", after \"5.33%\", p 210, role \"BA投资者控制人；经三个实体持股\"",
+    "kind": "wrong",
+    "page": 119,
+    "what": "The figures are correct, but p210, the page cited, does not print them. It shows three separate stakes (1.30%, 2.38%, 2.38% and 1.14%, 2.09%, 2.09%, and the latter add to 5.32%, not 5.33%). The subtotal is on p119: \"BA Investors ... Subtotal 7,120,887 6.06% ... 7,120,887 5.33%\". \"BA投资者\" is a defined term that means nothing to the reader; it is the venture fund group BA Capital, whose funds are named 黑蚁.",
+    "fix": "p: 119；q 取自p119小计行；role: \"创投机构BA Capital(黑蚁)控制人；经三家实体持股\"",
+    "rule": "Cite the page where the figure itself is printed, not the page that only explains who the holder is, and replace terms defined by the prospectus with what the party is."
+   },
+   {
+    "task": "deal",
+    "item": "investors[0].who (Richfirm)",
+    "kind": "missing",
+    "page": 218,
+    "what": "It omits that the subscription may be paid with borrowed money. p218: \"Richfirm may obtain external financing by entering into a loan facility with a financial institution to finance its subscription of the Offer Shares\". p216 says the other investor uses its own resources or the assets it manages. For a RMB23.6 million order from one of only two cornerstones, this bears on the quality of the demand.",
+    "fix": "香港投资控股公司，最终主要由佛山市顺德区国资局控制；或以金融机构贷款认购，股份不作质押。",
+    "rule": "For each cornerstone, state if the subscription may be financed by a loan, as well as any existing shareholding or connection."
+   }
+  ]
+ },
+ {
+  "code": "00054",
+  "checked": 108,
+  "verdict": "The copied figures are reliable: every statement line, ratio, supplier share, use of proceeds and cornerstone line I compared matches its page, every quote is on the cited page, and the only outright error is a drug name given as a rival company. The selection is much less reliable, because the replies leave out the May 2030 expiry of the core compound patent, the lack of medical insurance cover, the clinical stage of the pipeline drugs, the shareholder-linked supplier and the short-term debt that exceeds cash. The weakest parts are the profile, which shows an almost idle plant as a strength, and the holders table with its missing stakes and hidden family link; a professional can use the numbers but should not take the risk and competition picture as complete.",
+  "issues": [
+   {
+    "task": "market",
+    "item": "rivals[2].name = \"Icotrokinra\"",
+    "kind": "wrong",
+    "page": 85,
+    "what": "Icotrokinra is the generic name (INN column) of the drug, not a competitor company. The Company column of the same row prints \"Protagonist Therapeutics\". The other seven rivals are companies, so the list mixes a molecule with companies.",
+    "fix": "name: \"Protagonist Therapeutics\"; what: 艾特雅®（Icotrokinra），口服IL23R小分子药，2026年8月在中国获批治疗中重度斑块状银屑病",
+    "rule": "In `rivals`, `name` is always the company from the Company column; put the brand and generic name of the drug in `what`."
+   },
+   {
+    "task": "revenue",
+    "item": "suppliers.who: \"采购内容包括原材料、第三方研发外包服务、机器及设备\"",
+    "kind": "missing",
+    "page": 214,
+    "what": "A top-five supplier is related to a shareholder, which the task says must come first. Page 214: \"Supplier H is the general partner of certain Pre-IPO Investors, being Aile Zhide, Xiade Investment, Yide Investment and Linde Investment. Save for the above, all our top five suppliers ... are Independent Third Parties\". Page 212: Supplier H gave \"Financing advisory services\" for RMB2,774 thousand, 3.9% of 2024 purchases. By page 245/246 that general partner is Shanghai Hongfu, holder of 6.94% after listing. Page 19 also says \"Save for one supplier\". The sentence is also silent on who the largest supplier is (a clinical trial service provider, 29.6% in 2024).",
+    "fix": "2024年第四大供应商（占采购额3.9%，融资顾问服务）是上市前投资者Aile Zhide等的普通合伙人；其余五大供应商均为独立第三方，主要提供临床试验、药物研发及工程服务",
+    "rule": "Before writing `who`, look for \"Save for ... Independent Third Parties\" after the supplier and customer tables; if one party is excepted, that exception is the first thing `who` says."
+   },
+   {
+    "task": "risks",
+    "item": "top (whole list) – no patent-expiry risk",
+    "kind": "missing",
+    "page": 216,
+    "what": "The company depends on one approved drug whose compound patents end less than four years after launch. Page 216: \"For Mufemilast, the expected expiration for the issued PRC patents will range from May 2030 to April 2039, excluding any additional term for patent term extensions.\" The patent table on page 441 shows the Chinese compound patent CN201711006515.2 expiring on May 14, 2030. The replies only give patent counts, which look reassuring.",
+    "fix": "核心专利2030年起到期：Mufemilast已授权中国专利预计2030年5月至2039年4月到期（未计专利期延长），其中化合物专利2030年5月14日到期，而产品2026年7月才上市销售",
+    "rule": "For a drug company, always check when the patents on the approved or core product expire, and report the earliest expiry of the compound patent as a risk if it is within about ten years."
+   },
+   {
+    "task": "risks",
+    "item": "top[1]: \"Mufemilast目前年自费治疗费用约人民币86,870元，apremilast约10,000元。\"",
+    "kind": "missing",
+    "page": 19,
+    "what": "It gives the price gap but not the reimbursement status behind it. Page 19: \"We do not plan to participate in the 2026 National Reimbursement Drug List price negotiation\". Page 83 says the apremilast cost is \"based on its NRDL price\", and page 85 shows apremilast in category B and Mufemilast with no medical insurance. Page 176 adds that NRDL inclusion is expected in 2028 at the earliest and \"We expect the price of Mufemilast to be reduced upon its inclusion\". profile.edge[1] has the same omission.",
+    "fix": "未进医保且不参加2026年国家医保谈判；年自费约人民币8.687万元，apremilast按医保价约1万元；纳入医保后预计降价",
+    "rule": "For an approved drug in China, always state whether it is on the National Reimbursement Drug List, when it could be, and whether a competitor's price is a reimbursed price."
+   },
+   {
+    "task": "profile",
+    "item": "edge[2]: \"赣州生产设施设计年产能为片剂1.15亿片、软膏1,000万支\"",
+    "kind": "misleading",
+    "page": 19,
+    "what": "Presented as a competitive strength, but the plant is almost idle. Page 19: \"the utilization rate for tablets was 1.2%, 1.1%, 0.6% and 0.5%, respectively\" and for ointments \"nil, 1.0%, 0.1% and nil\". Page 19 also calls it \"a planned designed production capacity\".",
+    "fix": "赣州生产设施设计年产能片剂1.15亿片，但2025年及2026年前四个月片剂产能利用率仅1.1%和0.5%",
+    "rule": "Never give a designed capacity without the utilization rate of the latest period when the filing prints one."
+   },
+   {
+    "task": "profile",
+    "item": "products[1..5].what (Hemay022, Hemay181, Hemay007, Hemay808, Hemay5087)",
+    "kind": "missing",
+    "page": 138,
+    "what": "The clinical stage, the first thing a biotech reader looks for, is absent; only Hemay181 says \"临床阶段\", with no phase. The filing prints them. Page 138: Hemay022 \"conducting a Phase III combination therapy clinical trial\"; Hemay007 \"ongoing Phase II clinical trial for RA\"; Hemay808 \"completed Phase IIa clinical trial for AD\". Page 16: Hemay181 \"conducting a Phase Ib\"; Hemay5087 \"initiated the clinical trial in September 2026\" (Phase I). Mufemilast's Phase III programmes in Behçet's disease and ulcerative colitis (page 11) are also missing.",
+    "fix": "Hemay022：EGFR/HER2抑制剂，乳腺癌III期；Hemay181：糖基偶联药物，实体瘤Ib期；Hemay007：TNF-α调节剂，类风湿关节炎II期；Hemay808：外用药，特应性皮炎已完成IIa期；Hemay5087：实体瘤I期；Mufemilast另有白塞病、溃疡性结肠炎III期",
+    "rule": "For a drug developer, each entry in `products` states the target disease and the current clinical stage (approved, Phase III, II, I) as at the latest practicable date."
+   },
+   {
+    "task": "profile",
+    "item": "products[0].what: \"获批的中重度银屑病口服小分子药\"",
+    "kind": "misleading",
+    "page": 14,
+    "what": "The approved indication is narrower. Page 14: \"we obtained NDA approval from the NMPA for Mufemilast for the treatment of moderate to severe plaque Ps\". The word plaque (斑块状) is dropped here and in risks top[0] (\"银屑病适应症\"), which reads as an approval for all psoriasis.",
+    "fix": "获批治疗中重度斑块状银屑病的口服PDE4/PDE4B抑制剂",
+    "rule": "Give the approved indication in full, with severity and subtype, exactly as in the approval sentence."
+   },
+   {
+    "task": "profile",
+    "item": "edge (whole list) – patent counts and plant capacity chosen, no efficacy result",
+    "kind": "poor_choice",
+    "page": 164,
+    "what": "The strongest numeric fact on the main product is its pivotal trial result, and it is absent. Page 164: \"the proportion of subjects achieving a PASI-75 response at Week 16 was 53.6% ... in the treatment group, compared to 16.0% ... in the placebo\" group. Page 140, which this task was given, also prints PASI-75 of 53.6%. Design capacity and a patent count say little about competitive position.",
+    "fix": "关键III期试验（中重度斑块状银屑病）第16周PASI-75应答率53.6%，安慰剂组16.0%",
+    "rule": "For an approved or late-stage drug, `edge` includes the primary endpoint result of the pivotal trial against its control, ahead of patent counts and capacity."
+   },
+   {
+    "task": "profile",
+    "item": "offer.price: \"HK$15.50 to HK$18.90\"",
+    "kind": "misleading",
+    "page": 2,
+    "what": "The printed condition is dropped. The range can be undercut. Page 2: \"(subject to a Downward Offer Price Adjustment)\" and \"If the Offer Price is set at the minimum price permitted after making a Downward Offer Price Adjustment, the Offer Price will be HK$14.00 per H Share\". Net proceeds would then fall to HK$703.5 million (page 21).",
+    "fix": "HK$15.50 to HK$18.90 (HK$14.00 after a Downward Offer Price Adjustment)",
+    "rule": "If the filing allows a Downward Offer Price Adjustment, give the lowest possible price together with the price range."
+   },
+   {
+    "task": "market",
+    "item": "size.zh: \"中国中重度斑块状银屑病药物市场2025年为人民币86亿元……\"",
+    "kind": "misleading",
+    "page": 84,
+    "what": "The whole market is given, although the product's own class is a very small part of it. Page 84: \"PDE4 inhibitors represented a 1.0% share of the moderate to severe plaque Ps drug market in 2025. The PDE4 inhibitor segment is projected to account for approximately 5% ... by 2032.\" Without this the reader takes RMB8.6 billion as the addressable market.",
+    "fix": "Add: 其中PDE4抑制剂（Mufemilast所属类别）2025年仅占1.0%，预计2032年约占5%",
+    "rule": "When the page also gives the share or size of the sub-segment to which the company's product belongs, put it in the same sentence as the total market."
+   },
+   {
+    "task": "market",
+    "item": "rivals[4..7]: Novartis, J&J, Janssen, Abbvie",
+    "kind": "poor_choice",
+    "page": 14,
+    "what": "Four of the eight places go to injected biologics, while the filing says the direct competition is oral. Page 14: \"Mufemilast faces more direct competition from other small-molecule therapies\", and \"Small-molecule candidates in clinical development include Takeda's TAK-279 and Hansoh Pharmaceutical's HS-10374, both TYK2 inhibitors in Phase III clinical trials\". Neither is listed, although page 86 of this task's own pages shows them in Phase III.",
+    "fix": "Replace two or more of the biologics with Takeda（TAK-279，口服TYK2抑制剂，III期）and Hansoh Pharmaceutical（HS-10374，口服TYK2抑制剂，III期）",
+    "rule": "Choose rivals by closeness to the product: same mechanism first, then same route of administration, marketed and Phase III, and only then other classes."
+   },
+   {
+    "task": "risks",
+    "item": "top (whole list) – short-term debt and net current liabilities not mentioned",
+    "kind": "missing",
+    "page": 56,
+    "what": "The filing has a specific liquidity risk that is already real. Page 56: \"We had net current liabilities of RMB52.8 million as of April 30, 2026.\" All borrowings are short term: RMB104.3 million at April 30, 2026, against cash of RMB45.1 million (page 316), and RMB97.7 million at August 31, 2026 (page 275), more than the RMB79.7 million of cash and term deposits listed in recent[2]. recent[2] gives cash and unused credit lines but not this debt.",
+    "fix": "截至2026年4月30日流动负债净额人民币5,280万元（2025年底3,040万元）；借款全部为短期，8月31日为人民币9,770万元，高于现金及定期存款",
+    "rule": "When cash is reported for a loss-making company, also report borrowings due within one year at the same date and any net current liabilities."
+   },
+   {
+    "task": "risks",
+    "item": "top[2].why: \"现金及定期存款仅够6.9个月（不计未用银行授信及募资）\"",
+    "kind": "misleading",
+    "page": 271,
+    "what": "Only the first of three cases is given, and without its start date. Page 271: \"(i) 6.9 months from August 31, 2026, without taking into account our unutilized bank facilities or the estimated net proceeds\"; \"(ii) 46.2 months ... taking into account our unutilized bank facilities\"; \"(iii) 72.3 months ... taking into account the estimated net proceeds\". The credit lines are committed (page 275). The mitigating figures should be stated.",
+    "fix": "按2025年现金消耗率1.5倍测算，自2026年8月31日起现金及定期存款仅够6.9个月；计入未动用银行授信为46.2个月，计入募资净额（不计授信）为72.3个月",
+    "rule": "When the filing gives a cash runway under several assumptions, state the start date and at least the case with the offering proceeds next to the bare case."
+   },
+   {
+    "task": "risks",
+    "item": "top[3].why: \"2024年、2025年及2026年前四个月除税前亏损1.234亿元、1.298亿元、3,240万元。\"",
+    "kind": "misleading",
+    "page": 257,
+    "what": "It leaves out the comparison period that its own quote contains: \"RMB51.8 million and RMB32.4 million in ... the four months ended April 30, 2025 and 2026\". The loss narrowed sharply, because R&D fell from RMB39.3 million to RMB20.1 million (page 17). The instructions ask to say if a problem has eased.",
+    "fix": "2024年、2025年除税前亏损人民币1.234亿元、1.298亿元；2026年前四个月3,240万元，低于上年同期的5,180万元（未经审计），主因研发开支减少",
+    "rule": "When you quote a part-year loss or cash outflow, always give the same period of the year before and the main reason for the change."
+   },
+   {
+    "task": "risks",
+    "item": "top[5].why: \"Mufemilast强直性脊柱炎二期未达主要疗效终点，该适应症开发已搁置。\"",
+    "kind": "missing",
+    "page": 42,
+    "what": "The same sentence of the filing reports a second failed Phase II trial: \"we deprioritized Hemay007 for UC after its Phase II trial did not show a statistically significant difference in clinical response rates between the treatment and placebo groups\". Two failures in two different molecules is a stronger fact than one.",
+    "fix": "两项II期试验未达标：Mufemilast治疗强直性脊柱炎未达主要疗效终点，已搁置；Hemay007治疗溃疡性结肠炎与安慰剂无统计学显著差异，已降低优先级",
+    "rule": "When a page lists several failed or suspended trials, name all of them, not only the first."
+   },
+   {
+    "task": "deal",
+    "item": "holders[2] Zhenzhuo Investment: before null, after null",
+    "kind": "missing",
+    "page": 134,
+    "what": "The largest outside holder is shown with no stake. Page 134 prints: \"Zhenzhuo Pharmaceutical 41,228,409 10.39% ... 9.12%\" and \"Zhenzhuo Xinqi 8,783,941 2.21% ... 1.94%\", so 12.60% before and 11.06% after. Page 245 also prints its stake after the offering as two lines of 5.53% (H Shares and Unlisted Shares).",
+    "fix": "before: 12.60% (10.39% + 2.21%); after: 11.06% (9.12% + 1.94%)",
+    "rule": "Take stakes before and after the offering from the capitalization table in the History chapter; if a holder's stake is printed in parts (vehicles or share classes), give the parts instead of null."
+   },
+   {
+    "task": "deal",
+    "item": "holders[3] and holders[4]: before null",
+    "kind": "missing",
+    "page": 134,
+    "what": "The stakes before the offering are printed. Page 134: \"Truman 34,122,212 8.60% ... 7.55%\"; Shanghai Hongfu's vehicles \"Aile Zhide ... 5.86%\", \"Xiade Investment ... 1.11%\", \"Yide Investment ... 0.50%\", \"Linde Investment ... 0.44%\".",
+    "fix": "Mr. Jacky Zhuang before: 8.60%; Shanghai Hongfu before: 7.91% (5.86% + 1.11% + 0.50% + 0.44%)",
+    "rule": ""
+   },
+   {
+    "task": "deal",
+    "item": "holders[3].role: \"个人股东；经Truman间接持股\" (and Mr. Zhuang not listed)",
+    "kind": "poor_choice",
+    "page": 31,
+    "what": "\"个人股东\" hides who he is. Page 31: \"Mr. Jacky Zhuang, the son of Mr. Zhuang and indirectly wholly owns Truman\", and Mr. Zhuang is \"the controller of entities which previously provided financial support for the research and development work of our various projects, including Mufemilast\". Mr. Zhuang himself is deemed interested in Zhenzhuo Pharmaceutical's shares (page 245, 4.56% H Shares plus 4.56% Unlisted Shares, i.e. 9.12%). Two members of one family that funded the core product therefore stand behind holdings of 7.55% and 9.12%, and the reply does not show it.",
+    "fix": "role: 庄琼生之子；经全资拥有的Truman持股，Truman曾资助Mufemilast研发. Note under Zhenzhuo Investment: 庄琼生被视为拥有其中Zhenzhuo Pharmaceutical 9.12%的权益",
+    "rule": "For each holder of 5% or more, look the name up in the Definitions and History chapters and say how the person is related to other holders or to the company's business."
+   },
+   {
+    "task": "deal",
+    "item": "uses[0].what \"核心产品Mufemilast研发及商业化\" and uses[1].what \"Hemay181研发\"",
+    "kind": "missing",
+    "page": 279,
+    "what": "The largest line lumps two different things. Page 279: BD trials 12.0%, UC 10.0%, COPD 13.5%, CD 5.0% (40.5% on trials of new indications) and \"Mufemilast Commercialization Approximately 15.0% or HK$131.9 million\". For Hemay181, page 280 shows 14.4% for a Phase II and 4.7% for a Phase III \"in the United States\", so almost all of the 20.0% is for US trials that have not begun.",
+    "fix": "Mufemilast新适应症临床试验40.5%、商业化15.0%（1.319亿港元）；Hemay181研发20.0%，其中美国II期14.4%、III期4.7%",
+    "rule": "If one use of proceeds is above about 30% or mixes R&D with commercialization, split it into the sub-lines the page prints, and name the country of planned trials."
+   },
+   {
+    "task": "deal",
+    "item": "total: \"US$29.0 million\"; basis: \"按发售价中位数每股17.30港元，超额配股权未行使\"",
+    "kind": "misleading",
+    "page": 255,
+    "what": "The commitment is not fixed at US$29.0 million. Page 255, table at HK$14.00: \"TOTAL 22,000,000 12,332,100 22.34%\". Page 250 explains that the shares are \"reduced in accordance with the Cornerstone Investment Agreements to ensure compliance with the free float requirement\". The reply gives no hint that the amount falls by about a quarter if the price is cut below the range.",
+    "fix": "Add to basis: 若下调发售价至14.00港元，基石认购总额减至2,200万美元（占发售股份22.34%）",
+    "rule": "If the cornerstone amount changes in one of the printed price scenarios, say so next to the total."
+   },
+   {
+    "task": "deal",
+    "item": "investors[2].who and investors[3].who: \"现有股东东方翌睿的紧密联系人\"",
+    "kind": "missing",
+    "page": 134,
+    "what": "The instructions ask for the existing stake. Page 134: \"Orient Yirui 5,405,496 1.36% ... 1.20%\". Without it the reader cannot tell that the existing holding is small. It is also not said that the subscription needed the Stock Exchange's consent (page 250).",
+    "fix": "汇添富基金，东方证券持股35.412%；现有股东东方翌睿（发售前持股1.36%）的紧密联系人，获联交所同意参与",
+    "rule": ""
+   },
+   {
+    "task": "statements",
+    "item": "bs.cash: \"149,797\", \"57,392\", \"45,084\" as the only liquidity line",
+    "kind": "misleading",
+    "page": 316,
+    "what": "The figures are right, but alone they overstate the fall in liquidity. Page 316 also shows \"Term deposits – current – 64,954 43,674\" and \"Term deposits – non current 93,075 30,575 30,765\". With these, funds were RMB242.9 million, RMB152.9 million and RMB119.5 million, against the 149.8, 57.4 and 45.1 million shown.",
+    "fix": "Add the lines: Term deposits – current: null, 64,954, 43,674; Term deposits – non current: 93,075, 30,575, 30,765 (p. 316)",
+    "rule": "Add a balance sheet key for term deposits and other liquid financial assets, and copy those lines whenever they are at least 10% of cash and cash equivalents."
+   },
+   {
+    "task": "deal",
+    "item": "control.zh: \"（超配权未行使）\"",
+    "kind": "wording",
+    "page": 242,
+    "what": "The page says \"assuming the Over-allotment Option is not exercised\". The usual term is 超额配股权, which `net` and `basis` in the same reply use; 超配权 is informal and makes one thing carry two names.",
+    "fix": "张和胜博士与Ms. Guo发售后合计控制40.83%投票权（超额配股权未行使）。",
+    "rule": "Always write Over-allotment Option as 超额配股权."
+   }
+  ]
+ }
+]
