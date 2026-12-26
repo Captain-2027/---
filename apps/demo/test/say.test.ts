@@ -53,6 +53,7 @@ test("Chinese text keeps one space beside Latin, and numbers hold on to their un
   assert.equal(air("收入354.314亿元"), "收入 354.3\u00a0亿元");
   assert.equal(air("第3名，份额1.7%的公司"), "第\u00a03\u00a0名，份额 1.7% 的公司");
   assert.equal(air("用AI做手机"), "用 AI 做手机");
+  assert.equal(air("ahead of Company B at 8.2%"), "ahead of Company\u00a0B at 8.2%", "a name without a name stays on one line");
 });
 
 test("the money headline: what it raises, the largest use, the cornerstone investors", () => {

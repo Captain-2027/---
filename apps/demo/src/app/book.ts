@@ -20,7 +20,7 @@ const wide = (t: string) => (/[\u4e00-\u9fff]/.test(t) ? t
   .replace(/([\u4e00-\u9fff\d%])\s*\(([^()]*)\)/g, (x, a, y) => (/[\u4e00-\u9fff]/.test(a + y) ? `${a}（${y}）` : x)) : t);
 /** Space between Chinese and Latin, the same everywhere, whatever the source did. A number holds on to its unit, and one before 亿 is cut to the digits our own figures have: 354.314 亿元 reads 354.3. */
 export const air = (t: string) => wide(t).replace(/([\d,]*\d\.\d{2,})(?= ?亿)/g, (x) => { const v = Number(x.replaceAll(",", "")), d = v >= 10 ? 1 : 2; return (Math.round(v * 10 ** d + 1e-6) / 10 ** d).toLocaleString("en-US", { minimumFractionDigits: Math.min(d, 1), maximumFractionDigits: d }); }).replace(/([\u4e00-\u9fff])(?=[A-Za-z0-9$])/g, "$1 ").replace(/([A-Za-z0-9%+])(?=[\u4e00-\u9fff])/g, "$1 ")
-  .replace(/(\d) (?=[亿万千年月日元港美倍天个家项股部款台次名位份只支人条颗套处周岁吨米]|百万|平方米|小时|million\b|billion\b)/g, "$1\u00a0").replace(/第 (?=\d)/g, "第\u00a0").replace(/ {2,}/g, " ");
+  .replace(/(\d) (?=[亿万千年月日元港美倍天个家项股部款台次名位份只支人条颗套处周岁吨米]|百万|平方米|小时|million\b|billion\b)/g, "$1\u00a0").replace(/第 (?=\d)/g, "第\u00a0").replace(/\b(Company|Competitor|Peer|Customer|Supplier) (?=[A-Z]\d?\b)/g, "$1\u00a0").replace(/ {2,}/g, " ");
 
 /** Reads the analysis and writes figures. All wording that depends on a number is made here, by code. */
 export class Book {

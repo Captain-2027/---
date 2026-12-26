@@ -319,7 +319,7 @@ export function Rivals() {
               return (
                 <li key={k} className={r.self ? "me" : ""}>
                   <span className="no">{r.rank}</span>
-                  <span className="who">{r.self ? me : swap ? upper(who) : r.name}{(swap ? r.name : who) && <small>{swap ? r.name : who}</small>}</span>
+                  <span className="who">{r.self ? me : swap ? upper(who) : r.name}{(swap ? r.name : who) && <small>{swap ? air(r.name) : who}</small>}</span>
                   <span className="v"><F f={score(R, r as typeof r & C, b)} /></span>
                   <i style={{ width: widest ? `${(weight(r) / widest) * 100}%` : 0 }} />
                 </li>
