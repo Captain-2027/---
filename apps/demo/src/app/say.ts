@@ -5,7 +5,7 @@ import { inMillion, num } from "../core/num.ts";
 import type { Book, Fig, Seg } from "./book.ts";
 import type { View } from "./i18n.ts";
 import type { Lang } from "../core/prompts.ts";
-import { amountText, daysText, loc, money, isoOf, day, count, periodOf, signed } from "./format.ts";
+import { amountText, daysText, loc, money, isoOf, day, count, signed } from "./format.ts";
 
 /**
  * The sentence at the top of each view. Written by code from proven figures, so it cannot say anything the filing does not.
@@ -68,7 +68,7 @@ export function say(view: View, b: Book): Seg[] {
   if (view === "earns") {
     const R = r.revenue; if (!R) return [];
     const p = top(R.by_product, R.periods), g = top(R.by_region, R.periods), i = (p ?? g)?.i, key = i === undefined ? R.customers.top5.at(-1)?.period : R.periods[i];
-    const c = pctFig(R.customers.top5.find((x) => x.period === key) as any), Y = key ? periodOf(key, b.lang) : "";
+    const c = pctFig(R.customers.top5.find((x) => x.period === key) as any), Y = key ? b.labels(key).long : "";
     const out: Seg[] = [];
     if (p) out.push(...(zh ? [`${Y} `, p.fig, ` 的收入|来自${named(p, b.lang)}`] : [`In ${Y}, `, p.fig, ` of revenue came from ${lower(named(p, b.lang))}`]));
     if (g) out.push(...(zh ? [p ? `，|` : `${Y} `, g.fig, p ? ` 来自${L(g.row.name)}` : ` 的收入|来自${L(g.row.name)}`] : [p ? ` and ` : `In ${Y}, `, g.fig, p ? ` from ${the(L(g.row.name))}` : ` of revenue came from ${the(L(g.row.name))}`]));
@@ -168,7 +168,7 @@ export function adjusted(b: Book): Seg[] {
   return parts.length ? [...parts.flatMap((x, i): Seg[] => (i ? [zh ? "；" : ". ", ...x] : x)), zh ? "。" : "."] : [];
 }
 
-const period = (b: Book, key: string) => { const i = b.S?.periods.findIndex((p) => p.key === key) ?? -1; return i < 0 ? periodOf(key, b.lang) : b.period(i); };
+const period = (b: Book, key: string) => b.labels(key).long;
 const has = (f: Flag, i: number, b: Book) => { const p = i < 0 ? undefined : f.points.find((x) => x.period === b.S?.periods[i]?.key); return p && p.value !== null ? p : undefined; };
 /** The point a check turns on: the latest year when it is bad by itself, else the latest period. */
 function turn(f: Flag, b: Book): Point | undefined {

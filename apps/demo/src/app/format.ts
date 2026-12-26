@@ -57,6 +57,7 @@ export function cell(million: number | null): string {
   return million < 0 ? `(${t})` : t;
 }
 
+const month = (m: number) => ["", "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"][m];
 const ZH_N = ["", "一", "二", "三", "四", "五", "六", "七", "八", "九", "十", "十一"];
 /** "2025 年", "2026 年前 4 个月", "2026 年上半年". Part years that do not start in January say when they end. */
 export function period(p: Pick<Period, "months" | "end">, lang: Lang): string {
@@ -66,10 +67,12 @@ export function period(p: Pick<Period, "months" | "end">, lang: Lang): string {
   if (lang === "zh") return p.months === 6 ? `${y} 年上半年` : p.months === 3 ? `${y} 年一季度` : p.months === 9 ? `${y} 年前三季度` : `${y} 年前 ${p.months} 个月`;
   return p.months === 6 ? `the first half of ${y}` : `the first ${p.months} months of ${y}`;
 }
-/** Column heads: "2025", "2026 前 4 月" / "4M 2026". */
+/** Column heads: "2025", "2026 前 4 月" / "4M 2026". A year that does not end in December: "2026 财年", "2026 4–7 月" / "FY2026", "Apr–Jul 2026". */
 export function short(p: Pick<Period, "months" | "end">, lang: Lang): string {
   const y = p.end.slice(0, 4), m = Number(p.end.slice(5, 7));
-  if (p.months === 12) return y;
+  if (p.months === 12) return m === 12 ? y : lang === "zh" ? `${y} 财年` : `FY${y}`;
+  if (m > p.months) return lang === "zh" ? `${y} ${m - p.months + 1}–${m} 月` : `${month(m - p.months + 1).slice(0, 3)}–${month(m).slice(0, 3)} ${y}`;
+  if (m < p.months) return lang === "zh" ? `${y} 至 ${m} 月的 ${p.months} 个月` : `${p.months}M to ${month(m).slice(0, 3)} ${y}`;
   if (lang === "en") return `${p.months}M ${y}`;
   return p.months === 6 && m === 6 ? `${y} 上半年` : `${y} 前 ${p.months} 月`;
 }
@@ -78,9 +81,10 @@ const fromKey = (key: string) => {
   const m = key.match(/^(?:FY|(\d+)M)(\d{4})$/), months = m?.[1] ? Number(m[1]) : 12;
   return m && { months, end: `${m[2]}-${String(months).padStart(2, "0")}-30` };
 };
-export const shortKey = (key: string, lang: Lang) => { const p = fromKey(key); return p ? short(p, lang) : key; };
-export const periodOf = (key: string, lang: Lang) => { const p = fromKey(key); return p ? period(p, lang) : key; };
-const month = (m: number) => ["", "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"][m];
+const shortKey = (key: string, lang: Lang) => { const p = fromKey(key); return p ? short(p, lang) : key; };
+const periodOf = (key: string, lang: Lang) => { const p = fromKey(key); return p ? period(p, lang) : key; };
+/** The same two labels for tables that carry only keys: the statements know on which day a period ends. */
+export const labels = (of: Period[] | undefined, key: string, lang: Lang) => { const p = of?.find((x) => x.key === key); return p ? { long: period(p, lang), short: short(p, lang) } : { long: periodOf(key, lang), short: shortKey(key, lang) }; };
 export const day = (iso: string, lang: Lang) => {
   const [y, m, d] = iso.split("-").map(Number);
   return lang === "zh" ? `${y} 年 ${m} 月 ${d} 日` : `${d} ${month(m)} ${y}`;

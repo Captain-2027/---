@@ -4,7 +4,7 @@ import type { Statements } from "../core/schema.ts";
 import { toMillion } from "../core/num.ts";
 import { type Point, type Ref, type Ratio, dateOf, latestPart, latestYear, line, openOf, printed, prior, ratios, refs, flags, type Flag } from "../core/metrics.ts";
 import { words, type Words } from "./i18n.ts";
-import { amountText, money, cell, period, short, signed, together } from "./format.ts";
+import { amountText, money, cell, labels, period, short, signed, together } from "./format.ts";
 
 /** A figure on screen: its text, the places in the filing it comes from, and the sum behind it when we did one. `id` tells two figures of one passage apart. */
 export type Fig = { t: string; at: Ref[]; how?: string; id?: string };
@@ -37,6 +37,8 @@ export class Book {
   get mul() { return toMillion(this.S?.unit ?? ""); }
   val(part: Part, key: string, i: number): number | null { return i < 0 ? null : line(this.S, part, key)[i] ?? null; }
   period(i: number) { return this.S?.periods[i] ? period(this.S.periods[i], this.lang) : ""; }
+  /** Labels for a table that carries only keys such as "4M2026". */
+  labels(key: string) { return labels(this.S?.periods, key, this.lang); }
   short(i: number) { return this.S?.periods[i] ? short(this.S.periods[i], this.lang) : ""; }
   /** Balance sheet dates: "2025 年末", "2026 年 4 月末". */
   date(i: number) {

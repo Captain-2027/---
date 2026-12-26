@@ -8,7 +8,7 @@ import { shortZh } from "../core/names.ts";
 import { air, type Fig } from "./book.ts";
 import type { Doc } from "./doc.ts";
 import type { View } from "./i18n.ts";
-import { cell, daysText, loc, money, shortKey, together, upper } from "./format.ts";
+import { cell, daysText, loc, money, together, upper } from "./format.ts";
 import { adjusted, flagCard, market, moved, offer, oneoffs, say, score, share, short, top, weight } from "./say.ts";
 import { Answer, Cited, F, keyOf, Mark, proof, Said, T, Tx, useUi } from "./ui.tsx";
 import { tell, useWords } from "./confirm.ts";
@@ -84,7 +84,7 @@ export function Earns() {
 }
 /** A period above a column: the year, and under it the part of the year. */
 function When({ k, mark }: { k: string; mark?: ReactNode }) {
-  const t = shortKey(k, useUi().lang), m = t.match(/^(\d{4}) (.+)$/) ?? t.match(/^(.+) (\d{4})$/);
+  const t = useUi().b.labels(k).short, m = t.match(/^(\d{4}) (.+)$/) ?? t.match(/^(.+) (\d{4})$/);
   return m ? <>{/^\d{4}$/.test(m[1]) ? m[1] : m[2]}<small>{/^\d{4}$/.test(m[1]) ? m[2] : m[1]}{mark}</small></> : <>{t}{mark}</>;
 }
 function Mix({ title, s, periods, about }: { title: string; s: Split; periods: string[]; about?: (n: Loc) => { what: Loc } | undefined }) {

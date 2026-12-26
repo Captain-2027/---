@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import type { Analysis } from "../src/core/assemble.ts";
 import { Book, air } from "../src/app/book.ts";
 import { adjusted, flagCard, named, offer, say, short as gapLine } from "../src/app/say.ts";
-import { amountText, daysText, isoOf, money, period, short, together } from "../src/app/format.ts";
+import { amountText, daysText, isoOf, money, labels, period, short, together } from "../src/app/format.ts";
 import { nameOf } from "../src/app/keep.ts";
 import { text } from "./helpers.ts";
 
@@ -37,6 +37,13 @@ test("periods and dates", () => {
   assert.equal(period({ months: 4, end: "2026-04-30" }, "zh"), "2026 年前 4 个月");
   assert.equal(short({ months: 6, end: "2026-06-30" }, "zh"), "2026 上半年");
   assert.equal(short({ months: 4, end: "2026-04-30" }, "en"), "4M 2026");
+  // a year that ends in March: its first four months are not January to April
+  assert.equal(short({ months: 4, end: "2026-07-31" }, "zh"), "2026 4–7 月");
+  assert.equal(short({ months: 4, end: "2026-07-31" }, "en"), "Apr–Jul 2026");
+  assert.equal(short({ months: 12, end: "2026-03-31" }, "zh"), "2026 财年");
+  const spring = [{ key: "4M2026", months: 4, end: "2026-07-31", audited: true }];
+  assert.equal(labels(spring, "4M2026", "zh").long, "截至 2026 年 7 月的 4 个月");
+  assert.equal(labels(undefined, "4M2026", "zh").short, "2026 前 4 月");
   assert.equal(isoOf("9:00 a.m. on Monday, December 28, 2026"), "2026-12-28");
   assert.equal(isoOf("5 January 2027"), "2027-01-05");
   assert.equal(isoOf("to be announced"), null);
