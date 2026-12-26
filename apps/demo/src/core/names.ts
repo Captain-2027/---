@@ -10,6 +10,9 @@ export type Name = { en: string; zh: string; p: number };
 
 const HAN = /\p{Script=Han}/u;
 const TITLE = /^(?:Mr|Ms|Mrs|Miss|Dr|Prof|Professor|Sir)\.?$/;
+/** "Sum Kwong Yip Derek (岑廣業), aged 63": many Hong Kong companies print their directors without a title. */
+const BARE = /^\p{Lu}[\p{L}'’.-]*(?: \p{Lu}[\p{L}'’.-]*){1,4}$/u;
+const AGED = /^\s*,?\s*(?:\([^()]{1,60}\)\s*,?\s*)?aged\b/;
 const PERSON = /^(?:Mr|Ms|Mrs|Miss|Dr|Prof|Professor|Sir)\.? [A-Z][\p{L}'’-]*(?: [A-Z][\p{L}'’.-]*){1,4}$/u;
 // laws, notices and plans are printed the same way, but they are not names of people or companies
 const LAW = /[《》]|(?:法|條例|条例|辦法|办法|規定|规定|通知|公告|意見|意见|解釋|解释|指引|細則|细则|規則|规则|準則|准则|目錄|目录|規劃|规划|方案|安排|議定書|决定|決定|清單|清单|標準|标准|公約|公约|決議|决议|制度|第\d+號)$/;
@@ -52,8 +55,8 @@ export function readNames(pages: Page[], chapters: Chapter[]): Name[] {
       const zh = m[1].replace(/\s+/g, "").replace(/[(（]\d+[)）]/g, "").replace(/[,，;；].*$/, "");
       if (!HAN.test(zh[0] ?? "") || /[a-z]{3,}|\d{3,}/.test(zh) || LAW.test(zh) || zh.length < 2 || zh.length > 40) continue;
       const en = before(text.slice(Math.max(0, m.index! - 160), m.index!));
-      const person = TITLE.test(en.split(" ")[0]);
-      if (person ? !PERSON.test(en) || [...zh].length > 5 : /^\d|%/.test(en) || en.split(" ").length < 2 || [...zh].length < 4) continue;
+      const titled = TITLE.test(en.split(" ")[0]), person = titled || AGED.test(text.slice(m.index! + m[0].length));
+      if (person ? !(titled ? PERSON : BARE).test(en) || [...zh].length > 5 : /^\d|%/.test(en) || en.split(" ").length < 2 || [...zh].length < 4) continue;
       const k = en.toLowerCase();
       if (!seen.has(k)) seen.set(k, { en, zh, p: p.n });
     }
@@ -71,6 +74,8 @@ export function namesOn(names: Name[], pages: Page[]): Name[] {
     const k = key(n.en), w = k.split(" ");
     if (text.includes(` ${k} `)) return true;
     if (TITLE.test(n.en.split(" ")[0])) return text.includes(` ${w[0]} ${w[1]} `);
+    // a person printed without a title is "Mr. Sum" further on
+    if ([...n.zh].length < 4) return ["mr", "ms", "mrs", "miss", "dr", "prof"].some((t) => text.includes(` ${t} ${w[0]} `));
     const two = w.slice(0, 2).join(" "), three = w.slice(0, 3).join(" ");
     return PLACE.test(two) ? w.length > 3 && text.includes(` ${three} `) : w.length > 2 && text.includes(` ${two} `);
   });
@@ -93,7 +98,7 @@ export function addZh(deal: { holders: { name: string; zh?: string }[]; investor
 
 /** The printed Chinese name of a person or legal entity, or null. A heading may have run into the name before it. */
 export function zhName(names: Name[], en: string): string | null {
-  const k = key(en.replace(/\s[–—]\s.*$/, ""));
+  const k = key(en.replace(/\s[–—]\s.*$/, "")), bare = k.replace(/^(?:mr|ms|mrs|miss|dr|prof|professor|sir) /, "");
   if (!k) return null;
-  return (names.find((n) => key(n.en) === k) ?? names.find((n) => k.split(" ").length > 2 && key(n.en).endsWith(` ${k}`)))?.zh ?? null;
+  return (names.find((n) => key(n.en) === k) ?? names.find((n) => key(n.en) === bare) ?? names.find((n) => k.split(" ").length > 2 && key(n.en).endsWith(` ${k}`)))?.zh ?? null;
 }

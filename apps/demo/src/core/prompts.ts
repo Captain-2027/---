@@ -27,6 +27,8 @@ const LANG: Record<Lang | "both", { rule: string; loc: string; said: string }> =
   },
 };
 
+const READ = "These are pages of a Hong Kong IPO prospectus. What to do with them is said below them.\n\n";
+
 /** Chinese names found by code on any page of the filing, for the entities that occur on these pages. */
 const nameList = (names: Name[], pages: Page[], lang: Lang | "both") => {
   const n = lang === "en" ? [] : namesOn(names, pages);
@@ -39,9 +41,13 @@ const fill = (t: string, lang: Lang | "both") => {
   return t.replaceAll("{{LANG}}", rule).replaceAll("{{LOC}}", loc).replaceAll("{{SAID}}", said).replaceAll("{{SAID2}}", more).replaceAll("{{SAID+}}", said.slice(1, -1)).replaceAll("{{SAID2+}}", more.slice(1, -1));
 };
 
+const SAME = " `zh` and `en` say the same, clause by clause;";
+const CHECK = (lang: Lang | "both") => `Before you reply, go through every item once more: each figure stands in one of its quotes;${lang === "both" ? SAME : ""} no part year stands beside a full year; no condition or cause got lost.\nReply with the JSON object only.`;
+
+/** The pages come first and the task after them: behind 190,000 characters, what stands last is followed best. */
 export function taskPrompt(tpl: Templates, task: TaskKey | "investors", pages: Page[], lang: Lang | "both", names: Name[] = []): string {
   const body = tpl[task].replace("{{INVESTORS}}", tpl._investors.trim());
-  return `${fill(tpl._rules, lang)}\n${fill(body, lang)}\n${nameList(names, pages, lang)}<filing>\n${tagged(pages)}\n</filing>\n\nReply with the JSON object only.`;
+  return `${READ}${nameList(names, pages, lang)}<filing>\n${tagged(pages)}\n</filing>\n\n${fill(tpl._rules, lang)}\n${fill(body, lang)}\n${CHECK(lang)}`;
 }
 
 export function routePrompt(tpl: Templates, question: string, chapters: { key: string; title: string }[]): string {
@@ -52,5 +58,5 @@ export function routePrompt(tpl: Templates, question: string, chapters: { key: s
 export function askPrompt(tpl: Templates, question: string, pages: Page[], lang: Lang, before: { q: string; a: string }[], names: Name[] = []): string {
   const rules = tpl.ask.replaceAll("{{ANSWER_LANG}}", lang === "zh" ? "Simplified Chinese" : "English");
   const past = before.length ? `\nEarlier in this conversation:\n${before.map((b) => `Q: ${b.q}\nA: ${b.a}`).join("\n")}\n` : "";
-  return `${rules}\n${nameList(names, pages, lang)}<filing>\n${tagged(pages)}\n</filing>\n${past}\nQuestion: ${question}`;
+  return `${READ}${nameList(names, pages, lang)}<filing>\n${tagged(pages)}\n</filing>\n\n${rules}${past}\nQuestion: ${question}`;
 }

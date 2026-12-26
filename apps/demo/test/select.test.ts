@@ -64,12 +64,12 @@ test("the profile reads the sponsor, the code at home and the size of the compan
 
 test("the risks read the amounts and the class of connected transactions, not the whole chapter", () => {
   const pages = [
-    page(1, "OUR RISKS"), page(2, "CONNECTED TRANSACTIONS", "The table below lists our agreements."), page(3, "Reasons for the transactions, told at length."), page(4, "The proposed annual caps are RMB12.0 million and RMB15.0 million."),
-    page(5, "Background of the parties."), page(6, "The following transactions are non-exempt continuing connected transactions."), page(7, "Views of the directors."),
+    page(1, "OUR RISKS"), page(2, "CONNECTED TRANSACTIONS", "The table below lists our agreements."), page(3, "Reasons for the transactions, told at length."), page(4, "More reasons."), page(5, "The proposed annual caps are RMB12.0 million and RMB15.0 million."),
+    page(6, "Background of the parties."), page(7, "More background."), page(8, "The following transactions are non-exempt continuing connected transactions."), page(9, "Views of the directors."),
   ];
-  assert.deepEqual(got("risks", pages, ch("risk", 1, 1), ch("connected", 2, 7)), [1, 2, 4, 6]);
+  assert.deepEqual(got("risks", pages, ch("risk", 1, 1), ch("connected", 2, 9)), [1, 2, 5, 8]);
   // without amounts the opening pages stand in
-  assert.deepEqual(got("risks", pages.map((p) => (p.n === 4 ? page(4, "No amounts here.") : p)), ch("risk", 1, 1), ch("connected", 2, 7)), [1, 2, 3, 4, 5, 6]);
+  assert.deepEqual(got("risks", pages.map((p) => (p.n === 5 ? page(5, "No amounts here.") : p)), ch("risk", 1, 1), ch("connected", 2, 9)), [1, 2, 3, 4, 5, 8]);
 });
 
 test("the deal reads who owns the company before and after, and what the last investors before the offering paid", () => {
@@ -142,6 +142,33 @@ test("the risks read the section on breaches to its end, and results after the l
     page(6, "Unaudited Pro Forma Financial Information for the period"), page(7, "Summary of Unaudited Financial Statements for the Six Months Ended June 30, 2026"),
   ];
   assert.deepEqual(got("risks", pages, ch("risk", 1, 1), ch("business", 2, 5), ch("financial", 6, 7)), [1, 3, 4, 7]);
+});
+
+test("the risks read the tables below the heading of unaudited results, and the page between two chosen ones", () => {
+  const pages = [
+    page(1, "OUR RISKS"), page(2, "A page about taxes."), page(3, "A page about dividends."),
+    page(4, "Summary of Unaudited Financial Statements for the Six Months Ended June 30, 2026"), page(5, "Six months ended June 30, (unaudited)", "Revenue  1,234,567  1,345,678"), page(6, "Net cash used, six months ended June 30, unaudited  155,900"), page(7, "Rule 13.13 of the Listing Rules"),
+    page(8, "CONNECTED TRANSACTIONS"), page(9, "Proposed annual caps of RMB12.0 million."), page(10, "The amounts paid so far are told here."), page(11, "Proposed annual caps of RMB15.0 million."), page(12, "Views of the directors."), page(13, "Views of the sponsor."),
+  ];
+  assert.deepEqual(got("risks", pages, ch("risk", 1, 1), ch("financial", 2, 7), ch("connected", 8, 13)), [1, 4, 5, 6, 8, 9, 10, 11]);
+});
+
+test("over budget, the pages of the risk chapter without a figure go first", () => {
+  const filler = Array.from({ length: 60 }, () => "words about the economy in general and nothing else at all ".repeat(2));
+  const pages = Array.from({ length: 40 }, (_, i) => page(i + 1, "RISK FACTORS", i > 19 && i % 4 === 0 ? "We lost RMB12.0 million, 7.5% of our revenue, against RMB3.0 million, 2.1%, a year before." : "We may lose money.", ...filler));
+  const p = pick("risks", pages, [ch("risk", 1, 40)]), n = p.pages.map((x) => x.n);
+  assert.ok(p.dropped > 0 && p.chars <= 190_000);
+  for (const x of [21, 25, 29, 33, 37]) assert.ok(n.includes(x), `page ${x}`);
+  // among the others, what the company puts first stays
+  assert.ok(n.includes(1) && !n.includes(40));
+});
+
+test("a duty to buy partners out is read where it is agreed and where its amount stands", () => {
+  const pages = [
+    page(1, "OUR RISKS"), page(2, "A page about awards."), page(3, "We are contractually obliged to acquire the equity interests held by Media Co. before January 31, 2030."), page(4, "A page about offices."),
+    page(5, "A page about taxes."), page(6, "Redemption liability arises from a put option.", "Redemption liability, non-current portion  -  25,000  47,620  47,740"), page(7, "A page about canteens."),
+  ];
+  assert.deepEqual(got("risks", pages, ch("risk", 1, 1), ch("history", 2, 4), ch("financial", 5, 7)), [1, 3, 6]);
 });
 
 test("the deal reads who stands behind the funds, the combined stake and the year in which nobody may sell", () => {

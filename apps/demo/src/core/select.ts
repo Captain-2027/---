@@ -119,7 +119,8 @@ const TROUBLE: Topic[] = [
   { places: 1, score: has([/(social insurance|housing provident)[^%]{0,500}(shortfall|not (made|paid)|insufficient)[^%]{0,300}(RMB|HK\$) ?[\d.,]+/i, 5], [near`shortfall…{0,120}(social insurance|housing provident)`, 5]) },
   { places: 2, score: has([/plaintiff|defendant|claimant|\blaw ?suits? (against|filed|by)|injuncti|infringement (proceeding|dispute|claim)|arbitra(tion|l) (award|tribunal)/i, 2], [near`(proceedings?|claims?|claimed|lawsuits?|disputes?|damages)…{0,200}(RMB|HK\$|US\$|EUR|€) ?[\d.,]+`, 2], [/\b(pending|ongoing|first[- ]instance|appeal)/i, 1]) },
   { places: 1, score: has([near`(non-compliance|penalt(y|ies)|fined?s?)\b(?!…{0,200}\bleases?\b)…{0,200}(RMB|HK\$) ?[\d.,]+`, 3]) },
-  // shares that have to be bought back, or a minority to be bought out
+  // shares that have to be bought back, or a minority to be bought out: the amount stands in a sentence or in a table
+  { places: 1, score: has([/redemption liabilit(y|ies)\b[^%]{0,160}\d{1,3},\d{3}/i, 2], [/contractually obliged|put option/i, 1]) },
   { places: 1, score: has([near`(put option|redemption (right|obligation|liabilit)|repurchase (right|obligation)(?!s? (recogni[sz]ed )?under)|buy-?back (right|obligation|undertaking)|obligat…{0,60}(acquire|repurchase|purchase|redeem))…{0,300}(RMB|HK\$|US\$) ?[\d.,]+`, 3], [/non-?controlling|minority|terminat|restor|cease/i, 1]) },
   { places: 2, score: has([/sanction(s|ed)? (risk|countr|region|activit)/i, 4], [/entity list|covered foreign person|outbound investment/i, 3], [/export control/i, 2]) },
   { places: 1, score: has([/third[- ]party payments?\b(?! (platform|channel|service|provider|tool|method|solution|system|processor))/i, 5]) },
@@ -150,6 +151,9 @@ function stakes(history: Page[]): Page[] {
 /** A table of the industry chapter that ranks this company among others, by share. "Company D" is a rival without a name. */
 const ranked = (p: Page) => pageText(p).split("\n").filter((l) => /^\s*\d{1,2}\.?\s+\S.*\d(\.\d+)?\s?%/.test(l)).length >= 3 && /^\s*\d{1,2}\.?\s+((the|our) (company|group|issuer)\b|(company|group|issuer)\b(?! ([a-z]{1,2}|\d)\b))/im.test(pageText(p));
 
+/** Printed amounts and percentages: a page of the risk chapter without any says what every issuer says. */
+const figures = (p: Page) => (flat(p).match(/(RMB|HK\$|US\$|EUR|€) ?\d[\d,.]*|\d\s?%/g) ?? []).length;
+
 const SIZE = /market capitali[sz]ation[^%]{0,200}HK\$ ?[\d,.]+/i;
 /** The first page of a section with this heading, and the page after it. */
 const section = (pool: Page[], heading: RegExp) => { const i = pool.findIndex((p) => heading.test(pageText(p))); return i < 0 ? [] : pool.slice(i, i + 2); };
@@ -171,7 +175,7 @@ export function pick(task: TaskKey, pages: Page[], ch: Chapter[]): Pick {
     const opening = [
       ...inChapter(pages, ch, "business").slice(0, 3), ...inChapter(pages, ch, "history").slice(0, 1),
       // the sponsors by their legal names; for a company already listed at home, its code there and how much of it the new shares are
-      ...one(["parties"], /\b(sole|joint) sponsors?\b/i), ...one(["definitions"], /\bA Shares?\b/, /stock code:? ?\d{6}|\b\d{6}\.S[HZ]\b/i), ...one(["history", "capital"], /\bA Shares?\b/, /public float/i),
+      ...one(["parties"], /\b(sole|joint) sponsors?\b/i), ...one(["definitions"], /\bA Shares?\b/, /stock code:? ?\d{6}|\b\d{6}\.S[HZ]\b/i), ...one(["history", "capital"], /\bA Shares?\b|\bNEEQ\b/, /public float/i),
       // what the shares cost at home beside the offer price, and whether shares quoted elsewhere stay so
       ...one(["structure"], near`(discount|premium)…{0,160}(market|closing) price…{0,20}\bA Shares`), ...one(["history"], /\bcontinue to (be |remain )?(quoted|listed)\b/i),
       // through which channel it sells, and how many customers it has
@@ -210,16 +214,24 @@ export function pick(task: TaskKey, pages: Page[], ch: Chapter[]): Pick {
     // whether independent shareholders have a say: "fully exempt", "partially exempt", "non-exempt"
     const classes = chapter.filter((p) => /\b(fully|partially|non)[- ]exempt\b/i.test(flat(p))).slice(0, 3);
     const connected = uniq([...chapter.slice(0, 1), ...caps.slice(0, 6), ...(caps.length ? [] : chapter.slice(1, 4)), ...classes]);
+    // the results since the last accounting date: the tables follow their heading, up to the end of the chapter
+    const fin = inChapter(pages, ch, "financial"), news = fin.filter((p) => /^\s*(recent developments?|subsequent (events?|developments?)|(summary of )?(our )?unaudited (?!pro forma)[a-z ]{0,40}financial (statements|information|results) (for|as))/im.test(pageText(p))).slice(0, 3), last = news.at(-1)?.n ?? 1e9;
+    const tables = fin.filter((p) => p.n > last && p.n <= last + 3 && /\bmonths ended\b/i.test(flat(p)) && /\bunaudited\b/i.test(flat(p)));
     // the summary prints the operating figures, recent trading, breaches and disputes in short form
-    const recent = [
-      ...inChapter(pages, ch, "summary").slice(1),
-      ...inChapter(pages, ch, "financial").filter((p) => /^\s*(recent developments?|subsequent (events?|developments?)|(summary of )?(our )?unaudited (?!pro forma)[a-z ]{0,40}financial (statements|information|results) (for|as))/im.test(pageText(p))).slice(0, 3),
-      ...section(inChapter(pages, ch, "business"), BREACHES),
+    const recent = [...inChapter(pages, ch, "summary").slice(1), ...news, ...tables, ...section(inChapter(pages, ch, "business"), BREACHES)];
+    const facts = [
+      ...best(TROUBLE, inChapter(pages, ch, "business", "financial"), 3).keys(),
+      ...one(["history"], near`\b(obliged|obligated|required|undertaken|agreed) to (acquire|repurchase|purchase|redeem|buy)\b…{0,200}\b(before|by|no later than|within)\b`, /non-?controlling|minority|equity interests? held by/i),
     ];
-    const facts = [...best(TROUBLE, inChapter(pages, ch, "business", "financial"), 3).keys()];
-    sel = [...recent, ...inChapter(pages, ch, "risk"), ...facts, ...connected];
-    const keep = new Set([...recent, ...facts, ...connected]);
-    rank = (p) => (keep.has(p) ? 1e6 : -p.n);
+    const risk = inChapter(pages, ch, "risk"), first = risk[0]?.n ?? 0;
+    // a very long summary must not push out the risk chapter altogether
+    const told = [...risk].sort((a, b) => figures(b) - figures(a)).slice(0, 4);
+    const keep = new Set([...recent, ...facts, ...connected, ...told]);
+    sel = [...keep, ...risk];
+    // a page between two chosen ones finishes what the one starts and the other ends
+    sel.push(...pages.filter((p) => !keep.has(p) && keep.has(pages[p.n - 2]) && keep.has(pages[p.n]) && ch.some((c) => c.from < p.n && c.to > p.n)));
+    // the chapter opens with what the company thinks matters most, but a page without a figure proves nothing
+    rank = (p) => (keep.has(p) ? 1e6 + figures(p) : 2 * Math.min(figures(p), 12) - (risk.includes(p) ? (p.n - first) / 2 : 0));
   } else if (task === "market") {
     const comp = inChapter(pages, ch, "business", "summary").filter((p) => /^\s*(our )?compet(ition|itive landscape)\s*$/im.test(pageText(p))).slice(0, 3);
     sel = [...inChapter(pages, ch, "industry"), ...comp];
@@ -228,7 +240,8 @@ export function pick(task: TaskKey, pages: Page[], ch: Chapter[]): Pick {
     // stakes before and after the offering stand in up to three chapters, depending on the filing
     const holders = [...inChapter(pages, ch, "controlling").slice(0, 1), ...stakes(inChapter(pages, ch, "history"))];
     // who the holders are: the page that introduces the founder
-    const founder = inChapter(pages, ch, "directors").filter((p) => /\bfounders?\b|controlling shareholders?/i.test(flat(p))).slice(0, 1);
+    const board = inChapter(pages, ch, "directors"), chair = board.filter((p) => /\bfounders?\b|controlling shareholders?/i.test(flat(p)));
+    const founder = (chair.length ? chair : board.filter((p) => /\bchair(man|woman|person)\b/i.test(flat(p)))).slice(0, 1);
     // what the last investors before the offering paid, and how long they are locked in: the end of the table of earlier rounds
     const history = inChapter(pages, ch, "history"), rounds = history.filter((p) => /%/.test(drawn(p)) && /\bdiscount\b[^.]{0,40}\b(offer price|issue price|mid-?point|low[- ]end)/i.test(drawn(p))).slice(-2);
     const locked = rounds.length ? history.filter((p) => /lock-?up|prohibited from (disposing|transferring)|not (dispose|transfer)/i.test(flat(p)) && /\b(\d{1,2}|six|twelve|eighteen)[- ]months?\b|\b(one|1)[- ]year\b/i.test(flat(p))).slice(0, 2) : [];

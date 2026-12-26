@@ -35,6 +35,14 @@ test("a name ends where the one before it is complete", () => {
   assert.deepEqual(n.map((x) => x.en), ["Yangzhou Broadcasting Network Media Co., Ltd.", "Yangzhou Jingqu Media Center", "Yangzhou Garden Co., Ltd.", "Bank of China and Hong Kong Trust Co., Ltd.", "Wuxi Cowin Venture Capital Partnership", "Shenzhen Capital Group Co., Ltd."]);
 });
 
+test("a director printed without a title is known by the surname further on", () => {
+  const n = readNames([page(1, "Sum Kwong Yip Derek (岑廣業), aged 63, is the Chairman.", "Young Chun Man Kenneth (楊俊文) (formerly Young Man), aged 60", "Po Chai Pills (保濟丸) are sold widely")], []);
+  assert.deepEqual(n.map((x) => [x.en, x.zh]), [["Sum Kwong Yip Derek", "岑廣業"], ["Young Chun Man Kenneth", "楊俊文"]]);
+  assert.equal(zhName(n, "Mr. Sum Kwong Yip Derek"), "岑廣業");
+  assert.deepEqual(namesOn(n, [page(2, "Mr. Sum has directed the group since 2007")]).map((x) => x.zh), ["岑廣業"]);
+  assert.deepEqual(namesOn(n, [page(3, "the sum of all parts")]), []);
+});
+
 test("names in a table are read cell by cell", () => {
   const cell = (y: number, left: string, right: string) => [{ s: left, x: 50, y, w: left.length * 5, h: 10 }, { s: right, x: 330, y, w: right.length * 5, h: 10 }];
   const table: Page = { n: 7, label: "7", w: 600, h: 800, items: [
