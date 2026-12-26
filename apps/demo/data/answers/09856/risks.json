@@ -1,0 +1,144 @@
+{
+ "top": [
+  {
+   "title": {
+    "zh": "大客户高度集中",
+    "en": "Heavy customer concentration"
+   },
+   "why": {
+    "zh": "前五大客户收入占比由2023年的55.8%升至2026年上半年的71.8%。",
+    "en": "Top five customers rose from 55.8% of revenue in 2023 to 71.8% in the first half of 2026."
+   },
+   "kind": "customers",
+   "p": 33,
+   "q": "sales to our five largest customers contributed an increasing percentage of our total revenue, being 55.8%, 66.9%, 70.2% and 71.8%, respectively"
+  },
+  {
+   "title": {
+    "zh": "向美国实体清单客户售货",
+    "en": "Sales to US Entity List customers"
+   },
+   "why": {
+    "zh": "至最后实际可行日期仍向实体清单客户售货；法律顾问认为未违规，但公司或因此被列入清单。",
+    "en": "Sold to Entity List customers up to the latest practicable date; counsel sees no violation, but the company itself could be listed."
+   },
+   "kind": "regulation",
+   "p": 47,
+   "q": "Track Record Period and up to the Latest Practicable Date, we sold certain of our optical transceivers, optical network terminals and optical chips to customers on the Entity List"
+  },
+  {
+   "title": {
+    "zh": "美国或限制光模块进口",
+    "en": "Possible US import curbs on transceivers"
+   },
+   "why": {
+    "zh": "据报道，美国政府正考虑限制部分中国制造的光模块进口；细节未定，影响尚不明确。",
+    "en": "The US is reportedly considering import restrictions on certain Chinese-made optical transceivers; details and impact are unclear."
+   },
+   "kind": "trade",
+   "p": 49,
+   "q": "it has recently been reported that the U.S. government is considering restrictions on imports of certain Chinese-made optical transceivers into the United States"
+  },
+  {
+   "title": {
+    "zh": "经营现金流再度转负",
+    "en": "Operating cash flow negative again"
+   },
+   "why": {
+    "zh": "经营现金2024年净流出人民币6.159亿元，2026年上半年再净流出12.563亿元，部分因预付原材料款。",
+    "en": "Operations used RMB615.9 million in 2024 and RMB1,256.3 million in the first half of 2026, partly on advance payments for raw materials."
+   },
+   "kind": "cash",
+   "p": 36,
+   "q": "We had net cash flows used in operating activities of RMB615.9 million and RMB1,256.3 million in 2024 and the six months ended June 30, 2026, respectively"
+  },
+  {
+   "title": {
+    "zh": "降价竞争挤压毛利率",
+    "en": "Price competition can squeeze margins"
+   },
+   "why": {
+    "zh": "在中国低价竞争等因素令毛利率由2023年20.6%降至2024年17.4%；2026年上半年回升至24.2%。",
+    "en": "Competitive pricing in China helped cut gross margin from 20.6% (2023) to 17.4% (2024); it recovered to 24.2% in the first half of 2026."
+   },
+   "kind": "price",
+   "p": 201,
+   "q": "we adopted a competitive pricing strategy in China to attract customers and gain market shares in light of intense market competition"
+  },
+  {
+   "title": {
+    "zh": "产能利用率下降仍扩产",
+    "en": "Expanding while utilization falls"
+   },
+   "why": {
+    "zh": "青岛厂光模块产能利用率由2025年76.0%降至2026年上半年65.6%，公司仍在中国、泰国及美国扩产。",
+    "en": "Qingdao transceiver utilization fell from 76.0% in 2025 to 65.6% in the first half of 2026, while plants in China, Thailand and the US expand."
+   },
+   "kind": "demand",
+   "p": 12,
+   "q": "the utilization rate of our Qingdao facility was 61.5%, 76.2%, 76.0% and 65.6% for optical transceivers"
+  }
+ ],
+ "related": {
+  "continuing": true,
+  "items": [
+   {
+    "zh": "控股股东附属公司海信集团财务有限公司提供电子承兑汇票服务：每日最高余额上限2026至2028年分别为人民币18.02亿元、24.60亿元、34.60亿元。",
+    "en": "Hisense Finance, a subsidiary of the controlling shareholder, provides electronic acceptance bills: daily balance caps of RMB1,802 million, RMB2,460 million and RMB3,460 million for 2026-2028.",
+    "p": 236,
+    "q": "b. Electronic finance company acceptance bill services Maximum daily closing balance (inclusive of service fees) 1,802.00 2,460.00 3,460.00",
+    "exempt": "none"
+   },
+   {
+    "zh": "控股股东附属公司海信集团财务有限公司提供结售汇服务：年度金额上限2026至2028年分别为人民币17.59亿元、22.50亿元、28.40亿元。",
+    "en": "Hisense Finance, a subsidiary of the controlling shareholder, provides foreign exchange settlement and sale: annual caps of RMB1,759 million, RMB2,250 million and RMB2,840 million for 2026-2028.",
+    "p": 237,
+    "q": "d. Settlement and sale of foreign exchange services Annual amount 1,759.00 2,250.00 2,840.00",
+    "exempt": "none"
+   },
+   {
+    "zh": "存款存放于控股股东附属公司海信集团财务有限公司：每日最高余额（含利息）上限2026至2028年分别为人民币10亿元、12亿元、14亿元。",
+    "en": "Deposits with Hisense Finance, a subsidiary of the controlling shareholder: daily balance caps (with interest) of RMB1,000 million, RMB1,200 million and RMB1,400 million for 2026-2028.",
+    "p": 236,
+    "q": "a. Deposit services Maximum daily closing balance (inclusive of interest) 1,000.00 1,200.00 1,400.00",
+    "exempt": "none"
+   },
+   {
+    "zh": "向控股股东海信集团控股、海信投资及其附属公司和联系人采购货品及相关服务：2026至2028年上限分别为人民币2.246亿元、2.547亿元、2.848亿元。",
+    "en": "Goods and related services bought from controlling shareholder Hisense Group Holding, Hisense Investment and their subsidiaries and associates: caps of RMB224.6 million, RMB254.7 million and RMB284.8 million for 2026-2028.",
+    "p": 236,
+    "q": "b. Procurement of Goods and Related Services from Hisense Group Entities Transaction amounts to be paid by us to Hisense Group Entities 224.60 254.70 284.80",
+    "exempt": "partial"
+   }
+  ]
+ },
+ "recent": [
+  {
+   "zh": "2026年7月800G及以上光模块销量较2025年7月增加约78%。",
+   "en": "July 2026 sales volume of 800G-and-above optical transceivers was about 78% higher than in July 2025.",
+   "p": 19,
+   "q": "the sales volume in July 2026 of our 800G-and-above optical transceivers increased by approximately 78% compared to July 2025"
+  },
+  {
+   "zh": "2026年7月光芯片销量较2025年7月增加约18倍。",
+   "en": "July 2026 sales volume of optical chips increased by about 18 times compared with July 2025.",
+   "p": 19,
+   "q": "the sales volume in July 2026 of our optical chips increased by approximately 18 times compared to July 2025"
+  },
+  {
+   "zh": "2026年7月末流动资产净值（未经审计）为人民币37.938亿元，低于6月末的39.086亿元，主要因现金减少及应付款项增加。",
+   "en": "Net current assets were RMB3,793.8 million at end-July 2026 (unaudited), down from RMB3,908.6 million at end-June, mainly on lower cash and higher payables.",
+   "p": 216,
+   "q": "Our net current assets decreased from RMB3,908.6 million as of June 30, 2026 to RMB3,793.8 million as of July 31, 2026"
+  }
+ ],
+ "because": [
+  {
+   "key": "cash",
+   "zh": "2026年上半年预付款及其他应收款增加人民币14.591亿元，存货增加8.619亿元，贸易应收款及票据增加6.314亿元",
+   "en": "In the first half of 2026 prepayments and other receivables rose RMB1,459.1 million, inventories RMB861.9 million, trade and bills receivables RMB631.4 million.",
+   "p": 225,
+   "q": "primarily attributable to an increase in prepayments and other receivables of RMB1,459.1 million, an increase in inventories of RMB861.9 million and an increase in trade and bills receivables of RMB631.4 million"
+  }
+ ]
+}

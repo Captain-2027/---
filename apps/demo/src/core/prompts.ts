@@ -7,6 +7,8 @@ import { simplified } from "./simplified.ts";
 export type Lang = "zh" | "en";
 export type Templates = Record<TaskKey | "_rules" | "_investors" | "investors" | "ask" | "route", string>;
 
+/** A second place of proof, shown where one passage often does not hold the whole fact. */
+const MORE = ', "p2": 31, "q2": "..."}';
 const LANG: Record<Lang | "both", { rule: string; loc: string; said: string }> = {
   both: {
     rule: "- Every text field is given in two languages: `zh` in Simplified Chinese and `en` in English. Both say the same thing.",
@@ -31,8 +33,11 @@ const nameList = (names: Name[], pages: Page[], lang: Lang | "both") => {
   return n.length ? `<names>\n${n.map((x) => `${x.en} = ${simplified(x.zh)}`).join("\n")}\n</names>\n\n` : "";
 };
 
-const fill = (t: string, lang: Lang | "both") =>
-  t.replaceAll("{{LANG}}", LANG[lang].rule).replaceAll("{{LOC}}", LANG[lang].loc).replaceAll("{{SAID}}", LANG[lang].said).replaceAll("{{SAID+}}", LANG[lang].said.slice(1, -1));
+const fill = (t: string, lang: Lang | "both") => {
+  const { rule, loc, said } = LANG[lang], more = said.slice(0, -1) + MORE;
+  // with "+" the fields stand among others, without braces of their own
+  return t.replaceAll("{{LANG}}", rule).replaceAll("{{LOC}}", loc).replaceAll("{{SAID}}", said).replaceAll("{{SAID2}}", more).replaceAll("{{SAID+}}", said.slice(1, -1)).replaceAll("{{SAID2+}}", more.slice(1, -1));
+};
 
 export function taskPrompt(tpl: Templates, task: TaskKey | "investors", pages: Page[], lang: Lang | "both", names: Name[] = []): string {
   const body = tpl[task].replace("{{INVESTORS}}", tpl._investors.trim());

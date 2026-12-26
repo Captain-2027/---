@@ -1,9 +1,10 @@
-// node src/pipeline/check.ts [code...] [--from=final]
-// Checks the model's replies in .cache/<code>/raw (or another folder) against the pages and prints what fails.
+// node src/pipeline/check.ts [code...] [--from=raw]
+// Checks the answers of the samples in data/answers/<code>, or the model's replies in .cache/<code>/<folder>, against the pages.
+// Prints what fails and writes .cache/<code>/analysis.json, which the build reads (analysis.<folder>.json for a folder).
 // A star marks a ratio we calculated because the filing does not print it.
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { CACHE, sources, json, has } from "./files.ts";
+import { ANSWERS, CACHE, sources, json, has } from "./files.ts";
 import { SCHEMA, problems } from "../core/schema.ts";
 import { TASKS } from "../core/select.ts";
 import { assemble } from "../core/assemble.ts";
@@ -11,7 +12,7 @@ import { ratios, flags } from "../core/metrics.ts";
 import { addZh } from "../core/names.ts";
 
 const args = process.argv.slice(2);
-const sub = args.find((a) => a.startsWith("--from="))?.slice(7) ?? "raw";
+const sub = args.find((a) => a.startsWith("--from="))?.slice(7);
 const want = args.filter((a) => !a.startsWith("--"));
 for (const s of sources().filter((x) => !want.length || want.includes(x.code))) {
   const d = join(CACHE, s.code);
@@ -19,7 +20,7 @@ for (const s of sources().filter((x) => !want.length || want.includes(x.code))) 
   const raw: any = {};
   console.log(`\n== ${s.code} ${s.short.en}`);
   for (const t of TASKS) {
-    const p = join(d, sub, `${t}.json`);
+    const p = join(sub ? join(d, sub) : join(ANSWERS, s.code), `${t}.json`);
     if (!has(p)) { console.log(`  ${t}: no reply`); continue; }
     try { raw[t] = json(p); } catch (e) { console.log(`  ${t}: not JSON: ${(e as Error).message}`); continue; }
     const bad = problems(raw[t], SCHEMA[t]);
@@ -33,5 +34,5 @@ for (const s of sources().filter((x) => !want.length || want.includes(x.code))) 
   console.log(`  sums ${a.checks.length - bad.length}/${a.checks.length}`, bad.map((c) => `${c.key} ${c.period ?? ""} ${c.detail}`).join("; "));
   if (raw.statements) for (const r of ratios(a.raw.statements!)) console.log(`   ${r.key.padEnd(16)}`, r.points.map((v) => (v.value === null ? "·" : v.value + (r.unit === "%" ? "%" : "") + (v.printed ? "" : "*"))).join("  "));
   for (const x of flags(a.raw)) console.log(`   [${x.level}] ${x.key}`, x.points.map((v) => `${v.period}:${v.value}`).join(" "));
-  writeFileSync(join(d, `analysis.${sub}.json`), JSON.stringify(a));
+  writeFileSync(join(d, sub ? `analysis.${sub}.json` : "analysis.json"), JSON.stringify(a));
 }

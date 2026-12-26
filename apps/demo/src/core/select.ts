@@ -6,7 +6,7 @@ export const TASKS: TaskKey[] = ["profile", "revenue", "statements", "risks", "m
 
 /** Character budget per task: enough for nearly every filing measured, and under the 256 KB one Claude call can take. */
 const BUDGET: Record<TaskKey, number> = {
-  profile: 140_000, revenue: 130_000, statements: 100_000, risks: 190_000, market: 120_000, deal: 120_000,
+  profile: 140_000, revenue: 130_000, statements: 100_000, risks: 190_000, market: 120_000, deal: 135_000,
 };
 
 const inChapter = (pages: Page[], ch: Chapter[], ...keys: ChapterKey[]) =>
@@ -61,7 +61,10 @@ export function statementPages(pages: Page[], ch: Chapter[]): Page[] {
 
 /** Filings word their revenue tables in many ways ("breakdown of our revenue by", "revenue breakdown by", "sets forth our revenue … by"). */
 const REVENUE_TABLE = /breakdown of (our |the )?(total )?revenue|revenue breakdown|sets? (forth|out) (our|the) (total )?revenue|\brevenue (contribution )?by (?!RMB|HK|US|\d|approx)/i;
-const REGION = /\bby (the )?(geograph|region|location|countr|jurisdiction)|geographic(al)? (region|location|market)/i;
+const REGION = /\bby (the )?(geograph|region|location|countr|jurisdiction|(service|sales|operating|business) areas?\b)|geographic(al)? (region|location|market)/i;
+const CHANNEL = /revenue[^.]{0,80}\bby (sales |distribution )?(channel|model)s?\b/i;
+/** How many customers there are, period by period: "Number of new customers 198 153 130". */
+const COUNTS = /number of (our )?((paying|active|new|existing|end|key|major|large|direct) )?(customers|clients|users|subscribers|members)\b[^%]{0,60}?(\d[\d,]*(\(\d\))? +){2}\d/i;
 /** A row of totals in per cent: "Total 2,026,120 100.0 2,561,117 100.0 …" */
 const totals = (p: Page) => pageText(p).split("\n").some((l) => (l.match(/(?<![\d,.])100(\.0+)?(?![\d,.])/g) ?? []).length >= 2);
 
@@ -116,9 +119,12 @@ const TROUBLE: Topic[] = [
   { places: 1, score: has([/(social insurance|housing provident)[^%]{0,500}(shortfall|not (made|paid)|insufficient)[^%]{0,300}(RMB|HK\$) ?[\d.,]+/i, 5], [near`shortfall…{0,120}(social insurance|housing provident)`, 5]) },
   { places: 2, score: has([/plaintiff|defendant|claimant|\blaw ?suits? (against|filed|by)|injuncti|infringement (proceeding|dispute|claim)|arbitra(tion|l) (award|tribunal)/i, 2], [near`(proceedings?|claims?|claimed|lawsuits?|disputes?|damages)…{0,200}(RMB|HK\$|US\$|EUR|€) ?[\d.,]+`, 2], [/\b(pending|ongoing|first[- ]instance|appeal)/i, 1]) },
   { places: 1, score: has([near`(non-compliance|penalt(y|ies)|fined?s?)\b(?!…{0,200}\bleases?\b)…{0,200}(RMB|HK\$) ?[\d.,]+`, 3]) },
+  // shares that have to be bought back, or a minority to be bought out
+  { places: 1, score: has([near`(put option|redemption (right|obligation|liabilit)|repurchase (right|obligation)(?!s? (recogni[sz]ed )?under)|buy-?back (right|obligation|undertaking)|obligat…{0,60}(acquire|repurchase|purchase|redeem))…{0,300}(RMB|HK\$|US\$) ?[\d.,]+`, 3], [/non-?controlling|minority|terminat|restor|cease/i, 1]) },
   { places: 2, score: has([/sanction(s|ed)? (risk|countr|region|activit)/i, 4], [/entity list|covered foreign person|outbound investment/i, 3], [/export control/i, 2]) },
   { places: 1, score: has([/third[- ]party payments?\b(?! (platform|channel|service|provider|tool|method|solution|system|processor))/i, 5]) },
-  // the trade: shops that close, patents that run out, trials that failed, seasons
+  // the trade: customers that stay away, shops that close, patents that run out, trials that failed, seasons
+  { places: 1, score: has([COUNTS, 4]) },
   { places: 1, score: has([/(number of|total) [a-z- ]{0,30}(stores?|outlets?|franchisees?|distributors?) (closed|terminated|opened)|renewal rate[^%]{0,120}\d%/i, 4]) },
   { places: 1, score: has([/patents?[^.]{0,200}\bexpir(e|es|y|ation)\b[^.]{0,120}\b20[2-4]\d\b|\bexpir(e|es|y|ation)\b[^.]{0,120}\bpatents?\b[^.]{0,120}\b20[2-4]\d\b/i, 4]) },
   { places: 1, score: has([/(did not|failed to) (meet|reach|achieve|show)[^.]{0,80}(primary|endpoint|statistically significant)/i, 4]) },
@@ -144,6 +150,12 @@ function stakes(history: Page[]): Page[] {
 /** A table of the industry chapter that ranks this company among others, by share. "Company D" is a rival without a name. */
 const ranked = (p: Page) => pageText(p).split("\n").filter((l) => /^\s*\d{1,2}\.?\s+\S.*\d(\.\d+)?\s?%/.test(l)).length >= 3 && /^\s*\d{1,2}\.?\s+((the|our) (company|group|issuer)\b|(company|group|issuer)\b(?! ([a-z]{1,2}|\d)\b))/im.test(pageText(p));
 
+const SIZE = /market capitali[sz]ation[^%]{0,200}HK\$ ?[\d,.]+/i;
+/** The first page of a section with this heading, and the page after it. */
+const section = (pool: Page[], heading: RegExp) => { const i = pool.findIndex((p) => heading.test(pageText(p))); return i < 0 ? [] : pool.slice(i, i + 2); };
+const BREACHES = /^\s*(legal proceedings and )?(historical |past |material )?non-?compliances?( matters?| incidents?)?\s*$/im;
+const INVESTORS = /^\s*(\(?[a-z0-9]{1,3}[.)]\s*)?(information|background|details) (about|on|regarding|relating to|of) (the |our )?(key |major |principal |existing )*pre-IPO investors?\s*$/im;
+
 export type Pick = { task: TaskKey; pages: Page[]; chars: number; dropped: number };
 
 /** Which pages each task reads. Pages are kept in order; when over budget the least relevant go first. */
@@ -151,15 +163,21 @@ export function pick(task: TaskKey, pages: Page[], ch: Chapter[]): Pick {
   const uniq = (a: Page[]) => [...new Set(a)].sort((p, q) => p.n - q.n);
   let sel: Page[] = [];
   let rank: (p: Page) => number = () => 0;
+  /** The first page of these chapters that meets every test. */
+  const one = (keys: ChapterKey[], ...tests: (RegExp | ((p: Page) => boolean))[]) => inChapter(pages, ch, ...keys).filter((p) => tests.every((t) => (typeof t === "function" ? t(p) : t.test(flat(p))))).slice(0, 1);
   if (task === "profile") {
+    const size = one(["summary"], SIZE, (p) => /^\s*(global )?offering statistics/im.test(pageText(p)));
     // the opening of the business chapter ranks the company in its main product; the summary often gives the flattering total only
-    const one = (keys: ChapterKey[], ...res: RegExp[]) => inChapter(pages, ch, ...keys).filter((p) => res.every((re) => re.test(flat(p)))).slice(0, 1);
     const opening = [
       ...inChapter(pages, ch, "business").slice(0, 3), ...inChapter(pages, ch, "history").slice(0, 1),
       // the sponsors by their legal names; for a company already listed at home, its code there and how much of it the new shares are
       ...one(["parties"], /\b(sole|joint) sponsors?\b/i), ...one(["definitions"], /\bA Shares?\b/, /stock code:? ?\d{6}|\b\d{6}\.S[HZ]\b/i), ...one(["history", "capital"], /\bA Shares?\b/, /public float/i),
+      // what the shares cost at home beside the offer price, and whether shares quoted elsewhere stay so
+      ...one(["structure"], near`(discount|premium)…{0,160}(market|closing) price…{0,20}\bA Shares`), ...one(["history"], /\bcontinue to (be |remain )?(quoted|listed)\b/i),
+      // through which channel it sells, and how many customers it has
+      ...one(["business", "financial"], CHANNEL, totals), ...one(["business", "financial"], COUNTS),
       // offering statistics close the summary, where a long one is cut
-      ...one(["summary"], /market capitali[sz]ation/i, /HK\$ ?[\d,.]+/),
+      ...(size.length ? size : one(["summary"], SIZE)),
       // "first among local suppliers" in the summary is third in the full table of the industry chapter
       ...inChapter(pages, ch, "industry").filter(ranked).slice(0, 6),
     ];
@@ -181,7 +199,10 @@ export function pick(task: TaskKey, pages: Page[], ch: Chapter[]): Pick {
     const why = inChapter(pages, ch, "financial").filter((p) => /^\s*(net )?(profit|loss)( [a-z/()-]+){0,6} for the year(\/period)?:?\s*(as a result|$)/im.test(pageText(p))).slice(0, 2);
     // the line itself with its amounts; the reconciliation may start a page earlier
     const adjusted = inChapter(pages, ch, "summary", "financial").filter((p) => /adjusted (net )?(profit|loss|income|earnings)[^\d%]{0,90}(\(?[\d,]{4,}\)?\s+){2}/i.test(flat(p))).slice(0, 1);
-    sel = [...statementPages(pages, ch), ...ratios, ...terms, ...days(/(receivables?|average) turnover days/i), ...days(/inventor(y|ies) turnover days/i), ...why.flatMap((p) => [pages[p.n - 2], p]), ...adjusted];
+    // the margin of every period stands in the table by product; an impairment that jumped is told beside it
+    const margin = one(["financial"], /gross (profit )?margin/i, (p) => pageText(p).split("\n").some((l) => /^\s*(total|overall)\b/i.test(l) && !/\b100(\.0+)?\b/.test(l) && (l.match(/\(?[\d,]{4,}\)?\s+\(?\d{1,3}\.\d+\)?\s?%?(?=\s|$)/g) ?? []).length >= 3));
+    const losses = inChapter(pages, ch, "financial").filter((p) => near`impairment…{0,120}(increased|decreased|rose)…{0,60}from RMB`.test(flat(p))).slice(0, 2);
+    sel = [...statementPages(pages, ch), ...ratios, ...terms, ...margin, ...losses, ...days(/(receivables?|average) turnover days/i), ...days(/inventor(y|ies) turnover days/i), ...why.flatMap((p) => [pages[p.n - 2], p]), ...adjusted];
   } else if (task === "risks") {
     // the chapter opens with a list of the agreements; the amounts are further in, under "annual caps"
     const chapter = inChapter(pages, ch, "connected");
@@ -192,7 +213,8 @@ export function pick(task: TaskKey, pages: Page[], ch: Chapter[]): Pick {
     // the summary prints the operating figures, recent trading, breaches and disputes in short form
     const recent = [
       ...inChapter(pages, ch, "summary").slice(1),
-      ...inChapter(pages, ch, "financial").filter((p) => /^\s*(recent developments?|subsequent (events?|developments?))/im.test(pageText(p))).slice(0, 2),
+      ...inChapter(pages, ch, "financial").filter((p) => /^\s*(recent developments?|subsequent (events?|developments?)|(summary of )?(our )?unaudited (?!pro forma)[a-z ]{0,40}financial (statements|information|results) (for|as))/im.test(pageText(p))).slice(0, 3),
+      ...section(inChapter(pages, ch, "business"), BREACHES),
     ];
     const facts = [...best(TROUBLE, inChapter(pages, ch, "business", "financial"), 3).keys()];
     sel = [...recent, ...inChapter(pages, ch, "risk"), ...facts, ...connected];
@@ -210,8 +232,14 @@ export function pick(task: TaskKey, pages: Page[], ch: Chapter[]): Pick {
     // what the last investors before the offering paid, and how long they are locked in: the end of the table of earlier rounds
     const history = inChapter(pages, ch, "history"), rounds = history.filter((p) => /%/.test(drawn(p)) && /\bdiscount\b[^.]{0,40}\b(offer price|issue price|mid-?point|low[- ]end)/i.test(drawn(p))).slice(-2);
     const locked = rounds.length ? history.filter((p) => /lock-?up|prohibited from (disposing|transferring)|not (dispose|transfer)/i.test(flat(p)) && /\b(\d{1,2}|six|twelve|eighteen)[- ]months?\b|\b(one|1)[- ]year\b/i.test(flat(p))).slice(0, 2) : [];
-    sel = [...inChapter(pages, ch, "proceeds"), ...inChapter(pages, ch, "shareholders"), ...holders, ...founder, ...rounds, ...locked, ...inChapter(pages, ch, "cornerstone")];
-    rank = (p) => score(p, [[/table/i, 1], [/Cornerstone Investor/i, 2], [/%/, 2], [/net proceeds/i, 2], [/subscription amount|investment amount/i, 4]]) - p.n / 10_000;
+    // the law of the PRC locks in every earlier shareholder for a year: it stands in the chapter on share capital
+    const year = rounds.length ? one(["capital"], /\bone[- ]year from\b/i, /transfer/i) : [];
+    // who stands behind the funds, and the combined stake of those in control, which the shareholder pages give in parts
+    const behind = section(history, INVESTORS), together = one(["risk"], near`(controlling shareholders?|single largest (group of )?shareholders?)…{0,300}\d{1,2}(\.\d+)?%`);
+    sel = [...inChapter(pages, ch, "proceeds"), ...inChapter(pages, ch, "shareholders"), ...holders, ...founder, ...rounds, ...locked, ...year, ...behind, ...together, ...inChapter(pages, ch, "cornerstone")];
+    // long plans for the use of proceeds go before a page that alone answers a question
+    const keep = new Set([...inChapter(pages, ch, "shareholders").slice(0, 3), ...holders, ...rounds, ...locked, ...year, ...together]);
+    rank = (p) => (keep.has(p) ? 9 : 0) + score(p, [[/table/i, 1], [/Cornerstone Investor/i, 2], [/%/, 2], [/net proceeds/i, 2], [/subscription amount|investment amount/i, 4]]) - p.n / 10_000;
   }
   sel = uniq(sel);
   let chars = sel.reduce((s, p) => s + pageText(p).length + 40, 0);

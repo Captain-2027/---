@@ -7,7 +7,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { join } from "node:path";
 import { openPdf } from "./pdf.ts";
-import { ROOT, templates, dir, has, json } from "./files.ts";
+import { ANSWERS, ROOT, templates, dir, has, json } from "./files.ts";
 import { readMarks, readPage } from "../core/read.ts";
 import { toChapters } from "../core/chapters.ts";
 import { taskPrompt } from "../core/prompts.ts";
@@ -77,7 +77,7 @@ function build() {
   const lost: string[] = [];
   let filings = 0;
   for (const f of list) {
-    const mine = [join(dir(f.code), "final", "deal.json"), join(dir(f.code), "raw", "deal.json"), join(out, `${f.code}.json`)].find(has);
+    const mine = [join(ANSWERS, f.code, "deal.json"), join(dir(f.code), "raw", "deal.json"), join(out, `${f.code}.json`)].find(has);
     const pagesFile = join(out, `${f.code}.pages.json`);
     if (!mine || !has(pagesFile)) continue;
     const pages: Page[] = json(pagesFile);

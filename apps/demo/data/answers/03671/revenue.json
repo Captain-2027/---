@@ -1,0 +1,476 @@
+{
+ "unit": "RMB'000",
+ "currency": "RMB",
+ "periods": [
+  "FY2023",
+  "FY2024",
+  "FY2025",
+  "6M2025",
+  "6M2026"
+ ],
+ "by_product": {
+  "p": 238,
+  "rows": [
+   {
+    "row": "— Industrial intralogistics",
+    "name": {
+     "zh": "厂内物流",
+     "en": "Industrial intralogistics"
+    },
+    "p": 238,
+    "values": [
+     "62,444",
+     "138,154",
+     "201,661",
+     "77,813",
+     "102,157"
+    ],
+    "pct": [
+     "58.0",
+     "54.2",
+     "59.4",
+     "61.3",
+     "60.8"
+    ]
+   },
+   {
+    "row": "— Semiconductor",
+    "name": {
+     "zh": "半导体",
+     "en": "Semiconductor"
+    },
+    "p": 238,
+    "values": [
+     "36,074",
+     "67,509",
+     "92,216",
+     "34,397",
+     "45,166"
+    ],
+    "pct": [
+     "33.5",
+     "26.5",
+     "27.1",
+     "27.1",
+     "26.8"
+    ],
+    "sub": true
+   },
+   {
+    "row": "— 3C and other manufacturing",
+    "name": {
+     "zh": "3C及其他制造",
+     "en": "3C and other manufacturing"
+    },
+    "p": 238,
+    "values": [
+     "24,204",
+     "54,775",
+     "20,723",
+     "11,413",
+     "37,212"
+    ],
+    "pct": [
+     "22.5",
+     "21.5",
+     "6.1",
+     "9.0",
+     "22.2"
+    ],
+    "sub": true
+   },
+   {
+    "row": "— Lithium battery",
+    "name": {
+     "zh": "锂电池",
+     "en": "Lithium battery"
+    },
+    "p": 238,
+    "values": [
+     "2,166",
+     "15,870",
+     "88,722",
+     "32,004",
+     "19,779"
+    ],
+    "pct": [
+     "2.0",
+     "6.2",
+     "26.1",
+     "25.2",
+     "11.8"
+    ],
+    "sub": true
+   },
+   {
+    "row": "— Inspection and maintenance",
+    "name": {
+     "zh": "巡检运维",
+     "en": "Inspection and maintenance"
+    },
+    "p": 238,
+    "values": [
+     "45,227",
+     "116,738",
+     "138,024",
+     "49,179",
+     "65,799"
+    ],
+    "pct": [
+     "42.0",
+     "45.8",
+     "40.6",
+     "38.7",
+     "39.2"
+    ]
+   },
+   {
+    "row": "— Energy and chemical",
+    "name": {
+     "zh": "能源化工",
+     "en": "Energy and chemical"
+    },
+    "p": 238,
+    "values": [
+     "29,978",
+     "95,821",
+     "112,770",
+     "44,344",
+     "55,900"
+    ],
+    "pct": [
+     "27.8",
+     "37.6",
+     "33.3",
+     "34.9",
+     "33.3"
+    ],
+    "sub": true
+   },
+   {
+    "row": "— Public utilities",
+    "name": {
+     "zh": "公用事业",
+     "en": "Public utilities"
+    },
+    "p": 238,
+    "values": [
+     "15,249",
+     "20,917",
+     "25,254",
+     "4,834",
+     "9,899"
+    ],
+    "pct": [
+     "14.2",
+     "8.2",
+     "7.4",
+     "3.8",
+     "5.9"
+    ],
+    "sub": true
+   }
+  ],
+  "total": {
+   "row": "Total",
+   "p": 238,
+   "values": [
+    "107,671",
+    "254,892",
+    "339,685",
+    "126,992",
+    "167,956"
+   ]
+  }
+ },
+ "by_region": {
+  "p": 238,
+  "rows": [
+   {
+    "row": "Chinese Mainland",
+    "name": {
+     "zh": "中国内地",
+     "en": "Chinese Mainland"
+    },
+    "p": 238,
+    "values": [
+     "101,738",
+     "240,111",
+     "329,998",
+     "122,271",
+     "150,029"
+    ],
+    "pct": [
+     "94.5",
+     "94.2",
+     "97.1",
+     "96.3",
+     "89.3"
+    ]
+   },
+   {
+    "row": "Japan",
+    "name": {
+     "zh": "日本",
+     "en": "Japan"
+    },
+    "p": 238,
+    "values": [
+     "1,406",
+     "717",
+     "3,195",
+     "796",
+     "6,903"
+    ],
+    "pct": [
+     "1.3",
+     "0.3",
+     "0.9",
+     "0.6",
+     "4.1"
+    ]
+   },
+   {
+    "row": "Thailand",
+    "name": {
+     "zh": "泰国",
+     "en": "Thailand"
+    },
+    "p": 238,
+    "values": [
+     "1,139",
+     "752",
+     "1,251",
+     "1,006",
+     "1,036"
+    ],
+    "pct": [
+     "1.1",
+     "0.3",
+     "0.4",
+     "0.8",
+     "0.6"
+    ]
+   },
+   {
+    "row": "Taiwan, China",
+    "name": {
+     "zh": "中国台湾",
+     "en": "Taiwan, China"
+    },
+    "p": 238,
+    "values": [
+     null,
+     null,
+     "3,431",
+     "1,922",
+     "522"
+    ],
+    "pct": [
+     null,
+     null,
+     "1.0",
+     "1.5",
+     "0.3"
+    ]
+   },
+   {
+    "row": "Germany",
+    "name": {
+     "zh": "德国",
+     "en": "Germany"
+    },
+    "p": 238,
+    "values": [
+     "560",
+     "8,406",
+     "640",
+     "398",
+     "376"
+    ],
+    "pct": [
+     "0.5",
+     "3.3",
+     "0.2",
+     "0.3",
+     "0.2"
+    ]
+   },
+   {
+    "row": "Hong Kong",
+    "name": {
+     "zh": "中国香港",
+     "en": "Hong Kong"
+    },
+    "p": 238,
+    "values": [
+     "118",
+     "990",
+     null,
+     null,
+     null
+    ],
+    "pct": [
+     "0.1",
+     "0.4",
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "row": "Others",
+    "name": {
+     "zh": "其他",
+     "en": "Others"
+    },
+    "p": 238,
+    "values": [
+     "2,710",
+     "3,916",
+     "1,171",
+     "599",
+     "9,090"
+    ],
+    "pct": [
+     "2.5",
+     "1.5",
+     "0.3",
+     "0.5",
+     "5.4"
+    ]
+   }
+  ],
+  "total": {
+   "row": "Total",
+   "p": 238,
+   "values": [
+    "107,671",
+    "254,892",
+    "339,685",
+    "126,992",
+    "167,956"
+   ]
+  }
+ },
+ "customers": {
+  "top5": [
+   {
+    "period": "FY2023",
+    "pct": "28.3%",
+    "p": 186,
+    "q": "our five largest customers in each period contributed to 28.3%, 29.9%, 35.8% and 34.9% of our total revenue"
+   },
+   {
+    "period": "FY2024",
+    "pct": "29.9%",
+    "p": 186,
+    "q": "our five largest customers in each period contributed to 28.3%, 29.9%, 35.8% and 34.9% of our total revenue"
+   },
+   {
+    "period": "FY2025",
+    "pct": "35.8%",
+    "p": 186,
+    "q": "our five largest customers in each period contributed to 28.3%, 29.9%, 35.8% and 34.9% of our total revenue"
+   },
+   {
+    "period": "6M2026",
+    "pct": "34.9%",
+    "p": 186,
+    "q": "our five largest customers in each period contributed to 28.3%, 29.9%, 35.8% and 34.9% of our total revenue"
+   }
+  ],
+  "top1": [
+   {
+    "period": "FY2023",
+    "pct": "10.5%",
+    "p": 186,
+    "q": "sales to our largest customer contributed to 10.5%, 7.2%, 20.4% and 13.1% of our revenue"
+   },
+   {
+    "period": "FY2024",
+    "pct": "7.2%",
+    "p": 186,
+    "q": "sales to our largest customer contributed to 10.5%, 7.2%, 20.4% and 13.1% of our revenue"
+   },
+   {
+    "period": "FY2025",
+    "pct": "20.4%",
+    "p": 186,
+    "q": "sales to our largest customer contributed to 10.5%, 7.2%, 20.4% and 13.1% of our revenue"
+   },
+   {
+    "period": "6M2026",
+    "pct": "13.1%",
+    "p": 186,
+    "q": "sales to our largest customer contributed to 10.5%, 7.2%, 20.4% and 13.1% of our revenue"
+   }
+  ],
+  "who": {
+   "zh": "五大客户含终端客户和集成商；2025年最大客户为天津一家未上市的锂电池制造商，占收入20.4%。",
+   "en": "The top five include end customers and integrators; the largest in 2025, an unlisted Tianjin lithium-ion battery maker, was 20.4% of revenue.",
+   "p": 187,
+   "q": "An unlisted Tianjin company with a registered capital of RMB1,930.4 million, primarily engaged in the R&D, and manufacturing of lithium-ion batteries."
+  }
+ },
+ "suppliers": {
+  "top5": [
+   {
+    "period": "FY2023",
+    "pct": "33.2%",
+    "p": 14,
+    "q": "purchase from our five largest suppliers in each period contributed to 33.2%, 23.2%, 19.4% and 23.1% of our total purchases,"
+   },
+   {
+    "period": "FY2024",
+    "pct": "23.2%",
+    "p": 14,
+    "q": "purchase from our five largest suppliers in each period contributed to 33.2%, 23.2%, 19.4% and 23.1% of our total purchases,"
+   },
+   {
+    "period": "FY2025",
+    "pct": "19.4%",
+    "p": 14,
+    "q": "purchase from our five largest suppliers in each period contributed to 33.2%, 23.2%, 19.4% and 23.1% of our total purchases,"
+   },
+   {
+    "period": "6M2026",
+    "pct": "23.1%",
+    "p": 14,
+    "q": "purchase from our five largest suppliers in each period contributed to 33.2%, 23.2%, 19.4% and 23.1% of our total purchases,"
+   }
+  ],
+  "top1": [
+   {
+    "period": "FY2023",
+    "pct": "13.1%",
+    "p": 14,
+    "q": "purchase from our largest supplier in each period contributed to 13.1%, 7.8%, 8.2% and 7.0% of our total purchases"
+   },
+   {
+    "period": "FY2024",
+    "pct": "7.8%",
+    "p": 14,
+    "q": "purchase from our largest supplier in each period contributed to 13.1%, 7.8%, 8.2% and 7.0% of our total purchases"
+   },
+   {
+    "period": "FY2025",
+    "pct": "8.2%",
+    "p": 14,
+    "q": "purchase from our largest supplier in each period contributed to 13.1%, 7.8%, 8.2% and 7.0% of our total purchases"
+   },
+   {
+    "period": "6M2026",
+    "pct": "7.0%",
+    "p": 14,
+    "q": "purchase from our largest supplier in each period contributed to 13.1%, 7.8%, 8.2% and 7.0% of our total purchases"
+   }
+  ],
+  "who": {
+   "zh": "主要为机器人零部件供应商，以及代工机器人控制器等部件的第三方制造商。",
+   "en": "Mainly suppliers of robot components and accessories, and third-party manufacturers of robotic controllers and other parts.",
+   "p": 14,
+   "q": "Our suppliers primarily consist of (i) providers of components and accessories for the development and production of our robots, and (ii) third-party manufacturers to produce our robotic controllers"
+  }
+ }
+}

@@ -117,3 +117,37 @@ test("the statements come with the page that says how a ratio is worked out", ()
   ];
   assert.deepEqual(got("statements", pages, ch("financial", 1, 3), ch("accountants", 4, 4)), [1, 3, 4]);
 });
+
+test("the profile reads the price at home, the sales channels and the number of customers", () => {
+  const total = "Total  2,026,120  100.0  2,561,117  100.0";
+  const pages = [
+    page(1, "OUR BUSINESS"), page(2, "A page about awards."), page(3, "A page about canteens."), page(4, "A page about offices."),
+    page(5, "Number of new customers  198  153  130  4"), page(6, "The following table sets forth our revenue by sales channel:", "Direct sales  1,900,000  93.8  2,400,000  93.7", total), page(7, "We describe our sales channels here, without figures."),
+    page(8, "The Offer Price represents a discount of approximately 50.18% to the prevailing market price of the A Shares."), page(9, "The Domestic Shares will continue to be quoted on the NEEQ."),
+  ];
+  assert.deepEqual(got("profile", pages, ch("business", 1, 7), ch("structure", 8, 8), ch("history", 9, 9)), [1, 2, 3, 5, 6, 8, 9]);
+});
+
+test("the statements come with the margin of every period and with an impairment that jumped", () => {
+  const pages = [
+    page(1, "Gross profit margin", "Total  490,000  100.0  370,000  100.0  447,000  100.0"), page(2, "Gross Profit and Gross Profit Margin", "Software  180,000  60.1  150,000  58.0  190,000  61.2", "Total  256,000  52.3  178,000  48.2  236,000  52.8"),
+    page(3, "Our impairment losses on receivables increased from RMB13.2 million in 2024 to RMB43.7 million in 2025."), page(4, "A page about tax."),
+  ];
+  assert.deepEqual(got("statements", pages, ch("financial", 1, 4)), [2, 3]);
+});
+
+test("the risks read the section on breaches to its end, and results after the last audited period", () => {
+  const pages = [
+    page(1, "OUR RISKS"), page(2, "A page about awards."), page(3, "Insurance", "Non-compliance", "We ran the show without a permit."), page(4, "The authority confirmed that there will be no penalty."), page(5, "A page about canteens."),
+    page(6, "Unaudited Pro Forma Financial Information for the period"), page(7, "Summary of Unaudited Financial Statements for the Six Months Ended June 30, 2026"),
+  ];
+  assert.deepEqual(got("risks", pages, ch("risk", 1, 1), ch("business", 2, 5), ch("financial", 6, 7)), [1, 3, 4, 7]);
+});
+
+test("the deal reads who stands behind the funds, the combined stake and the year in which nobody may sell", () => {
+  const pages = [
+    page(1, "Discount to the Offer Price  12.0%  34.5%"), page(2, "Information about our Pre-IPO Investors", "Fund One is a limited partnership."), page(3, "Its largest partner is a state body."), page(4, "A page about awards."),
+    page(5, "Shares issued before the Listing shall not be transferred within one year from the Listing Date."), page(6, "Our Controlling Shareholders will together hold 67.49% of our shares."), page(7, "Our shares may fall in price."),
+  ];
+  assert.deepEqual(got("deal", pages, ch("history", 1, 4), ch("capital", 5, 5), ch("risk", 6, 7)), [1, 2, 3, 5, 6]);
+});

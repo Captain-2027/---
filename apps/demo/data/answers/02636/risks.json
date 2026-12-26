@@ -1,0 +1,158 @@
+{
+ "top": [
+  {
+   "title": {
+    "zh": "存储芯片大幅涨价",
+    "en": "Surging memory chip costs"
+   },
+   "why": {
+    "zh": "2026年前四个月存储芯片成本人民币84.171亿元，上年同期34.025亿元；未必能全部转嫁",
+    "en": "Memory chips cost RMB8,417.1 million in January–April 2026, against RMB3,402.5 million a year earlier; increases may not be fully passed on."
+   },
+   "kind": "margin",
+   "p": 39,
+   "q": "memory chips amounted to RMB9,684.2 million, RMB13,182.3 million, RMB14,454.8 million, RMB3,402.5 million and RMB8,417.1 million in 2023, 2024, 2025 and the four months ended April 30, 2025 and 2026"
+  },
+  {
+   "title": {
+    "zh": "备货致经营现金流出",
+    "en": "Stockpiling drains operating cash"
+   },
+   "why": {
+    "zh": "2026年上半年经营现金净流出人民币58.713亿元（未经审计），主因存储芯片涨价及增加备货",
+    "en": "Operating cash outflow was RMB5,871.3 million in the first half of 2026 (unaudited), mainly from stocking memory chips as prices rose."
+   },
+   "kind": "cash",
+   "p": 270,
+   "q": "For the six months ended June 30, 2026, our net cash used in operating activities was RMB5,871.3 million, which was primarily due to an increase in inventories"
+  },
+  {
+   "title": {
+    "zh": "大量货款由第三方代付",
+    "en": "Many customers pay through third parties"
+   },
+   "why": {
+    "zh": "2026年前四个月第三方代付人民币89.052亿元，相当于收入的38.2%，有洗钱及制裁风险",
+    "en": "Third parties paid RMB8,905.2 million in January–April 2026, equal to 38.2% of revenue, bringing money-laundering and sanctions risk."
+   },
+   "kind": "regulation",
+   "p": 143,
+   "q": "aggregate amounts involving the Relevant Payment Arrangements were RMB20,657.0 million, RMB21,636.9 million, RMB24,220.6 million and RMB8,905.2 million, respectively, which represented approximately 33.2%, 31.5%, 36.9% and 38.2% of our total revenue"
+  },
+  {
+   "title": {
+    "zh": "对受制裁地区的销售",
+    "en": "Sales to regions under sanctions"
+   },
+   "why": {
+    "zh": "俄罗斯、缅甸、土耳其、香港等地占2026年前四个月收入18.7%；法律顾问认为次级制裁风险低",
+    "en": "Russia, Myanmar, Turkey, Hong Kong and others gave 18.7% of January–April 2026 revenue; legal adviser sees low secondary-sanctions risk."
+   },
+   "kind": "trade",
+   "p": 150,
+   "q": "respectively, accounting for 25.1%, 26.1%, 22.4% and 18.7% of our total revenue for the respective periods"
+  },
+  {
+   "title": {
+    "zh": "标准必要专利诉讼",
+    "en": "Standard-essential patent lawsuits"
+   },
+   "why": {
+    "zh": "InterDigital、LG及IP Bridge提起的9宗诉讼待决；已列明索赔约人民币850万元，部分金额未列明",
+    "en": "Nine cases by InterDigital, LG and IP Bridge are pending; specified claims total about RMB8.5 million, with some damages unspecified."
+   },
+   "kind": "legal",
+   "p": 178,
+   "q": "claimed by the plaintiffs across the nine proceedings amounted to approximately RMB8.5 million, while certain compensatory damages were not specified in the pleadings"
+  },
+  {
+   "title": {
+    "zh": "依赖谷歌安卓授权",
+    "en": "Dependence on Google's Android licence"
+   },
+   "why": {
+    "zh": "智能手机须搭载谷歌移动服务（GMS）；若违反兼容标准等要求，谷歌可能终止授权",
+    "en": "Its smartphones need Google Mobile Services; Google could end the licence for breach of compatibility standards or other requirements."
+   },
+   "kind": "technology",
+   "p": 43,
+   "q": "our smartphones require Google Mobile Services (“GMS”), the standard suite of Google applications for Android devices. We have entered into a licensing agreement with Google"
+  }
+ ],
+ "related": {
+  "continuing": true,
+  "items": [
+   {
+    "zh": "向关连附属公司钛氪能源（执行董事严孟间接持有权益）及其联系人采购新能源产品：2026至2028年年度上限依次为人民币12亿元、4亿元、6亿元",
+    "en": "New energy products bought from connected subsidiary Dynamic Energy (executive director Mr. Yan Meng holds an indirect interest) and its associates: annual caps RMB1,200.00 million, RMB400.00 million and RMB600.00 million for 2026 to 2028.",
+    "p": 211,
+    "q": "Products Purchase Framework Agreement with Dynamic Energy Connected Persons are RMB1,200.00 million, RMB400.00 million and RMB600.00 million",
+    "exempt": "partial"
+   },
+   {
+    "zh": "向关连附属公司钛氪能源及其联系人提供业务支持服务：2026至2028年年度上限依次为人民币6,400万元、8,000万元、1.2亿元",
+    "en": "Business support services to connected subsidiary Dynamic Energy and its associates: annual caps RMB64.00 million, RMB80.00 million and RMB120.00 million for 2026 to 2028.",
+    "p": 209,
+    "q": "Agreement with Dynamic Energy Connected Persons are RMB64.00 million, RMB80.00 million and RMB120.00 million, respectively.",
+    "exempt": "partial"
+   },
+   {
+    "zh": "按持股比例为关连附属公司钛氪能源的中国银行融资提供担保：融资总额人民币1亿元，2027年3月到期",
+    "en": "Guarantee, in proportion to its shareholding, of a Bank of China facility to connected subsidiary Dynamic Energy: total facility RMB100 million, expiring March 2027.",
+    "p": 207,
+    "q": "to provide a guarantee to Bank of China in respect of a banking facility in an aggregate amount of RMB100 million expiring in March 2027",
+    "exempt": "full"
+   },
+   {
+    "zh": "向易为控股（由竺兆江持股60%的公司持有约62.44%）及其联系人提供业务支持服务：2026至2028年每年上限人民币500万元",
+    "en": "Business support services to Yiwill Holdings (about 62.44% held by a company 60% owned by Mr. Zhu) and its associates: annual cap RMB5.00 million for each of 2026 to 2028.",
+    "p": 207,
+    "q": "Agreement with Yiwill Holdings Connected Persons are RMB5.00 million for each of the years ended December 31, 2026, 2027 and 2028.",
+    "exempt": "full"
+   }
+  ]
+ },
+ "recent": [
+  {
+   "zh": "2026年上半年收入人民币354.314亿元，同比增长21.9%；利润18.328亿元，同比增长47.6%（未经审计）",
+   "en": "First-half 2026 revenue rose 21.9% year on year to RMB35,431.4 million and profit rose 47.6% to RMB1,832.8 million (unaudited).",
+   "p": 269,
+   "q": "our profit for the period increased by 47.6% from RMB1,241.8 million in the six months ended June 30, 2025 to RMB1,832.8 million"
+  },
+  {
+   "zh": "2026年上半年智能手机销量由上年同期4,450万部降至3,950万部，均价由人民币547.5元升至713.4元（未经审计），因减少入门机型、侧重中高端产品",
+   "en": "First-half 2026 smartphone sales fell to 39.5 million units from 44.5 million, while average price rose to RMB713.4 from RMB547.5 (unaudited), on fewer entry-level models and more mid-to-high-end products.",
+   "p": 269,
+   "q": "the sales volume of our smartphones decreased from 44.5 million units in the six months ended June 30, 2025 to 39.5 million units"
+  },
+  {
+   "zh": "2026年上半年毛利率由上年同期19.0%升至21.6%（未经审计），因手机提价，且期内结转的存储芯片成本仍反映涨价前的较低采购价",
+   "en": "First-half 2026 gross margin rose to 21.6% from 19.0% (unaudited), as phone prices went up and the memory chips used had been bought earlier at lower prices.",
+   "p": 269,
+   "q": "the cost of memory chips recognized during the period continued to reflect inventories procured at relatively lower prices in earlier periods"
+  }
+ ],
+ "because": [
+  {
+   "key": "cash",
+   "zh": "2026年上半年经营现金净流出人民币58.713亿元，主因存货增加：存储芯片涨价，公司加大备货",
+   "en": "Operating cash outflow of RMB5,871.3 million in the first half of 2026 came mainly from larger inventories: memory chips rose in price and more were bought.",
+   "p": 270,
+   "q": "our net cash used in operating activities was RMB5,871.3 million, which was primarily due to an increase in inventories, driven by (i) the increase in the prices of memory chips"
+  },
+  {
+   "key": "margin",
+   "zh": "手机毛利率由2024年20.2%降至2025年18.0%，智能手机与功能机均下降",
+   "en": "Gross margin on mobile phones fell from 20.2% in 2024 to 18.0% in 2025, on both smartphones and feature phones.",
+   "p": 239,
+   "q": "The gross profit margin of our mobile phones decreased from 20.2% in 2024 to 18.0% in 2025 due to a decrease in the gross profit margin of smartphones and feature phones."
+  },
+  {
+   "key": "inventories",
+   "zh": "由2025年62.1天升至2026年前四个月84.0天：预期原材料价格波动，维持较高库存",
+   "en": "Up from 62.1 days in 2025 to 84.0 in the four months ended April 30, 2026: more stock was kept in view of raw material price swings.",
+   "p": 251,
+   "q": "Our inventory turnover days increased from 62.1 days in 2025 to 84.0 days in the four months ended April 30, 2026, primarily due to the increase in our inventory balance"
+  }
+ ]
+}

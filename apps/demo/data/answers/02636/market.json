@@ -1,0 +1,285 @@
+{
+ "size": {
+  "zh": "新兴市场手机市场规模（按收入计）由2021年的1,429亿美元增至2025年的1,755亿美元，年复合增长率5.3%；预计2030年达2,667亿美元，2025至2030年年复合增长率8.7%。",
+  "en": "The emerging-market mobile phone market grew from USD142.9 billion in 2021 to USD175.5 billion in 2025 by revenue (CAGR 5.3%) and is forecast to reach USD266.7 billion in 2030 (CAGR 8.7% from 2025).",
+  "p": 83,
+  "q": "Mobile Phone Market in Emerging Markets, in terms of Revenue USD Billion, 2021-2030E USD Billion, 2021-2030E CAGR 2021-2025 2025-2030E CAGR 2021-2025 2025-2030E Total 5.3% 8.7%"
+ },
+ "ranking": [
+  {
+   "title": {
+    "zh": "手机，新兴市场",
+    "en": "Mobile phones, emerging markets"
+   },
+   "measure": {
+    "zh": "销量",
+    "en": "Sales volume"
+   },
+   "year": "2025",
+   "p": 85,
+   "rows": [
+    {
+     "rank": "1",
+     "name": "The Company",
+     "self": true,
+     "share": "20.0%",
+     "who": null
+    },
+    {
+     "rank": "2",
+     "name": "Company B",
+     "self": false,
+     "share": "17.3%",
+     "who": {
+      "zh": "韩国创立的消费电子公司",
+      "en": "Consumer electronics company founded in South Korea"
+     }
+    },
+    {
+     "rank": "3",
+     "name": "Company C",
+     "self": false,
+     "share": "12.4%",
+     "who": {
+      "zh": "北京创立的消费电子公司",
+      "en": "Consumer electronics company founded in Beijing"
+     }
+    },
+    {
+     "rank": "4",
+     "name": "Company A",
+     "self": false,
+     "share": "6.6%",
+     "who": {
+      "zh": "美国创立的科技公司",
+      "en": "Technology company founded in the United States"
+     }
+    },
+    {
+     "rank": "5",
+     "name": "Company D",
+     "self": false,
+     "share": "6.6%",
+     "who": {
+      "zh": "广东创立的消费电子公司",
+      "en": "Consumer electronics company founded in Guangdong"
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "zh": "手机，新兴市场",
+    "en": "Mobile phones, emerging markets"
+   },
+   "measure": {
+    "zh": "收入",
+    "en": "Revenue"
+   },
+   "year": "2025",
+   "p": 85,
+   "rows": [
+    {
+     "rank": "1",
+     "name": "Company A",
+     "self": false,
+     "share": "19.5%",
+     "who": {
+      "zh": "美国创立的科技公司",
+      "en": "Technology company founded in the United States"
+     }
+    },
+    {
+     "rank": "2",
+     "name": "Company B",
+     "self": false,
+     "share": "19.2%",
+     "who": {
+      "zh": "韩国创立的消费电子公司",
+      "en": "Consumer electronics company founded in South Korea"
+     }
+    },
+    {
+     "rank": "3",
+     "name": "Company C",
+     "self": false,
+     "share": "8.2%",
+     "who": {
+      "zh": "北京创立的消费电子公司",
+      "en": "Consumer electronics company founded in Beijing"
+     }
+    },
+    {
+     "rank": "4",
+     "name": "Company E",
+     "self": false,
+     "share": "5.4%",
+     "who": {
+      "zh": "广东创立的科技公司",
+      "en": "Technology company founded in Guangdong"
+     }
+    },
+    {
+     "rank": "5",
+     "name": "The Company",
+     "self": true,
+     "share": "4.7%",
+     "who": null
+    }
+   ]
+  },
+  {
+   "title": {
+    "zh": "手机，全球",
+    "en": "Mobile phones, global"
+   },
+   "measure": {
+    "zh": "销量",
+    "en": "Sales volume"
+   },
+   "year": "2025",
+   "p": 80,
+   "rows": [
+    {
+     "rank": "1",
+     "name": "Company A",
+     "self": false,
+     "share": "17.3%",
+     "who": {
+      "zh": "美国创立的科技公司",
+      "en": "Technology company founded in the United States"
+     }
+    },
+    {
+     "rank": "2",
+     "name": "Company B",
+     "self": false,
+     "share": "16.8%",
+     "who": {
+      "zh": "韩国创立的消费电子公司",
+      "en": "Consumer electronics company founded in South Korea"
+     }
+    },
+    {
+     "rank": "3",
+     "name": "The Company",
+     "self": true,
+     "share": "11.8%",
+     "who": null
+    },
+    {
+     "rank": "4",
+     "name": "Company C",
+     "self": false,
+     "share": "11.5%",
+     "who": {
+      "zh": "北京创立的消费电子公司",
+      "en": "Consumer electronics company founded in Beijing"
+     }
+    },
+    {
+     "rank": "5",
+     "name": "Company D",
+     "self": false,
+     "share": "7.2%",
+     "who": {
+      "zh": "广东创立的消费电子公司",
+      "en": "Consumer electronics company founded in Guangdong"
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "zh": "手机，全球",
+    "en": "Mobile phones, global"
+   },
+   "measure": {
+    "zh": "收入",
+    "en": "Revenue"
+   },
+   "year": "2025",
+   "p": 80,
+   "rows": [
+    {
+     "rank": "1",
+     "name": "Company A",
+     "self": false,
+     "share": "46.9%",
+     "who": {
+      "zh": "美国创立的科技公司",
+      "en": "Technology company founded in the United States"
+     }
+    },
+    {
+     "rank": "2",
+     "name": "Company B",
+     "self": false,
+     "share": "18.0%",
+     "who": {
+      "zh": "韩国创立的消费电子公司",
+      "en": "Consumer electronics company founded in South Korea"
+     }
+    },
+    {
+     "rank": "3",
+     "name": "Company C",
+     "self": false,
+     "share": "5.5%",
+     "who": {
+      "zh": "北京创立的消费电子公司",
+      "en": "Consumer electronics company founded in Beijing"
+     }
+    },
+    {
+     "rank": "4",
+     "name": "Company D",
+     "self": false,
+     "share": "5.3%",
+     "who": {
+      "zh": "广东创立的消费电子公司",
+      "en": "Consumer electronics company founded in Guangdong"
+     }
+    },
+    {
+     "rank": "5",
+     "name": "Company E",
+     "self": false,
+     "share": "3.2%",
+     "who": {
+      "zh": "广东创立的科技公司",
+      "en": "Technology company founded in Guangdong"
+     }
+    },
+    {
+     "rank": "6",
+     "name": "Company F",
+     "self": false,
+     "share": "3.2%",
+     "who": {
+      "zh": "广东创立的信息通信解决方案公司",
+      "en": "ICT solutions company founded in Guangdong"
+     }
+    },
+    {
+     "rank": "7",
+     "name": "Company G",
+     "self": false,
+     "share": "2.5%",
+     "who": {
+      "zh": "广东创立的消费电子公司",
+      "en": "Consumer electronics company founded in Guangdong"
+     }
+    },
+    {
+     "rank": "8",
+     "name": "The Company",
+     "self": true,
+     "share": "1.7%",
+     "who": null
+    }
+   ]
+  }
+ ],
+ "rivals": []
+}

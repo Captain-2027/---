@@ -1,0 +1,147 @@
+{
+ "name_en": "Ligent Technologies, Inc.",
+ "kind": {
+  "zh": "光模块厂商",
+  "en": "optical transceiver maker"
+ },
+ "what": {
+  "zh": "研制光模块、光芯片及光网络终端，供应云服务商、运营商和设备商",
+  "en": "Develops and makes optical transceivers, optical chips and network terminals for cloud providers, telecom operators and equipment vendors",
+  "p": 10,
+  "q": "We are an established optical communication and connectivity product provider that develops, manufactures and sells optical transceivers, optical chips and optical network terminals, serving customers in China and overseas."
+ },
+ "model": {
+  "zh": "主要向云服务商、电信及网络设备商直销产品；分销商收入各期均不足总收入的4%",
+  "en": "Sells products mostly direct to cloud providers and telecom and network equipment vendors; distributors bring under 4% of revenue in each period.",
+  "p": 12,
+  "q": "We mainly adopt a direct sales model, supplemented by a limited number of third-party distributors to reach a broader range of potential customers."
+ },
+ "products": [
+  {
+   "name": {
+    "zh": "数通光模块",
+    "en": "Datacom transceivers"
+   },
+   "what": {
+    "zh": "用于AI及云计算",
+    "en": "For AI and cloud computing applications"
+   },
+   "p": 14,
+   "q": "The growth of our revenue from datacom optical transceivers since 2023 was primarily driven by increased market demand for AI and cloud computing related applications."
+  },
+  {
+   "name": {
+    "zh": "光网络终端",
+    "en": "Optical network terminals"
+   },
+   "what": {
+    "zh": "ONT盒子等宽带接入及Wi-Fi覆盖产品",
+    "en": "Broadband access devices, mainly ONT boxes, and Wi-Fi coverage products"
+   },
+   "p": 11,
+   "q": "We focus on broadband access (primarily ONT boxes) and Wi-Fi coverage products."
+  },
+  {
+   "name": {
+    "zh": "电信光模块",
+    "en": "Telecom transceivers"
+   },
+   "what": {
+    "zh": "用于FTTx接入、传输网及无线网络",
+    "en": "For FTTx access, transmission and wireless networks"
+   },
+   "p": 14,
+   "q": "Includes telecom transceivers for transmission network and wireless applications."
+  },
+  {
+   "name": {
+    "zh": "光芯片",
+    "en": "Optical chips"
+   },
+   "what": {
+    "zh": "光模块核心器件，含DFB、EML激光芯片",
+    "en": "Laser chips (DFB, EML), a core component of optical transceivers"
+   },
+   "p": 11,
+   "q": "DFB laser chips, including 75mW and 100mW high-power continuous CW-DFB laser chips, and are currently developing 150mW/400mW CW-DFB laser chips. We have also developed 100G EML laser chips"
+  }
+ ],
+ "edge": [
+  {
+   "zh": "2025年按全球光模块收入计，在专业光模块厂商中排名第五，份额4.0%",
+   "en": "5th among specialized optical transceiver makers by global optical transceiver revenue in 2025, share 4.0%.",
+   "p": 10,
+   "q": "In 2025, among all specialized optical transceiver manufacturers globally, we ranked 5th in global revenue from optical transceivers with a market share of 4.0%"
+  },
+  {
+   "zh": "2025年按在中国销售的光模块收入计，在全球专业光模块厂商中排名第三，份额10.1%",
+   "en": "3rd among specialized optical transceiver makers worldwide by revenue from optical transceivers sold in China in 2025, share 10.1%.",
+   "p": 10,
+   "q": "3rd in revenue from optical transceivers sold in China with a market share of 10.1%"
+  },
+  {
+   "zh": "2025年在专业光模块厂商中，按全球收入计，数通光模块排名第五，份额4.7%；FTTx光模块排名第三，份额5.4%",
+   "en": "Among specialized optical transceiver makers by global revenue in 2025: 5th in datacom transceivers, share 4.7%; 3rd in FTTx transceivers, share 5.4%.",
+   "p": 134,
+   "q": "ranked 5th in global revenue from datacom optical transceivers with a market share of 4.7% and 3rd in global revenue from FTTx optical transceivers with a market share of 5.4%"
+  },
+  {
+   "zh": "2025年按ONT盒子收入计，在专业ONT盒子厂商中，中国市场排名第二，份额5.4%；全球市场排名第六，份额2.6%",
+   "en": "Among specialized ONT box makers by ONT box revenue in 2025: 2nd in China, share 5.4%; 6th globally, share 2.6%.",
+   "p": 92,
+   "q": "ranked 2nd among all specialized ONT box manufacturers in China with a market share of 5.4%"
+  }
+ ],
+ "offer": [
+  {
+   "key": "price",
+   "value": "HK$32.96",
+   "p": 2,
+   "q": "The Offer Price will be HK$32.96 unless otherwise announced."
+  },
+  {
+   "key": "shares",
+   "value": "172,014,700",
+   "p": 2,
+   "q": "Number of Offer Shares under : 172,014,700 Shares"
+  },
+  {
+   "key": "net_proceeds",
+   "value": "HK$5,445.3 million",
+   "p": 19,
+   "q": "HK$5,445.3 million based on an indicative offer price of HK$32.96 per Offer Share unless otherwise announced and assuming no exercise of the Over-allotment Option"
+  },
+  {
+   "key": "listing_date",
+   "value": "September 22, 2026",
+   "p": 6,
+   "q": "Dealings in the Shares on the Main Board of the Stock Exchange to commence at 9:00 a.m. on Tuesday, September 22, 2026"
+  },
+  {
+   "key": "apply_until",
+   "value": "September 17, 2026, 12:00 noon",
+   "p": 5,
+   "q": "Offering close 12:00 noon on Thursday, September 17, 2026"
+  },
+  {
+   "key": "market_cap",
+   "value": "HK$32,398 million",
+   "p": 20,
+   "q": "Market capitalization of our Shares (1) HK$32,398 million"
+  },
+  {
+   "key": "hk_shares",
+   "value": "17,201,500",
+   "p": 2,
+   "q": "Number of Hong Kong Offer Shares : 17,201,500 Shares"
+  },
+  {
+   "key": "sponsor",
+   "value": "Citigroup Global Markets Asia Limited; CITIC Securities (Hong Kong) Limited",
+   "p": 76,
+   "q": "Joint Sponsors Citigroup Global Markets Asia Limited"
+  }
+ ],
+ "business_since": "2002",
+ "status": []
+}

@@ -28,7 +28,7 @@ function samples() {
   const cards = [];
   const tpl = templates();
   for (const s of sources()) {
-    const d = join(CACHE, s.code), A: Analysis = json(join(d, "analysis.final.json")), f = json(join(d, "filing.json")) as { pages: Page[]; names: any[] };
+    const d = join(CACHE, s.code), A: Analysis = json(join(d, "analysis.json")), f = json(join(d, "filing.json")) as { pages: Page[]; names: any[] };
     const qa = (json(join(d, "qa.json")) as any[]).map((x) => {
       const reply = (r: any) => r && { a: r.a, at: Object.fromEntries(r.cites.map((c: any) => [c.n, A.cites.push({ p: c.p, q: c.q, boxes: c.boxes }) - 1])) };
       return { q: x.q, zh: reply(x.zh), en: reply(x.en) };

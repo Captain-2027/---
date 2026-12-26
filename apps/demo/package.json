@@ -5,6 +5,7 @@
   "scripts": {
     "test": "node --test test/*.test.ts",
     "typecheck": "tsc --noEmit",
+    "samples": "node src/pipeline/parse.ts && node src/pipeline/check.ts && node src/pipeline/ask.ts check",
     "build": "node src/pipeline/build.ts",
     "dev": "node src/pipeline/build.ts --serve"
   },

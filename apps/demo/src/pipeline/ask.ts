@@ -1,10 +1,11 @@
 // Prepared answers for the samples, made with the same prompts and page search as a live question.
 //   node src/pipeline/ask.ts route    writes .cache/<code>/ask/<i>.route.txt
 //   node src/pipeline/ask.ts pages    reads the <i>.route.json replies and writes <i>.<lang>.txt
-//   node src/pipeline/ask.ts check [--from=final]   checks every reference in <i>.<lang>.md and writes .cache/<code>/qa.json
+//   node src/pipeline/ask.ts check    checks every reference in data/answers/<code>/ask/<i>.<lang>.md and writes .cache/<code>/qa.json
+//                                     (--from=cache: the replies as they came, .cache/<code>/ask/<i>.<lang>.md)
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { CACHE, ROOT, sources, templates, dir, has, json } from "./files.ts";
+import { ANSWERS, CACHE, ROOT, sources, templates, dir, has, json } from "./files.ts";
 import { routePrompt, askPrompt } from "../core/prompts.ts";
 import { search, splitAnswer } from "../core/search.ts";
 import { findQuote } from "../core/locate.ts";
@@ -12,7 +13,7 @@ import { findQuote } from "../core/locate.ts";
 const questions = json(join(ROOT, "data", "questions.json")) as Record<string, { zh: string; en: string }[]>;
 const tpl = templates();
 const step = process.argv[2];
-const sub = process.argv.find((a) => a.startsWith("--from="))?.slice(7) ?? "";
+const cache = process.argv.includes("--from=cache");
 for (const s of sources()) {
   const d = dir(s.code, "ask");
   const f = json(join(CACHE, s.code, "filing.json"));
@@ -29,7 +30,7 @@ for (const s of sources()) {
     if (step === "check") {
       const item: any = { q };
       for (const lang of ["zh", "en"] as const) {
-        const file = join(d, sub, `${i}.${lang}.md`);
+        const file = join(cache ? d : join(ANSWERS, s.code, "ask"), `${i}.${lang}.md`);
         if (!has(file)) { console.log(`${s.code} ${i}.${lang}: no reply`); continue; }
         const a = splitAnswer(readFileSync(file, "utf8"));
         const cites = a.refs.flatMap((r) => {

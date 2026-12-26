@@ -5,6 +5,8 @@ import type { Templates } from "../core/prompts.ts";
 
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 export const CACHE = join(ROOT, ".cache");
+/** The answers of the samples: Claude's replies to the prompts of this folder, checked against the pages and corrected. */
+export const ANSWERS = join(ROOT, "data", "answers");
 
 export type Source = { code: string; url: string; sha256: string; name: { en: string; zh: string }; short: { en: string; zh: string }; published: string };
 export const sources = (): Source[] => JSON.parse(readFileSync(join(ROOT, "data", "sources.json"), "utf8"));

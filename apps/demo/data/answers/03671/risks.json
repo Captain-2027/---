@@ -1,0 +1,143 @@
+{
+ "top": [
+  {
+   "title": {
+    "zh": "持续亏损与现金流出",
+    "en": "Continuing losses and cash burn"
+   },
+   "why": {
+    "zh": "2025年税前亏损人民币3.843亿元（含赎回负债变动2.494亿元），经营现金净流出1.850亿元。",
+    "en": "2025 pre-tax loss was RMB384.3 million (including RMB249.4 million from redemption liabilities); net operating cash outflow was RMB185.0 million."
+   },
+   "kind": "loss",
+   "p": 22,
+   "q": "we had net cash used in operating activities of RMB185.0 million, which was primarily attributable to our loss before taxation of RMB384.3 million, adjusted for"
+  },
+  {
+   "title": {
+    "zh": "应收账款回款慢",
+    "en": "Slow collection of receivables"
+   },
+   "why": {
+    "zh": "2025年周转208.9天，合同账期一般最长120天；2026年6月末余额至10月末收回28.1%。",
+    "en": "Turnover was 208.9 days in 2025 against credit terms generally up to 120 days; 28.1% of June-end 2026 receivables were settled by October 31."
+   },
+   "kind": "cash",
+   "p": 256,
+   "q": "As of October 31, 2026, RMB69.2 million, or 28.1%, of our trade and bills receivables as of June 30, 2026 had been subsequently settled."
+  },
+  {
+   "title": {
+    "zh": "客户行业集中",
+    "en": "Revenue concentrated in few industries"
+   },
+   "why": {
+    "zh": "2026年上半年，能源化工客户占总收入33.3%，半导体客户占26.8%。",
+    "en": "In the first half of 2026, energy and chemical customers made up 33.3% of revenue and semiconductor customers 26.8%."
+   },
+   "kind": "customers",
+   "p": 42,
+   "q": "revenue attributable to customers in the energy and chemical industry accounted for 27.8%, 37.6%, 33.3%, 34.9% and 33.3% of our total revenue"
+  },
+  {
+   "title": {
+    "zh": "收入依赖下半年验收",
+    "en": "Revenue hinges on second-half acceptance"
+   },
+   "why": {
+    "zh": "客户验收时才确认收入，2025年下半年占62.6%；年底前未验收的项目，收入递延至下期。",
+    "en": "Revenue is booked on customer acceptance; the second half made up 62.6% in 2025. Projects not accepted by year-end slip to the next period."
+   },
+   "kind": "other",
+   "p": 235,
+   "q": "our revenue in the second half of the year accounted for 42.2%, 60.9% and 62.6%, respectively."
+  },
+  {
+   "title": {
+    "zh": "依赖渠道合作伙伴",
+    "en": "Reliance on channel partners"
+   },
+   "why": {
+    "zh": "2026年上半年，渠道合作伙伴占解决方案销售收入37.0%，公司对其控制有限。",
+    "en": "Channel partners made 37.0% of solution sales revenue in the first half of 2026; the company has limited control over them."
+   },
+   "kind": "customers",
+   "p": 45,
+   "q": "channel partner sales accounted for 53.7%, 40.3%, 36.3%, 19.2% and 37.0% of our revenue in relation to the sales of our solutions"
+  },
+  {
+   "title": {
+    "zh": "美国对外投资规则",
+    "en": "US outbound investment rules"
+   },
+   "why": {
+    "zh": "公司认为自身属美国规则下的“受涵盖外国人士”，美国投资者或须申报；买入上市股份可豁免。",
+    "en": "The company believes it is a “covered foreign person”; US investors may have to notify Treasury, except when buying publicly traded shares."
+   },
+   "kind": "regulation",
+   "p": 47,
+   "q": "we believe we are a “covered foreign person” under the U.S. Outbound Investment Security Program"
+  }
+ ],
+ "related": {
+  "continuing": false,
+  "items": []
+ },
+ "recent": [
+  {
+   "zh": "2026年前十个月收入及毛利均同比增加，期内交付并验收236个项目。",
+   "en": "Revenue and gross profit rose year on year in the ten months ended October 31, 2026; 236 projects were delivered and accepted.",
+   "p": 25,
+   "q": "We recorded an increase in both revenue and gross profit in the ten months ended October 31, 2026 as compared to the same period of 2025."
+  },
+  {
+   "zh": "预计2026年录得净亏损，主要由于研发、销售及行政开支（含上市开支）。",
+   "en": "A net loss is expected for 2026, mainly due to R&D, selling and administrative expenses, including listing expenses.",
+   "p": 25,
+   "q": "We expect to record a net loss in 2026, primarily due to (i) our research and development expenses"
+  },
+  {
+   "zh": "流动负债净额由2026年6月末的人民币20.930亿元增至10月末的22.450亿元（未经审核），主要因赎回负债增加及现金减少；赎回负债上市后转为权益。",
+   "en": "Net current liabilities rose from RMB2,093.0 million at June 30 to RMB2,245.0 million at October 31, 2026 (unaudited), mainly on higher redemption liabilities and lower cash; redemption liabilities become equity on listing.",
+   "p": 250,
+   "q": "Our net current liabilities increased by 7.3% from RMB2,093.0 million as of June 30, 2026 to RMB2,245.0 million as of October 31, 2026"
+  }
+ ],
+ "because": [
+  {
+   "key": "loss",
+   "zh": "2025年及2026年上半年亏损扩大，主因研发、销售及行政开支增加",
+   "en": "The loss grew in 2025 and in the first half of 2026, mainly on higher R&D, selling and administrative expenses.",
+   "p": 18,
+   "q": "were primarily attributable to (i) an increase in our research and development expenses driven by our ongoing effort in R&D activities and R&D team scale expansion, (ii) an increase in our selling and marketing expenses"
+  },
+  {
+   "key": "cash",
+   "zh": "2025年经营现金净流出人民币1.850亿元，主要来自税前亏损3.843亿元，其中2.494亿元为非现金的赎回负债变动",
+   "en": "The 2025 operating cash outflow of RMB185.0 million came mainly from the pre-tax loss of RMB384.3 million, of which RMB249.4 million is a non-cash change in redemption liabilities.",
+   "p": 261,
+   "q": "net cash used in operating activities of RMB185.0 million, which was primarily attributable to our loss before taxation of RMB384.3 million, adjusted for certain non-cash and non-operating items, primarily including changes in the carrying amount of the redemption liabilities of RMB249.4 million"
+  },
+  {
+   "key": "equity",
+   "zh": "主要因上市前投资者的赎回负债计入流动负债，上市后转为权益",
+   "en": "Mainly because redemption liabilities to pre-IPO investors count as current liabilities; they become equity on listing.",
+   "p": 20,
+   "q": "the redemption liabilities in relation to our Pre-IPO investors, which were recorded as current liabilities as of June 30, 2026, will be reclassified into equity upon Listing"
+  },
+  {
+   "key": "debt",
+   "zh": "2026年6月末另有已承诺而未动用的银行授信人民币4.131亿元",
+   "en": "At June 30, 2026 it also had RMB413.1 million of committed bank facilities not yet drawn.",
+   "p": 22,
+   "q": "We had cash and cash equivalents of RMB185.1 million and committed unutilized banking facilities of RMB413.1 million as of June 30, 2026."
+  },
+  {
+   "key": "receivables",
+   "zh": "对复购客户及信用较好的上市公司、国企等放宽账期，加权平均约150至270天",
+   "en": "Longer credit for repeat buyers and for listed or state-owned customers with good credit: about 150 to 270 days on weighted average.",
+   "p": 255,
+   "q": "weighted by the respective trade receivables balances, ranged from approximately 150 days to 270 days as of December 31, 2023, 2024 and 2025, and June 30, 2026"
+  }
+ ]
+}
