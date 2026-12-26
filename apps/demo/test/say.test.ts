@@ -95,7 +95,7 @@ test("a check with one-off gains says so on its card", () => {
 
 test("adjusted profit stands beside the reported one, with its own direction", () => {
   const s = S({ profit: ["(90,000)", "(120,000)", "(60,000)", "(70,000)"] }, {}, {}, { adjusted: { row: "Adjusted net loss", p: 1, periods: ["FY2024", "FY2025"], values: ["(80,000)", "(60,000)"], c: 5 } });
-  assert.equal(text(adjusted(book({ statements: s }))), "2025 年亏损 6,000 万元，收窄 25.0%。");
+  assert.equal(text(adjusted(book({ statements: s }))), "2025 年亏损 6,000 万元，收窄 25.0%");
   assert.deepEqual(adjusted(book({ statements: S({ profit: ["1", "1", "1", "1"] }) })), []);
 });
 

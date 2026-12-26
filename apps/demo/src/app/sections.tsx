@@ -292,9 +292,12 @@ export function Rivals() {
   if (!M) return null;
   const s = say("rivals", b), R = M.ranking[i];
   const cut = (x: string) => x.match(/^(.*?)\s*[（(](.*)[)）]$/)?.slice(1) ?? [x, ""];
-  // the tab says where; and what, when the tables are not all about one product
-  const of = M.ranking.map((r) => market(r, u.lang)), many = new Set(of.map((x) => x.product)).size > 1;
-  const label = ({ product, place }: (typeof of)[number]) => upper(!place ? product : !many ? place : b.zh ? `${place}${product}` : `${product}, ${place}`), full = of[i] && [of[i].product, of[i].place].filter(Boolean).join(b.zh ? "，" : ", ");
+  // a tab says only what sets its table apart: where, what, or by which measure. Several products in several places get a line each
+  const of = M.ranking.map((r) => ({ ...market(r, u.lang), by: cut(loc(r.measure, u.lang))[0] })), sorts = (k: "product" | "place" | "by") => [...new Set(of.map((x) => x[k]))];
+  const what = sorts("product"), lines = what.length > 1 && what.length < of.length ? what : [""], name = ({ product, place }: { product: string; place: string }) => [product, place].filter(Boolean).join(b.zh ? "，" : ", ");
+  const label = (x: (typeof of)[number]) => upper(!x.place || (what.length > 1 && sorts("place").length < 2) ? x.product : what.length < 2 || lines.length > 1 ? x.place : name(x)), full = of[i] && name(of[i]);
+  // the line above the table adds what its tab leaves out
+  const told = of.length < 2 ? "" : lines.length > 1 ? full : label(of[i]), rest = [of[i]?.product, of[i]?.place].filter((x) => x && !told.toLowerCase().includes(x.toLowerCase()));
   const nameless = (x: { name: string }) => /^(?:Company|Peer|Competitor) [A-Z]\d?$/.test(x.name), widest = R ? Math.max(...R.rows.map(weight)) : 0;
   const me = (b.zh ? b.A.filing.short.zh : b.A.filing.short.en) || w.self;
   return (
@@ -302,8 +305,13 @@ export function Rivals() {
       {s.length ? <Answer s={s} /> : <h1 className="ans" tabIndex={-1}>{w.noRivals}</h1>}
       {R && (
         <>
-          {M.ranking.length > 1 && <div className="tabs" role="tablist">{M.ranking.map((r, k) => <button type="button" role="tab" key={k} aria-selected={k === i} aria-controls="ranking" onClick={() => setI(k)}>{air(label(of[k]))}<small>{cut(loc(r.measure, u.lang))[0]}</small></button>)}</div>}
-          <p className="unit over"><span>{[full, loc(R.measure, u.lang), b.zh ? `${R.year} 年` : R.year].filter(Boolean).map(air).join(b.zh ? " · " : ", ")}</span>{R.rows.some((r) => !r.self && nameless(r)) && <span>{w.others}</span>}</p>
+          {of.length > 1 && (
+            <div className={`tabs${lines.length > 1 ? " lines" : ""}`} role="tablist">{lines.map((g) => <Fragment key={g}>
+              {g && <span>{air(upper(g))}</span>}
+              <div>{of.map((x, k) => (!g || x.product === g) && <button type="button" role="tab" key={k} aria-label={g ? name(x) : undefined} aria-selected={k === i} aria-controls="ranking" onClick={() => setI(k)}>{air(label(x))}{sorts("by").length > 1 && <small>{x.by}</small>}</button>)}</div>
+            </Fragment>)}</div>
+          )}
+          <p className="unit over"><span>{[...rest, loc(R.measure, u.lang), b.zh ? `${R.year} 年` : R.year].filter(Boolean).map(air).join(b.zh ? " · " : ", ")}</span>{R.rows.some((r) => !r.self && nameless(r)) && <span>{w.others}</span>}</p>
           <ol className="rank" id="ranking" role="tabpanel" aria-label={full}>
             {R.rows.map((r, k) => {
               // a rival the filing leaves unnamed is known by what it is

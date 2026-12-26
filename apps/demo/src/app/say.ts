@@ -165,7 +165,7 @@ export function adjusted(b: Book): Seg[] {
     return [`${loss ? "Loss" : "Profit"} of `, own, ` in ${P}`, ...(rate ? [`, ${p! > 0 ? "up" : "down"} `, rate] : [])];
   };
   const parts = [part(b.y), part(b.h)].filter((x) => x.length);
-  return parts.length ? [...parts.flatMap((x, i): Seg[] => (i ? [zh ? "；" : ". ", ...x] : x)), zh ? "。" : "."] : [];
+  return parts.flatMap((x, i): Seg[] => (i ? [zh ? "；" : ". ", ...x] : x));
 }
 
 const period = (b: Book, key: string) => b.labels(key).long;
