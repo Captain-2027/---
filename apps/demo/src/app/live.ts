@@ -3,7 +3,7 @@ import { missing } from "../core/chapters.ts";
 import { cover } from "../core/cover.ts";
 import { frame } from "../core/frame.ts";
 import { findQuote } from "../core/locate.ts";
-import { shortZh, zhName } from "../core/names.ts";
+import { addZh, shortZh, zhName } from "../core/names.ts";
 import { cost } from "../core/price.ts";
 import { askPrompt, routePrompt, taskPrompt, type Lang, type Templates } from "../core/prompts.ts";
 import { readFiling, type Filing as Read } from "../core/read.ts";
@@ -12,7 +12,8 @@ import { search, splitAnswer } from "../core/search.ts";
 import { pick, TASKS, type TaskKey } from "../core/select.ts";
 import { simplified } from "../core/simplified.ts";
 import type { Doc, Picture } from "./doc.ts";
-import { drawPage, openPdf } from "./pdf.ts";
+import { keepBook, keepResult, nameOf, type Book, type Result } from "./keep.ts";
+import { drawCover, drawPage, openPdf } from "./pdf.ts";
 import _rules from "../../prompts/_rules.md";
 import _investors from "../../prompts/_investors.md";
 import investors from "../../prompts/investors.md";
@@ -33,14 +34,16 @@ export type Sample = ((input: string, o?: Options) => Promise<{ text: string; tr
 let got: Promise<Sample | null> | null = null;
 export const claude = (): Promise<Sample | null> => (got ??= Promise.resolve((globalThis as any).claude?.use?.("sample") ?? null).catch(() => null));
 
-export type Upload = { file: string; code: string; stock: string | null; name: string; zh: string; pdf: any; read: Read; prompts: Record<TaskKey, string>; cost: number };
+export type Upload = { code: string; stock: string | null; name: string; zh: string; file: Blob; pdf: () => Promise<any>; read: Read; prompts: Partial<Record<TaskKey, string>>; cost: number };
 export class Refused extends Error { why: "badPdf" | "noText" | "noChapters"; constructor(why: Refused["why"]) { super(why); this.why = why; } }
 
 const breathe = () => new Promise<void>((ok) => { const c = new MessageChannel(); c.port1.onmessage = () => { c.port1.close(); ok(); }; c.port2.postMessage(0); });
+/** The prompt of one task, asked for in both languages, so that the page can change its language without asking again. */
+const promptOf = (k: TaskKey, read: Read) => taskPrompt(tpl, k, pick(k, read.pages, read.chapters).pages, "both", read.names);
 /** Read a PDF in this browser. Nothing leaves it until the reader has seen the cost and agreed. */
-export async function readFile(file: File, lang: Lang, on: (n: number, all: number) => void, gone: () => boolean): Promise<Upload | null> {
+export async function readFile(file: File, data: ArrayBuffer, code: string, on: (n: number, all: number) => void, gone: () => boolean): Promise<Upload | null> {
   let pdf: any;
-  try { pdf = await openPdf(await file.arrayBuffer()); } catch (e) { if ((e as Error).message === "pdf.js") throw e; throw new Refused("badPdf"); }
+  try { pdf = await openPdf(data); } catch (e) { if ((e as Error).message === "pdf.js") throw e; throw new Refused("badPdf"); }
   let t = performance.now();
   const stop = {};
   let read: Read;
@@ -53,16 +56,24 @@ export async function readFile(file: File, lang: Lang, on: (n: number, all: numb
   } catch (e) { pdf.destroy?.(); if (e === stop) return null; throw new Refused("badPdf"); }
   if (read.pages.filter((p) => p.items.length > 5).length < read.pages.length * 0.3) throw new Refused("noText");
   if (missing(read.chapters).length > 3) throw new Refused("noChapters");
-  const prompts = {} as Record<TaskKey, string>;
-  for (const k of TASKS) { prompts[k] = taskPrompt(tpl, k, pick(k, read.pages, read.chapters).pages, lang, read.names); await breathe(); }
+  const prompts: Upload["prompts"] = {};
+  for (const k of TASKS) { prompts[k] = promptOf(k, read); await breathe(); }
   const c = cover(read.pages), name = c.name ?? file.name.replace(/\.pdf$/i, ""), han = c.zh ?? zhName(read.names, name);
-  return { file: file.name, code: `u${c.code ?? "0"}`, stock: c.code, name, zh: han ? simplified(han) : "", pdf, read, prompts, cost: cost(Object.values(prompts).reduce((s, x) => s + x.length, 0)) };
+  return { code, stock: c.code, name, zh: han ? simplified(han) : "", file, pdf: async () => pdf, read, prompts, cost: cost(Object.values(prompts).reduce((s, x) => s + x!.length, 0)) };
+}
+export { nameOf };
+/** A filing from an earlier visit. Its PDF is opened again only when a page has to be drawn. */
+export function reopen(k: Book & Result, emit: (d: Doc) => void): Run {
+  let pdf: Promise<any> | null = null;
+  const up: Upload = { code: k.code, stock: k.stock, name: k.name, zh: k.zh, file: k.file, read: k.read, prompts: {}, cost: 0, pdf: () => { pdf ??= k.file.arrayBuffer().then(openPdf); pdf.catch(() => { pdf = null; }); return pdf; } };
+  // a task that was cut off by closing the page waits to be asked for again
+  return analyse(up, null, emit, { ...k, state: Object.fromEntries(TASKS.map((t) => [t, k.state[t] === "done" ? "done" : "fail"])) as Doc["state"] });
 }
 
 const brief = (en: string) => en.replace(/,? ?(holdings?|group)?,? ?(co\.?,? ?ltd\.?|company limited|limited|ltd\.?|inc\.?|corporation|corp\.?)$/i, "").trim() || en;
-/** Run the six tasks, two at a time. Each result is checked against the pages before anything of it is shown. */
-export type Run = { doc: Doc; again(t: TaskKey): void; cite(add: Analysis["cites"]): number };
-export function analyse(up: Upload, sample: Sample, emit: (d: Doc) => void): Run {
+/** Run the six tasks, two at a time. Each result is checked against the pages before anything of it is shown, and kept in this browser. */
+export type Run = { doc: Doc; /** Asks again for every task that failed. */ again(): void; /** Nothing that comes back later is shown or kept. */ stop(): void; cite(add: Analysis["cites"]): number };
+export function analyse(up: Upload, sample: Sample | null, emit: (d: Doc) => void, from?: Result): Run {
   const pics = new Map<number, Promise<Picture>>();
   const filing: Filing = {
     code: up.stock ?? "", name: { en: up.name, zh: up.zh }, short: { en: brief(up.name), zh: shortZh(up.zh) },
@@ -70,32 +81,48 @@ export function analyse(up: Upload, sample: Sample, emit: (d: Doc) => void): Run
   };
   const none: Analysis = { v: 1, filing, raw: {}, cites: [], checks: [], dropped: [], moved: 0 };
   let doc: Doc = {
-    code: up.code, sample: false, A: none, qa: [],
-    state: { profile: "wait", revenue: "wait", statements: "wait", risks: "wait", market: "wait", deal: "wait" },
-    picture: (n) => { let p = pics.get(n); if (!p) { pics.set(n, (p = drawPage(up.pdf, n).then((x) => ({ ...x, ...frame(up.read.pages[n - 1]) })))); p.catch(() => pics.delete(n)); } return p; },
+    code: up.code, sample: false, A: from?.A ?? none, qa: [],
+    error: from && "unfinished", state: from?.state ?? { profile: "wait", revenue: "wait", statements: "wait", risks: "wait", market: "wait", deal: "wait" },
+    picture: (n) => { let p = pics.get(n); if (!p) { pics.set(n, (p = up.pdf().then((pdf) => drawPage(pdf, n)).then((x) => ({ ...x, ...frame(up.read.pages[n - 1]) })))); p.catch(() => pics.delete(n)); } return p; },
     text: async () => up.read,
   };
-  const set = (d: Partial<Doc>) => { doc = { ...doc, ...d }; emit(doc); };
-  const queue: TaskKey[] = [...TASKS];
-  let busy = 0, refused = false;
+  let gone = false, busy = 0, refused = false;
+  const set = (d: Partial<Doc>) => { if (!gone) emit((doc = { ...doc, ...d })); };
+  const keep = () => { if (!gone) keepResult({ code: up.code, A: doc.A, state: doc.state }); };
+  const queue: TaskKey[] = from ? [] : [...TASKS];
+  if (!from) {
+    keep();
+    up.pdf().then(drawCover).then((cover) => { if (!gone) keepBook({ code: up.code, stock: up.stock, name: up.name, zh: up.zh, pages: up.read.pages.length, at: Date.now(), cover, file: up.file, read: up.read }); });
+  }
   const next = () => {
-    while (busy < 2 && queue.length && !refused) { const t = queue.shift()!; busy++; run(t).finally(() => { busy--; next(); }); }
+    while (busy < 2 && queue.length && !refused && !gone) { const t = queue.shift()!; busy++; run(t).finally(() => { busy--; next(); }); }
   };
   async function run(t: TaskKey) {
     set({ state: { ...doc.state, [t]: "run" } });
     try {
-      const v = mend(await sample.json(up.prompts[t], { modelTier: "default", cache: { gcTime: 86_400_000 } }), SCHEMA[t]);
+      const ask = sample ?? (await claude());
+      if (!ask) throw { code: "signed_out" };
+      const v = mend(await ask.json((up.prompts[t] ??= promptOf(t, up.read)), { modelTier: "default", cache: { gcTime: 86_400_000 } }), SCHEMA[t]);
       if (problems(v, SCHEMA[t]).length) throw { code: "invalid" };
-      set({ A: join(doc.A, assemble({ [t]: v }, up.read.pages, filing)), state: { ...doc.state, [t]: "done" }, error: undefined });
+      const a = assemble({ [t]: v }, up.read.pages, filing);
+      addZh(a.raw.deal, up.read.names);
+      set({ A: join(doc.A, a), state: { ...doc.state, [t]: "done" }, error: undefined });
+      keep();
     } catch (e: any) {
       const code = typeof e?.code === "string" ? e.code : "invalid";
       // without permission every further call would be refused as well
-      if (code === "not_granted") { refused = true; queue.length = 0; set({ error: code, state: Object.fromEntries(TASKS.map((k) => [k, doc.state[k] === "done" ? "done" : "fail"])) as Doc["state"] }); }
+      if (code === "not_granted" || code === "signed_out") { refused = true; queue.length = 0; set({ error: code, state: Object.fromEntries(TASKS.map((k) => [k, doc.state[k] === "done" ? "done" : "fail"])) as Doc["state"] }); }
       else set({ error: code, state: { ...doc.state, [t]: "fail" } });
     }
   }
   queueMicrotask(next);
-  return { doc, cite: (add) => { const n = doc.A.cites.length; set({ A: { ...doc.A, cites: [...doc.A.cites, ...add] } }); return n; }, again: (t) => { if (doc.state[t] !== "fail") return; refused = false; queue.push(t); set({ state: { ...doc.state, [t]: "wait" } }); next(); } };
+  return { doc, stop: () => { gone = true; }, cite: (add) => { const n = doc.A.cites.length; set({ A: { ...doc.A, cites: [...doc.A.cites, ...add] } }); return n; }, again: () => {
+    const lost = TASKS.filter((t) => doc.state[t] === "fail");
+    if (!lost.length) return;
+    refused = false; queue.push(...lost);
+    set({ error: undefined, state: { ...doc.state, ...Object.fromEntries(lost.map((t) => [t, "wait"])) } });
+    next();
+  } };
 }
 
 export type Answered = { a: string; refs: { n: number; cite: Analysis["cites"][number] | null }[] };

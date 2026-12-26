@@ -13,9 +13,10 @@ export type Ui = { lang: Lang; w: Words; b: Book; sel: Pick | null; fresh: boole
 export const UiContext = createContext<Ui>(null as unknown as Ui);
 export const useUi = () => useContext(UiContext);
 
-export const keyOf = (at: Ref[]) => at.map((r) => `${r.c}${r.k === undefined ? "" : `.${r.k}`}${r.pct ? "p" : ""}`).join("_");
+export const keyOf = (at: Ref[], id = "") => at.map((r) => `${r.c}${r.k === undefined ? "" : `.${r.k}`}${r.pct ? "p" : ""}`).join("_") + (id && `~${id}`);
 export const calm = () => matchMedia("(prefers-reduced-motion:reduce)").matches;
-export const phone = () => innerWidth < 600;
+/** Too little room for the filing beside the answers: it opens over them. The stylesheet draws the line at the same sizes. */
+export const phone = () => innerWidth < 600 || innerHeight < 500;
 
 /** Draws a mark that fits the element it stands in, and again when that element changes size. */
 export function Mark({ kind, id, go }: { kind: "full" | "under" | "row" | "wave" | "ring"; id?: string; go?: boolean }) {
@@ -31,7 +32,7 @@ export function Mark({ kind, id, go }: { kind: "full" | "under" | "row" | "wave"
       else if (kind === "under") { const o = size * 0.05, h = Math.max(size * 0.2, 5); put(-o, H / 2 + size * 0.36, W + 2 * o, h, stroke(W + 2 * o, h, k)); }
       else if (kind === "row") { const h = phone() ? H - 8 : 30; put(-9, (H - h) / 2, W + 18, h, stroke(W + 18, h, k)); }
       else if (kind === "wave") put(0, H - 3, W, 6, wave(W));
-      else put(-14, -7, W + 23, H + 15, ring(W + 23, H + 15));
+      else put(-11, -4, W + 19, H + 8, ring(W + 19, H + 8));
     };
     draw();
     const ro = new ResizeObserver(draw);
@@ -47,35 +48,50 @@ export function F({ f, big, children, className = "" }: { f: Fig | null | undefi
   if (!f) return <span className="nil">–</span>;
   const body = children ?? <Unit t={f.t} />;
   if (!f.at.length) return <span className={`num ${className}`}>{body}</span>;
-  const key = keyOf(f.at), on = u.sel?.key === key;
+  const key = keyOf(f.at, f.id), on = u.sel?.key === key;
   return (
     <button type="button" className={`fig ${big ? "big" : "q"} ${className}`} aria-pressed={on} onClick={() => u.pick({ key, at: f.at, how: f.how })}>
       {body}{on ? <Mark kind="full" id={key} go={u.fresh} /> : big ? <Mark kind="under" id={key} /> : null}
     </button>
   );
 }
-/** "655.9 亿元": the unit is set smaller where the stylesheet asks for it. */
+/** "655.9 亿元": the unit is set smaller where the stylesheet asks for it. The closing bracket of a negative hangs, so that digits stand under digits. */
 const Unit = ({ t }: { t: string }) => {
+  if (/^\(.*\)$/.test(t)) return <>{t.slice(0, -1)}<span className="hb">)</span></>;
   const m = t.match(/^([−(]?)((?:HK\$|US\$|RMB)?)([\d,.–]+%?)(.*)$/);
   return m && (m[2] || m[4]) ? <>{m[1]}{m[2] && <u>{m[2]}</u>}{m[3]}{m[4] && <u>{m[4]}</u>}</> : <>{t}</>;
 };
 
-/** Text with figures in it. */
+/** Running text. A number never leaves its unit at the end of a line. */
+export function Tx({ t }: { t: string }) {
+  return <>{air(t).split(/((?:人民币 )?\d[\d,.]*\u00a0(?:[亿万千]+(?:[港美]?元|部|台|股|人|次|个|家|套|件|颗|吨|平方米)?|[港美]元|百万元|平方米|小时|[\u4e00-\u9fff]))/).map((x, i) => (i % 2 ? <span className="nb" key={i}>{x}</span> : x))}</>;
+}
+
+/** Text with figures in it. A figure keeps the punctuation that follows it. */
 export function T({ s, big }: { s: Seg[]; big?: boolean }) {
-  return <>{s.map((x, i) => (isFig(x) ? <F key={i} f={x} big={big} /> : <span key={i}>{air(x.replaceAll("|", ""))}</span>))}</>;
+  const out: ReactNode[] = [];
+  for (let i = 0; i < s.length; i++) {
+    const x = s[i], next = s[i + 1];
+    if (!isFig(x)) { out.push(<Tx key={i} t={x.replaceAll("|", "")} />); continue; }
+    const stop = typeof next === "string" ? next.match(/^[，。；、：,.;:!?）)]+/)?.[0] : undefined;
+    if (!stop) { out.push(<F key={i} f={x} big={big} />); continue; }
+    out.push(<span className="nb" key={i}><F f={x} big={big} />{stop}</span>, <Tx key={`t${i}`} t={(next as string).slice(stop.length).replaceAll("|", "")} />);
+    i++;
+  }
+  return <>{out}</>;
 }
 
 /** The sentence at the top of a view. Chinese breaks only between phrases, and a new sentence takes a new line. */
 export function Answer({ s }: { s: Seg[] }) {
   const u = useUi();
-  if (u.lang === "en") return <h1 className="ans"><T s={s} big /></h1>;
+  if (u.lang === "en") return <h1 className="ans" tabIndex={-1}><T s={s} big /></h1>;
   const groups: Seg[][] = [[]];
   for (const x of s) {
     if (isFig(x)) { groups.at(-1)!.push(x); continue; }
     x.split("|").forEach((t, i) => { if (i) groups.push([]); if (t) groups.at(-1)!.push(t); });
   }
   const all = groups.filter((g) => g.length), ends = (g: Seg[]) => { const z = g.at(-1); return typeof z === "string" && z.endsWith("。"); };
-  return <h1 className="ans">{all.map((g, i) => <Fragment key={i}><span className="ph"><T s={g} big /></span>{ends(g) && i < all.length - 1 && <br />}</Fragment>)}</h1>;
+  return <h1 className="ans" tabIndex={-1}>{all.map((g, i) => <Fragment key={i}><span className="ph"><T s={g} big /></span>{ends(g) && i < all.length - 1 && <br />}</Fragment>)}</h1>;
 }
 
 /** The page a statement comes from. Clicking it marks the words there. */
@@ -90,10 +106,21 @@ export function Page({ c }: { c: number | number[] | undefined | null }) {
   );
 }
 
-/** Words that end with their page. The tag keeps the last word with it, so it never starts a line alone. */
-export function Cited({ t, c }: { t: string; c: number | number[] | undefined | null }) {
-  const s = air(t).trimEnd(), k = /[\u4e00-\u9fff。；）」]$/.test(s) ? s.length - 2 : Math.max(s.lastIndexOf(" ") + 1, s.length - 16);
-  return <>{s.slice(0, k)}<span className="nb">{s.slice(k)}<Page c={c} /></span></>;
+/** Where the last word of a text begins: it stays on one line with the page tag behind it. */
+export function tailAt(s: string): number {
+  let k = /[\u4e00-\u9fff。；）」]$/.test(s) ? Math.max(0, s.length - 2) : Math.max(s.lastIndexOf(" ") + 1, s.length - 16);
+  while (k > 0 && /[\d.,%\u00a0亿万千百港美]/.test(s[k - 1])) k--;
+  return k;
+}
+/** Words that end with their page. A click anywhere on them opens it; the tag is there for the keyboard. */
+export function Cited({ t, c }: { t: string; c: number | undefined | null }) {
+  // the page tag closes the sentence
+  const u = useUi(), s = air(t).trimEnd().replace(/。$|(?<!\b(?:Ltd|Inc|Co|Corp|No|[A-Z]))\.$/, ""), k = tailAt(s), at = typeof c === "number" ? [{ c }] : null;
+  return (
+    <span className={at ? "cite" : undefined} onClick={at ? (e) => { if (!(e.target as Element).closest("button") && getSelection()?.isCollapsed !== false) u.pick({ key: keyOf(at), at }); } : undefined}>
+      <Tx t={s.slice(0, k)} /><span className="nb">{s.slice(k)}<Page c={c} /></span>
+    </span>
+  );
 }
 
 /** A statement of the model with its page. */

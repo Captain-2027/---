@@ -4,25 +4,29 @@ import { air } from "./book.ts";
 import type { Doc, Reply } from "./doc.ts";
 import { loc } from "./format.ts";
 import { answer, claude, type Sample } from "./live.ts";
-import { keyOf, Page, useUi } from "./ui.tsx";
+import { keyOf, Page, tailAt, Tx, useUi } from "./ui.tsx";
 
 type Turn = { q: string; state: "find" | "write" | "done" | "off" | "fail"; text: string; reply?: Reply; error?: string };
 
 /** One question at a time under the answers. Prepared questions open at once; any other goes to Claude with the pages that fit it. */
 export function Ask({ doc, cite }: { doc: Doc; cite(add: Cite[]): number }) {
-  const u = useUi(), { w, lang } = u;
+  const u = useUi(), { w, lang } = u, now = useRef(u);
+  now.current = u;
   const [turn, setTurn] = useState<Turn | null>(null), [q, setQ] = useState(""), [fn, setFn] = useState<Sample | null | undefined>(undefined);
   const past = useRef<{ q: string; a: string }[]>([]), stop = useRef<AbortController | null>(null), box = useRef<HTMLInputElement>(null), out = useRef<HTMLDivElement>(null);
   useEffect(() => { let on = true; claude().then((f) => on && setFn(() => f)); return () => { on = false; stop.current?.abort(); }; }, []);
   // a prepared answer follows the language of the page; a live one was written in the language it was asked in
   const prepared = (t: string) => doc.qa.find((x) => Object.values(x.q).some((s) => same(s, t)));
   useEffect(() => { if (turn?.state === "done") { const p = prepared(turn.q); if (p?.[lang]) setTurn({ ...turn, q: loc(p.q, lang), reply: p[lang] }); } }, [lang]);
-  const show = (r: Reply) => { const first = Number(r.a.match(/\[(\d+)\]/)?.[1]), c = r.at[first]; if (c !== undefined) { const at = [{ c }]; u.pick({ key: keyOf(at), at }, true); } };
+  const show = (r: Reply) => { const first = Number(r.a.match(/\[(\d+)\]/)?.[1]), c = r.at[first]; if (c !== undefined) { const at = [{ c }]; now.current.pick({ key: keyOf(at), at }, true); } };
 
   async function send(text: string) {
     const t = text.trim();
     if (!t) return box.current?.focus();
-    stop.current?.abort();
+    // a new question takes the place of one that is still running
+    const before = stop.current;
+    stop.current = null;
+    before?.abort();
     setQ("");
     out.current?.scrollTo(0, 0);
     const p = prepared(t)?.[lang];
@@ -41,8 +45,11 @@ export function Ask({ doc, cite }: { doc: Doc; cite(add: Cite[]): number }) {
       setTurn({ q: t, state: "done", text: "", reply });
       show(reply);
     } catch (e: any) {
-      if (stop.current !== ctl && ctl.signal.aborted) return;
-      setTurn(e?.code === "cancelled" ? (seen ? { q: t, state: "done", text: "", reply: { a: seen.replace(/\s*\[\d+\]/g, ""), at: {} } } : null) : { q: t, state: "fail", text: seen, error: e?.code });
+      if (stop.current !== ctl) return;
+      if (e?.code !== "cancelled" && !ctl.signal.aborted) setTurn({ q: t, state: "fail", text: seen, error: e?.code });
+      else if (seen) setTurn({ q: t, state: "done", text: "", reply: { a: seen.replace(/\s*\[\d+\]/g, ""), at: {} } });
+      // stopped before a word came: the question goes back into the box
+      else { setTurn(null); setQ(t); box.current?.focus({ preventScroll: true }); }
     }
   }
   const busy = turn?.state === "find" || turn?.state === "write";
@@ -77,9 +84,9 @@ export function Text({ a, at }: Reply) {
   const { b, w } = useUi();
   const line = (t: string) => t.split(/((?:\s*\[\d+\])+)/).map((x, i, all) => {
     // the last word before a page tag goes with the tag
-    const cut = (s: string) => { const a = air(s).trimEnd(); return /[\u4e00-\u9fff。；）」]$/.test(a) ? a.length - 2 : Math.max(a.lastIndexOf(" ") + 1, a.length - 16); };
-    if (i % 2 === 0) return <Fragment key={i}>{all[i + 1] ? air(x).trimEnd().slice(0, cut(x)) : air(x)}</Fragment>;
-    const tail = air(all[i - 1]).trimEnd().slice(cut(all[i - 1]));
+    const words = (s: string) => air(s).trimEnd();
+    if (i % 2 === 0) return <Tx key={i} t={all[i + 1] ? words(x).slice(0, tailAt(words(x))) : air(x)} />;
+    const tail = words(all[i - 1]).slice(tailAt(words(all[i - 1])));
     const by = new Map<number, number[]>();
     let lost = false;
     for (const m of x.matchAll(/\[(\d+)\]/g)) { const c = at[Number(m[1])]; if (c === undefined) lost = true; else { const p = b.A.cites[c].p; by.set(p, [...(by.get(p) ?? []), c]); } }

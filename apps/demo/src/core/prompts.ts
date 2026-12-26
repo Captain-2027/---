@@ -32,7 +32,7 @@ const nameList = (names: Name[], pages: Page[], lang: Lang | "both") => {
 };
 
 const fill = (t: string, lang: Lang | "both") =>
-  t.replaceAll("{{LANG}}", LANG[lang].rule).replaceAll("{{LOC}}", LANG[lang].loc).replaceAll("{{SAID}}", LANG[lang].said);
+  t.replaceAll("{{LANG}}", LANG[lang].rule).replaceAll("{{LOC}}", LANG[lang].loc).replaceAll("{{SAID}}", LANG[lang].said).replaceAll("{{SAID+}}", LANG[lang].said.slice(1, -1));
 
 export function taskPrompt(tpl: Templates, task: TaskKey | "investors", pages: Page[], lang: Lang | "both", names: Name[] = []): string {
   const body = tpl[task].replace("{{INVESTORS}}", tpl._investors.trim());

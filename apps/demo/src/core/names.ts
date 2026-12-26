@@ -1,5 +1,6 @@
 import type { Chapter, Page } from "./types.ts";
-import { linesOf } from "./layout.ts";
+import { flows, linesOf } from "./layout.ts";
+import { simplified } from "./simplified.ts";
 
 /**
  * Names the filing prints in both languages: "Mr. Zhu Zhaojiang (竺兆江)", "Hisense Finance Co., Ltd. (海信集團財務有限公司)".
@@ -19,7 +20,7 @@ const SKIP = new Set(["contents", "accountants", "interim", "proforma", "forecas
 
 /** The run of name words that ends right before the bracket. */
 function before(text: string): string {
-  const words = text.trimEnd().split(" ");
+  const words = text.trimEnd().split("\n").at(-1)!.split(" ");
   const out: string[] = [];
   let depth = 0;
   for (let i = words.length - 1; i >= 0 && out.length < 14; i--) {
@@ -33,7 +34,7 @@ function before(text: string): string {
     if (TITLE.test(w) || /^[“"]/.test(w)) break;
   }
   while (out.length && (SMALL.has(out[0].toLowerCase()) || /^[)&-]/.test(out[0]))) out.shift();
-  return out.join(" ").replace(/^[“"(]+/, "").replace(/[*,]+$/, "").trim();
+  return out.join(" ").replace(/^[“"(]+/, "").replace(/^(?:Refers? to|Our) /, "").replace(/[*,]+$/, "").trim();
 }
 
 export function readNames(pages: Page[], chapters: Chapter[]): Name[] {
@@ -41,11 +42,10 @@ export function readNames(pages: Page[], chapters: Chapter[]): Name[] {
   const seen = new Map<string, Name>();
   for (const p of pages) {
     if (off.some((c) => p.n >= c.from && p.n <= c.to)) continue;
-    const text = linesOf(p).map((l) => l.text).join(" ").replace(/\s+/g, " ");
-    if (!HAN.test(text)) continue;
+    const lines = linesOf(p);
     // one level of brackets may stand inside: 北京傳佳力企業管理合夥企業(有限合夥)
-    for (const m of text.matchAll(/[(（]((?:[^()（）]|[(（][^()（）]*[)）])*)[)）]/gu)) {
-      const zh = m[1].replace(/\s+/g, "").replace(/[,，;；].*$/, "");
+    if (lines.some((l) => HAN.test(l.text))) for (const text of flows(lines)) for (const m of text.matchAll(/[(（]((?:[^()（）]|[(（][^()（）]*[)）])*)[)）]/gu)) {
+      const zh = m[1].replace(/\s+/g, "").replace(/[(（]\d+[)）]/g, "").replace(/[,，;；].*$/, "");
       if (!HAN.test(zh[0] ?? "") || /[a-z]{3,}|\d{3,}/.test(zh) || LAW.test(zh) || zh.length < 2 || zh.length > 40) continue;
       const en = before(text.slice(Math.max(0, m.index! - 160), m.index!));
       const person = TITLE.test(en.split(" ")[0]);
@@ -80,6 +80,11 @@ export function shortZh(name: string): string {
   const s = name.replace(/[（(][^（）()]*[）)]/g, "").replace(/(股份)?有限(责任)?公司$|公司$/, "").trim();
   const rest = s.replace(new RegExp(`^(?:${PLACES})(?:省|市)?`), "");
   return [...rest].length >= 3 && !COMMON.test(rest) ? rest : s || name;
+}
+
+/** Put the printed Chinese names beside those of the shareholders and investors. */
+export function addZh(deal: { holders: { name: string; zh?: string }[]; investors: { name: string; zh?: string }[] } | undefined, names: Name[]): void {
+  for (const x of [...(deal?.holders ?? []), ...(deal?.investors ?? [])]) { const zh = zhName(names, x.name.replace(/\s*\([^)]*\)\s*$/, "")) ?? zhName(names, x.name); if (zh) x.zh = simplified(zh); }
 }
 
 /** The printed Chinese name of a person or legal entity, or null. A heading may have run into the name before it. */

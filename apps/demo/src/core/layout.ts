@@ -65,6 +65,52 @@ export function joinLine(items: Item[]): string {
   return s.replace(/\s+/g, " ").trim();
 }
 
+/**
+ * The text of a page column by column, so that the cells of a table are not read across: a name in the left cell and
+ * the Chinese in the right one do not belong together. Ordinary paragraphs come out as they are, one to a line.
+ */
+export function flows(lines: Line[]): string[] {
+  type Part = { x0: number; x1: number; items: Item[] };
+  type Col = { x0: number; x1: number; end: number; text: string };
+  const out: Col[] = [];
+  let open: Col[] = [];
+  const foot = (s: Part) => Math.max(...s.items.map((i) => i.y + i.h));
+  const start = (s: Part) => { const c = { x0: s.x0, x1: s.x1, end: foot(s), text: joinLine(s.items) }; out.push(c); open.push(c); };
+  for (const l of lines) {
+    const parts: Part[] = [];
+    for (const it of l.items) {
+      const s = parts.at(-1);
+      if (s && it.x - s.x1 < Math.max(6, it.h * 0.9)) { s.items.push(it); s.x1 = Math.max(s.x1, it.x + it.w); }
+      else parts.push({ x0: it.x, x1: it.x + it.w, items: [it] });
+    }
+    const over = (s: Part, c: Col) => Math.max(0, Math.min(s.x1, c.x1) - Math.max(s.x0, c.x0));
+    const home: (Col | null)[] = [];
+    for (let i = 0; i < parts.length; i++) {
+      const s = parts[i], hit = open.filter((c) => over(s, c) > 0.4 * Math.min(s.x1 - s.x0, c.x1 - c.x0));
+      // words of a justified line stand far apart: without a column of its own a part belongs to its left neighbour
+      if (i && !hit.length && s.x0 - parts[i - 1].x1 < l.h * 2) { parts[i - 1].items.push(...s.items); parts[i - 1].x1 = s.x1; parts.splice(i--, 1); continue; }
+      // a line that runs across several columns ends them
+      if (hit.length > 1) open = open.filter((c) => !hit.includes(c));
+      home.push(hit.length === 1 ? hit[0] : null);
+    }
+    // a wide gap inside one column: a table begins here
+    for (const c of new Set(home)) if (c) {
+      const own = parts.filter((_, i) => home[i] === c), gaps = own.slice(1).map((s, i) => s.x0 - own[i].x1), wide = Math.max(...gaps);
+      // a justified line has the same gap between all its words and ends at the edge of the column
+      const even = gaps.length > 1 && wide < l.h * 5 && Math.min(...gaps) > wide * 0.6 && Math.abs(own.at(-1)!.x1 - c.x1) < 4;
+      if (wide > l.h * 2.5 && !even) { open = open.filter((o) => o !== c); home.forEach((h, i) => { if (h === c) home[i] = null; }); }
+    }
+    parts.forEach((s, i) => {
+      const c = home[i];
+      if (!c) return start(s);
+      const it = s.items[0];
+      c.text += (it.y - c.end > it.h * 0.75 ? "\n" : " ") + joinLine(s.items);
+      c.x0 = Math.min(c.x0, s.x0); c.x1 = Math.max(c.x1, s.x1); c.end = Math.max(c.end, foot(s));
+    });
+  }
+  return out.map((c) => c.text.replace(/[^\S\n]+/g, " "));
+}
+
 const LEADER = /(?:\s?[.·…]\s?){4,}/g;
 
 /** Text that keeps columns apart, for the model to read tables. Dot leaders are dropped. */

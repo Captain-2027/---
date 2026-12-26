@@ -3,8 +3,10 @@ import { linesOf } from "./layout.ts";
 
 /** Letters and digits only, so quotes match across line breaks, hyphenation, ligatures and quote styles. */
 const LIG: Record<string, string> = { "ﬁ": "fi", "ﬂ": "fl", "ﬀ": "ff", "ﬃ": "ffi", "ﬄ": "ffl" };
+const digit = (c: string | undefined) => !!c && c >= "0" && c <= "9";
 export function squash(s: string): string {
-  return s.normalize("NFKC").replace(/[ﬁﬂﬀﬃﬄ]/g, (c) => LIG[c]).toLowerCase().replace(/[^\p{L}\p{N}%.]/gu, "").replace(/\.(?!\d)/g, "");
+  // a full stop counts only inside a number: "3.5" keeps it, "No.3" and "U.S. 57" do not
+  return s.normalize("NFKC").replace(/[ﬁﬂﬀﬃﬄ]/g, (c) => LIG[c]).toLowerCase().replace(/\./g, (c, i: number, t: string) => (digit(t[i - 1]) && digit(t[i + 1]) ? c : "")).replace(/[^\p{L}\p{N}%.]/gu, "");
 }
 
 type Stream = { text: string; at: { item: Item; from: number; to: number }[] };
@@ -13,19 +15,20 @@ type Stream = { text: string; at: { item: Item; from: number; to: number }[] };
 function stream(lines: Line[]): Stream {
   let text = "";
   const at: Stream["at"] = [];
-  for (const l of lines) for (const it of l.items) {
+  for (const l of lines) l.items.forEach((it, n) => {
     const chars = [...it.s];
+    // a number may be cut into two items; they then touch
+    const touch = (a?: Item, b?: Item) => !!a && !!b && b.x - (a.x + a.w) < b.h * 0.14, L = l.items[n - 1], R = l.items[n + 1];
     chars.forEach((c, i) => {
-      // a full stop only counts between digits; look at the neighbours inside the item
-      const keep = c === "." ? /\d/.test(chars[i + 1] ?? "") && /\d/.test(chars[i - 1] ?? "") : true;
+      const keep = c !== "." || (digit(chars[i + 1] ?? (touch(it, R) ? R.s[0] : "")) && digit(chars[i - 1] ?? (touch(L, it) ? L.s.at(-1) : "")));
       const q = keep ? c.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}%.]/gu, "") : "";
       for (const k of q) { text += k; at.push({ item: it, from: i / chars.length, to: (i + 1) / chars.length }); }
     });
-  }
+  });
   return { text, at };
 }
 
-const cache = new WeakMap<Page, { lines: Line[]; s: Stream }>();
+const cache = new WeakMap<Page, { lines: Line[]; s: Stream; drawn?: Stream }>();
 function prep(p: Page) {
   let c = cache.get(p);
   if (!c) { const lines = linesOf(p); cache.set(p, (c = { lines, s: stream(lines) })); }
@@ -52,9 +55,12 @@ export type Hit = { boxes: Box[]; exact: boolean };
 
 /** Find a quote on a page. Null when it is not there: the caller must then treat the item as unproven. */
 export function findQuote(p: Page, quote: string): Hit | null {
-  const { s } = prep(p);
-  const q = squash(quote);
+  const c = prep(p), q = squash(quote);
   if (q.length < 4) return null;
+  // read line by line, as the model did; else in the order the file draws the page, which keeps the cells of a table and side-by-side columns whole
+  return within(p, c.s, q) ?? within(p, (c.drawn ??= stream([{ items: p.items, y: 0, h: 0, text: "" }])), q);
+}
+function within(p: Page, s: Stream, q: string): Hit | null {
   const i = s.text.indexOf(q);
   if (i >= 0) return { boxes: boxes(p, s.at.slice(i, i + q.length)), exact: true };
   // allow small differences: anchor on the start and the end of the quote
@@ -156,6 +162,37 @@ export function findRow(p: Page, label: string, values: (string | null)[], below
   const y0 = Math.min(...ink.map((x) => x.y)), y1 = Math.max(...ink.map((x) => x.y + x.h));
   const box = (it: Item): Box => [round(it.x / p.w), round(it.y / p.h), round(it.w / p.w), round(it.h / p.h)];
   return { row: [[round(x0 / p.w), round(y0 / p.h), round((x1 - x0) / p.w), round((y1 - y0) / p.h)]], cells: b.cells.map((c) => (c ? box(c) : null)), label: b.label };
+}
+
+/**
+ * Figures told in a sentence instead of a table: "turnover days were 15.5 days, 12.1 days and 13.7 days in 2023, 2024 and 2025".
+ * The label and all values, in order, must stand within a few lines; the closest group wins.
+ */
+export function findProse(p: Page, label: string, values: (string | null)[], span = 8): RowHit | null {
+  const { lines } = prep(p), bare = (v: string) => v.replace(/[^\d.]/g, "").replace(/^\.+|\.+$/g, "");
+  const want = values.map((v) => (v ? bare(v) : "")), lab = words(label), first = want.find(Boolean);
+  if (!lab.length || want.filter(Boolean).length < 2) return null;
+  const toks = lines.flatMap((l, i) => l.items.flatMap(splitItem).map((t) => ({ t, i, v: bare(t.s) })));
+  let best: { from: number; to: number; cells: (Item | null)[] } | null = null;
+  toks.forEach((s, n) => {
+    if (s.v !== first) return;
+    let k = n;
+    const cells: (Item | null)[] = [];
+    for (const w of want) {
+      if (!w) { cells.push(null); continue; }
+      while (k < toks.length && toks[k].i <= s.i + span && toks[k].v !== w) k++;
+      if (k === toks.length || toks[k].i > s.i + span) return;
+      cells.push(toks[k++].t);
+    }
+    const to = toks[k - 1].i;
+    if (best && to - s.i >= best.to - best.from) return;
+    if (covers(lab, words(lines.slice(Math.max(0, s.i - 1), to + 1).map((l) => l.text).join(" "))) < 1) return;
+    best = { from: s.i, to, cells };
+  });
+  const b = best as { from: number; to: number; cells: (Item | null)[] } | null;
+  if (!b) return null;
+  const box = (it: Item): Box => [round(it.x / p.w), round(it.y / p.h), round(it.w / p.w), round(it.h / p.h)];
+  return { row: boxes(p, lines.slice(b.from, b.to + 1).flatMap((l) => l.items.map((item) => ({ item, from: 0, to: 1 })))), cells: b.cells.map((c) => (c ? box(c) : null)), label: "beside" };
 }
 
 /** Some filings set several figures in one text run: cut it at the spaces. */

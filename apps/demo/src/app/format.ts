@@ -1,4 +1,5 @@
 import type { Period } from "../core/schema.ts";
+import { num } from "../core/num.ts";
 import type { Lang } from "../core/prompts.ts";
 
 export type Loc = { zh?: string; en?: string };
@@ -20,17 +21,30 @@ export const currency = (c: string) => {
   return /HK/.test(c.toUpperCase()) ? "HKD" : /US/.test(c.toUpperCase()) ? "USD" : k === "CNY" || k === "RMB" ? "RMB" : k;
 };
 
-/** An amount given in millions, as a reader would say it: 655.9 亿元, RMB65.6bn. Always without a sign unless `sign` is set. */
-export function money(million: number, cur: string, lang: Lang, sign = false): string {
-  const c = CUR[currency(cur)] ?? { zh: ` ${cur}`, en: `${cur} ` };
-  const s = sign && million < 0 ? MINUS : "", a = Math.abs(million);
-  if (lang === "zh") {
-    const yi = a / 100;
-    if (yi >= 1) return `${s}${trim(yi, yi >= 10 ? 1 : 2)} 亿${c.zh}`;
-    return `${s}${trim(a * 100, 0)} 万${c.zh}`;
-  }
-  if (a >= 1000) return `${s}${c.en}${trim(a / 1000, a >= 10_000 ? 1 : 2)}bn`;
-  return `${s}${c.en}${trim(a, a >= 100 ? 0 : 1)}m`;
+/** An amount given in millions, in the three parts a reader sees: currency, number, unit. `like` is the amount that sets the unit. */
+function parts(million: number, cur: string, lang: Lang, like?: number): [string, string, string] {
+  const c = CUR[currency(cur)] ?? { zh: ` ${cur}`, en: `${cur} ` }, a = Math.abs(million), size = like ?? a;
+  if (lang === "zh") return size >= 100 ? ["", trim(a / 100, size >= 1000 ? 1 : 2), ` 亿${c.zh}`] : ["", trim(a * 100, 0), ` 万${c.zh}`];
+  return size >= 1000 ? [c.en, trim(a / 1000, size >= 10_000 ? 1 : 2), "bn"] : [c.en, trim(a, size >= 100 ? 0 : 1), "m"];
+}
+/** An amount as a reader would say it: 655.9 亿元, RMB65.6bn. Always without a sign unless `sign` is set. */
+export const money = (million: number, cur: string, lang: Lang, sign = false, like?: number): string => `${sign && million < 0 ? MINUS : ""}${parts(million, cur, lang, like).join("")}`;
+/** One unit for amounts that are read together, set by the largest. None when it would make the smallest unreadable. */
+export function together(xs: (number | null)[], lang: Lang): number | undefined {
+  const v = xs.filter((x): x is number => !!x).map(Math.abs);
+  return v.length > 1 && Math.min(...v) >= (lang === "zh" ? 10 : 100) ? Math.max(...v) : undefined;
+}
+/** Printed amounts said the reader's way: "HK$3,118.1 million" is 31.2 亿港元, and "HK$76,531.1 million to HK$76,834.4 million" is 765.3–768.3 亿港元. */
+export function amountText(text: string, lang: Lang, like?: number): string {
+  const cur = String.raw`(HK\$|US\$|RMB|HKD|USD)`, n = String.raw`\s?([\d,]+(?:\.\d+)?)(?:\s*(million|billion))?`;
+  const m = text.trim().match(new RegExp(`^(?:approximately |about )?${cur}${n}(?:\\s*(?:to|and|[-–—])\\s*${cur}?${n})?$`, "i"));
+  if (!m) return text;
+  const at = (k: number) => { const v = num(m[k + 1])!, u = (m[k + 2] ?? (k === 1 ? m[6] : m[3]))?.toLowerCase(); return u === "billion" ? v * 1000 : u ? v : v < 1e5 ? null : v / 1e6; };
+  const a = at(1), b = m[5] ? at(4) : null;
+  if (a === null || (m[5] && b === null)) return text;
+  if (b === null) return money(a, m[1], lang, false, like);
+  const [pre, x] = parts(a, m[1], lang, like ?? Math.max(a, b)), [, y, post] = parts(b, m[4] ?? m[1], lang, like ?? Math.max(a, b));
+  return `${pre}${x === y ? x : `${x}–${y}`}${post}`;
 }
 
 /** Table figures in millions, brackets for negatives as in the filing. */

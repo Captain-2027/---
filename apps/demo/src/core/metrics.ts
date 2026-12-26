@@ -1,5 +1,5 @@
 import type { Raw, Statements } from "./schema.ts";
-import { num } from "./num.ts";
+import { inMillion, num, toMillion } from "./num.ts";
 
 /**
  * Ratios and warning signs. Everything here is arithmetic on printed figures; the model is not involved.
@@ -72,12 +72,13 @@ export function disclosed(S: Statements, key: string): (Point | null)[] | null {
 
 export function ratios(S: Statements): Ratio[] {
   const rev = line(S, "pl", "revenue"), gp = line(S, "pl", "gross_profit"), np = line(S, "pl", "profit");
-  const eq = line(S, "bs", "total_equity"), rec = line(S, "bs", "receivables"), ta = totalAssets(S), tl = totalLiabilities(S);
+  const eq = line(S, "bs", "total_equity"), rec = line(S, "bs", "receivables"), inv = line(S, "bs", "inventories"), cost = line(S, "pl", "cost"), ta = totalAssets(S), tl = totalLiabilities(S);
   const has = (key: string) => rowOf(S, "bs", key) !== undefined;
   const make = (key: RatioKey, unit: Ratio["unit"], f: (i: number) => number | null, at: (i: number) => Ref[], d = 1, own = true): Ratio => {
     const said = disclosed(S, key);
     return { key, unit, points: S.periods.map((p, i) => {
-      const s = said?.[i];
+      // some filings double a half year's return without saying so: a part year is not set beside full years
+      const s = key === "roe" && p.months !== 12 ? null : said?.[i];
       if (s) return s;
       const v = own ? f(i) : null;
       return { period: p.key, value: v === null || !Number.isFinite(v) ? null : round(v, d), refs: v === null ? [] : at(i), printed: false };
@@ -105,18 +106,23 @@ export function ratios(S: Statements): Ratio[] {
       const avg = o >= 0 && rec[o] !== null ? (a + rec[o]!) / 2 : a;
       return (avg / rev[i]!) * S.periods[i].months * (365 / 12);
     }, (i) => [...refs(S, "bs", "receivables", openOf(S, i)), ...refs(S, "bs", "receivables", dateOf(S, i)), ...refs(S, "pl", "revenue", i)], 0),
+    make("inventory_days", "days", (i) => {
+      const d = dateOf(S, i), o = openOf(S, i), a = inv[d] ?? null, c = cost[i];
+      if (d < 0 || a === null || !c) return null;
+      const avg = o >= 0 && inv[o] !== null ? (a + inv[o]!) / 2 : a;
+      return (avg / Math.abs(c)) * S.periods[i].months * (365 / 12);
+    }, (i) => [...refs(S, "bs", "inventories", openOf(S, i)), ...refs(S, "bs", "inventories", dateOf(S, i)), ...refs(S, "pl", "cost", i)], 0),
     // these are shown only when the filing prints them
-    make("inventory_days", "days", () => null, () => [], 1, false),
     make("current_ratio", "x", () => null, () => [], 1, false),
     make("gearing", "%", () => null, () => [], 1, false),
   ];
   return all.filter((r) => r.points.some((p) => p.value !== null));
 }
 
-export type FlagKey = "loss" | "cash" | "equity" | "margin" | "receivables" | "customers" | "related";
+export type FlagKey = "loss" | "cash" | "equity" | "debt" | "margin" | "oneoff" | "receivables" | "inventories" | "customers" | "suppliers" | "related";
 export type Level = "high" | "watch" | "clear" | "unknown";
 export type Flag = {
-  key: FlagKey; level: Level; unit: "%" | "days" | "money" | "none";
+  key: FlagKey; level: Level; unit: "%" | "days" | "money" | "x" | "none";
   /** Figures behind the check, oldest first. */
   points: Point[];
 };
@@ -124,13 +130,43 @@ export type Flag = {
 /** Limits used by the checks. Shown in the interface next to each check. */
 export const LIMITS = {
   margin: { watch: 2, high: 5 },          // points of gross margin lost against the year before
+  oneoff: { watch: 20, high: 50 },        // % of profit before tax: either way, and from gains
   receivables: { watch: 90, high: 150 },  // days
+  inventories: { watch: 20, high: 50 },   // % more turnover days than a year before, or than in the last full year
   customers: { watch: 30, high: 50, single: 30 }, // % of revenue: five largest, five largest, largest
+  suppliers: { watch: 50, high: 70, single: 50 }, // % of purchases; makers of goods often buy from few
 };
 const over = (v: number | null | undefined, l: { watch: number; high: number }): Level =>
   v === null || v === undefined ? "unknown" : v >= l.high ? "high" : v >= l.watch ? "watch" : "clear";
 
 type WithC = { c?: number };
+type Trade = Raw["revenue"]["customers"];
+const share = (key: "customers" | "suppliers", x: Trade): Flag => {
+  const a = num(x.top5.at(-1)?.pct), b = num(x.top1.at(-1)?.pct), L = LIMITS[key];
+  return {
+    key, unit: "%", level: a === null && b === null ? "unknown" : (b ?? 0) >= L.single ? "high" : over(a ?? 0, L),
+    points: x.top5.map((s) => ({ period: s.period, value: num(s.pct), refs: (s as WithC).c === undefined ? [] : [{ c: (s as WithC).c! }], printed: true })),
+  };
+};
+
+/** Money at hand against borrowings due within a year, at each balance sheet date. */
+export function cover(S: Statements): Point[] {
+  const cash = line(S, "bs", "cash"), put = line(S, "bs", "investments"), due = line(S, "bs", "borrowings_current");
+  return S.dates.map((d, i) => ({
+    period: d.key, printed: false, value: cash[i] === null || !due[i] ? null : round((cash[i]! + (put[i] ?? 0)) / Math.abs(due[i]!), 2),
+    refs: ["cash", "investments", "borrowings_current"].flatMap((k) => refs(S, "bs", k, i)),
+  }));
+}
+/** What one-off items did to the result, gains less losses, against profit or loss before tax. Below zero when they lowered it. */
+export function oneoff(S: Statements): Point[] {
+  const pbt = line(S, "pl", "profit_before_tax"), unit = toMillion(S.unit);
+  return S.periods.map((p, i) => {
+    const xs = (S.special ?? []).filter((x) => x.periods.includes(p.key)), sum = xs.reduce((n, x) => n + (x.gain ? 1 : -1) * Math.abs(inMillion(x.amount) ?? 0), 0);
+    return { period: p.key, printed: false, value: !xs.length || !sum || !pbt[i] ? null : round((sum / Math.abs(pbt[i]! * unit)) * 100),
+      refs: [...xs.flatMap((x) => { const c = (x.said as WithC).c; return c === undefined ? [] : [{ c }]; }), ...refs(S, "pl", "profit_before_tax", i)] };
+  });
+}
+
 export function flags(raw: Partial<Raw>): Flag[] {
   const S = raw.statements, out: Flag[] = [];
   if (S) {
@@ -147,24 +183,30 @@ export function flags(raw: Partial<Raw>): Flag[] {
       key: "equity", unit: "money", level: (eq.at(-1) ?? 0) < 0 ? "high" : "clear",
       points: S.dates.map((d, i) => ({ period: d.key, value: eq[i], refs: refs(S, "bs", "total_equity", i), printed: true })),
     });
+    // short of cash when what is at hand does not cover the loans due within a year; the wider test is current assets against current liabilities
+    const cv = cover(S), ca = line(S, "bs", "current_assets").at(-1) ?? null, cl = line(S, "bs", "current_liabilities").at(-1) ?? null, due = cv.at(-1)?.value ?? null;
+    out.push({ key: "debt", unit: "x", points: cv, level: due !== null && due < 1 ? "high" : ca !== null && cl !== null && ca < cl ? "watch" : due === null && ca === null ? "unknown" : "clear" });
     const gm = R.find((r) => r.key === "gross_margin")?.points ?? [];
     const drop = (i: number) => { const j = i >= 0 ? prior(S, i) : -1; const a = gm[j]?.value, b = gm[i]?.value; return a == null || b == null ? null : round(a - b); };
     const drops = [drop(y), drop(h)].filter((x): x is number => x !== null);
     out.push({ key: "margin", unit: "%", level: over(drops.length ? Math.max(...drops) : null, LIMITS.margin), points: gm });
+    // most of a profit from one-off gains is a warning; a loss made larger by them only needs to be read with care
+    const once = oneoff(S), big = [once[y]?.value, once[h]?.value].filter((x): x is number => x != null), gain = Math.max(0, ...big);
+    out.push({ key: "oneoff", unit: "%", points: once, level: gain >= LIMITS.oneoff.high ? "high" : big.some((x) => Math.abs(x) >= LIMITS.oneoff.watch) ? "watch" : "clear" });
     const rd = R.find((r) => r.key === "receivable_days")?.points ?? [];
     out.push({ key: "receivables", unit: "days", level: over(rd[last]?.value ?? rd[y]?.value, LIMITS.receivables), points: rd });
+    const id = R.find((r) => r.key === "inventory_days")?.points ?? [];
+    const more = (i: number, j: number) => { const a = id[i]?.value, b = id[j]?.value; return a == null || !b ? null : round((a / b - 1) * 100); };
+    const mores = [more(y, prior(S, y)), more(h, y)].filter((x): x is number => x !== null);
+    if (id.length) out.push({ key: "inventories", unit: "days", level: over(mores.length ? Math.max(...mores) : null, LIMITS.inventories), points: id });
   }
-  const C = raw.revenue?.customers;
-  if (C) {
-    const a = num(C.top5.at(-1)?.pct), b = num(C.top1.at(-1)?.pct);
-    out.push({
-      key: "customers", unit: "%",
-      level: a === null && b === null ? "unknown" : (b ?? 0) >= LIMITS.customers.single ? "high" : over(a ?? 0, LIMITS.customers),
-      points: C.top5.map((x) => ({ period: x.period, value: num(x.pct), refs: (x as WithC).c === undefined ? [] : [{ c: (x as WithC).c! }], printed: true })),
-    });
-  }
+  if (raw.revenue?.customers.top5.length) out.push(share("customers", raw.revenue.customers));
+  if (raw.revenue?.suppliers.top5.length) out.push(share("suppliers", raw.revenue.suppliers));
   const K = raw.risks?.related;
-  if (K) out.push({ key: "related", level: K.continuing ? "watch" : "clear", points: [], unit: "none" });
+  if (K) {
+    const cls = K.items.map((x) => x.exempt ?? null);
+    out.push({ key: "related", points: [], unit: "none", level: !K.continuing ? "clear" : cls.includes("none") ? "high" : cls.length && cls.every((x) => x === "full") ? "clear" : "watch" });
+  }
   const rank: Record<Level, number> = { high: 0, watch: 1, unknown: 2, clear: 3 };
   return out.map((f, i) => [f, i] as const).sort((x, y) => rank[x[0].level] - rank[y[0].level] || x[1] - y[1]).map(([f]) => f);
 }

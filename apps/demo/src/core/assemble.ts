@@ -1,7 +1,7 @@
 import type { Box, Chapter, Page } from "./types.ts";
 import type { Raw, Row } from "./schema.ts";
-import { findQuote, findRow } from "./locate.ts";
-import { num, toMillion } from "./num.ts";
+import { findProse, findQuote, findRow } from "./locate.ts";
+import { inMillion, num, toMillion } from "./num.ts";
 
 /** Where an item is printed. `boxes` mark the passage or the row, `cells` the single figures of a row, `pct` the percentages printed between them. */
 export type Cite = { p: number; q: string; boxes: Box[]; cells?: (Box | null)[]; pct?: (Box | null)[] };
@@ -40,9 +40,9 @@ export function assemble(input: Partial<Raw>, pages: Page[], filing: Filing): An
     }
     return null;
   }
-  function row(p: number, label: string, values: (string | null)[], below = 0): number | null {
-    for (const n of order(p)) {
-      const h = at(n) && findRow(at(n), label, values, n === p ? below : 0);
+  function row(p: number, label: string, values: (string | null)[], below = 0, prose = false): number | null {
+    for (const find of prose ? [findRow, findProse] : [findRow]) for (const n of order(p)) {
+      const h = at(n) && (find === findRow ? findRow(at(n), label, values, n === p ? below : 0) : find(at(n), label, values));
       if (h?.label) { if (n !== p) moved++; return cites.push({ p: n, q: label, boxes: h.row, cells: h.cells }) - 1; }
     }
     return null;
@@ -55,17 +55,24 @@ export function assemble(input: Partial<Raw>, pages: Page[], filing: Filing): An
   };
   const list = <T extends { p: number; q: string }>(xs: T[] | undefined, what: string) =>
     (xs ?? []).map((x, i) => keepSaid(x, `${what}[${i}]`)).filter(Boolean) as (T & { c: number })[];
-  const rows = <T extends Row>(xs: T[] | undefined, what: string, below = 0) =>
+  const rows = <T extends Row>(xs: T[] | undefined, what: string, below = 0, prose = false) =>
     (xs ?? []).filter((x) => x.values.some(Boolean)).flatMap((x) => {
-      const c = row(x.p, x.row, x.values, below);
+      const c = row(x.p, x.row, x.values, below, prose);
       if (c === null) { dropped.push({ what: `${what}.${(x as any).key ?? x.row}`, why: "not found", p: x.p, q: `${x.row} | ${x.values.join(" ")}` }); return []; }
       return [{ ...x, c, p: cites[c].p }];
     }) as (T & { c: number })[];
 
   const P = raw.profile as any;
   if (P) {
-    P.what = keepSaid(P.what, "what"); P.model = keepSaid(P.model, "model");
-    P.products = list(P.products, "products"); P.edge = list(P.edge, "edge"); P.offer = list(P.offer, "offer");
+    P.what = keepSaid(P.what, "what"); P.status = list(P.status, "status"); P.model = keepSaid(P.model, "model");
+    P.products = list(P.products, "products"); P.edge = list(P.edge, "edge");
+    // the terms often stand in a small table, where a note mark or a second price falls between the label and the figure
+    P.offer = (P.offer ?? []).flatMap((x: any, i: number) => {
+      const at = quote(x.p, x.q), figures = x.value.match(/(?:HK\$|US\$|RMB)?\d[\d,]*(?:\.\d+)?/g) ?? [], label = x.q.split(/(?:HK\$|US\$|RMB)?\d/)[0].trim();
+      const c = at ?? (figures.length && label ? row(x.p, label, figures) : null);
+      if (c === null) { dropped.push({ what: `offer.${x.key}`, why: "not found", p: x.p, q: x.q }); return []; }
+      return [{ ...x, c, p: cites[c].p }];
+    });
   }
   const R = raw.revenue as any;
   if (R) {
@@ -100,21 +107,22 @@ export function assemble(input: Partial<Raw>, pages: Page[], filing: Filing): An
     }
   }
   const F = raw.statements as any;
-  if (F) { F.pl = rows(F.pl, "pl"); F.bs = rows(F.bs, "bs"); F.cf = rows(F.cf, "cf"); F.ratios = rows(F.ratios, "ratios"); F.special = (F.special ?? []).map((x: any, i: number) => ({ ...x, said: keepSaid(x.said, `special[${i}]`) })).filter((x: any) => x.said); F.adjusted = F.adjusted ? rows([F.adjusted], "adjusted")[0] ?? null : null; }
+  if (F) { F.pl = rows(F.pl, "pl"); F.bs = rows(F.bs, "bs"); F.cf = rows(F.cf, "cf"); F.ratios = rows(F.ratios, "ratios", 0, true); F.special = (F.special ?? []).map((x: any, i: number) => ({ ...x, said: keepSaid(x.said, `special[${i}]`) })).filter((x: any) => x.said); F.adjusted = F.adjusted ? rows([F.adjusted], "adjusted")[0] ?? null : null; }
   const K = raw.risks as any;
-  if (K) { K.top = list(K.top, "risks"); K.recent = list(K.recent, "recent"); if (K.related) K.related.items = list(K.related.items, "related"); }
+  if (K) { K.top = list(K.top, "risks"); K.recent = list(K.recent, "recent"); K.because = list(K.because, "because"); if (K.related) K.related.items = list(K.related.items, "related"); }
   const M = raw.market as any;
   if (M) {
     M.size = keepSaid(M.size, "size"); M.rivals = list(M.rivals, "rivals");
     M.ranking = (M.ranking ?? []).map((r: any) => ({ ...r, rows: r.rows.flatMap((x: any) => {
-      const c = row(r.p, x.name, [x.share]);
-      if (c === null) { dropped.push({ what: `ranking.${x.name}`, why: "not found", p: r.p, q: `${x.name} | ${x.share}` }); return []; }
+      // by its share, else by the figure it is ranked by, else by rank and name alone
+      const v = x.share ?? x.value ?? null, c = v ? row(r.p, x.name, [v]) : quote(r.p, `${x.rank} ${x.name}`);
+      if (c === null) { dropped.push({ what: `ranking.${x.name}`, why: "not found", p: r.p, q: `${x.name} | ${v}` }); return []; }
       return [{ ...x, c }];
     }) })).filter((r: any) => r.rows.length);
   }
   const D = raw.deal as any;
   if (D) {
-    D.net = keepSaid(D.net, "net"); D.control = keepSaid(D.control, "control"); D.uses = list(D.uses, "uses"); D.holders = list(D.holders, "holders"); D.total = keepSaid(D.total, "total");
+    D.net = keepSaid(D.net, "net"); D.control = keepSaid(D.control, "control"); D.uses = list(D.uses, "uses"); D.holders = list(D.holders, "holders"); D.preipo = keepSaid(D.preipo, "preipo"); D.total = keepSaid(D.total, "total");
     D.investors = (D.investors ?? []).flatMap((x: any) => {
       const c = row(x.p, x.short, [x.shares, x.pct_offer].filter(Boolean));
       if (c === null) { dropped.push({ what: `investor.${x.short}`, why: "not found", p: x.p, q: `${x.short} | ${x.shares} ${x.pct_offer}` }); return []; }
@@ -166,17 +174,23 @@ export function sums(raw: Partial<Raw>): Check[] {
       if (S && k === "by_product" && tot !== null) {
         const j = S.periods.findIndex((x) => x.key === p);
         const rev = j >= 0 ? num(S.pl.find((x) => x.key === "revenue")?.values[j]) : null;
-        if (rev !== null) add("revenue_match", p, tot * toMillion(R.unit), rev * toMillion(S.unit), Math.max(0.06, Math.abs(rev * toMillion(S.unit)) * 2e-5));
+        if (rev !== null) {
+          const a = tot * toMillion(R.unit), all = rev * toMillion(S.unit), tol = Math.max(0.06, Math.abs(all) * 2e-5);
+          // a table may cover one part of revenue; its printed percentages then say how much
+          const part = all * s.rows.filter((r) => !r.sub).reduce((n, r) => n + (num(r.pct[i]) ?? 0), 0) / 100;
+          if (!near(a, all, tol) && part && near(a, part, all * 0.01)) add("revenue_match", p, a, part, all * 0.01);
+          else add("revenue_match", p, a, all, tol);
+        }
       }
     });
   }
   const D = raw.deal;
   if (D?.investors?.length && D.total) {
     const cur = D.total.currency;
-    const vals = D.investors.map((x) => (x.currency === cur ? num(x.amount) : cur === "HKD" ? num(x.hkd_million) : null));
+    const vals = D.investors.map((x) => (x.currency === cur ? inMillion(x.amount) : cur === "HKD" ? num(x.hkd_million) : null));
     const alt = D.investors.map((x) => num(x.hkd_million));
     const use = vals.every((v) => v !== null) ? vals : cur === "HKD" && alt.every((v) => v !== null) ? alt : null;
-    const t = num(D.total.amount);
+    const t = inMillion(D.total.amount);
     if (use && t !== null) add("investors", undefined, Math.round(use.reduce((a: number, b) => a + b!, 0) * 100) / 100, t, Math.max(0.2, t * 0.002));
   }
   if (D?.uses?.length && D.uses.every((u) => u.pct)) add("uses", undefined, Math.round(D.uses.reduce((a, u) => a + (num(u.pct) ?? 0), 0) * 10) / 10, 100, 0.6);

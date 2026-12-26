@@ -35,19 +35,21 @@ export async function openPdf(data: ArrayBuffer) {
 
 /** One page as an image. Pages are drawn one after another: pdf.js shares its canvas state between them. */
 let queue: Promise<unknown> = Promise.resolve();
-export function drawPage(pdf: any, n: number): Promise<Picture> {
-  const run = queue.then(() => draw(pdf, n));
-  queue = run.catch(() => {});
-  return run;
-}
-async function draw(pdf: any, n: number): Promise<Picture> {
+const inTurn = <T,>(f: () => Promise<T>): Promise<T> => { const run = queue.then(f); queue = run.catch(() => {}); return run; };
+export const drawPage = (pdf: any, n: number): Promise<Picture> => inTurn(async () => {
+  const { blob, one } = await draw(pdf, n, 1240);
+  return { url: URL.createObjectURL(blob), w: one.width, h: one.height, x0: 0.13, x1: 0.87, cuts: [] };
+});
+/** The first page, small. */
+export const drawCover = (pdf: any): Promise<Blob | null> => inTurn(async () => (await draw(pdf, 1, 540)).blob).catch(() => null);
+async function draw(pdf: any, n: number, width: number) {
   const page = await pdf.getPage(n), one = page.getViewport({ scale: 1 });
-  const vp = page.getViewport({ scale: 1240 / one.width });
+  const vp = page.getViewport({ scale: width / one.width });
   const c = document.createElement("canvas");
   c.width = Math.round(vp.width); c.height = Math.round(vp.height);
   await page.render({ canvasContext: c.getContext("2d")!, viewport: vp }).promise;
   page.cleanup?.();
   const blob = await new Promise<Blob | null>((ok) => c.toBlob(ok, "image/webp", 0.9));
   if (!blob) throw new Error("canvas");
-  return { url: URL.createObjectURL(blob), w: one.width, h: one.height, x0: 0.13, x1: 0.87, cuts: [] };
+  return { blob, one };
 }

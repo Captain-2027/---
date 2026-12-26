@@ -53,6 +53,29 @@ test("items without proof are left out, and a wrong sum is reported", () => {
   assert.equal(a.checks.find((c) => c.key === "by_product")?.ok, false);
 });
 
+test("a breakdown of one part of revenue is accepted when its percentages say so", () => {
+  const make = (total: string) => assemble({ statements: { ...statements(["1,000", "2,000"], ["10", "20"]), periods: periods.slice(0, 2) }, revenue: { unit: "RMB'000", currency: "RMB", periods: ["FY2024", "FY2025"], by_region: null, customers: none, suppliers: none,
+    by_product: { p: 2, rows: [{ row: "Fillings", name: { zh: "馅料" }, p: 2, values: ["600", "1,100"], pct: ["60.0", "55.0"] }, { row: "Wrappers", name: { zh: "面皮" }, p: 2, values: ["350", "800"], pct: ["35.0", "40.0"] }], total: { row: "Total", p: 2, values: ["950", total] } } } } as any,
+  [page(1, "Revenue  1,000  2,000", "Profit for the year  10  20"), page(2, "Fillings  600  60.0  1,100  55.0", "Wrappers  350  35.0  800  40.0", `Total  950  95.0  ${total}  95.0`)], filing).checks.filter((c) => c.key === "revenue_match").map((c) => c.ok);
+  assert.deepEqual(make("1,900"), [true, true]);
+  assert.deepEqual(make("1,700"), [true, false]);
+});
+
+test("a ranking without shares keeps its rows", () => {
+  const p = page(1, "Ranking  Company  GMV of dumplings, 2025 (RMB billion)", "1  The Company  5.6", "2  Company I  5.4", "3  Company J");
+  const rows = [["1", "The Company", "5.6"], ["2", "Company I", "5.5"], ["3", "Company J", null]].map(([rank, name, value], i) => ({ rank, name, self: !i, share: null, value, who: null }));
+  const a = assemble({ market: { size: null, rivals: [], ranking: [{ title: { zh: "饺子，中国" }, measure: { zh: "GMV" }, year: "2025", p: 1, unit: "RMB billion", rows }] } } as any, [p], filing);
+  assert.deepEqual(a.raw.market!.ranking[0].rows.map((r) => r.name), ["The Company", "Company J"]);
+  assert.deepEqual(a.dropped.map((d) => d.what), ["ranking.Company I"]);
+});
+
+test("amounts of investors in different ways of printing add up", () => {
+  const inv = (short: string, amount: string, shares: string, pct: string) => ({ short, name: short, group: null, amount, currency: "USD", hkd_million: null, shares, pct_offer: pct, p: 1, who: { zh: "x" }, who_p: 1, who_q: "GF Fund and Orient are fund managers" });
+  const p = page(1, "GF Fund  9,500,000  4,300,000  9.72%", "Orient  19,500,000  8,800,000  19.96%", "GF Fund and Orient are fund managers", "an aggregate amount of US$29.0 million");
+  const a = assemble({ deal: { net: null, uses: [], control: null, holders: [], basis: null, investors: [inv("GF Fund", "US$9,500,000", "4,300,000", "9.72%"), inv("Orient", "US$19,500,000", "8,800,000", "19.96%")], total: { amount: "US$29.0 million", currency: "USD", p: 1, q: "an aggregate amount of US$29.0 million" } } } as any, [p], filing);
+  assert.deepEqual(a.checks.map((c) => [c.key, c.ok]), [["investors", true]]);
+});
+
 test("results that arrive later keep every reference in place", () => {
   const pages = [page(1, "we sell phones to distributors in Africa"), page(2, "no material adverse change since April 30, 2026")];
   const one = assemble({ risks: { top: [], related: { continuing: false, items: [] }, recent: [{ en: "x", p: 2, q: "no material adverse change since April 30, 2026" }] } } as any, pages, filing);

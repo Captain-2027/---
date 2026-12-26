@@ -28,6 +28,22 @@ test("names printed in both languages are read, laws and appendix tables are not
   assert.deepEqual(namesOn(n, [page(9, "Mr. Zhu holds shares through his company")]).map((x) => x.zh), ["竺兆江"]);
 });
 
+test("names in a table are read cell by cell", () => {
+  const cell = (y: number, left: string, right: string) => [{ s: left, x: 50, y, w: left.length * 5, h: 10 }, { s: right, x: 330, y, w: right.length * 5, h: 10 }];
+  const table: Page = { n: 7, label: "7", w: 600, h: 800, items: [
+    ...cell(100, "Name", "Connected relationship"),
+    ...cell(130, "Guangdong Miyuan Enterprise Management", "Miyuan is held as to 95% by Ms. Yang Yu (楊"),
+    ...cell(144, "Co., Ltd. (廣東覓元企業管理有限公司)", "煜), the spouse of Mr. Yuan"),
+    ...cell(174, "Foshan Heshun Food Engineering Co., Ltd.", "Heshun is held as to 33% by Miyuan"),
+    ...cell(188, "(佛山市合順食品機械有限公司)", "and is therefore connected"),
+  ] };
+  assert.deepEqual(readNames([table], []).map((x) => [x.en, x.zh]), [
+    ["Guangdong Miyuan Enterprise Management Co., Ltd.", "廣東覓元企業管理有限公司"],
+    ["Foshan Heshun Food Engineering Co., Ltd.", "佛山市合順食品機械有限公司"],
+    ["Ms. Yang Yu", "楊煜"],
+  ]);
+});
+
 test("Traditional names become Simplified, 乾 stays", () => {
   assert.equal(simplified("廣東粵財信託有限公司"), "广东粤财信托有限公司");
   assert.equal(simplified("乾元"), "乾元");

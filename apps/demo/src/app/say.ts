@@ -1,10 +1,10 @@
 import type { Raw, Split } from "../core/schema.ts";
-import type { Flag } from "../core/metrics.ts";
-import { prior } from "../core/metrics.ts";
-import { num } from "../core/num.ts";
+import type { Flag, Point } from "../core/metrics.ts";
+import { latestPart, latestYear, line, prior, printed, refs } from "../core/metrics.ts";
+import { inMillion, num } from "../core/num.ts";
 import type { Book, Fig, Seg } from "./book.ts";
 import type { View } from "./i18n.ts";
-import { loc, money, isoOf, day, count, periodOf } from "./format.ts";
+import { amountText, loc, money, isoOf, day, count, periodOf, signed } from "./format.ts";
 
 /**
  * The sentence at the top of each view. Written by code from proven figures, so it cannot say anything the filing does not.
@@ -17,12 +17,15 @@ type C = { c?: number };
 /** A company before its first sale: neither the revenue tables nor the income statement show any. */
 export const noRevenue = (b: Book) => { const R = b.A.raw.revenue; return !!b.S && !!R && !R.by_product && !R.by_region && !R.customers.top5.length && b.val("pl", "revenue", b.y) === null; };
 
-/** The largest line of a breakdown in the latest full year. */
+/** The largest line of a breakdown in the latest full year. When one line is nearly everything, the largest line inside it says more. */
 export function top(s: Split | null | undefined, periods: string[]): { i: number; row: Split["rows"][number]; fig: Fig } | null {
   if (!s) return null;
   const i = periods.reduce((b, p, n) => (p.startsWith("FY") ? n : b), -1);
-  const rows = s.rows.filter((r) => !r.sub).map((row) => ({ row, fig: share(s, row, i) })).filter((x) => x.fig).sort((a, b) => num(b.fig!.t)! - num(a.fig!.t)!);
-  return rows[0] ? { i, row: rows[0].row, fig: rows[0].fig! } : null;
+  const best = (rows: Split["rows"]) => rows.map((row) => ({ row, fig: share(s, row, i) })).filter((x) => x.fig).sort((a, b) => num(b.fig!.t)! - num(a.fig!.t)!)[0];
+  const main = best(s.rows.filter((r) => !r.sub));
+  if (!main) return null;
+  const at = s.rows.indexOf(main.row), end = s.rows.findIndex((r, n) => n > at && !r.sub), under = num(main.fig!.t)! >= 90 ? best(s.rows.slice(at + 1, end < 0 ? undefined : end)) : undefined;
+  return { i, row: (under ?? main).row, fig: (under ?? main).fig! };
 }
 /** A line's share of revenue: as printed, else worked out from the two amounts. */
 export function share(s: Split, r: Split["rows"][number] & C, i: number): Fig | null {
@@ -65,10 +68,10 @@ export function say(view: View, b: Book): Seg[] {
   if (view === "results") return results(b);
   if (view === "watch") {
     const on = b.F.filter((f) => f.level === "high" || f.level === "watch").slice(0, 3);
-    if (!on.length) return [zh ? "七项检查|都没有异常。" : "None of the checks raised a flag."];
+    if (!on.length) return [zh ? `${count(b.F.length, "zh")}项检查|都没有异常。` : "None of the checks raised a flag."];
     // clauses about the same time stand together, and the time is said once
     const runs: Clause[][] = [];
-    for (const c of on.map((f) => flagSays(f, b))) { const r = runs.at(-1); if (r && c.when && r[0].when === c.when) r.push(c); else runs.push([c]); }
+    for (const c of on.map((f) => flagSays(f, b))) { const r = runs.find((x) => c.when && x[0].when === c.when); if (r) r.push(c); else runs.push([c]); }
     const out = runs.flatMap((r, i): Seg[] => {
       const { when, at } = r[0], body = r.flatMap((c, k): Seg[] => [...(k ? [zh ? `，|` : k === r.length - 1 ? ` and ` : `, `] : []), ...c.say]);
       return [...(i ? [zh ? `；|` : `; `] : []), ...(zh && when ? [when] : []), ...body, ...(!zh && when ? [` ${at} ${when}`] : [])];
@@ -78,12 +81,12 @@ export function say(view: View, b: Book): Seg[] {
   if (view === "rivals") return rivals(r.market, b);
   const D = r.deal, out: Seg[] = [];
   const net = r.profile?.offer.find((o) => o.key === "net_proceeds") as any, use = [...(D?.uses ?? [])].filter((u) => num(u.pct) !== null).sort((x, y) => num(y.pct)! - num(x.pct)!)[0] as any;
-  if (net) out.push(...(zh ? [`净募资 `, b.said(net.value, net.c)] : [`It raises `, b.said(net.value, net.c), ` net`]));
-  if (use) out.push(...(zh ? [out.length ? `，|` : ``, { t: use.pct, at: [{ c: use.c }] }, ` 用于|${L(use.what)}`] : [out.length ? `, ` : ``, { t: use.pct, at: [{ c: use.c }] }, ` for ${lower(L(use.what))}`]));
+  if (net) out.push(...(zh ? [`所得款项净额 `, b.said(net.value, net.c)] : [`It raises `, b.said(net.value, net.c), ` net`]));
+  if (use) out.push(...(zh ? [out.length ? `，|` : ``, { t: use.pct, at: [{ c: use.c }] }, `\u00a0|用于${L(use.what)}`] : [out.length ? `, ` : ``, { t: use.pct, at: [{ c: use.c }] }, ` for ${lower(L(use.what))}`]));
   if (out.length) out.push(zh ? `。|` : `. `);
   const T = D?.total as any, sum = offerShare(D);
   if (D?.investors.length && T) {
-    out.push(...(zh ? [`基石投资者认购 `, b.said(T.amount, T.c)] : [`Cornerstone investors take `, b.said(T.amount, T.c)]));
+    out.push(...(zh ? [`基石投资者|认购 `, b.said(T.amount, T.c)] : [`Cornerstone investors take `, b.said(T.amount, T.c)]));
     if (sum) out.push(...(zh ? [`，|占发售股份 `, sum] : [`, or `, sum, ` of the offer`]));
     out.push(zh ? `。` : `.`);
   }
@@ -123,41 +126,93 @@ function results(b: Book): Seg[] {
   if (hp && hv !== null) {
     const H = b.period(h), loss = hv < 0;
     out.push(...(zh ? [`${H}${b.S.periods[h].months < 12 ? "|" : ""}${loss ? "亏损" : "净利润"} `, hp] : [`In ${H} the ${loss ? "loss" : "profit"} was `, hp]));
-    if (hr) out.push(...(zh ? [`，|同比${loss ? (hr.up ? w.widened : w.narrowed) : dir(hr.up)} `, hr.fig] : [`, ${loss ? (hr.up ? "up" : "down") : hr.up ? "up" : "down"} `, hr.fig]));
+    if (hr) out.push(...(zh ? [`，|同比${loss ? (hr.up ? w.widened : w.narrowed) : dir(hr.up)} `, hr.fig] : [`, ${hr.up ? "up" : "down"} `, hr.fig]));
     out.push(zh ? `。` : `.`);
   }
   return out;
 }
 
-const period = (b: Book, key: string) => { const i = b.S?.periods.findIndex((p) => p.key === key) ?? -1; return i < 0 ? "" : b.period(i); };
+/** The company's own adjusted profit. It can move the other way from the reported one, so it stands right under the headline. */
+export function adjusted(b: Book): Seg[] {
+  const S = b.S, a = S?.adjusted as (NonNullable<NonNullable<typeof S>["adjusted"]> & C) | null | undefined, zh = b.zh, w = b.w;
+  if (!S || !a || a.c === undefined) return [];
+  const at = (i: number) => { const k = i < 0 ? -1 : a.periods.indexOf(S.periods[i].key), v = num(a.values[k]); return v === null ? null : { v, k, ref: { c: a.c!, k } }; };
+  const part = (i: number): Seg[] => {
+    const x = at(i), y = i < 0 ? null : at(prior(S, i));
+    if (!x) return [];
+    const loss = x.v < 0, own: Fig = { t: money(Math.abs(x.v) * b.mul, S.currency, b.lang), at: [x.ref] }, P = b.period(i), p = y && y.v < 0 === loss && y.v ? (x.v / y.v - 1) * 100 : null;
+    const rate: Fig | null = p === null || Math.abs(p) > 300 ? null : { t: `${Math.abs(p).toFixed(1)}%`, at: [x.ref, y!.ref], how: `${a.values[x.k]} ÷ ${a.values[y!.k]} − 1` };
+    if (zh) return [`${P}${loss ? "亏损" : "利润"} `, own, ...(rate ? [`，${loss ? (p! > 0 ? w.widened : w.narrowed) : p! > 0 ? w.up : w.down} `, rate] : [])];
+    return [`${loss ? "Loss" : "Profit"} of `, own, ` in ${P}`, ...(rate ? [`, ${p! > 0 ? "up" : "down"} `, rate] : [])];
+  };
+  const parts = [part(b.y), part(b.h)].filter((x) => x.length);
+  return parts.length ? [...parts.flatMap((x, i): Seg[] => (i ? [zh ? "；" : ". ", ...x] : x)), zh ? "。" : "."] : [];
+}
+
+const period = (b: Book, key: string) => { const i = b.S?.periods.findIndex((p) => p.key === key) ?? -1; return i < 0 ? periodOf(key, b.lang) : b.period(i); };
+const has = (f: Flag, i: number, b: Book) => { const p = i < 0 ? undefined : f.points.find((x) => x.period === b.S?.periods[i]?.key); return p && p.value !== null ? p : undefined; };
 /** The point a check turns on: the latest year when it is bad by itself, else the latest period. */
-function turn(f: Flag, b: Book) {
-  const P = f.points.filter((p) => p.value !== null);
-  if (f.key === "loss" || f.key === "cash") { const y = P.find((p) => p.period === b.S?.periods[b.y]?.key); return y && y.value! < 0 ? y : P.at(-1); }
+function turn(f: Flag, b: Book): Point | undefined {
+  const P = f.points.filter((p) => p.value !== null), Y = has(f, b.y, b), H = has(f, b.h, b);
+  if (f.key === "loss" || f.key === "cash") return Y && Y.value! < 0 ? Y : P.at(-1);
+  // gains first: they can make a profit look better than it is
+  if (f.key === "oneoff") return [Y, H].filter((x) => !!x).sort((x, y) => Number(y!.value! > 0) - Number(x!.value! > 0) || Math.abs(y!.value!) - Math.abs(x!.value!))[0];
+  if (f.key === "inventories") return stock(f, b)?.to;
   return P.at(-1);
 }
+/** Turnover of inventories in days: the larger of the two rises the check looks at. */
+function stock(f: Flag, b: Book): { from: Point; to: Point } | null {
+  const pair = (i: number, j: number) => { const to = has(f, i, b), from = has(f, j, b); return to && from && from.value ? [{ from, to, up: to.value! / from.value }] : []; };
+  return [...pair(b.y, b.S ? prior(b.S, b.y) : -1), ...pair(b.h, b.y)].sort((x, y) => y.up - x.up)[0] ?? null;
+}
+const days = (p: Point, b: Book): Fig => ({ t: `${Math.round(p.value!)}${b.zh ? " 天" : " days"}`, at: p.refs });
+const share1 = (p: Point): Fig => ({ t: `${Math.abs(p.value!).toFixed(1)}%`, at: p.refs });
+/** How far current liabilities exceed current assets at the latest date. */
+function gap(b: Book): Fig | null {
+  const S = b.S; if (!S) return null;
+  const i = S.dates.length - 1, a = line(S, "bs", "current_assets")[i], l = line(S, "bs", "current_liabilities")[i];
+  return a === null || l === null || l <= a ? null : { t: money((l - a) * b.mul, S.currency, b.lang), at: [...refs(S, "bs", "current_liabilities", i), ...refs(S, "bs", "current_assets", i)], how: `${printed(S, "bs", "current_liabilities", i)} − ${printed(S, "bs", "current_assets", i)}` };
+}
+const lossYear = (b: Book, key: string) => { const i = b.S?.periods.findIndex((p) => p.key === key) ?? -1; return (b.val("pl", "profit_before_tax", i) ?? b.val("pl", "profit", i) ?? 0) < 0; };
+
 type Clause = { when: string; at: "in" | "at"; say: Seg[] };
 /** "2026 年 6 月末" / "the end of June 2026". */
 const endOf = (b: Book, key: string) => {
   const i = b.S?.dates.findIndex((d) => d.key === key) ?? -1; if (i < 0) return "";
   const [y, m] = b.S!.dates[i].end.split("-").map(Number);
-  return b.zh ? b.date(i) : `the end of ${m === 12 ? "" : `${day(b.S!.dates[i].end, "en").split(" ")[1]} `}${y}`;
+  return b.zh ? `${b.date(i)}|` : `the end of ${m === 12 ? "" : `${day(b.S!.dates[i].end, "en").split(" ")[1]} `}${y}`;
 };
+const last = (b: Book) => b.S?.dates.at(-1)?.key ?? "";
+/** Which class of the Listing Rules the connected transactions reach. */
+const reach = (b: Book) => { const x = (b.A.raw.risks?.related.items ?? []).map((i) => i.exempt ?? null); return x.includes("none") ? "none" : x.length && x.every((e) => e === "partial" || e === "full") ? "partial" : null; };
 /** One clause for a check, and the time it speaks of. A part year may stand on a line of its own. */
 export function flagSays(f: Flag, b: Book): Clause {
   const zh = b.zh, p = turn(f, b), cur = b.S?.currency ?? "RMB", In = (key: string) => { const t = period(b, key); return zh && !key.startsWith("FY") ? `${t}|` : t; };
-  const amt = (): Fig => ({ t: money(Math.abs(p!.value!) * b.mul, cur, b.lang), at: p!.refs });
+  const amt = (sign = false): Fig => ({ t: money(p!.value! * b.mul, cur, b.lang, sign), at: p!.refs });
   const c = (when: string, say: Seg[], at: Clause["at"] = "in"): Clause => ({ when, at, say });
   if (f.key === "loss" && p) return c(In(p.period), zh ? [`亏损 `, amt()] : [`a loss of `, amt()]);
   if (f.key === "cash" && p) return c(In(p.period), zh ? [`经营现金净流出 `, amt()] : [`an operating cash outflow of `, amt()]);
-  if (f.key === "equity" && p) return c(endOf(b, p.period), zh ? [`净负债 `, amt()] : [`net liabilities of `, amt()], "at");
+  if (f.key === "equity" && p) return c(endOf(b, p.period), zh ? [`净资产为 `, amt(true)] : [`liabilities above assets by `, amt()], "at");
+  if (f.key === "debt") {
+    const g = gap(b);
+    if (f.level === "high" && p) return c(endOf(b, p.period), zh ? [`现金只够还 `, { t: `${Math.round(p.value! * 100)}%`, at: p.refs }, ` 的短期借款`] : [`cash for only `, { t: `${Math.round(p.value! * 100)}%`, at: p.refs }, ` of short-term loans`], "at");
+    if (g) return c(endOf(b, last(b)), zh ? [`流动负债|超过流动资产 `, g] : [`current liabilities above current assets by `, g], "at");
+  }
   if (f.key === "margin") {
     const i = worst(b), d = b.points("gross_margin", i);
-    if (d) return c(In(b.S!.periods[i].key), zh ? [`毛利率|降 `, { ...d, t: d.t.replace("−", "") }] : [`gross margin down `, { ...d, t: d.t.replace("−", "") }]);
+    if (d) return c(In(b.S!.periods[i].key), zh ? [`毛利率降 `, { ...d, t: d.t.replace("−", "") }] : [`gross margin down `, { ...d, t: d.t.replace("−", "") }]);
   }
-  if (f.key === "receivables" && p) return c(In(p.period), zh ? [`应收周转 `, { t: `${Math.round(p.value!)} 天`, at: p.refs }] : [`receivables outstanding for `, { t: `${Math.round(p.value!)} days`, at: p.refs }]);
-  if (f.key === "customers" && p) return c(In(p.period), zh ? [`前五大客户|占收入 `, { t: `${p.value!.toFixed(1)}%`, at: p.refs }] : [{ t: `${p.value!.toFixed(1)}%`, at: p.refs }, ` of revenue from five customers`]);
-  return c("", [zh ? `有持续关连交易` : `connected transactions that continue`]);
+  if (f.key === "oneoff" && p) {
+    const loss = lossYear(b, p.period), up = p.value! > 0;
+    return c(In(p.period), zh ? [`税前${loss ? "亏损" : "利润"}的 `, share1(p), ` |${up ? "来自一次性收益" : loss ? "是一次性或非现金项目" : "被一次性损失抵掉"}`] : [share1(p), ` of the pre-tax ${loss ? "loss" : "profit"} ${up ? "from one-off gains" : loss ? "from one-off or non-cash items" : "lost to one-off items"}`]);
+  }
+  if (f.key === "receivables" && p) return c(In(p.period), zh ? [`应收周转 `, days(p, b)] : [`receivables outstanding for `, days(p, b)]);
+  const st = f.key === "inventories" ? stock(f, b) : null;
+  if (st) return c(In(st.to.period), zh ? [`存货周转|由 `, days(st.from, b), ` 增至 `, days(st.to, b)] : [`inventories turning in `, days(st.to, b), ` instead of `, days(st.from, b)]);
+  if (f.key === "customers" && p) return c(In(p.period), zh ? [`前五大客户|占收入 `, share1(p)] : [share1(p), ` of revenue from five customers`]);
+  if (f.key === "suppliers" && p) return c(In(p.period), zh ? [`前五大供应商|占采购 `, share1(p)] : [share1(p), ` of purchases from five suppliers`]);
+  const k = reach(b);
+  return c("", [zh ? `有${k === "none" ? "非豁免" : k ? "部分豁免的" : "持续"}关连交易` : `${k === "none" ? "connected transactions that are not exempt" : "connected transactions that continue"}`]);
 }
 /** The period in which gross margin fell most against the year before. */
 export function worst(b: Book): number {
@@ -166,24 +221,36 @@ export function worst(b: Book): number {
   return drop(b.h) > drop(b.y) ? b.h : b.y;
 }
 const first = (s: string) => s && s[0].toUpperCase() + s.slice(1);
-/** Title, one line and the place to look for a check in the overview. */
+/** Title and one line for a check in the overview. */
 export function flagCard(f: Flag, b: Book): { title: string; why: Seg[] } {
-  const zh = b.zh, p = turn(f, b), cur = b.S?.currency ?? "RMB";
-  const amt = (): Fig => ({ t: money(Math.abs(p!.value!) * b.mul, cur, b.lang), at: p!.refs });
+  const zh = b.zh, p = turn(f, b), cur = b.S?.currency ?? "RMB", P = p ? period(b, p.period) : "";
+  const amt = (sign = false): Fig => ({ t: money(p!.value! * b.mul, cur, b.lang, sign), at: p!.refs }), of = (zhText: string, fig: Fig, en: string): Seg[] => (zh ? [`${P}${zhText} `, fig] : [fig, ` ${en} in ${P}`]);
   const yearBad = p?.period.startsWith("FY");
   switch (f.key) {
-    case "loss": return { title: zh ? "还在亏损" : "Loss-making", why: p ? [`${first(period(b, p.period))}${zh ? "亏损 " : ": "}`, amt()] : [] };
-    case "cash": return { title: zh ? (yearBad ? "经营现金流为负" : "经营现金流转负") : yearBad ? "Operating cash outflow" : "Operating cash turned negative", why: p ? [`${first(period(b, p.period))}${zh ? "净流出 " : ": "}`, amt()] : [] };
-    case "equity": return { title: zh ? "净负债" : "Net liabilities", why: p ? [zh ? `${endOf(b, p.period)}负债超过资产 ` : "Liabilities exceed assets by ", amt()] : [] };
+    case "loss": return { title: zh ? "还在亏损" : "Loss-making", why: p ? of("亏损", amt(), "loss") : [] };
+    case "cash": return { title: zh ? (yearBad ? "经营现金流为负" : "经营现金流转负") : yearBad ? "Operating cash outflow" : "Operating cash turned negative", why: p ? of("净流出", amt(), "outflow") : [] };
+    case "equity": return { title: zh ? "负债超过资产" : "Liabilities exceed assets", why: p ? (zh ? [`${endOf(b, p.period)}净资产 `, amt(true)] : [`by `, amt(), ` at ${endOf(b, p.period)}`]) : [] };
+    case "debt": {
+      const g = gap(b);
+      if (f.level === "high" && p) return { title: zh ? "现金不够还短债" : "Cash short of loans due", why: zh ? [`${endOf(b, p.period)}只够还短期借款的 `, { t: `${Math.round(p.value! * 100)}%`, at: p.refs }] : [`Covers `, { t: `${Math.round(p.value! * 100)}%`, at: p.refs }, ` at ${endOf(b, p.period)}`] };
+      return { title: zh ? "短期偿债偏紧" : "Tight in the short term", why: g ? (zh ? [`${endOf(b, last(b))}流动负债超过流动资产 `, g] : [`Current liabilities exceed current assets by `, g]) : [] };
+    }
     case "margin": {
       const i = worst(b), r = b.ratio("gross_margin"), j = b.S ? prior(b.S, i) : -1, x = b.ratioFig(r, j), y = b.ratioFig(r, i);
       return { title: zh ? "毛利率下滑" : "Gross margin fell", why: x && y ? [`${b.short(j)} `, x, ` → ${b.short(i)} `, y] : [] };
     }
-    case "receivables": return { title: zh ? "回款慢" : "Slow to collect", why: p ? [zh ? `${period(b, p.period)}应收周转 ` : `${first(period(b, p.period))}: `, { t: zh ? `${Math.round(p.value!)} 天` : `${Math.round(p.value!)} days`, at: p.refs }] : [] };
-    case "customers": return { title: zh ? "客户集中" : "Customer concentration", why: p ? [zh ? `${period(b, p.period)}前五大占收入 ` : `${first(period(b, p.period))}: `, { t: `${p.value!.toFixed(1)}%`, at: p.refs }] : [] };
+    case "oneoff": {
+      const loss = p && lossYear(b, p.period), up = p && p.value! > 0;
+      return { title: zh ? (up ? "利润含一次性收益" : "一次性项目影响大") : up ? "One-off gains in the profit" : "Large one-off items", why: p ? of(`占税前${loss ? "亏损" : "利润"}`, share1(p), `of the pre-tax ${loss ? "loss" : "profit"}`) : [] };
+    }
+    case "receivables": return { title: zh ? "回款慢" : "Slow to collect", why: p ? of("应收周转", days(p, b), "to collect") : [] };
+    case "inventories": { const s = stock(f, b); return { title: zh ? "存货周转变慢" : "Slower inventories", why: s ? (zh ? [`周转由 `, days(s.from, b), ` 增至 `, days(s.to, b)] : [`From `, days(s.from, b), ` to `, days(s.to, b), ` in ${period(b, s.to.period)}`]) : [] }; }
+    case "customers": return { title: zh ? "客户集中" : "Few customers", why: p ? of("前五大占收入", share1(p), "of revenue from five") : [] };
+    case "suppliers": return { title: zh ? "供应商集中" : "Few suppliers", why: p ? of("前五大占采购", share1(p), "of purchases from five") : [] };
     case "related": {
-      const it = b.A.raw.risks?.related.items as any[] | undefined;
-      return { title: zh ? "有持续关连交易" : "Connected transactions", why: it?.length ? (zh ? ["上市后继续 ", { t: `${it.length} 项`, at: it.map((x) => ({ c: x.c })) }] : [{ t: `${it.length}`, at: it.map((x) => ({ c: x.c })) }, " continue after listing"]) : [zh ? "上市后继续" : "Continue after listing"] };
+      const k = reach(b), it = (b.A.raw.risks?.related.items ?? []) as C[], at = it.flatMap((x) => (x.c === undefined ? [] : [{ c: x.c }]));
+      const on: Seg = at.length ? { t: zh ? "上市后继续" : "Continue after listing", at } : zh ? "上市后继续" : "Continue after listing";
+      return { title: zh ? (k === "none" ? "有非豁免关连交易" : "有持续关连交易") : "Connected transactions", why: [on, k === "none" ? (zh ? "，须独立股东批准或获豁免" : ", and need independent shareholders or a waiver") : k ? (zh ? "，须申报和公告" : ", with reporting duties") : ""] };
     }
   }
 }
@@ -191,45 +258,77 @@ export function flagCard(f: Flag, b: Book): { title: string; why: Seg[] } {
 /** "全球市场" is "全球"; "新兴市场" stays. */
 export const place = (s: string) => s.replace(/^(全球|中国|中国内地|国内|亚洲|美国|欧洲)市场$/, "$1");
 const where = (place: string) => (!place ? "" : /^global$/i.test(place) ? "worldwide" : `in ${place}`);
-/** Own position in the first market, and in the next one that adds something. */
+type Ranking = Raw["market"]["ranking"][number];
+type Ranked = Ranking["rows"][number] & C;
+/** What a rank stands on: the printed share, else the amount or count in the table. */
+export function score(r: Ranking, x: Ranked, b: Book): Fig | null {
+  const t = x.share ?? (x.value ? (r.unit && /RMB|HK\$|US\$|HKD|USD/i.test(r.unit) ? amountText(`${r.unit.match(/RMB|HK\$|US\$|HKD|USD/i)![0]}${x.value} ${/billion|bn/i.test(r.unit) ? "billion" : /million|mn/i.test(r.unit) ? "million" : ""}`.trim(), b.lang) : x.value) : null);
+  return t && x.c !== undefined ? { t, at: [{ c: x.c, k: 0 }] } : null;
+}
+/** The number behind a rank, for the length of its bar. */
+export const weight = (x: Ranked) => num(x.share) ?? inMillion(x.value) ?? 0;
+/** Own position in the first market with the nearest rival, and the position in the next market that adds something. */
 function rivals(M: Raw["market"] | undefined, b: Book): Seg[] {
-  const zh = b.zh, own = (M?.ranking ?? []).flatMap((r) => { const me = r.rows.find((x) => x.self) as any; return me ? [{ r, me }] : []; });
+  const zh = b.zh, own = (M?.ranking ?? []).flatMap((r) => { const me = r.rows.find((x) => x.self) as Ranked | undefined; return me ? [{ r, me }] : []; });
   if (!own.length) return [];
   const cut = (s: string) => { const m = s.match(/^(.*?)\s*[（(](.*)[)）]$/); return m ? [m[1], m[2]] : [s, ""]; };
   const market = (t: string) => { const [p, g] = t.split(/[，,]\s*/); return { product: p, place: place(g ?? "") }; };
   const part = (x: (typeof own)[number], prev?: (typeof own)[number]): Seg[] => {
     const T = loc(x.r.title, b.lang), [m, q] = cut(loc(x.r.measure, b.lang)), t = market(T);
     const same = prev && loc(prev.r.title, b.lang) === T, sameProduct = prev && !same && market(loc(prev.r.title, b.lang)).product === t.product && loc(prev.r.measure, b.lang) === loc(x.r.measure, b.lang);
-    const sh = x.me.share ? [{ t: x.me.share, at: [{ c: x.me.c, k: 0 }] } as Fig] : [];
+    const sh = score(x.r, x.me, b), pct = !!x.me.share, lead = x.me.rank === "1";
+    const next = prev ? undefined : (x.r.rows as Ranked[]).filter((o) => !o.self).sort((a, c) => Number(a.rank) - Number(c.rank))[0], theirs = next ? score(x.r, next, b) : null;
     if (zh) {
       const head = same ? `按${m}` : sameProduct ? t.place : `${t.place}${t.product}|按${m}`;
-      return [`${head}第${count(Number(x.me.rank) || 0, "zh")}`, ...(q && !sameProduct ? [`|（${q}）`] : []), ...(sh.length ? [`，|份额 `, ...sh] : [])];
+      return [`${head}第${count(Number(x.me.rank) || 0, "zh")}`, ...(q && !sameProduct ? [`|（${q}）`] : []), ...(sh ? [`，|${pct ? "份额 " : ""}`, sh] : []), ...(theirs ? [`，|${lead ? "其后" : "第一"}是 ${next!.name} `, theirs] : [])];
     }
-    const head = same ? `No. ${x.me.rank} by ${lower(m)}` : sameProduct ? `No. ${x.me.rank} ${where(t.place)}` : `${t.product} ${where(t.place)}: No. ${x.me.rank} by ${lower(m)}`;
-    return [`${head}${q && !sameProduct ? ` (${q})` : ""}`, ...(sh.length ? [` with `, ...sh] : [])];
+    const head = same ? `No.\u00a0${x.me.rank} by ${lower(m)}` : sameProduct ? `No.\u00a0${x.me.rank} ${where(t.place)}` : `${t.product} ${where(t.place)}: No.\u00a0${x.me.rank} by ${lower(m)}`;
+    return [`${head}${q && !sameProduct ? ` (${q})` : ""}`, ...(sh ? [` with `, sh] : []), ...(theirs ? [`, ${lead ? "ahead of" : "behind"} ${next!.name} at `, theirs] : [])];
   };
   const out = part(own[0]);
   if (own[1]) out.push(zh ? `；|` : `; `, ...part(own[1], own[0]));
   return [...out, zh ? `。` : `.`];
 }
 
+export type Term = { key: string; label: string; fig: Fig; note?: Seg[]; full?: string };
 /** Offer terms for the overview, in a fixed order. */
-export function offer(b: Book, now = new Date()): { label: string; fig: Fig }[] {
-  const O = (b.A.raw.profile?.offer ?? []) as any[], out: { label: string; fig: Fig }[] = [], zh = b.zh;
-  for (const key of ["price", "shares", "net_proceeds", "listing_date"]) {
-    const o = O.find((x) => x.key === key); if (!o) continue;
-    let t: string = o.value, label = b.w.offer[key];
+export function offer(b: Book, now = new Date()): Term[] {
+  const O = (b.A.raw.profile?.offer ?? []) as any[], out: Term[] = [], zh = b.zh, today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+  const of = (key: string) => O.find((x) => x.key === key), yet = (iso: string | null | undefined): iso is string => !!iso && iso >= today;
+  for (const key of ["price", "market_cap", "shares", "net_proceeds", "sponsor", "listing_date"]) {
+    const o = of(key); if (!o) continue;
+    let t: string = o.value, label = b.w.offer[key], note: Seg[] | undefined, full: string | undefined;
     if (key === "price") {
       const n = [...t.matchAll(/([\d,]+\.\d+|[\d,]+)/g)].map((m) => m[1]).filter((x) => /\d/.test(x)), hk = /HK/.test(t);
       if (n.length && n.length <= 2) t = zh ? `${n.join("–")} ${hk ? "港元" : ""}`.trim() : `${hk ? "HK$" : ""}${n.join("–")}`;
     }
-    if (key === "shares") t = zh ? `${t} 股` : t;
-    if (key === "net_proceeds") t = b.amountText(t);
-    if (key === "listing_date") {
-      const iso = isoOf(t);
-      if (iso) { t = day(iso, b.lang); if (iso > `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`) label = b.w.offer.soon; }
+    if (key === "shares") {
+      const h = of("hk_shares"), a = num(h?.value), all = num(t);
+      if (a && all && a < all) note = [`${b.w.hkPart} `, { t: `${((a / all) * 100).toFixed(1)}%`, at: [{ c: h.c }, { c: o.c }], how: `${h.value} ÷ ${o.value}` }];
+      if (zh) t = `${t} 股`;
     }
-    out.push({ label, fig: { t, at: [{ c: o.c }] } });
+    if (key === "net_proceeds" || key === "market_cap") t = b.amountText(t);
+    if (key === "sponsor") { full = t; t = t.split(/;\s*/).map((s) => s.replace(/,? (?:Company )?(?:Limited|Ltd\.?|L\.?L\.?C\.?)$/i, "")).join(zh ? "；" : "; "); }
+    if (key === "listing_date") {
+      const iso = isoOf(t), end = isoOf(of("apply_until")?.value ?? "");
+      if (iso) { t = day(iso, b.lang); if (yet(iso)) label = b.w.offer.soon; }
+      if (yet(end)) note = [{ t: b.w.closes(zh ? `${Number(end.slice(5, 7))} 月 ${Number(end.slice(8))} 日` : day(end, "en").replace(/ \d{4}$/, "")), at: [{ c: of("apply_until").c }] }];
+    }
+    out.push({ key, label, fig: { t, at: [{ c: o.c }] }, note, full });
   }
   return out;
+}
+
+/** The one-off items of the latest year, or of the latest period when the year has none. */
+export function oneoffs(b: Book) {
+  const S = b.S, xs = (S?.special ?? []) as (NonNullable<NonNullable<typeof S>["special"]>[number] & { said: C })[];
+  const on = (i: number) => (i < 0 ? [] : xs.filter((x) => x.periods.includes(S!.periods[i].key))), y = S ? on(latestYear(S)) : [];
+  return y.length ? y : S ? on(latestPart(S)) : [];
+}
+/** Change of a figure of a check against the period it is compared with, for the table of checks. */
+export function moved(f: Flag, b: Book, i: number): string | null {
+  if (f.key === "margin") return b.points("gross_margin", i)?.t ?? null;
+  if (f.key !== "inventories" || !b.S) return null;
+  const a = has(f, i, b), j = i === b.h ? b.y : prior(b.S, i), c = has(f, j, b);
+  return a && c?.value ? `${signed((a.value! / c.value - 1) * 100, 0)}%` : null;
 }

@@ -1,20 +1,21 @@
 import type { Analysis } from "../core/assemble.ts";
 import type { Lang } from "../core/prompts.ts";
 import type { Statements } from "../core/schema.ts";
-import { num, toMillion } from "../core/num.ts";
+import { toMillion } from "../core/num.ts";
 import { type Point, type Ref, type Ratio, dateOf, latestPart, latestYear, line, openOf, printed, prior, ratios, refs, flags, type Flag } from "../core/metrics.ts";
 import { words, type Words } from "./i18n.ts";
-import { money, cell, period, short, signed } from "./format.ts";
+import { amountText, money, cell, period, short, signed, together } from "./format.ts";
 
-/** A figure on screen: its text, the places in the filing it comes from, and the sum behind it when we did one. */
-export type Fig = { t: string; at: Ref[]; how?: string };
+/** A figure on screen: its text, the places in the filing it comes from, and the sum behind it when we did one. `id` tells two figures of one passage apart. */
+export type Fig = { t: string; at: Ref[]; how?: string; id?: string };
 /** Text with figures in it. In Chinese text "|" marks where a line may break. */
 export type Seg = string | Fig;
 type Part = "pl" | "bs" | "cf";
 
 export const isFig = (x: Seg | null | undefined): x is Fig => typeof x === "object" && x !== null;
-/** Space between Chinese and Latin, the same everywhere, whatever the source did. */
-export const air = (t: string) => t.replace(/([\u4e00-\u9fff])(?=[A-Za-z0-9$])/g, "$1 ").replace(/([A-Za-z0-9%+])(?=[\u4e00-\u9fff])/g, "$1 ").replace(/(\d) (?=(?:亿|万|亿元|万元)(?!年))/g, "$1\u00a0").replace(/ {2,}/g, " ");
+/** Space between Chinese and Latin, the same everywhere, whatever the source did. A number holds on to its unit, and one before 亿 is cut to the digits our own figures have: 354.314 亿元 reads 354.3. */
+export const air = (t: string) => t.replace(/([\d,]*\d\.\d{2,})(?= ?亿)/g, (x) => { const v = Number(x.replaceAll(",", "")), d = v >= 10 ? 1 : 2; return (Math.round(v * 10 ** d + 1e-6) / 10 ** d).toLocaleString("en-US", { minimumFractionDigits: Math.min(d, 1), maximumFractionDigits: d }); }).replace(/([\u4e00-\u9fff])(?=[A-Za-z0-9$])/g, "$1 ").replace(/([A-Za-z0-9%+])(?=[\u4e00-\u9fff])/g, "$1 ")
+  .replace(/(\d) (?=[亿万千年月日元港美倍天个家项股部款台次名位份只支人条颗套处周岁吨米]|百万|平方米|小时|million\b|billion\b)/g, "$1\u00a0").replace(/第 (?=\d)/g, "第\u00a0").replace(/ {2,}/g, " ");
 
 /** Reads the analysis and writes figures. All wording that depends on a number is made here, by code. */
 export class Book {
@@ -38,10 +39,10 @@ export class Book {
     return this.zh ? (m === 12 ? `${y} 年末` : `${y} 年 ${m} 月末`) : m === 12 ? `End ${y}` : `${["", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][m]} ${y}`;
   }
 
-  /** 655.9 亿元 / RMB65.6bn. `abs` drops the sign where the words around it say loss or outflow. */
-  amount(part: Part, key: string, i: number, abs = false): Fig | null {
-    const v = this.val(part, key, i);
-    return v === null ? null : { t: money(v * this.mul, this.S!.currency, this.lang, !abs), at: refs(this.S!, part, key, i) };
+  /** 655.9 亿元 / RMB65.6bn. `abs` drops the sign where the words around it say loss or outflow; `beside` names the periods it is read with, for one unit. */
+  amount(part: Part, key: string, i: number, abs = false, beside: number[] = []): Fig | null {
+    const v = this.val(part, key, i), like = together(beside.map((j) => { const x = this.val(part, key, j); return x === null ? null : x * this.mul; }), this.lang);
+    return v === null ? null : { t: money(v * this.mul, this.S!.currency, this.lang, !abs, like), at: refs(this.S!, part, key, i) };
   }
   /** Table figure in millions. */
   cell(part: Part, key: string, i: number): Fig | null {
@@ -93,7 +94,9 @@ export class Book {
       const sum = (a: string, b: string, c: string) => (P("bs", a, d) ? P("bs", a, d) : `(${P("bs", b, d)} + ${P("bs", c, d)})`);
       return `${sum("total_liabilities", "current_liabilities", "noncurrent_liabilities")} ÷ ${sum("total_assets", "current_assets", "noncurrent_assets")}`;
     }
-    if (key === "receivable_days") return `(${P("bs", "receivables", o)} + ${P("bs", "receivables", d)}) ÷ 2 ÷ ${rev} × ${Math.round(S.periods[i].months * 365 / 12)}`;
+    const mean = (k: string) => (P("bs", k, o) ? `(${P("bs", k, o)} + ${P("bs", k, d)}) ÷ 2` : P("bs", k, d)), days = Math.round(S.periods[i].months * 365 / 12);
+    if (key === "receivable_days") return `${mean("receivables")} ÷ ${rev} × ${days}`;
+    if (key === "inventory_days") return `${mean("inventories")} ÷ ${P("pl", "cost", i)} × ${days}`;
     return undefined;
   }
   /** Change of a margin in points. */
@@ -106,11 +109,5 @@ export class Book {
   said(text: string, c: number | undefined, k?: number): Fig {
     return { t: this.amountText(text), at: c === undefined ? [] : [{ c, k }] };
   }
-  amountText(text: string): string {
-    const m = text.match(/^(?:approximately |about )?(HK\$|US\$|RMB|HKD|USD)\s?([\d,.]+)\s*(million|billion)?$/i);
-    if (!m) return text;
-    const n = num(m[2])!, unit = m[3]?.toLowerCase();
-    if (!unit && n < 1e5) return text;
-    return money(unit === "billion" ? n * 1000 : unit ? n : n / 1e6, m[1], this.lang);
-  }
+  amountText(text: string, like?: number): string { return amountText(text, this.lang, like); }
 }

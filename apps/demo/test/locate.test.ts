@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { findQuote, findRow } from "../src/core/locate.ts";
-import { num, toMillion } from "../src/core/num.ts";
+import { findProse, findQuote, findRow } from "../src/core/locate.ts";
+import { inMillion, num, toMillion } from "../src/core/num.ts";
 import type { Page } from "../src/core/types.ts";
 
 const page = (rows: [number, [number, string][]][]): Page => ({
@@ -19,6 +19,7 @@ test("numbers as printed", () => {
   assert.equal(num("(3.4)"), -3.4);
   assert.equal(toMillion("RMB’000"), 0.001);
   assert.equal(toMillion("RMB million"), 1);
+  assert.deepEqual(["US$29.0 million", "US$9,500,000", "HK$1.2 billion", "30.0"].map(inMillion), [29, 9.5, 1200, 30]);
 });
 
 test("a quote is found across lines and quote styles", () => {
@@ -27,6 +28,28 @@ test("a quote is found across lines and quote styles", () => {
   assert.ok(h?.exact);
   assert.equal(h!.boxes.length, 2);
   assert.equal(findQuote(p, "we ranked first in the global mobile phone market"), null);
+});
+
+test("full stops count only inside numbers", () => {
+  const p = page([[100, [[50, "Each of Black Ant No.3, Shanghai Yiyong and 16 patents in U.S. 57 others"]]], [114, [[50, "a share of 1"], [110, ".7% in 2025."]]]]);
+  assert.ok(findQuote(p, "Each of Black Ant No.3, Shanghai Yiyong")?.exact);
+  assert.ok(findQuote(p, "16 patents in U.S. 57 others")?.exact);
+  assert.ok(findQuote(p, "a share of 1.7% in 2025")?.exact, "a number cut into two items");
+  assert.equal(findQuote(p, "a share of 17% in 2025"), null);
+});
+
+test("figures told in a sentence", () => {
+  const p = page([
+    [100, [[50, "Our inventory turnover days decreased from 15.5 days in 2023 to 12.1"]]],
+    [114, [[50, "days in 2024, and increased from 12.1 days in 2024 to 13.7 days in 2025."]]],
+  ]);
+  const h = findProse(p, "Inventory turnover days", ["15.5", "12.1", null, "13.7"]);
+  assert.equal(h?.label, "beside");
+  assert.equal(h!.row.length, 2);
+  assert.equal(h!.cells[2], null);
+  assert.ok(h!.cells[3]![1] > h!.cells[0]![1]);
+  assert.equal(findProse(p, "Inventory turnover days", ["15.5", "13.7", "12.1"]), null, "the order counts");
+  assert.equal(findProse(p, "Receivable turnover days", ["15.5", "12.1"]), null, "the name counts");
 });
 
 test("a row is found by its values, with the wrapped label above", () => {

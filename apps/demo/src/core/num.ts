@@ -17,3 +17,9 @@ export function toMillion(unit: string): number {
   if (/billion|bn/.test(u)) return 1e3;
   return 1e-6;
 }
+
+/** An amount in millions, whatever way it is printed: "US$29.0 million", "HK$1.2 billion", "US$9,500,000", or a bare "30.0" under a heading in millions. */
+export function inMillion(v: string | null | undefined): number | null {
+  const n = num(v);
+  return n === null ? null : /billion|\bbn\b/i.test(v!) ? n * 1000 : /million|\bmn\b/i.test(v!) || Math.abs(n) < 1e5 ? n : n / 1e6;
+}

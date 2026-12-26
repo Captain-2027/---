@@ -5,7 +5,6 @@ import type { Loc } from "../core/schema.ts";
 import type { TaskKey } from "../core/select.ts";
 import type { Box, Chapter, Page } from "../core/types.ts";
 import type { Ref } from "../core/metrics.ts";
-import { frame } from "../core/frame.ts";
 import { get, path } from "./files.ts";
 import { drawPage, openPdf } from "./pdf.ts";
 
@@ -36,11 +35,12 @@ export async function openSample(code: string): Promise<Doc> {
   let pdf: Promise<any> | null = null, text: Promise<Reading> | null = null;
   const pics = new Map<number, Promise<Picture>>();
   const picture = async (n: number): Promise<Picture> => {
-    const i = d.info[n];
-    if (i) return { url: path(`pages/${code}/${n}.webp`), w: i[0], h: i[1], x0: i[2], x1: i[3], cuts: i[4] };
+    const i = d.info[n], url = path(`pages/${code}/${n}.webp`), size = i && { w: i[0], h: i[1], x0: i[2], x1: i[3], cuts: i[4] };
+    if (i && (await opens(url))) return { url, ...size };
+    // a page no answer refers to, or a picture that did not arrive: drawn from the PDF
     pdf ??= fetch(path(`pdf/${code}.pdf`)).then((r) => { if (!r.ok) throw new Error("pdf"); return r.arrayBuffer(); }).then(openPdf);
     pdf.catch(() => { pdf = null; });
-    return drawPage(await pdf, n);
+    return { ...(await drawPage(await pdf, n)), ...size };
   };
   return {
     code, sample: true, A: d.A, qa: d.qa, state: DONE,
@@ -48,13 +48,12 @@ export async function openSample(code: string): Promise<Doc> {
     text: () => (text ??= get<PackedText>(`text/${code}.json`).then((t) => ({ chapters: d.A.filing.chapters, names: t.names, pages: t.pages.map(unpack) }))),
   };
 }
+export const opens = (url: string) => { const i = new Image(); i.src = url; return i.decode().then(() => true, () => false); };
 const unpack = ([label, w, h, v]: PackedText["pages"][number], i: number): Page => {
   const items: Page["items"] = [];
   for (let k = 0; k < v.length; k += 5) items.push({ s: v[k] as string, x: v[k + 1] as number, y: v[k + 2] as number, w: v[k + 3] as number, h: v[k + 4] as number });
   return { n: i + 1, label, w, h, items };
 };
-export const pictureOf = async (pdf: any, p: Page): Promise<Picture> => ({ ...(await drawPage(pdf, p.n)), ...frame(p) });
-
 /** The marks of a pick, page by page. */
 export function placed(A: Analysis, at: Ref[]): { n: number; boxes: Box[] }[] {
   const m = new Map<number, Box[]>();

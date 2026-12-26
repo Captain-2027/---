@@ -87,7 +87,7 @@ if (process.argv.includes("--single")) {
     const f = join(e.parentPath, e.name), k = f.slice(DIST.length + 1);
     files[k] = type[extname(f)] ? `data:${type[extname(f)]};base64,${readFileSync(f).toString("base64")}` : readFileSync(f, "utf8");
   }
-  files["investors.json"] = readFileSync(join(DIST, "investors.json"), "utf8");
+  for (const f of ["investors.json", "cmaps.json"]) files[f] = readFileSync(join(DIST, f), "utf8");
   put("single.html", shell(body(p, `<script>window.__FILES__=${JSON.stringify(files).replace(/</g, "\\u003c")}</script>\n`)));
   console.log(`dist/single.html: ${(statSync(join(DIST, "single.html")).size / 1048576).toFixed(1)} MB`);
 }

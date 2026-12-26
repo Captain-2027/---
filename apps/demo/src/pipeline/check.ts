@@ -8,6 +8,7 @@ import { SCHEMA, problems } from "../core/schema.ts";
 import { TASKS } from "../core/select.ts";
 import { assemble } from "../core/assemble.ts";
 import { ratios, flags } from "../core/metrics.ts";
+import { addZh } from "../core/names.ts";
 
 const args = process.argv.slice(2);
 const sub = args.find((a) => a.startsWith("--from="))?.slice(7) ?? "raw";
@@ -25,6 +26,7 @@ for (const s of sources().filter((x) => !want.length || want.includes(x.code))) 
     if (bad.length) console.log(`  ${t}: ${bad.join("; ")}`);
   }
   const a = assemble(raw, f.pages, { code: s.code, name: s.name, short: s.short, url: s.url, published: s.published, pages: f.pages.length, labels: f.pages.map((p: any) => p.label), chapters: f.chapters });
+  addZh(a.raw.deal, f.names);
   console.log(`  proven ${a.cites.length}, page corrected ${a.moved}, not found ${a.dropped.length}`);
   for (const x of a.dropped) console.log(`   - ${x.what} p${x.p}: ${x.q.slice(0, 150)}`);
   const bad = a.checks.filter((c) => !c.ok);

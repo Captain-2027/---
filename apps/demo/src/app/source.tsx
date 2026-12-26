@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { Box } from "../core/types.ts";
 import type { Book } from "./book.ts";
-import { type Doc, type Picture, placed, printedAt } from "./doc.ts";
+import { type Doc, opens, type Picture, placed, printedAt } from "./doc.ts";
 import { stroke } from "./mark.ts";
 import { calm, phone, useUi, type Pick } from "./ui.tsx";
 import { chapterTitle } from "./i18n.ts";
@@ -15,15 +15,15 @@ export function PageView({ doc, n, boxes, id, go, whole = false, near = false, l
   { doc: Doc; n: number; boxes: Box[]; id: string; go: boolean; whole?: boolean; near?: boolean; level?: () => HTMLElement | null; fallback?: string }) {
   const u = useUi();
   const view = useRef<HTMLDivElement>(null), sheet = useRef<HTMLDivElement>(null), marks = useRef<HTMLDivElement>(null);
-  const [shown, setShown] = useState<Shown | null>(null), [bad, setBad] = useState<number | null>(null), [slow, setSlow] = useState(false);
+  const [shown, setShown] = useState<Shown | null>(null), [bad, setBad] = useState<number | null>(null), [slow, setSlow] = useState(false), [tries, setTries] = useState(0);
   useEffect(() => {
     let live = true;
     const wait = setTimeout(() => live && setSlow(true), 350);
-    doc.picture(n).then(async (pic) => { const i = new Image(); i.src = pic.url; await i.decode().catch(() => {}); return pic; })
+    doc.picture(n).then(async (pic) => { if (!(await opens(pic.url))) throw new Error("picture"); return pic; })
       .then((pic) => { if (live) { setShown({ n, pic }); setBad(null); } }, () => { if (live) setBad(n); })
       .finally(() => { clearTimeout(wait); if (live) setSlow(false); });
     return () => { live = false; clearTimeout(wait); };
-  }, [doc.code, n]);
+  }, [doc.code, n, tries]);
 
   const ready = shown?.n === n ? shown.pic : null;
   const lay = (moving: boolean, draw: boolean) => {
@@ -70,7 +70,7 @@ export function PageView({ doc, n, boxes, id, go, whole = false, near = false, l
         {shown && <img src={shown.pic.url} alt={u.w.page(shown.n)} />}
         <div className="marks" ref={marks} />
       </div>
-      {bad === n && <div className="blank"><p>{u.w.pageFail}</p>{fallback && <blockquote lang="en">{fallback}</blockquote>}</div>}
+      {bad === n && <div className="blank"><p>{fallback ? u.w.pageReads : u.w.pageFail}</p>{fallback && <blockquote lang="en">{fallback}</blockquote>}<button type="button" className="txt" onClick={() => { setBad(null); setTries(tries + 1); }}>{u.w.retry}</button></div>}
       {slow && !ready && bad !== n && <p className="slow" role="status">{u.w.loadingPage}</p>}
     </div>
   );
@@ -84,6 +84,20 @@ function caption(b: Book, sel: Pick | null) {
   return one ?? { label: b.A.cites[sel.at[0].c].q, value: "" };
 }
 
+/** The number of the page, which can be typed over. */
+function PageNo({ n, last, on }: { n: number; last: number; on(n: number): void }) {
+  const { w, lang } = useUi(), [v, setV] = useState<string | null>(null);
+  const go = () => { const to = Number(v); setV(null); if (v && to && to !== n) on(to); };
+  return (
+    <form className="no" onSubmit={(e) => { e.preventDefault(); go(); }}>
+      <label htmlFor="page-number">{lang === "zh" ? "第" : "Page"}</label>
+      <input id="page-number" name="page-number" inputMode="numeric" autoComplete="off" aria-label={w.goPage} maxLength={4} style={{ width: `${String(last).length + 0.6}ch` }} value={v ?? n}
+        onFocus={(e) => e.target.select()} onChange={(e) => setV(e.target.value.replace(/\D/g, ""))} onBlur={go} onKeyDown={(e) => { if (e.key === "Escape" && v !== null) { setV(null); e.stopPropagation(); } }} />
+      {lang === "zh" && <span>页</span>}
+    </form>
+  );
+}
+
 /** The right half of the book: the filing itself. */
 export function Source({ doc, onClose }: { doc: Doc; onClose(): void }) {
   const u = useUi(), { w, sel, b } = u;
@@ -95,8 +109,11 @@ export function Source({ doc, onClose }: { doc: Doc; onClose(): void }) {
   const turn = (to: number) => { setTurned({ of: sel, n: Math.min(last, Math.max(1, to)) }); setList(false); };
   const ch = [...F.chapters].reverse().find((c) => n >= c.from && n <= c.to), said = caption(b, sel), label = F.labels[n - 1];
   const name = (c: typeof ch) => (c ? chapterTitle(c, u.lang) : "");
-  const menu = useRef<HTMLDivElement>(null);
+  const menu = useRef<HTMLDivElement>(null), opener = useRef<HTMLButtonElement>(null), was = useRef(false);
   useEffect(() => {
+    // the list took the focus with it
+    if (!list && was.current && document.activeElement === document.body) opener.current?.focus({ preventScroll: true });
+    was.current = list;
     if (!list) return;
     menu.current?.querySelector<HTMLElement>("[aria-current]")?.scrollIntoView({ block: "center" });
     const off = (e: Event) => { if (e instanceof KeyboardEvent ? e.key === "Escape" : !menu.current?.contains(e.target as Node)) { setList(false); e.stopPropagation(); } };
@@ -107,10 +124,9 @@ export function Source({ doc, onClose }: { doc: Doc; onClose(): void }) {
   return (
     <aside className="src" aria-label={w.source}>
       <div className="cap">
+        <PageNo n={n} last={last} on={turn} />
         <div className="chap" ref={menu}>
-          <button type="button" aria-expanded={list} aria-haspopup="true" onClick={() => setList(!list)}>
-            <b>{w.page(n)}</b><span>{name(ch)}</span><i aria-hidden="true" />
-          </button>
+          <button type="button" ref={opener} aria-expanded={list} aria-haspopup="true" aria-label={ch ? undefined : w.chapters} onClick={() => setList(!list)}><span>{name(ch) || w.chapters}</span><i aria-hidden="true" /></button>
           {list && <ul>{F.chapters.map((c) => <li key={c.from + c.title}><button type="button" aria-current={c === ch ? "true" : undefined} onClick={() => turn(c.from)}><span>{name(c)}</span><span>{c.from}</span></button></li>)}</ul>}
         </div>
         <span className="turn">
@@ -122,11 +138,11 @@ export function Source({ doc, onClose }: { doc: Doc; onClose(): void }) {
       </div>
       <div className="as">
         {spot ? <p lang="en" title={said?.label}>{said?.label && <span>{said.label}</span>}{said?.value && <em>{said.value}</em>}</p>
-          : <button type="button" className="txt" onClick={() => setTurned(null)}>{w.back(home)}</button>}
+          : spots.length > 0 && <button type="button" className="txt" onClick={() => setTurned(null)}>{w.back(home)}</button>}
         {spot && spots.filter((s) => s.n !== n).map((s) => <button type="button" className="txt" key={s.n} onClick={() => turn(s.n)}>{w.also(s.n)}</button>)}
         {label && label !== String(n) && spots.length < 2 && <span className="lab">{w.printed(label)}</span>}
       </div>
-      <PageView doc={doc} n={n} boxes={spot?.boxes ?? []} id={`${sel?.key}@${n}`} go={u.fresh} whole={whole} fallback={sel?.at[0] ? doc.A.cites[sel.at[0].c].q : undefined} />
+      <PageView doc={doc} n={n} boxes={spot?.boxes ?? []} id={`${sel?.key}@${n}`} go={u.fresh} whole={whole} fallback={sel?.at.map((r) => doc.A.cites[r.c]).find((c) => c?.p === n)?.q} />
     </aside>
   );
 }

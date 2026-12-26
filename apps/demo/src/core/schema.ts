@@ -18,12 +18,16 @@ export type Profile = {
   /** The kind of company in a few words: 手机厂商 / phone maker. A label for `what`, which carries the proof. */
   kind?: Loc | null;
   what: Said;
+  /** What makes this more than a plain first listing: shares already traded elsewhere, a chapter for special companies, a spin-off. */
+  status?: Said[];
   model: Said;
   products: { name: Loc; what: Loc; p: number; q: string }[];
   edge: Said[];
-  offer: { key: "price" | "shares" | "net_proceeds" | "listing_date" | "price_date" | "apply_until"; value: string; p: number; q: string }[];
+  offer: { key: OfferKey; value: string; p: number; q: string }[];
   business_since?: string | null;
 };
+
+export type OfferKey = "price" | "market_cap" | "shares" | "hk_shares" | "net_proceeds" | "sponsor" | "listing_date" | "price_date" | "apply_until";
 
 export type Split = { p: number; rows: (Row & { name: Loc; pct: (string | null)[]; sub?: boolean })[]; total: Row };
 export type Share = { period: string; pct: string; p: number; q: string };
@@ -42,15 +46,19 @@ export type Statements = {
   dates: { key: string; end: string }[]; // columns of the balance sheet
   pl: Keyed[]; bs: Keyed[]; cf: Keyed[];
   ratios: { key: string; row: string; p: number; periods: string[]; values: (string | null)[]; how: Loc | null }[];
-  /** Items that make the latest full year hard to compare: a disposal gain, revaluation of redeemable shares. */
-  special?: { period: string; amount: string; said: Said }[];
+  /** Items that make a profit hard to compare: a disposal gain, revaluation of redeemable shares. `periods`: every column the amount falls in. */
+  special?: { periods: string[]; amount: string; gain: boolean; said: Said }[];
   /** The adjusted (non-IFRS) profit or loss, when the company discloses one. */
   adjusted?: (Row & { periods: string[] }) | null;
 };
 
+/** Classes of the Listing Rules for connected transactions: "none" needs the approval of independent shareholders or a waiver of it. */
+export type Exempt = "full" | "partial" | "none";
 export type Risks = {
   top: { title: Loc; why: Loc; kind: string; p: number; q: string }[];
-  related: { continuing: boolean; items: Said[] };
+  /** The reason the filing gives for a weak spot that our checks look at. */
+  because?: ({ key: string } & Said)[];
+  related: { continuing: boolean; items: (Said & { exempt?: Exempt | null })[] };
   recent: Said[];
 };
 
@@ -58,7 +66,9 @@ export type Market = {
   size: Said | null;
   ranking: {
     title: Loc; measure: Loc; year: string; p: number;
-    rows: { rank: string; name: string; self: boolean; share: string | null; who: Loc | null }[];
+    /** Only when the table ranks by an amount and prints no share: the unit of `value` ("RMB billion"), null for a plain count. */
+    unit?: string | null;
+    rows: { rank: string; name: string; self: boolean; share: string | null; value?: string | null; who: Loc | null }[];
   }[];
   rivals: { name: string; what: Loc; p: number; q: string }[];
 };
@@ -67,12 +77,18 @@ export type Investor = {
   short: string; name: string; group: string | null;
   amount: string; currency: string; hkd_million: string | null; shares: string | null; pct_offer: string | null;
   p: number; who: Loc; who_p: number; who_q: string;
+  /** They, or someone close to them, already hold shares of the company. */
+  holder?: boolean;
+  zh?: string;
 };
 export type Deal = {
   net: Said | null;
   uses: { what: Loc; pct: string | null; amount: string | null; p: number; q: string }[];
   control: Said | null;
-  holders: { name: string; role: Loc; before: string | null; after: string | null; p: number; q: string }[];
+  /** `zh` is added by code when the filing prints the Chinese name. */
+  holders: { name: string; zh?: string; role: Loc; before: string | null; after: string | null; p: number; q: string }[];
+  /** What the last investors before the offering paid, against the offer price, and how long they are locked in. */
+  preipo?: Said | null;
   investors: Investor[];
   basis: Loc | null;
   total: { amount: string; currency: string; p: number; q: string } | null;
@@ -100,19 +116,22 @@ const share: S = obj({ period: str, pct: str, p: int, q: str });
 const trade: S = obj({ top1: arr(share), top5: arr(share), who: orNull(said) });
 
 export const PL_KEYS = ["revenue", "cost", "gross_profit", "rnd", "selling", "admin", "operating_profit", "finance_costs", "profit_before_tax", "tax", "profit", "profit_owners"];
-export const BS_KEYS = ["cash", "receivables", "inventories", "current_assets", "noncurrent_assets", "total_assets", "borrowings_current", "borrowings_noncurrent", "current_liabilities", "noncurrent_liabilities", "total_liabilities", "total_equity"];
+export const BS_KEYS = ["cash", "investments", "receivables", "inventories", "current_assets", "noncurrent_assets", "total_assets", "borrowings_current", "borrowings_noncurrent", "current_liabilities", "noncurrent_liabilities", "total_liabilities", "total_equity"];
 export const CF_KEYS = ["operating", "investing", "financing", "capex", "cash_end"];
 export const RISK_KINDS = ["competition", "customers", "suppliers", "demand", "price", "margin", "loss", "cash", "technology", "regulation", "trade", "legal", "governance", "currency", "other"];
+export const OFFER_KEYS: OfferKey[] = ["price", "market_cap", "shares", "hk_shares", "net_proceeds", "sponsor", "listing_date", "price_date", "apply_until"];
+/** The checks for which the filing may give a reason. */
+export const BECAUSE_KEYS = ["loss", "cash", "equity", "debt", "margin", "receivables", "inventories", "customers", "suppliers"];
 
 const keyed = (keys: string[]): S => arr(obj({ key: { type: "string", enum: keys }, ...row }));
 
 export const SCHEMA: Record<TaskKey, S> = {
   profile: obj({
     name_en: str, kind: orNull(loc),
-    what: said, model: said,
+    what: said, status: arr(said, 2), model: said,
     products: arr(obj({ name: loc, what: loc, p: int, q: str }), 6),
     edge: arr(said, 4),
-    offer: arr(obj({ key: { type: "string", enum: ["price", "shares", "net_proceeds", "listing_date", "price_date", "apply_until"] }, value: str, p: int, q: str }), 6),
+    offer: arr(obj({ key: { type: "string", enum: OFFER_KEYS }, value: str, p: int, q: str }), 9),
     business_since: strn,
   }, ["name_en", "what", "model", "products", "edge", "offer"]),
   revenue: obj({
@@ -126,20 +145,21 @@ export const SCHEMA: Record<TaskKey, S> = {
     dates: arr(obj({ key: str, end: str })),
     pl: keyed(PL_KEYS), bs: keyed(BS_KEYS), cf: keyed(CF_KEYS),
     ratios: arr(obj({ key: str, row: str, p: int, periods: arr(str), values: vals, how: orNull(loc) }), 10),
-    special: arr(obj({ period: str, amount: str, said }), 2),
+    special: arr(obj({ periods: arr(str), amount: str, gain: { type: "boolean" }, said }), 3),
     adjusted: orNull(obj({ ...row, periods: arr(str) })),
   }, ["unit", "currency", "periods", "dates", "pl", "bs", "cf", "ratios"]),
   risks: obj({
     top: arr(obj({ title: loc, why: loc, kind: { type: "string", enum: RISK_KINDS }, p: int, q: str }), 6),
-    related: obj({ continuing: { type: "boolean" }, items: arr(said, 4) }),
+    because: arr(obj({ key: { type: "string", enum: BECAUSE_KEYS }, zh: str, en: str, p: int, q: str }, ["key", "p", "q"]), 6),
+    related: obj({ continuing: { type: "boolean" }, items: arr(obj({ zh: str, en: str, exempt: { anyOf: [{ type: "string", enum: ["full", "partial", "none"] }, { type: "null" }] }, p: int, q: str }, ["p", "q"]), 4) }),
     recent: arr(said, 3),
-  }),
+  }, ["top", "related", "recent"]),
   market: obj({
     size: orNull(said),
     ranking: arr(obj({
-      title: loc, measure: loc, year: str, p: int,
-      rows: arr(obj({ rank: str, name: str, self: { type: "boolean" }, share: strn, who: orNull(loc) }), 10),
-    }), 4),
+      title: loc, measure: loc, year: str, p: int, unit: strn,
+      rows: arr(obj({ rank: str, name: str, self: { type: "boolean" }, share: strn, value: strn, who: orNull(loc) }, ["rank", "name", "self", "share", "who"]), 10),
+    }, ["title", "measure", "year", "p", "rows"]), 4),
     rivals: arr(obj({ name: str, what: loc, p: int, q: str }), 8),
   }),
   deal: obj({
@@ -149,11 +169,12 @@ export const SCHEMA: Record<TaskKey, S> = {
     holders: arr(obj({ name: str, role: loc, before: strn, after: strn, p: int, q: str }), 8),
     investors: arr(obj({
       short: str, name: str, group: strn, amount: str, currency: str, hkd_million: strn, shares: strn, pct_offer: strn,
-      p: int, who: loc, who_p: int, who_q: str,
-    })),
+      p: int, who: loc, who_p: int, who_q: str, holder: { type: "boolean" },
+    }, ["short", "name", "group", "amount", "currency", "hkd_million", "shares", "pct_offer", "p", "who", "who_p", "who_q"])),
+    preipo: orNull(said),
     basis: orNull(loc),
     total: orNull(obj({ amount: str, currency: str, p: int, q: str })),
-  }),
+  }, ["net", "uses", "control", "holders", "investors", "basis", "total"]),
 };
 
 /** Small JSON Schema check for the subset used above. Returns the first few problems, empty when valid. */
