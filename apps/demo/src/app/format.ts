@@ -5,6 +5,9 @@ export type Loc = { zh?: string; en?: string };
 /** A live analysis is made in one language; the other falls back to it. */
 export const loc = (x: Loc | null | undefined, lang: Lang): string => (x ? x[lang] ?? x.zh ?? x.en ?? "" : "");
 
+/** A capital at the start of a line that stands by itself. */
+export const upper = (s: string) => (/^[a-z]/.test(s) ? s[0].toUpperCase() + s.slice(1) : s);
+
 const MINUS = "−";
 export const signed = (n: number, d = 1) => `${n > 0 ? "+" : n < 0 ? MINUS : ""}${Math.abs(n).toFixed(d)}`;
 const trim = (n: number, d: number) => n.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });

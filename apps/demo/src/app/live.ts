@@ -3,7 +3,7 @@ import { missing } from "../core/chapters.ts";
 import { cover } from "../core/cover.ts";
 import { frame } from "../core/frame.ts";
 import { findQuote } from "../core/locate.ts";
-import { zhName } from "../core/names.ts";
+import { shortZh, zhName } from "../core/names.ts";
 import { cost } from "../core/price.ts";
 import { askPrompt, routePrompt, taskPrompt, type Lang, type Templates } from "../core/prompts.ts";
 import { readFiling, type Filing as Read } from "../core/read.ts";
@@ -65,7 +65,7 @@ export type Run = { doc: Doc; again(t: TaskKey): void; cite(add: Analysis["cites
 export function analyse(up: Upload, sample: Sample, emit: (d: Doc) => void): Run {
   const pics = new Map<number, Promise<Picture>>();
   const filing: Filing = {
-    code: up.stock ?? "", name: { en: up.name, zh: up.zh }, short: { en: brief(up.name), zh: up.zh.replace(/(股份)?有限公司$|公司$/, "") },
+    code: up.stock ?? "", name: { en: up.name, zh: up.zh }, short: { en: brief(up.name), zh: shortZh(up.zh) },
     url: null, published: null, pages: up.read.pages.length, labels: up.read.pages.map((p) => p.label), chapters: up.read.chapters,
   };
   const none: Analysis = { v: 1, filing, raw: {}, cites: [], checks: [], dropped: [], moved: 0 };

@@ -1,4 +1,4 @@
-import { createContext, useContext, useLayoutEffect, useRef, type ReactNode } from "react";
+import { createContext, Fragment, useContext, useLayoutEffect, useRef, type ReactNode } from "react";
 import type { Ref } from "../core/metrics.ts";
 import type { Lang } from "../core/prompts.ts";
 import type { Loc } from "../core/schema.ts";
@@ -31,14 +31,14 @@ export function Mark({ kind, id, go }: { kind: "full" | "under" | "row" | "wave"
       else if (kind === "under") { const o = size * 0.05, h = Math.max(size * 0.2, 5); put(-o, H / 2 + size * 0.36, W + 2 * o, h, stroke(W + 2 * o, h, k)); }
       else if (kind === "row") { const h = phone() ? H - 8 : 30; put(-9, (H - h) / 2, W + 18, h, stroke(W + 18, h, k)); }
       else if (kind === "wave") put(0, H - 3, W, 6, wave(W));
-      else put(-15, -7, W + 30, H + 15, ring(W + 30, H + 15));
+      else put(-14, -7, W + 23, H + 15, ring(W + 23, H + 15));
     };
     draw();
     const ro = new ResizeObserver(draw);
     ro.observe(el);
     return () => ro.disconnect();
   }, [kind, id]);
-  return <svg ref={ref} aria-hidden="true" className={kind === "wave" || kind === "ring" ? "red" : `s ${kind}${go && !calm() ? " go" : ""}`} />;
+  return <svg ref={ref} aria-hidden="true" className={kind === "wave" || kind === "ring" ? "red" : `s m-${kind}${go && !calm() ? " go" : ""}`} />;
 }
 
 /** A figure. Every one that has a place in the filing can be clicked. `big` is underlined at rest, the others on hover. */
@@ -62,10 +62,10 @@ const Unit = ({ t }: { t: string }) => {
 
 /** Text with figures in it. */
 export function T({ s, big }: { s: Seg[]; big?: boolean }) {
-  return <>{s.map((x, i) => (isFig(x) ? <F key={i} f={x} big={big} /> : <span key={i}>{x.replaceAll("|", "")}</span>))}</>;
+  return <>{s.map((x, i) => (isFig(x) ? <F key={i} f={x} big={big} /> : <span key={i}>{air(x.replaceAll("|", ""))}</span>))}</>;
 }
 
-/** The sentence at the top of a view. Chinese breaks only between phrases, so no line starts in the middle of one. */
+/** The sentence at the top of a view. Chinese breaks only between phrases, and a new sentence takes a new line. */
 export function Answer({ s }: { s: Seg[] }) {
   const u = useUi();
   if (u.lang === "en") return <h1 className="ans"><T s={s} big /></h1>;
@@ -74,7 +74,8 @@ export function Answer({ s }: { s: Seg[] }) {
     if (isFig(x)) { groups.at(-1)!.push(x); continue; }
     x.split("|").forEach((t, i) => { if (i) groups.push([]); if (t) groups.at(-1)!.push(t); });
   }
-  return <h1 className="ans">{groups.filter((g) => g.length).map((g, i) => <span className="ph" key={i}><T s={g} big /></span>)}</h1>;
+  const all = groups.filter((g) => g.length), ends = (g: Seg[]) => { const z = g.at(-1); return typeof z === "string" && z.endsWith("。"); };
+  return <h1 className="ans">{all.map((g, i) => <Fragment key={i}><span className="ph"><T s={g} big /></span>{ends(g) && i < all.length - 1 && <br />}</Fragment>)}</h1>;
 }
 
 /** The page a statement comes from. Clicking it marks the words there. */
@@ -89,8 +90,14 @@ export function Page({ c }: { c: number | number[] | undefined | null }) {
   );
 }
 
+/** Words that end with their page. The tag keeps the last word with it, so it never starts a line alone. */
+export function Cited({ t, c }: { t: string; c: number | number[] | undefined | null }) {
+  const s = air(t).trimEnd(), k = /[\u4e00-\u9fff。；）」]$/.test(s) ? s.length - 2 : Math.max(s.lastIndexOf(" ") + 1, s.length - 16);
+  return <>{s.slice(0, k)}<span className="nb">{s.slice(k)}<Page c={c} /></span></>;
+}
+
 /** A statement of the model with its page. */
 export function Said({ x, className = "" }: { x: (Loc & { c?: number }) | null | undefined; className?: string }) {
   const u = useUi();
-  return x ? <p className={`said ${className}`}>{air(loc(x, u.lang))}<Page c={x.c} /></p> : null;
+  return x ? <p className={`said ${className}`}><Cited t={loc(x, u.lang)} c={x.c} /></p> : null;
 }

@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Lang } from "../core/prompts.ts";
 import type { Loc } from "../core/schema.ts";
-import { air, Book, isFig } from "./book.ts";
+import { Book, isFig } from "./book.ts";
 import { type Doc, placed } from "./doc.ts";
-import { loc } from "./format.ts";
+import { loc, upper } from "./format.ts";
 import { words } from "./i18n.ts";
 import { claude, readFile, Refused, type Sample, type Upload } from "./live.ts";
 import { PageView } from "./source.tsx";
@@ -44,7 +44,7 @@ export function Start({ lang, onLang, samples, demo, seen, onSeen, onOpen, onAgr
         <span className="brand">{w.name}</span>
         <span className="tools"><button type="button" className="txt" lang={lang === "zh" ? "en" : "zh-CN"} title={w.otherTitle} onClick={onLang}>{w.other}</button><claude-people /><claude-comment /><claude-share /></span>
       </header>
-      <section className="intro" aria-live="polite">
+      <section className="fore" aria-live="polite">
         <div className="say">
           <h1 ref={head} tabIndex={-1} key={title}>{title.split("|").map((t, i) => <span key={i}>{t}</span>)}</h1>
           {mode === "intro" && <div className="steps">{w.steps.map((s, i) => <button type="button" key={i} aria-label={w.stepNo(i + 1, s.replaceAll("|", ""))} aria-current={i === step ? "step" : undefined} onClick={() => go(i)}><i /></button>)}</div>}
@@ -61,7 +61,7 @@ export function Start({ lang, onLang, samples, demo, seen, onSeen, onOpen, onAgr
           {samples.map((s) => (
             <button type="button" className="f" key={s.code} disabled={busy !== null} onClick={() => onOpen(s.code)}>
               <img src={path(`covers/${s.code}.webp`)} alt="" width="450" height="600" />
-              <span><b>{loc(s.short, lang)}</b><span>{busy === s.code ? w.opening : loc(s.line, lang)}</span><span>{w.pages(s.pages)}</span></span>
+              <span><b>{loc(s.short, lang)}</b><span>{busy === s.code ? w.opening : upper(loc(s.line, lang))}</span><span>{w.pages(s.pages)}</span></span>
             </button>
           ))}
           <label className={`drop${over ? " on" : ""}`}>
@@ -121,8 +121,8 @@ function Step({ n, lang, samples, demo }: { n: number; lang: Lang; samples: Samp
     <UiContext.Provider value={ui}>
       <div className="demo" ref={box}>
         <div className="l">
-          <p>{lang === "zh" ? `${Y}` : `In ${Y},`}</p>
-          {lines.map((f, i) => isFig(f) && <p key={i}>{[w.rev, w.pl.gross_profit, w.np][i]} <F f={f} big />{lang === "zh" ? (i === 2 ? "。" : "，") : i === 2 ? "." : ","}</p>)}
+          {lang === "zh" ? <><p>{Y}</p>{lines.map((f, i) => isFig(f) && <p key={i}>{[w.rev, w.pl.gross_profit, w.np][i]} <F f={f} big />{i === 2 ? "。" : "，"}</p>)}</>
+            : <p>In {Y}, revenue was <F f={lines[0]} big />, gross profit <F f={lines[1]} big /> and net profit <F f={lines[2]} big />.</p>}
           <small>{w.tryIt}</small>
         </div>
         <div className="r">{spot && <PageView doc={demo} n={spot.n} boxes={spot.boxes} id={sel!.key} go={own !== null} near level={() => (phone() ? null : box.current?.querySelector<HTMLElement>(".fig[aria-pressed=true]") ?? null)} />}</div>
@@ -130,4 +130,3 @@ function Step({ n, lang, samples, demo }: { n: number; lang: Lang; samples: Samp
     </UiContext.Provider>
   );
 }
-export { air };

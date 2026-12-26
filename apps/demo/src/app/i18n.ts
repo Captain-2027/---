@@ -13,7 +13,7 @@ const zh = {
   name: "招股书分析助手",
   other: "EN", otherTitle: "Switch to English",
   views: { company: "这是家什么公司？", earns: "靠什么赚钱？", results: "赚得怎么样？", watch: "要小心什么？", rivals: "和谁竞争？", money: "钱去哪、谁在投？" } as Record<View, string>,
-  steps: ["放入一份|招股书", "看清页数|和费用，|再点同意", "点任何数字，|看原文", "有问题，|直接问"],
+  steps: ["放入一份|招股书", "先看费用，|再点同意", "点任何数字，|看原文", "有问题，|直接问"],
   stepNo: (i: number, t: string) => `第 ${i} 步：${t}`, readingIt: "正在读|这份招股书", opening: "正在打开", tryIt: "点左边的数字试试", start: "开始用",
   next: "下一步", skip: "跳过", again: "再看一遍介绍", pick: "选一份招股书", samples: "示例已提前分析好，点开就能看",
   drop: "放入 PDF", dropHint: "或点这里选文件", dropHere: "放在这里", pages: (n: number) => `${n} 页`,
@@ -65,8 +65,8 @@ export type Words = typeof zh;
 const en: Words = {
   name: "Prospectus Assistant",
   other: "中文", otherTitle: "切换到中文",
-  views: { company: "What is it?", earns: "How does it earn?", results: "How well?", watch: "What to watch?", rivals: "Against whom?", money: "Whose money, for what?" },
-  steps: ["Add a prospectus", "Check pages and cost, then agree", "Click any figure to see its page", "Have a question? Just ask"],
+  views: { company: "What is it?", earns: "How does it earn?", results: "How well?", watch: "What to watch?", rivals: "Against whom?", money: "Whose money?" },
+  steps: ["Add a prospectus", "See the cost, then agree", "Click any figure to see its page", "Have a question? Just ask"],
   stepNo: (i, t) => `Step ${i}: ${t}`, readingIt: "Reading the prospectus", opening: "Opening", tryIt: "Try the figures on the left", start: "Start",
   next: "Next", skip: "Skip", again: "Show the intro again", pick: "Choose a prospectus", samples: "The samples are already analysed. Open one to look around.",
   drop: "Add a PDF", dropHint: "or click to choose a file", dropHere: "Drop it here", pages: (n) => `${n} pages`,
@@ -122,7 +122,16 @@ const CH: Record<ChapterKey, [string, string]> = {
   industry: ["行业概览", "Industry overview"], regulation: ["监管概览", "Regulatory overview"], history: ["历史及公司架构", "History and structure"], business: ["业务", "Business"], controlling: ["与控股股东的关系", "Controlling shareholders"],
   connected: ["关连交易", "Connected transactions"], directors: ["董事及高管", "Directors and management"], shareholders: ["主要股东", "Substantial shareholders"], capital: ["股本", "Share capital"], financial: ["财务资料", "Financial information"],
   proceeds: ["未来计划及募资用途", "Use of proceeds"], cornerstone: ["基石投资者", "Cornerstone investors"], underwriting: ["承销", "Underwriting"], structure: ["全球发售架构", "Structure of the offering"], apply: ["如何申请", "How to apply"],
-  accountants: ["会计师报告", "Accountants’ report"], interim: ["中期财务资料", "Interim financial information"], proforma: ["备考财务资料", "Pro forma information"], forecast: ["盈利预测", "Profit forecast"], property: ["物业估值", "Property valuation"],
+  accountants: ["会计师报告", "Accountants' report"], interim: ["中期财务资料", "Interim financial information"], proforma: ["备考财务资料", "Pro forma information"], forecast: ["盈利预测", "Profit forecast"], property: ["物业估值", "Property valuation"],
   statutory: ["法定及一般资料", "Statutory information"], documents: ["送呈文件", "Documents delivered"], appendix: ["附录", "Appendix"], other: ["其他", "Other"],
 };
-export const chapterName = (k: ChapterKey, lang: Lang) => CH[k][lang === "zh" ? 0 : 1];
+const MORE: [RegExp, string, string][] = [
+  [/back cover/i, "封底", "Back cover"], [/articles of association|constitution/i, "公司章程概要", "Articles of association"], [/taxation/i, "税项及外汇", "Tax and foreign exchange"],
+  [/(legal|laws?) and regulat/i, "主要法律及监管规定", "Laws and regulations"], [/usm regime/i, "无纸化证券安排", "Uncertificated securities"],
+];
+/** The name of a chapter in the reader's language. Titles without a rule stay as printed, in sentence case. */
+export const chapterTitle = (c: { key: ChapterKey; title: string }, lang: Lang) => {
+  if (c.key !== "other" && c.key !== "appendix") return CH[c.key][lang === "zh" ? 0 : 1];
+  const m = MORE.find(([re]) => re.test(c.title));
+  return m ? m[lang === "zh" ? 1 : 2] : /[a-z]/.test(c.title) ? c.title : c.title[0] + c.title.slice(1).toLowerCase().replace(/(?<=^ppendix )[ivx]+[a-c]?\b/, (x) => x.toUpperCase());
+};

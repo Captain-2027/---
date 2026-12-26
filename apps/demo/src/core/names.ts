@@ -72,6 +72,16 @@ export function namesOn(names: Name[], pages: Page[]): Name[] {
   });
 }
 
+const PLACES = "北京|上海|天津|重庆|河北|山西|辽宁|吉林|黑龙江|江苏|浙江|安徽|福建|江西|山东|河南|湖北|湖南|广东|海南|四川|贵州|云南|陕西|甘肃|青海|内蒙古|广西|西藏|宁夏|新疆|香港|深圳|广州|珠海|汕头|佛山|东莞|中山|惠州|江门|湛江|肇庆|苏州|南京|无锡|常州|镇江|扬州|泰州|南通|盐城|淮安|徐州|连云港|昆山|杭州|宁波|温州|嘉兴|湖州|绍兴|金华|台州|衢州|合肥|芜湖|蚌埠|马鞍山|安庆|滁州|福州|厦门|泉州|漳州|宁德|南昌|赣州|九江|宜春|上饶|景德镇|济南|青岛|烟台|潍坊|淄博|威海|临沂|郑州|洛阳|武汉|宜昌|襄阳|长沙|株洲|湘潭|成都|绵阳|宜宾|贵阳|遵义|昆明|西安|兰州|南宁|柳州|桂林|海口|沈阳|大连|长春|哈尔滨|石家庄|唐山|保定|太原|大同";
+/** What may follow a place without being a name of its own: 青岛啤酒 is not 啤酒. */
+const COMMON = /^(银行|农村|农商|证券|保险|信托|医药|药业|生物|啤酒|酒业|汽车|机场|港|地铁|轨道|高速|电力|电气|电子|能源|燃气|水务|环境|环保|石化|化工|钢铁|有色|矿业|建工|建设|建筑|城建|控股|集团|实业|投资|科技|信息|通信|软件|国际|文化|旅游|食品|新材料|材料|大学|市)/;
+/** The name people use: 深圳传音控股股份有限公司 is 传音控股, 星环信息科技（上海）股份有限公司 is 星环信息科技. */
+export function shortZh(name: string): string {
+  const s = name.replace(/[（(][^（）()]*[）)]/g, "").replace(/(股份)?有限(责任)?公司$|公司$/, "").trim();
+  const rest = s.replace(new RegExp(`^(?:${PLACES})(?:省|市)?`), "");
+  return [...rest].length >= 3 && !COMMON.test(rest) ? rest : s || name;
+}
+
 /** The printed Chinese name of a person or legal entity, or null. A heading may have run into the name before it. */
 export function zhName(names: Name[], en: string): string | null {
   const k = key(en.replace(/\s[–—]\s.*$/, ""));

@@ -106,7 +106,7 @@ function Reader({ doc, view, sheet, lang, onLang, wash, onWashed, again, cite }:
             <b>{(lang === "zh" && F.short.zh) || F.short.en}</b><span className="m">{F.code && `${F.code}.HK`}<i>{w.pages(F.pages)}</i></span>
             <span className="tools"><a className="txt" href="#start">{w.change}</a><button type="button" className="txt" lang={lang === "zh" ? "en" : "zh-CN"} title={w.otherTitle} onClick={onLang}>{w.other}</button><claude-people /><claude-comment /><claude-share /></span>
           </header>
-          <nav className="six" ref={nav} aria-label={w.name}>{VIEWS.map((v) => { const s = doc.state[TASK_OF[v]]; return <a key={v} href={`#${doc.code}-${v}`} aria-current={v === view ? "page" : undefined} className={s}>{w.views[v]}{s === "run" && <span className="dot" role="img" aria-label={w.running} />}</a>; })}</nav>
+          <nav className="six" ref={nav} aria-label={w.name}>{VIEWS.map((v) => { const s = doc.state[TASK_OF[v]]; return <a key={v} href={`#${doc.code}-${v}`} aria-current={v === view ? "page" : undefined} className={`s-${s}`}>{w.views[v]}{s === "run" && <span className="dot" role="img" aria-label={w.running} />}</a>; })}</nav>
           <article className="main" key={view}>
             {state === "done" ? <Section doc={doc} /> : (
               <div className="hold-on" role="status">

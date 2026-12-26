@@ -4,9 +4,9 @@ import { layoutText } from "./layout.ts";
 export type TaskKey = "profile" | "revenue" | "statements" | "risks" | "market" | "deal";
 export const TASKS: TaskKey[] = ["profile", "revenue", "statements", "risks", "market", "deal"];
 
-/** Character budget per task. The page's Claude call takes at most 256 KB, and shorter prompts read better. */
+/** Character budget per task: enough for nearly every filing measured, and under the 256 KB one Claude call can take. */
 const BUDGET: Record<TaskKey, number> = {
-  profile: 110_000, revenue: 70_000, statements: 90_000, risks: 190_000, market: 80_000, deal: 90_000,
+  profile: 130_000, revenue: 80_000, statements: 100_000, risks: 190_000, market: 120_000, deal: 120_000,
 };
 
 const inChapter = (pages: Page[], ch: Chapter[], ...keys: ChapterKey[]) =>
@@ -38,9 +38,15 @@ export function statementPages(pages: Page[], ch: Chapter[]): Page[] {
   const out: Page[] = [];
   let on = false;
   for (const p of src) {
-    const head = pageText(p).split("\n").map((l) => l.trim()).filter(Boolean).slice(0, 7);
-    const starts = head.some((l) => l.length < 110 && STATEMENT.test(l) && !/changes in equity/i.test(l) && !/\bnotes?\b/i.test(l));
-    const stops = head.some((l) => NOTES.test(l));
+    // justified headings are printed with wide gaps between the words
+    const lines = pageText(p).split("\n").map((l) => l.replace(/\s+/g, " ").trim()).filter(Boolean);
+    // a sentence of the auditor's letter that wraps at these words starts in lower case; a heading never does
+    const title = (l: string) => /^[A-Z]/.test(l) && l.length < 110 && STATEMENT.test(l) && !/changes in equity/i.test(l) && !/\bnotes?\b/i.test(l);
+    // some reports print the group and the company side by side under one plain heading
+    const both = lines.slice(0, 7).some((l) => /^statements? of financial position$/i.test(l)) && lines.slice(0, 9).some((l) => /^the group\b/i.test(l));
+    const stops = !both && lines.slice(0, 7).some((l) => NOTES.test(l));
+    // the first statement can start in the middle of a page, below the introduction
+    const starts = both || lines.slice(0, 7).some(title) || (!stops && lines.slice(7).some((l) => !/[.,;]$/.test(l) && title(l)));
     if (starts) on = true;
     else if (stops) on = false;
     // a statement page is mostly figures
@@ -51,12 +57,18 @@ export function statementPages(pages: Page[], ch: Chapter[]): Page[] {
   return out;
 }
 
-const REVENUE: [RegExp, number][] = [
-  [/breakdown of (our )?(total )?revenue/i, 6],
-  [/revenue (contribution )?by (product|segment|service|geograph|region|business|customer|application|type)/i, 4],
-  [/five largest customers/i, 5], [/largest customer/i, 2],
-  [/five largest suppliers/i, 5], [/largest supplier/i, 2],
-  [/% of (our )?total revenue/i, 1], [/geographic(al)? (region|location|market)/i, 1],
+/** Filings word their revenue tables in many ways ("breakdown of our revenue by", "revenue breakdown by", "sets forth our revenue … by"). */
+const REVENUE_TABLE = /breakdown of (our |the )?(total )?revenue|revenue breakdown|sets? (forth|out) (our|the) (total )?revenue|\brevenue (contribution )?by (?!RMB|HK|US|\d|approx)/i;
+const REGION = /\bby (the )?(geograph|region|location|countr|jurisdiction)|geographic(al)? (region|location|market)/i;
+/** A row of totals in per cent: "Total 2,026,120 100.0 2,561,117 100.0 …" */
+const totals = (p: Page) => pageText(p).split("\n").some((l) => (l.match(/(?<![\d,.])100(\.0+)?(?![\d,.])/g) ?? []).length >= 2);
+
+/** What the revenue answer needs. Each topic has its own places on the reading list, so that a long one cannot crowd out another. */
+const REVENUE: { places: number; score: (p: Page) => number }[] = [
+  { places: 6, score: (p) => (REVENUE_TABLE.test(flat(p)) ? 3 + (totals(p) ? 3 : 0) : 0) },
+  { places: 3, score: (p) => (/revenue/i.test(flat(p)) && REGION.test(flat(p)) && totals(p) ? 6 : 0) },
+  { places: 3, score: (p) => score(p, [[/five largest customers[^%]{0,300}\d%/i, 5], [/largest customer[^%]{0,200}\d%/i, 3]]) },
+  { places: 3, score: (p) => score(p, [[/five largest suppliers[^%]{0,300}\d%/i, 5], [/largest supplier[^%]{0,200}\d%/i, 3]]) },
 ];
 
 /** Facts that show a risk has already happened. They stand in the business and financial chapters, not in the risk chapter. */
@@ -65,6 +77,7 @@ const TROUBLE: [RegExp, number][] = [
   [/sanction(s|ed)? (risk|countr|region|activit)/i, 4], [/entity list/i, 3], [/non-compliance/i, 3],
   [/gross profit margin (decreased|declined|dropped)/i, 4], [/net cash (flows )?used in operating activities/i, 4],
   [/(receivables?|inventor(y|ies)) turnover days/i, 3], [/subsequent(ly)? settle/i, 2], [/redemption liabilit/i, 2], [/net (current )?liabilit/i, 2],
+  [/\bSeasonality\b.{0,120}(season|fluctuat|second half|fourth quarter)/i, 4],
 ];
 
 export type Pick = { task: TaskKey; pages: Page[]; chars: number; dropped: number };
@@ -82,10 +95,13 @@ export function pick(task: TaskKey, pages: Page[], ch: Chapter[]): Pick {
     rank = (p) => (keep.has(p) ? 1e6 : -p.n); // drop from the end of the summary first
   } else if (task === "revenue") {
     const pool = inChapter(pages, ch, "summary", "business", "financial");
-    const scored = pool.map((p) => [p, score(p, REVENUE)] as const).filter(([, s]) => s >= 4);
-    const m = new Map(scored);
+    const m = new Map<Page, number>();
+    for (const { places, score } of REVENUE) {
+      const best = pool.map((p) => [p, score(p)] as const).filter(([, s]) => s >= 3).sort((a, b) => b[1] - a[1] || a[0].n - b[0].n).slice(0, places);
+      for (const [p, s] of best) m.set(p, (m.get(p) ?? 0) + s);
+    }
     rank = (p) => (m.get(p) ?? 0) - p.n / 10_000;
-    sel = scored.sort((a, b) => b[1] - a[1] || a[0].n - b[0].n).slice(0, 16).map(([p]) => p);
+    sel = [...m.keys()];
   } else if (task === "statements") {
     const ratios = inChapter(pages, ch, "summary", "financial").filter((p) => /(key )?financial ratios/i.test(flat(p)) && /%/.test(flat(p))).slice(0, 2);
     const days = (what: RegExp) => inChapter(pages, ch, "financial").filter((p) => what.test(flat(p)) && /\btable\b/i.test(flat(p))).slice(0, 2);
@@ -120,7 +136,9 @@ export function pick(task: TaskKey, pages: Page[], ch: Chapter[]): Pick {
         return table(p) || (table(all[i - 1]) && (pageText(p).match(/%/g) ?? []).length > 12);
       }).slice(0, 2),
     ];
-    sel = [...inChapter(pages, ch, "proceeds"), ...inChapter(pages, ch, "shareholders"), ...holders, ...inChapter(pages, ch, "cornerstone")];
+    // who the holders are: the page that introduces the founder
+    const founder = inChapter(pages, ch, "directors").filter((p) => /\bfounders?\b|controlling shareholders?/i.test(flat(p))).slice(0, 1);
+    sel = [...inChapter(pages, ch, "proceeds"), ...inChapter(pages, ch, "shareholders"), ...holders, ...founder, ...inChapter(pages, ch, "cornerstone")];
     rank = (p) => score(p, [[/table/i, 1], [/Cornerstone Investor/i, 2], [/%/, 2], [/net proceeds/i, 2], [/subscription amount|investment amount/i, 4]]) - p.n / 10_000;
   }
   sel = uniq(sel);

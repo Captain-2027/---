@@ -12,6 +12,7 @@ import { CMAPS } from "./pdf.ts";
 import type { Analysis } from "../core/assemble.ts";
 import type { Page } from "../core/types.ts";
 import { frame } from "../core/frame.ts";
+import { shortZh } from "../core/names.ts";
 import { taskPrompt } from "../core/prompts.ts";
 import { pick, TASKS } from "../core/select.ts";
 import { cost } from "../core/price.ts";
@@ -53,7 +54,7 @@ function samples() {
 /** The investor index with the names of the filings, and the character maps pdf.js needs for Chinese text. */
 function shared() {
   const ix = json(join(ROOT, "data", "investors.json")), list = json(join(ROOT, "data", "filings.json")) as any[], mine = new Map(sources().map((s) => [s.code, s]));
-  const names = Object.fromEntries(list.map((f) => { const s = mine.get(f.code); return [f.code, { en: s?.short.en ?? f.name, zh: s?.short.zh ?? f.zh?.replace(/(股份)?有限公司$/, ""), url: f.url, ...(s ? { sample: true } : {}) }]; }));
+  const names = Object.fromEntries(list.map((f) => { const s = mine.get(f.code); return [f.code, { en: s?.short.en ?? f.name, zh: s?.short.zh ?? (f.zh ? shortZh(f.zh) : undefined), url: f.url, ...(s ? { sample: true } : {}) }]; }));
   put("investors.json", { filings: ix.filings, investors: ix.investors, names });
   const maps = ["Adobe-CNS1-UCS2", "Adobe-GB1-UCS2", "Adobe-Japan1-UCS2", "Adobe-Korea1-UCS2", "UniCNS-UCS2-H", "UniCNS-UCS2-V", "UniGB-UCS2-H", "UniGB-UCS2-V"];
   put("cmaps.json", Object.fromEntries(maps.map((m) => [m, readFileSync(join(CMAPS, `${m}.bcmap`)).toString("base64")])));

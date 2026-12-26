@@ -4,7 +4,7 @@ import type { Book } from "./book.ts";
 import { type Doc, type Picture, placed, printedAt } from "./doc.ts";
 import { stroke } from "./mark.ts";
 import { calm, phone, useUi, type Pick } from "./ui.tsx";
-import { chapterName } from "./i18n.ts";
+import { chapterTitle } from "./i18n.ts";
 
 type Shown = { n: number; pic: Picture };
 /**
@@ -94,7 +94,7 @@ export function Source({ doc, onClose }: { doc: Doc; onClose(): void }) {
   const spot = spots.find((s) => s.n === n), F = doc.A.filing, last = F.pages;
   const turn = (to: number) => { setTurned({ of: sel, n: Math.min(last, Math.max(1, to)) }); setList(false); };
   const ch = [...F.chapters].reverse().find((c) => n >= c.from && n <= c.to), said = caption(b, sel), label = F.labels[n - 1];
-  const name = (c: typeof ch) => (!c ? "" : c.key === "other" || c.key === "appendix" ? c.title : chapterName(c.key, u.lang));
+  const name = (c: typeof ch) => (c ? chapterTitle(c, u.lang) : "");
   const menu = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!list) return;

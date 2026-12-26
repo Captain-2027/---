@@ -75,7 +75,7 @@ export function printedAt(A: Analysis, r: Ref): { label: string; value: string }
     m = new Map();
     const walk = (x: any): void => {
       if (Array.isArray(x)) x.forEach(walk);
-      else if (x && typeof x === "object") { if (typeof x.c === "number" && typeof x.row === "string" && Array.isArray(x.values)) m!.set(x.c, x); Object.values(x).forEach(walk); }
+      else if (x && typeof x === "object") { if (typeof x.c === "number" && typeof x.row === "string" && Array.isArray(x.values)) m!.set(x.c, x); else if (typeof x.c === "number" && typeof x.share === "string" && typeof x.name === "string") m!.set(x.c, { row: x.name, values: [x.share] }); Object.values(x).forEach(walk); }
     };
     walk(A.raw);
     rows.set(A, m);

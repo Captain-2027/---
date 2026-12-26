@@ -9,9 +9,9 @@ import { simplified } from "../core/simplified.ts";
 import { air, type Fig } from "./book.ts";
 import type { Doc } from "./doc.ts";
 import type { View } from "./i18n.ts";
-import { cell, loc, money, shortKey } from "./format.ts";
-import { flagCard, flagSays, offer, say, share, top } from "./say.ts";
-import { Answer, F, keyOf, Mark, Page, Said, T, useUi } from "./ui.tsx";
+import { cell, loc, money, shortKey, upper } from "./format.ts";
+import { flagCard, offer, place, say, share, top } from "./say.ts";
+import { Answer, Cited, F, keyOf, Mark, Said, T, useUi } from "./ui.tsx";
 import { tell, useWords } from "./confirm.ts";
 import { get } from "./files.ts";
 
@@ -25,7 +25,7 @@ export function Company({ doc }: { doc: Doc }) {
   return (
     <>
       <Answer s={say("company", b)} />
-      {P?.what && <p className="what"><b>{name}</b> {air(loc(P.what, u.lang))}<Page c={(P.what as C).c} /></p>}
+      {P?.what && <p className="what"><b>{name}</b> <Cited t={loc(P.what, u.lang)} c={(P.what as C).c} /></p>}
       {b.S && b.y >= 0 && <Key />}
       {(on.length > 0 || terms.length > 0) && (
         <div className="two">
@@ -80,29 +80,35 @@ export function Earns() {
     </>
   );
 }
+/** A period above a column: the year, and under it the part of the year. */
+function When({ k }: { k: string }) {
+  const t = shortKey(k, useUi().lang), m = t.match(/^(\d{4}) (.+)$/) ?? t.match(/^(.+) (\d{4})$/);
+  return m ? <>{/^\d{4}$/.test(m[1]) ? m[1] : m[2]}<small>{/^\d{4}$/.test(m[1]) ? m[2] : m[1]}</small></> : <>{t}</>;
+}
 function Mix({ title, s, periods, about }: { title: string; s: Split; periods: string[]; about?: (n: Loc) => { what: Loc } | undefined }) {
   const u = useUi(), y = top(s, periods)?.i ?? periods.length - 1;
   return (
     <div className="scroll"><table className="grid mix">
-      <thead><tr><th scope="col" className="ttl">{title}</th>{periods.map((p, i) => <th scope="col" key={p} className={i === y ? "on" : ""}>{shortKey(p, u.lang)}</th>)}</tr></thead>
+      <thead><tr><th scope="col" className="ttl">{title}</th>{periods.map((p, i) => <th scope="col" key={p} className={i === y ? "on" : ""}><When k={p} /></th>)}</tr></thead>
       <tbody>{s.rows.map((r, n) => {
-        const a = about?.(r.name), v = num(r.pct[y]);
+        const a = about?.(r.name), v = num(share(s, r, y)?.t);
         return <tr key={n} className={r.sub ? "sub" : ""}>
           <th scope="row"><span>{air(loc(r.name, u.lang))}</span>{a && <small>{air(loc(a.what, u.lang))}</small>}{!r.sub && v !== null && v > 0 && <i style={{ width: `${v}%` }} />}</th>
-          {periods.map((p, i) => <td key={p} className={i === y ? "on" : ""}><F f={share(r as typeof r & C, i)} /></td>)}
+          {periods.map((p, i) => <td key={p} className={i === y ? "on" : ""}><F f={share(s, r, i)} /></td>)}
         </tr>;
       })}</tbody>
     </table></div>
   );
 }
 function Trade({ title, of, x, periods }: { title: string; of: string; x: { top1: Share[]; top5: Share[]; who: (Loc & C) | null }; periods: string[] }) {
-  const { w, lang } = useUi();
+  const { w } = useUi();
   const at = (s: Share[], p: string): Fig | null => { const r = s.find((q) => q.period === p) as (Share & C) | undefined, v = num(r?.pct); return v === null || !r ? null : { t: `${v.toFixed(1)}%`, at: r.c === undefined ? [] : [{ c: r.c }] }; };
-  const cols = periods.filter((p) => at(x.top5, p) || at(x.top1, p));
+  // the same columns as the breakdowns above, so that a year reads straight down
+  const cols = periods;
   return (
     <div className="trade">
-      <div className="scroll"><table className="grid">
-        <thead><tr><th scope="col" className="ttl">{title}<small>{of}</small></th>{cols.map((p) => <th scope="col" key={p}>{shortKey(p, lang)}</th>)}</tr></thead>
+      <div className="scroll"><table className="grid mix">
+        <thead><tr><th scope="col" className="ttl">{title}<small>{of}</small></th>{cols.map((p) => <th scope="col" key={p}><When k={p} /></th>)}</tr></thead>
         <tbody>{([[w.top5, x.top5], [w.top1, x.top1]] as const).filter(([, s]) => s.length).map(([n, s]) => <tr key={n}><th scope="row">{n}</th>{cols.map((p) => <td key={p}><F f={at(s, p)} /></td>)}</tr>)}</tbody>
       </table></div>
       <Said x={x.who} />
@@ -135,7 +141,7 @@ function Statement({ tab }: { tab: Tab }) {
     <table className="grid pl"><thead><tr><th />{S.dates.map((d, i) => <th scope="col" key={d.key}>{b.date(i)}</th>)}</tr></thead>
       <tbody>{S.bs.map((r) => <tr key={r.key} className={STRONG.has(r.key) ? "s" : ""}><th scope="row">{w.bs[r.key]}</th>{S.dates.map((d, i) => <td key={d.key}><F f={b.cell("bs", r.key, i)} /></td>)}</tr>)}</tbody></table>
   );
-  const head = <thead><tr><th />{S.periods.map((p, i) => <th scope="col" key={p.key}>{b.short(i)}{!p.audited && <small>{w.unaudited}</small>}</th>)}</tr></thead>;
+  const head = <thead><tr><th />{S.periods.map((p) => <th scope="col" key={p.key}><When k={p.key} />{!p.audited && <small>{w.unaudited}</small>}</th>)}</tr></thead>;
   if (tab === "ratios") return (
     <table className="grid pl">{head}<tbody>{b.R.map((r) => <tr key={r.key}><th scope="row">{w.ratio[r.key]}</th>
       {S.periods.map((p, i) => { const f = b.ratioFig(r, i); return <td key={p.key}><F f={f} />{f?.how && <sup>*</sup>}</td>; })}</tr>)}</tbody></table>
@@ -182,7 +188,7 @@ function Chart() {
       )}
       {W > 0 && (
         <div className="bars" style={{ height: tall + 28 + (down ? 26 : 24) }}>
-          <span className="n"><span><i className="rev" />{w.rev}</span><span><i className={up && !down ? "np" : "np"} />{w.np}</span>{down > 0 && <span><i className="ls" />{w.loss}</span>}<small>{unit}</small></span>
+          <span className="n"><span><i className="rev" />{w.rev}</span>{np.some((v) => (v ?? 0) > 0) && <span><i className="np" />{w.np}</span>}{down > 0 && <span><i className="ls" />{w.loss}</span>}<small>{unit}</small></span>
           <div className="axis" style={{ top: 28 + px(up) }} />
           {S.periods.map((p, i) => {
             const r = rev[i] ?? 0, v = np[i] ?? 0, x = X(i) - bar / 2, base = 28 + px(up);
@@ -208,7 +214,7 @@ export function Watch() {
     <>
       <Answer s={say("watch", b)} />
       <Checks />
-      {K && K.top.length > 0 && <><H>{w.risks}</H><ol className="risks">{K.top.map((r, i) => <li key={i}><h3>{air(loc(r.title, u.lang))}</h3><p>{air(loc(r.why, u.lang))}<Page c={(r as C).c} /></p></li>)}</ol></>}
+      {K && K.top.length > 0 && <><H>{w.risks}</H><ol className="risks">{K.top.map((r, i) => <li key={i}><h3>{air(loc(r.title, u.lang))}</h3><p><Cited t={loc(r.why, u.lang)} c={(r as C).c} /></p></li>)}</ol></>}
       {K && <><H>{w.related}</H>{K.related.items.length ? K.related.items.map((x, i) => <Said key={i} x={x as Loc & C} />) : <p className="said">{chapter ? w.noRelated : w.noChapter}</p>}</>}
     </>
   );
@@ -251,7 +257,7 @@ export function Rivals() {
   if (!M) return null;
   const s = say("rivals", b), R = M.ranking[i];
   const cut = (x: string) => x.match(/^(.*?)\s*[（(](.*)[)）]$/)?.slice(1) ?? [x, ""];
-  const label = (r: typeof R) => { const [p, g] = loc(r.title, u.lang).split(/[，,]\s*/); return [g || p, cut(loc(r.measure, u.lang))[0]]; };
+  const label = (r: typeof R) => { const [p, g] = loc(r.title, u.lang).split(/[，,]\s*/); return [upper(place(g ?? "") || p), cut(loc(r.measure, u.lang))[0]]; };
   const products = new Set(M.ranking.map((r) => loc(r.title, u.lang).split(/[，,]\s*/)[0]));
   const widest = R ? Math.max(...R.rows.map((r) => num(r.share) ?? 0)) : 0;
   return (
@@ -275,7 +281,7 @@ export function Rivals() {
       )}
       {M.size && <><H>{w.size}</H><Said x={M.size as Loc & C} /></>}
       {P && P.edge.length > 0 && <><H>{w.edge}</H>{P.edge.map((x, k) => <Said key={k} x={x as Loc & C} />)}</>}
-      {M.rivals.length > 0 && <ul className="plain">{M.rivals.map((r, k) => <li key={k}><p className="said"><b>{r.name}</b> {air(loc(r.what, u.lang))}<Page c={(r as C).c} /></p></li>)}</ul>}
+      {M.rivals.length > 0 && <ul className="plain">{M.rivals.map((r, k) => <li key={k}><p className="said"><b>{r.name}</b> <Cited t={loc(r.what, u.lang)} c={(r as C).c} /></p></li>)}</ul>}
     </>
   );
 }
@@ -316,7 +322,7 @@ function Investors({ doc }: { doc: Doc }) {
     const zh = zhName(names, x.name), m = ix ? match(x.name, x.group, ix.investors, zh && simplified(zh)) : null, same = m?.same ?? null;
     const key = same ? `${same.id}_${doc.code}` : "", word = key ? words[key] : undefined;
     const id = word?.v === "no" ? word.id! : same?.id ?? (ix ? `INV-${String(++fresh).padStart(4, "0")}` : "");
-    const others = same && word?.v !== "no" ? same.seen.filter((s) => s.code !== doc.code) : [];
+    const others = same && word?.v !== "no" ? same.seen.filter((s) => s.code !== b.A.filing.code) : [];
     return { x: x as typeof x & C & { wc?: number | null }, m, same, key, word, id, others };
   });
   // the first investor that also appears elsewhere is open on arrival: it shows what the IDs are for
@@ -332,12 +338,12 @@ function Investors({ doc }: { doc: Doc }) {
             <li key={x.short + i}>
               <button type="button" className="row" aria-pressed={on} aria-expanded={isOpen} onClick={() => { u.pick({ key: k, at }); setOpen(isOpen && on ? -2 : i); }}>
                 <span className="nm"><b>{x.short}</b>{others.length > 0 && <small>{w.alsoN(new Set(others.map((s) => s.code)).size)}</small>}</span>
-                <span className="id">{id}</span><span className="r">{b.amountText(x.amount)}</span><span className="r">{x.pct_offer ?? "–"}</span>
+                <span className="id">{id}{others.length > 0 && <i aria-hidden="true">{w.alsoN(new Set(others.map((s) => s.code)).size)}</i>}</span><span className="r">{b.amountText(x.amount)}</span><span className="r">{x.pct_offer ?? "–"}</span>
                 {on && <Mark kind="row" id={k} go={u.fresh} />}
               </button>
               {isOpen && (
-                <div className="open">
-                  <p className="full"><b>{x.name}</b>{same?.zh && b.zh && <span>{same.zh}</span>}<br />{air(loc(x.who, u.lang))}<Page c={x.wc} /></p>
+                <div className="inside">
+                  <p className="full"><b>{x.name}</b>{same?.zh && b.zh && <span>{same.zh}</span>}<br /><Cited t={loc(x.who, u.lang)} c={x.wc} /></p>
                   {same && word?.v !== "no" && others.length > 0 && (
                     <div className="also"><p>{w.alsoIn}</p><ul>{others.map((s, n) => { const f = ix!.names[s.code]; return <li key={n}><a href={f?.sample ? `#${s.code}-money` : `${f?.url}#page=${s.p}`} {...(f?.sample ? {} : { target: "_blank", rel: "noreferrer" })}>{name(s.code)}</a><span>{s.code}</span><span>{b.amountText(s.amount)}</span><span>{s.pct}</span></li>; })}</ul></div>
                   )}
@@ -360,4 +366,3 @@ function Investors({ doc }: { doc: Doc }) {
 }
 
 export const SECTION: Record<View, (p: { doc: Doc }) => ReactNode> = { company: Company, earns: Earns, results: Results, watch: Watch, rivals: Rivals, money: Money };
-export { flagSays };

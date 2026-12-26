@@ -75,12 +75,16 @@ const same = (a: string, b: string) => { const n = (s: string) => s.toLowerCase(
 /** An answer: paragraphs or a list, with the page of each fact behind it. References to one page stand as one. */
 export function Text({ a, at }: Reply) {
   const { b, w } = useUi();
-  const line = (t: string) => t.split(/((?:\s*\[\d+\])+)/).map((x, i) => {
-    if (i % 2 === 0) return <Fragment key={i}>{air(x)}</Fragment>;
+  const line = (t: string) => t.split(/((?:\s*\[\d+\])+)/).map((x, i, all) => {
+    // the last word before a page tag goes with the tag
+    const cut = (s: string) => { const a = air(s).trimEnd(); return /[\u4e00-\u9fff。；）」]$/.test(a) ? a.length - 2 : Math.max(a.lastIndexOf(" ") + 1, a.length - 16); };
+    if (i % 2 === 0) return <Fragment key={i}>{all[i + 1] ? air(x).trimEnd().slice(0, cut(x)) : air(x)}</Fragment>;
+    const tail = air(all[i - 1]).trimEnd().slice(cut(all[i - 1]));
     const by = new Map<number, number[]>();
     let lost = false;
     for (const m of x.matchAll(/\[(\d+)\]/g)) { const c = at[Number(m[1])]; if (c === undefined) lost = true; else { const p = b.A.cites[c].p; by.set(p, [...(by.get(p) ?? []), c]); } }
-    return <Fragment key={i}>{[...by].map(([p, c]) => <Page key={p} c={c} />)}{lost && <span className="lost">{w.noProof}</span>}</Fragment>;
+    const [head, ...rest] = [...by];
+    return <Fragment key={i}><span className="nb">{tail}{head && <Page c={head[1]} />}</span>{rest.map(([p, c]) => <Page key={p} c={c} />)}{lost && <span className="lost">{w.noProof}</span>}</Fragment>;
   });
   const out: React.ReactNode[] = [];
   let items: React.ReactNode[] = [];
