@@ -1,6 +1,6 @@
 # Technical Spec: Prospectus Analysis Assistant
 
-Dec 21, 2026 · @Daniel
+Dec 21, 2026, first draft by Daniel · revised Dec 27, 2026 by Yunnie after the demo was built
 
 ## Business Context Summary
 
@@ -10,128 +10,113 @@ We turn a several-hundred-page Hong Kong prospectus (English first) into a struc
 
 **Users.** Finance professionals first (equity analysts, buy-side and PE/VC, ECM bankers), retail investors doing fundamental research second.
 
-**Success metrics (MVP targets, measured on a hand-checked eval set: 5 filings in the Alpha stage, 10 later; Claude pre-labels and a person checks every row).**
+**Success metrics (MVP targets, measured on a hand-checked eval set: 5 filings in the Alpha stage, 10 later; Claude pre-labels and a person checks every row).** The last column is what the demo shows so far; those checks were made by a second Claude against the pages, not by a person.
 
-| Metric | Target | How we measure |
-| --- | --- | --- |
-| Time to first full analysis | under 10 min for a 500-page PDF | Server timing from upload to dashboard ready |
-| Financial figure accuracy | 98% of extracted figures match the filing | Eval set, about 60 figures per filing |
-| Citation correctness | 95% of cited pages contain the claim | Eval set plus spot checks of Q&A answers |
-| Q&A chapter routing | for 90% of questions, the answer page is inside the chosen chapters | 30 questions on 2 filings, drafted by Claude and reviewed by a person (half Chinese, half English) |
-| Investor entity matching | 90% precision, 85% recall on cornerstone names | Hand-labelled investor list per HK filing |
-| User time saved | first-pass review cut from 1 to 3 days to under 1 hour | 5 to 8 pilot users, before and after |
-| Engagement | 40% of pilot users upload a second filing within 2 weeks | Product analytics |
-| Cost per filing | under US$1.50 in model spend | API usage logs |
+| Metric | Target | How we measure | Demo so far |
+| --- | --- | --- | --- |
+| Time to first full analysis | under 10 min for a 500-page PDF | From adding the PDF to all six sections ready | Reading the PDF takes 2 to 3 s; the Claude calls are not timed yet |
+| Financial figure accuracy | 98% of extracted figures match the filing | Eval set, about 60 figures per filing | 6 wrong figures or facts in about 1,600 items, on 7 filings outside the samples |
+| Citation correctness | 95% of cited pages contain the claim | Eval set plus spot checks of Q&A answers | An item whose quote is not on its page is not shown; a figure its pages do not print is marked red |
+| Q&A page selection | for 90% of questions, the answer page is among the pages sent to Claude | 30 questions on 2 filings, drafted by Claude and reviewed by a person (half Chinese, half English) | Not measured |
+| Investor entity matching | 90% precision, 85% recall on cornerstone names | Hand-labelled investor list per HK filing | 137 investors from 24 filings on record; not measured |
+| User time saved | first-pass review cut from 1 to 3 days to under 1 hour | 5 to 8 pilot users, before and after | Not measured |
+| Engagement | 40% of pilot users upload a second filing within 2 weeks | Product analytics | Not measured |
+| Cost per filing | under US$1.50 in model spend | API usage logs | About US$0.50 at list prices, estimated from the text length of 34 filings |
 
 ## Architecture
 
-A web app talks to one API server; heavy work on each filing runs in background workers, and only the steps that need judgment call Claude.
+Code does the reading and the checking. Claude is called for the six questions and for follow-up questions, and nothing it returns is shown before code has found it on the page.
 
-![System architecture: only four steps call Claude; parsing and checks run in code](architecture.png)
+![System architecture: Claude is called in three places; code reads the PDF and proves every answer](architecture.png)
 
-Data flow: the user uploads a PDF and the API parses it locally and shows an estimated cost. Only after the user clicks Approve does the job run: workers send the relevant chapters to Claude, check the numbers in code, and save results with page references. The dashboard reads from PostgreSQL; Q&A has Haiku pick the relevant chapters, then Sonnet answers from them with citations on; the market panel (stretch) will read free HK quotes through the API’s cache. News is not in the MVP.
+**How one filing is analysed**
 
-## API Design
+1. **Read** (in the browser, 2 to 3 s for 450 to 500 pages). pdf.js gives every word with its position. Tables printed sideways are turned upright. The Definitions chapter gives the Chinese and English names.
+2. **Find pages.** The PDF’s bookmarks give the chapters and title rules give each its kind; no model is needed. Rules then pick the pages for each of the six tasks, at most 190,000 characters each. They were measured on 34 filings.
+3. **Approve.** The page shows the estimated cost. Nothing is sent before the user clicks Approve.
+4. **Ask.** Six tasks: company, revenue, statements, risks, market, deal. Each returns JSON in Chinese and English, where every item carries a page and a word-for-word quote.
+5. **Prove.** Code looks for each quote and each table row on its page, by the position of the words. What is not found is dropped. A figure in a sentence that its pages do not print stays and is marked red. Parts must add up to their totals.
+6. **Calculate.** Ratios (the printed one first), 11 checks with fixed limits, the headline of each section and the investor IDs come from code. The limits and definitions are working values until Daniel has reviewed them: [`finance-review.md`](../03-demo/finance-review.md).
 
-A REST API (JSON over HTTPS) serves the web app; long jobs run asynchronously and report progress by polling or server-sent events (SSE). All routes require a signed-in user; every filing, analysis and private dataset is scoped to that user’s workspace.
+**A follow-up question** goes to a small model first, which names the chapters and the words to look for; code picks the pages; Claude answers from them with a page and quote for each fact; code proves the quotes the same way.
 
-| Endpoint | Purpose | Input | Output | LLM / external calls |
+## Demo and Production
+
+The demo (`apps/demo`) runs the whole flow without a server. The production column is a proposal and still needs Yunnie’s decision (STATUS #16): it replaces the Python backend, the workers and Redis of the first draft, because the demo showed that the browser can do their work with the same code.
+
+| Layer | Demo (built) | Production (proposed) | Why |
+| --- | --- | --- | --- |
+| Frontend | React 18, one page built with esbuild | Next.js on Vercel, same components | Screens and wording are settled in the demo |
+| Reading, page selection, proof, ratios | TypeScript in `src/core`, shared by the page and Node scripts | The same files as a package | One implementation, one set of tests |
+| PDF | pdf.js for text, positions and page pictures; no OCR | Same | Exact page numbers and positions; HK English prospectuses are text PDFs |
+| Server | None | Next.js route handlers; each task is one request, so no job queue | The longest job is a single Claude call; check it against the plan’s time limit |
+| Claude | The viewer’s own Claude account, through claude.ai | Anthropic API with a key from Yunnie’s account: Sonnet 5.6 for tasks and answers (US$2 / US$10 per million input / output tokens), Haiku 5.5 to route questions | Half the price of Opus; the key stays on the server |
+| Cost control | Estimate and Approve button | Plus a spend cap for each filing | Nothing is billed without a click |
+| Storage | Samples beside the page; the reader’s own filings only in their browser | PostgreSQL and Storage on Supabase | One provider for data, files and login |
+| Investor IDs | Rules on the full legal name; the user confirms | Same, saved for the workspace | Stable IDs from day one; group links are stretch |
+| Vector model | None | None | See the last section |
+| Login, errors, usage | None | Supabase Auth; Sentry; one log line per Claude call (tokens, cost, time) | Free tiers |
+| Hosting | A private page on claude.ai, or `npm run dev` | US or Singapore region | Hong Kong is not on Anthropic’s supported regions list, and the policy also depends on where users are |
+| Market data (stretch) | None | Futu OpenAPI LV1, free real-time HK quotes for overseas users | A redistribution licence is needed before public launch |
+
+## API Design (production, proposed)
+
+JSON over HTTPS. All routes require a signed-in user; every filing belongs to that user’s workspace.
+
+| Endpoint | Purpose | Input | Output | Calls Claude |
 | --- | --- | --- | --- | --- |
-| `POST /filings` | Upload an HK English prospectus (A-shares and annual reports come in phase 2) | PDF (up to 100 MB), optional stock code | `filing_id`, page count, estimated tokens and cost in US$ | Parses locally; no LLM call yet |
-| `POST /filings/{id}/analysis` | Start the analysis after the user clicks Approve | approved cost cap | `job_id` | Queues the LLM pipeline; stops if spend reaches the cap |
-| `GET /jobs/{job_id}` (SSE) | Progress of the analysis | none | stage, percent, tokens and cost so far, errors | none |
-| `GET /filings/{id}/analysis` | Dashboard data | section filter (business, financials, risks, comps) | JSON per section; every claim and figure carries `page` and `quote` | Reads stored results |
-| `GET /filings/{id}/pages/{n}` | Source page for a citation | page number | page image and text with the cited span highlighted | none |
-| `POST /filings/{id}/questions` | Follow-up Q&A (streams) | question (Chinese or English), chat id | answer text with citations `[page, quote]` | Haiku 5.5 picks chapters, then Claude Sonnet 5.6 answers with citations on; counts against the approved cap |
-| `GET /companies/{id}/market` | Market panel (stretch) | range (1M, 6M, 1Y, 5Y) | price series, latest quote | Futu OpenAPI (free HK real-time); cached 5 s |
-| `GET /companies/{id}/comps` | Comparable companies (MVP lists competitors named in the filing; valuation multiples are stretch) | none | MVP: competitor names with their page numbers; stretch: peers with revenue, margins, P/E, EV/EBITDA | MVP: LLM extracts them from the industry chapter, no market data; stretch: market data supplies prices |
-| `GET /filings/{id}/entities` | Issuer and investors extracted from this filing | none | entities with proposed ID and match confidence (group links are stretch) | LLM extraction plus entity resolution |
-| `PATCH /entities/matches/{id}` | Confirm, correct or split an investor match | target entity id or “new entity” | updated match, audit record | none |
-| `GET /investors?q=` (stretch) | Search an investor or group | name, group flag, filters (sector, year) | every past disclosed commitment | none |
+| `POST /filings` | Register a filing after the browser has read it and the user has approved the cost | PDF, its hash, approved cost cap | `filing_id`; the stored analysis if the hash is known | No |
+| `POST /filings/{id}/tasks/{task}` | Run one of the six tasks; stops at the cost cap | none | Items with `page`, `quote` and position, and what was dropped | Sonnet 5.6 |
+| `GET /filings/{id}` | Everything stored for one filing | none | Six sections, ratios, checks, state of each task | No |
+| `GET /filings/{id}/pdf` | The PDF behind the source pages | none | Signed link; pdf.js draws the page and the marks | No |
+| `POST /filings/{id}/questions` | Follow-up question (streams) | question, language, earlier turns | Answer with references `[page, quote]`, each proven | Haiku 5.5, then Sonnet 5.6 |
+| `GET /investors` | Investors on record | none; name search is stretch | ID, names, past filings with amount and page | No |
+| `PATCH /investors/{id}/filings/{filing}` | Confirm or split a match | same or not | ID in force and who confirmed it | No |
+| `GET /companies/{id}/market` (stretch) | Market panel | range | Prices | No; Futu OpenAPI |
 
-**How the LLM pipeline runs per filing.** (1) Parse: extract text, tables and page numbers locally, no LLM. (2) Estimate: count the tokens of the chapters to be sent and show the cost; nothing is billed until the user clicks Approve. (3) Classify chapters (Business, Financial Information, Risk Factors, Cornerstone Investors, Use of Proceeds) with Haiku 5.5. (4) Extract each section with Sonnet 5.6 into a fixed JSON schema, passing only that section’s pages. (5) Validate: recompute ratios and check that subtotals add up in code; flag mismatches instead of hiding them. (6) Q&A uses no embeddings: Haiku 5.5 picks the relevant chapters from the chapter index, then Sonnet 5.6 answers from those chapters with citations on, so each answer cites real page numbers.
+**Data model (core tables).** `filings` (hash, name, code, chapters), `answers` (filing, task, items, version), `cites` (page, quote, position), `financial_items` (metric, period, value, unit, page), `investors` (canonical name, Chinese name, aliases), `commitments` (filing, investor, amount, shares, page), `matches` (printed name, investor, confirmed by), `questions`.
 
-**External services.** Anthropic API (Claude Sonnet 5.6 and Haiku 5.5, on an API key from Yunnie’s account) for extraction and Q\&A; no embedding model in the MVP; Futu OpenAPI for free real-time HK quotes once the market panel is built (stretch); HKEXnews and CNINFO only as links where users download filings (no scraping in the MVP). No news source in the MVP.
-
-## Technical Stack
-
-Python on the backend, because the best PDF and table tools are Python; TypeScript on the frontend. Daniel decides the stack, model and hosting region; Yunnie has reviewed them.
-
-| Layer | Choice | Why |
-| --- | --- | --- |
-| Frontend | Next.js (React, TypeScript), Tailwind CSS, shadcn/ui | Fast to build dashboards; strong AI code generation support |
-| Charts and PDF viewer | TradingView Lightweight Charts for prices; Recharts for financials; PDF.js for the source-page viewer | Free, handles candlesticks and highlights |
-| Backend API | Python 3.12, FastAPI, Pydantic | Typed request and response schemas shared with LLM output schemas |
-| Background jobs | Redis with a task queue (ARQ) | Parsing and analysis of a 500-page file takes minutes |
-| PDF parsing | PyMuPDF for text and page layout; pdfplumber for tables; no OCR in the MVP | Keeps page numbers exact for citations; HK English prospectuses are almost always text PDFs, so OCR for scanned pages can come later |
-| Database | PostgreSQL (Supabase) | One store for filings, chapters, financials and entities; turn on the pgvector extension if vector retrieval is added later |
-| File storage | Supabase Storage | PDFs and page images; same provider as the database and login, so one less vendor |
-| LLM | Anthropic Claude on an API key from Yunnie’s account: Sonnet 5.6 for section extraction and Q&A (US$2 / US$10 per million input / output tokens); Haiku 5.5 for chapter classification and name normalisation | Half the price of Opus with page-level citation support; estimated US$0.50 to 1.50 per 500-page filing, to be measured on 2 sample filings |
-| Cost control | Token count before each run, an Approve button, and a per-filing spend cap | Nothing is billed without a click |
-| Embeddings | None in the MVP; Q&A routes to chapters, see “Later: whether to add vector retrieval” at the end | One less vendor and key |
-| Entity resolution | Rules plus fuzzy matching (RapidFuzz) on normalised names, Claude for hard cases, human confirmation in the UI | Stable investor IDs from day one; group links are stretch |
-| Market data | Stretch, not in the MVP. HK: Futu OpenAPI LV1, free real-time for overseas users (needs a Futu account and the OpenD gateway; 100 subscriptions on a small account). A-share quotes move to phase 2 with A-share filings | Free; a redistribution licence is needed before public launch |
-| Auth | Supabase Auth | Free tier, email and Google sign-in |
-| Hosting | Vercel for the frontend; Railway or Render for API and workers; Supabase Postgres; all in a US or Singapore region | Free or low-cost tiers; Hong Kong is not on Anthropic’s supported regions list, and the policy also depends on where users are |
-| Observability | Sentry for errors; a log table of every LLM call (tokens, cost, latency) | Track cost per filing |
-
-**Data model (core tables).** `filings`, `pages`, `sections`, `financial_items` (metric, period, value, unit, page), `companies`, `entities` (investor or group, canonical name, aliases in Chinese and English), `entity_relations` (parent and subsidiary or fund; stretch), `cornerstone_commitments` (filing, entity, amount, shares, lock-up, page), `entity_matches` (raw name, entity, confidence, confirmed by). A `chunks` table with embeddings comes only if vector retrieval is added later.
+**External services.** Anthropic API. HKEXnews and CNINFO only as links where users download filings. No news source and no scraping in the MVP.
 
 ## Agent Readiness
 
 The repository is set up so that Claude Code can build, test and review most of the product, with humans approving every merge.
 
-- **One monorepo:** `apps/web` (Next.js), `apps/api` (FastAPI), `workers/` (parsing and LLM pipeline), `packages/schemas` (JSON schemas shared by API, prompts and frontend), `docs/` (proposal, spec, decisions).
-- **CLAUDE.md at the root and in each app:** how to run, test and lint; code conventions; the citation rule (no figure without a page); what agents must not touch (secrets, migrations on production).
-- **One-command setup:** `docker compose up` starts Postgres, Redis and the API; a `Makefile` exposes `make dev`, `make test`, `make eval`, `make lint`. A dev container lets cloud agents run the same environment.
-- **Fast feedback an agent can read:** pytest and Vitest unit tests, Ruff and mypy, ESLint and TypeScript strict mode, all runnable in under 2 minutes.
-- **Eval harness:** `make eval` runs the pipeline on the sample filings (5 to start, 10 later) and scores figure accuracy, citation correctness and entity matching against hand-checked answers, so an agent can tell whether a prompt change helped.
-- **Prompts as code:** every prompt and output schema lives in `workers/prompts/` with a version number, reviewed like code.
-- **Secrets and data:** API keys in environment variables, `.env.example` checked in, real keys never in the repo. Sample filings are public documents.
-- **GitHub workflow:** issues with clear acceptance criteria that an agent can pick up; branch per task; GitHub Actions run lint, tests and the eval on every pull request; AI code review plus one human review before merge; merge to `main` deploys to staging.
+- **Where things are:** `CLAUDE.md` holds the working rules, `docs/STATUS.md` the current state and next steps, `docs/03-demo/README.md` the map of the code. An agent that reads these three can take over.
+- **One command each:** `npm test` (103 tests, a few seconds), `npm run typecheck`, `npm run samples` (downloads the sample filings, parses them and proves every stored answer), `npm run dev`.
+- **Prompts as code:** every prompt is a file in `apps/demo/prompts/`; the shape of each answer is in `src/core/schema.ts`.
+- **Test on new filings:** `data/filings.json` lists 34 public filings. A change to a prompt or to the page rules is tried on filings outside the samples, and only rules that hold for every filing are kept. Results of each round are in `docs/03-demo/checks/`.
+- **Eval:** the hand-checked set in `eval/` will score figures, citations and investor matching, so an agent can tell whether a change helped.
+- **Secrets and data:** API keys only in environment variables; PDFs are downloaded, never committed. Only public filings are used.
+- **GitHub workflow:** one branch and one pull request per piece of work. Still to add: GitHub Actions that run the tests on every pull request.
 
 ## MVP Decisions and Feature Priorities
 
-The MVP runs on the smallest budget that proves the core flow and passes the tests; broad user demand comes later. The MVP covers Hong Kong English prospectuses only; A-share filings and annual reports move to phase 2. Investor tracking covers every investor the documents name, with the amount committed; in practice these are mostly cornerstone investors. Daniel decided the following on Dec 21, 2026:
+The MVP runs on the smallest budget that proves the core flow; broad user demand comes later. It covers Hong Kong English prospectuses only. Investor tracking covers every investor the documents name, with the amount committed; in practice these are mostly cornerstone investors.
 
-- **Stack:** Python backend and Next.js frontend.
-- **Model:** Claude Sonnet 5.6 for extraction and Q&A, Haiku 5.5 for simple steps, on an API key from Yunnie’s account kept in environment variables.
-- **Cost approval:** every analysis shows its estimated cost first and runs only after the user clicks Approve.
-- **Market data:** moved to stretch. When built, it uses free sources only, with HK real-time quotes from Futu OpenAPI.
-- **News:** not in the MVP.
-- **Hosting:** services that call Claude run in a US or Singapore region. Anthropic’s supported regions policy also depends on where users are, so MVP pilot users are recruited in the US.
+- **Dec 21, Daniel:** estimated cost first, then Approve; market data only from free sources and later moved to stretch; no news; services that call Claude run in a US or Singapore region, and pilot users are recruited in the US.
+- **Dec 22, Yunnie:** Sonnet 5.6 instead of 5.5 at the same price; the API key comes from Yunnie’s account; no OCR and no vector model in the MVP; files on Supabase Storage.
+- **Dec 26, Yunnie:** takes over the project; the demo comes first and needs no deployment; basic needs first, the rest in phase 2.
 
-Adjusted after Yunnie’s review on Dec 22, 2026: the model moves from Sonnet 5.5 to Sonnet 5.6 at the same price; the API key comes from Yunnie’s account; no OCR and no embedding model in the MVP; file storage uses Supabase Storage.
+**Feature priorities.** Metrics Mover: lifts a business metric. Customer Request: users asked for it, and it keeps their trust. Delight: users did not know to ask for it.
 
-**Feature priorities.** Each feature is tagged as a Metrics Mover (lifts a business metric such as retention or conversion), a Customer Request (something users asked for that keeps their trust), or a Delight feature (something users did not know to ask for).
+| Feature | Type | Phase | In the demo |
+| --- | --- | --- | --- |
+| Upload, parse and core financials with page citations | Metrics Mover | MVP | Yes |
+| Business model and risk summary | Metrics Mover | MVP | Yes |
+| Cited follow-up Q&A | Metrics Mover | MVP | Yes |
+| Cornerstone investor extraction with stable IDs (user confirms merges) | Metrics Mover | MVP | Yes |
+| Cost estimate and Approve button | Customer Request | MVP | Yes |
+| Click any number to open its source page, highlighted | Delight | MVP | Yes |
+| Competitors named in the filing’s industry chapter | Customer Request | MVP | Yes |
+| Automatic warning when totals do not add up | Delight | MVP | Yes |
+| Comparable-company valuation multiples | Customer Request | Stretch | |
+| Market panel (price chart, live HK quote) | Customer Request | Stretch | |
+| Investor group, subsidiary and fund links | Metrics Mover | Stretch | |
+| Investor search across past cornerstone deals | Metrics Mover | Stretch | |
+| A-share prospectuses and annual reports | Metrics Mover | Later | |
+| News feed | Customer Request | Later | |
 
-| Feature | Type | Phase |
-| --- | --- | --- |
-| Upload, parse and core financials with page citations | Metrics Mover | MVP |
-| Business model and risk summary | Metrics Mover | MVP |
-| Cited follow-up Q&A | Metrics Mover | MVP |
-| Cornerstone investor extraction with stable IDs (user confirms merges) | Metrics Mover | MVP |
-| Cost estimate and Approve button | Customer Request | MVP |
-| Click any number to open its source page, highlighted | Delight | MVP |
-| Competitors named in the filing’s industry chapter | Customer Request | MVP |
-| Comparable-company valuation multiples | Customer Request | Stretch |
-| Market panel (price chart, live HK quote) | Customer Request | Stretch |
-| Investor group, subsidiary and fund links | Metrics Mover | Stretch |
-| Automatic red flags when subtotals or ratios do not reconcile | Delight | Stretch |
-| Investor search across past cornerstone deals | Metrics Mover | Stretch |
-| A-share prospectuses and annual reports | Metrics Mover | Later |
-| News feed | Customer Request | Later |
+**Data trust rule.** Every investor record carries its source and a trust level. Only verified data enters the main database: public filings, allotment announcements, and a team’s own exported order book or roadshow records. Unverified information (market talk, unconfirmed reports) is stored apart, never merged into investor IDs or search results, and moves over only after it is confirmed against a verified source. Private order-book data stays out of the MVP.
 
-**Primary user:** finance professionals first; retail comes after the professional flow works end to end.
-
-**Data trust rule.** Every investor record carries its source and a trust level. Only verified data enters the main database: public filings, allotment announcements, and a team’s own exported order book or roadshow records. Unverified information (market talk, unconfirmed reports) is stored in a separate quarantine store, never merged into entity IDs or search results, and can be promoted only after it is confirmed against a verified source. Private order-book data stays out of the MVP.
-
-**Later: whether to add vector retrieval.** In the MVP, Q&A routes questions to chapters instead of using an embedding model; whether to add one is decided in the Alpha stage from eval results.
-
-| | Chapter routing (MVP) | Vector retrieval (later) |
-| --- | --- | --- |
-| How it works | Haiku picks the relevant chapters from the chapter index; Sonnet answers from the full chapters with citations on | Pages are split into chunks, embedded and stored in pgvector; the closest chunks for each question go to Sonnet |
-| Pros | One less vendor and key; the model sees whole chapters, so context is complete | Finds answers spread across chapters, or asked in vague wording, more reliably; sends less text, so it is cheaper and faster |
-| Cons | Sends more text per question, so it costs more and is slower; may miss answers spread across many chapters | Adds a vendor (Voyage AI) and a key; chunk size needs tuning; chunks lose context and can mislead the answer |
-
-**How we decide:** run the 30 questions from the success metrics. If the answer page falls inside the chosen chapters for at least 90% of them, keep chapter routing. If not, compare Voyage's `voyage-4-lite` and `voyage-4` (both multilingual) on the same questions by whether the answer page is in the top 5 results, and pick the cheapest one that is good enough. Anthropic does not offer its own embedding model; its docs point to Voyage AI.
+**Later: whether to add vector retrieval.** Q&A now finds pages by chapter and by words. That needs one vendor and one key less, but it can miss answers spread over many chapters or asked in vague words. We decide in the Alpha stage with the 30 questions above. If the answer page is among the pages sent for at least 90% of them, nothing changes. If not, we compare Voyage’s `voyage-4-lite` and `voyage-4` (both multilingual) on the same questions and take the cheapest one that is good enough. Anthropic does not offer its own embedding model; its docs point to Voyage AI.
