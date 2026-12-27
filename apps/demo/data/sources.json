@@ -1,0 +1,44 @@
+[
+  {
+    "code": "02636",
+    "name": {
+      "en": "Shenzhen Transsion Holdings Co., Ltd.",
+      "zh": "深圳传音控股股份有限公司"
+    },
+    "short": {
+      "en": "Transsion",
+      "zh": "传音控股"
+    },
+    "published": "2026-10-07",
+    "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1007/2026100700007.pdf",
+    "sha256": "dd9e6f70d1ce8b0ff6e598632aa9f9cbd4328b9cf8ad787750b40a5a6f603208"
+  },
+  {
+    "code": "09856",
+    "name": {
+      "en": "Ligent Technologies, Inc.",
+      "zh": "纳真科技公司"
+    },
+    "short": {
+      "en": "Ligent",
+      "zh": "纳真科技"
+    },
+    "published": "2026-09-14",
+    "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0914/2026091400007.pdf",
+    "sha256": "890324471830224cfd2288b34380238c3f114f42b423038c8a710538f51a838e"
+  },
+  {
+    "code": "03671",
+    "name": {
+      "en": "Hefei Youibot Robotics Co., Ltd.",
+      "zh": "合肥优艾智合机器人股份有限公司"
+    },
+    "short": {
+      "en": "Youibot",
+      "zh": "优艾智合"
+    },
+    "published": "2026-12-21",
+    "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1221/2026122100043.pdf",
+    "sha256": "43d5634b25868bcabc5311c27aa189a883b7dac2bcf855b8dcb06a7055dc8115"
+  }
+]

@@ -1,0 +1,55 @@
+{"unit": "RMB'000", "currency": "RMB",
+"periods": [
+{"key": "FY2023", "end": "2023-12-31", "months": 12, "audited": true},
+{"key": "FY2024", "end": "2024-12-31", "months": 12, "audited": true},
+{"key": "FY2025", "end": "2025-12-31", "months": 12, "audited": true},
+{"key": "3M2025", "end": "2025-03-31", "months": 3, "audited": false},
+{"key": "3M2026", "end": "2026-03-31", "months": 3, "audited": true}
+],
+"dates": [
+{"key": "FY2023", "end": "2023-12-31"},
+{"key": "FY2024", "end": "2024-12-31"},
+{"key": "FY2025", "end": "2025-12-31"},
+{"key": "3M2026", "end": "2026-03-31"}
+],
+"pl": [
+{"key": "revenue", "row": "Revenue", "p": 306, "values": ["490,533", "370,755", "447,069", "64,205", "81,242"]},
+{"key": "cost", "row": "Cost of sales", "p": 306, "values": ["(233,799)", "(192,026)", "(211,059)", "(40,752)", "(47,607)"]},
+{"key": "gross_profit", "row": "Gross profit", "p": 306, "values": ["256,734", "178,729", "236,010", "23,453", "33,635"]},
+{"key": "selling", "row": "Selling expenses", "p": 306, "values": ["(235,123)", "(203,961)", "(159,788)", "(36,722)", "(29,546)"]},
+{"key": "admin", "row": "Administrative expenses", "p": 306, "values": ["(128,675)", "(118,589)", "(114,213)", "(31,075)", "(22,445)"]},
+{"key": "rnd", "row": "Research and development expenses", "p": 306, "values": ["(223,065)", "(227,328)", "(204,061)", "(48,756)", "(46,160)"]},
+{"key": "finance_costs", "row": "Finance costs", "p": 306, "values": ["(2,805)", "(2,940)", "(2,224)", "(676)", "(270)"]},
+{"key": "profit_before_tax", "row": "Loss before tax", "p": 306, "values": ["(289,168)", "(344,281)", "(245,156)", "(83,723)", "(55,999)"]},
+{"key": "tax", "row": "Income tax expense", "p": 306, "values": [null, null, "(14)", null, null]},
+{"key": "profit", "row": "Loss and total comprehensive expense for the year/period", "p": 306, "values": ["(289,168)", "(344,281)", "(245,170)", "(83,723)", "(55,999)"]},
+{"key": "profit_owners", "row": "– Owners of the Company", "p": 306, "values": ["(288,243)", "(343,462)", "(245,170)", "(83,578)", "(55,999)"]}
+],
+"bs": [
+{"key": "cash", "row": "Cash and cash equivalents", "p": 307, "values": ["352,748", "543,261", "353,951", "242,910"]},
+{"key": "investments", "row": "Financial assets at FVTPL", "p": 307, "values": ["595,175", "71,652", "71,588", "66,697"]},
+{"key": "receivables", "row": "Trade and bills receivables", "p": 307, "values": ["377,432", "337,362", "265,435", "258,956"]},
+{"key": "inventories", "row": "Inventories", "p": 307, "values": ["1,566", "1,651", "4,779", "1,901"]},
+{"key": "current_assets", "row": "Current assets", "p": 307, "values": ["1,559,031", "1,138,100", "873,144", "756,273"]},
+{"key": "noncurrent_assets", "row": "Non-current assets", "p": 307, "values": ["233,833", "258,159", "304,904", "327,892"]},
+{"key": "borrowings_current", "row": "Borrowings", "p": 307, "values": ["55,546", "40,027", "30,036", "9,853"]},
+{"key": "current_liabilities", "row": "Current liabilities", "p": 307, "values": ["318,708", "279,655", "303,863", "271,976"]},
+{"key": "noncurrent_liabilities", "row": "Non-current liabilities", "p": 307, "values": ["34,322", "22,163", "11,673", "5,676"]},
+{"key": "total_equity", "row": "Total equity", "p": 307, "values": ["1,439,834", "1,094,441", "862,512", "806,513"]}
+],
+"cf": [
+{"key": "operating", "row": "NET CASH USED IN OPERATING ACTIVITIES", "p": 311, "values": ["(365,432)", "(326,593)", "(109,650)", "(88,739)", "(59,320)"]},
+{"key": "investing", "row": "NET CASH FROM (USED IN) INVESTING ACTIVITIES", "p": 311, "values": ["434,233", "555,456", "(53,707)", "(164,780)", "(26,991)"]},
+{"key": "financing", "row": "NET CASH FROM (USED IN) FINANCING ACTIVITIES", "p": 312, "values": ["31,621", "(37,716)", "(24,207)", "37,999", "(24,115)"]},
+{"key": "capex", "row": "Purchase of property and equipment", "p": 311, "values": ["(133,285)", "(37,727)", "(4,158)", "(2,047)", "(280)"]},
+{"key": "cash_end", "row": "CASH AND CASH EQUIVALENTS AT THE END OF THE YEAR/PERIOD", "p": 312, "values": ["352,748", "543,261", "353,951", "326,955", "242,910"]}
+],
+"ratios": [
+{"key": "gross_margin", "row": "Gross Margin", "p": 234, "periods": ["FY2023", "FY2024", "FY2025", "3M2025", "3M2026"], "values": ["52.3%", "48.2%", "52.8%", "36.5%", "41.4%"], "how": null},
+{"key": "current_ratio", "row": "Current ratio", "p": 262, "periods": ["FY2023", "FY2024", "FY2025", "3M2026"], "values": ["4.9", "4.1", "2.9", "2.8"], "how": {"zh": "流动资产总额除以同日流动负债总额", "en": "Total current assets divided by total current liabilities of the same date"}},
+{"key": "receivable_days", "row": "Trade receivables turnover days", "p": 251, "periods": ["FY2023", "FY2024", "FY2025", "3M2026"], "values": ["229", "350", "243", "287"], "how": {"zh": "期初与期末贸易应收款项平均值除以期内收入，再乘以365", "en": "Average of beginning and ending trade receivables divided by revenue, multiplied by 365"}}
+],
+"special": [
+{"periods": ["FY2025"], "amount": "RMB43.7 million", "gain": false, "said": {"zh": "2025年预期信用损失减值净额为人民币4,370万元，2024年为1,320万元。", "en": "2025 includes RMB43.7 million of net expected credit loss impairment, against RMB13.2 million in 2024, mainly on trade receivables.", "p": 243, "q": "Our impairment losses under ECL model, net of reversal, increased from RMB13.2 million in 2024 to RMB43.7 million in 2025, primarily due to an increase in provision for impairment losses on trade receivables."}}
+],
+"adjusted": null}

@@ -1,0 +1,82 @@
+{
+ "size": {
+  "zh": "中国AI基础设施软件市场规模按收入计由2021年的人民币75亿元增至2025年的165亿元，预计2030年达558亿元（2026年至2030年复合年增长率28.1%）。",
+  "en": "China's AI infrastructure software market grew by revenue from RMB7.5 billion in 2021 to RMB16.5 billion in 2025 and is expected to reach RMB55.8 billion in 2030 (28.1% CAGR, 2026 to 2030).",
+  "p": 85,
+  "q": "has grown from\n     RMB7.5 billion in 2021 to RMB16.5 billion in 2025, representing a CAGR of 21.8% from 2021 to\n     2025. Looking forward, the market size of AI infrastructure software market in China, in terms of\n     revenue, is expected to reach RMB55.8 billion in 2030 with a CAGR of 28.1% from 2026 to 2030."
+ },
+ "ranking": [
+  {
+   "product": {
+    "zh": "AI基础设施软件供应商",
+    "en": "AI infrastructure software providers"
+   },
+   "region": {
+    "zh": "中国",
+    "en": "China"
+   },
+   "measure": {
+    "zh": "收入",
+    "en": "Revenue"
+   },
+   "year": "2025",
+   "p": 87,
+   "unit": null,
+   "rows": [
+    {
+     "rank": "1",
+     "name": "Company A",
+     "self": false,
+     "share": "9.4%",
+     "value": null,
+     "who": {
+      "zh": "未上市公司，主营ICT基础设施、云计算等",
+      "en": "Private company: ICT infrastructure, cloud computing and others"
+     }
+    },
+    {
+     "rank": "2",
+     "name": "Company B",
+     "self": false,
+     "share": "8.1%",
+     "value": null,
+     "who": {
+      "zh": "上市公司，平台型企业AI解决方案",
+      "en": "Public company: platform-centric enterprise AI solutions"
+     }
+    },
+    {
+     "rank": "3",
+     "name": "Company C",
+     "self": false,
+     "share": "3.9%",
+     "value": null,
+     "who": {
+      "zh": "上市公司，云计算、本地生活、数字媒体等",
+      "en": "Public company: cloud computing, local lifestyle services, digital media"
+     }
+    },
+    {
+     "rank": "4",
+     "name": "Company D",
+     "self": false,
+     "share": "2.9%",
+     "value": null,
+     "who": {
+      "zh": "上市公司，娱乐、营销服务、金融科技等",
+      "en": "Public company: entertainment, marketing services, financial technology"
+     }
+    },
+    {
+     "rank": "5",
+     "name": "The Company",
+     "self": true,
+     "share": "2.7%",
+     "value": null,
+     "who": null
+    }
+   ]
+  }
+ ],
+ "rivals": []
+}

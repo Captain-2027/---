@@ -1,0 +1,291 @@
+{
+ "size": {
+  "zh": "按收入计，全球工业移动操作机器人市场2025年规模为人民币53亿元（2021至2025年复合年增长率37.1%），预计2030年达人民币441亿元（2026至2030年复合年增长率58.4%）。",
+  "en": "By revenue, the global industrial mobile manipulation robot market was RMB5.3 billion in 2025 (2021–2025 CAGR 37.1%) and is forecast to reach RMB44.1 billion in 2030 (2026–2030 CAGR 58.4%).",
+  "p": 80,
+  "q": "RMB5.3 billion in 2025, with a CAGR of 37.1%, and is expected to continue to increase to RMB44.1 billion in 2030, with a CAGR of 58.4% from 2026 to 2030"
+ },
+ "ranking": [
+  {
+   "product": {
+    "zh": "工业移动操作机器人",
+    "en": "Industrial mobile manipulation robots"
+   },
+   "region": {
+    "zh": "中国",
+    "en": "China"
+   },
+   "measure": {
+    "zh": "收入",
+    "en": "Revenue"
+   },
+   "year": "2025",
+   "p": 84,
+   "rows": [
+    {
+     "rank": "1",
+     "name": "The Company",
+     "self": true,
+     "share": "12.7%",
+     "who": null
+    },
+    {
+     "rank": "2",
+     "name": "Company I",
+     "self": false,
+     "share": "5.8%",
+     "who": {
+      "zh": "内地企业，上交所上市；智能机器人方案",
+      "en": "Chinese mainland, Shanghai-listed; intelligent robotic solutions"
+     }
+    },
+    {
+     "rank": "3",
+     "name": "Company C",
+     "self": false,
+     "share": "3.0%",
+     "who": {
+      "zh": "内地企业，港股上市；人形及服务机器人",
+      "en": "Chinese mainland, HK-listed; humanoid and service robots"
+     }
+    },
+    {
+     "rank": "4",
+     "name": "Company J",
+     "self": false,
+     "share": "2.7%",
+     "who": {
+      "zh": "内地企业，未上市；人机协作机器人",
+      "en": "Chinese mainland, private; robots for human-robot collaboration"
+     }
+    },
+    {
+     "rank": "5",
+     "name": "Company H",
+     "self": false,
+     "share": "1.9%",
+     "who": {
+      "zh": "中国台湾企业，未上市；工业自主机器人",
+      "en": "Taiwan, China, private; autonomous robots for industry"
+     }
+    }
+   ]
+  },
+  {
+   "product": {
+    "zh": "工业移动操作机器人",
+    "en": "Industrial mobile manipulation robots"
+   },
+   "region": {
+    "zh": "全球",
+    "en": "global"
+   },
+   "measure": {
+    "zh": "收入",
+    "en": "Revenue"
+   },
+   "year": "2025",
+   "p": 84,
+   "rows": [
+    {
+     "rank": "1",
+     "name": "The Company",
+     "self": true,
+     "share": "6.4%",
+     "who": null
+    },
+    {
+     "rank": "2",
+     "name": "Company H",
+     "self": false,
+     "share": "4.7%",
+     "who": {
+      "zh": "中国台湾企业，未上市；工业自主机器人",
+      "en": "Taiwan, China, private; autonomous robots for industry"
+     }
+    },
+    {
+     "rank": "3",
+     "name": "Company E",
+     "self": false,
+     "share": "2.9%",
+     "who": {
+      "zh": "美国企业，未上市；物流仓储人形机器人",
+      "en": "US, private; humanoid robots for logistics and warehousing"
+     }
+    },
+    {
+     "rank": "4",
+     "name": "Company I",
+     "self": false,
+     "share": "2.9%",
+     "who": {
+      "zh": "内地企业，上交所上市；智能机器人方案",
+      "en": "Chinese mainland, Shanghai-listed; intelligent robotic solutions"
+     }
+    },
+    {
+     "rank": "5",
+     "name": "Company C",
+     "self": false,
+     "share": "1.5%",
+     "who": {
+      "zh": "内地企业，港股上市；人形及服务机器人",
+      "en": "Chinese mainland, HK-listed; humanoid and service robots"
+     }
+    }
+   ]
+  },
+  {
+   "product": {
+    "zh": "移动操作机器人（含非工业用途）",
+    "en": "All mobile manipulation robots (incl. non-industrial)"
+   },
+   "region": {
+    "zh": "中国",
+    "en": "China"
+   },
+   "measure": {
+    "zh": "收入",
+    "en": "Revenue"
+   },
+   "year": "2025",
+   "p": 79,
+   "rows": [
+    {
+     "rank": "1",
+     "name": "Company C",
+     "self": false,
+     "share": "12.4%",
+     "who": {
+      "zh": "内地企业，港股上市；人形及服务机器人",
+      "en": "Chinese mainland, HK-listed; humanoid and service robots"
+     }
+    },
+    {
+     "rank": "2",
+     "name": "Company A",
+     "self": false,
+     "share": "12.2%",
+     "who": {
+      "zh": "内地企业，未上市；制造、物流、医疗机器人",
+      "en": "Chinese mainland, private; robots for manufacturing, logistics and healthcare"
+     }
+    },
+    {
+     "rank": "3",
+     "name": "Company B",
+     "self": false,
+     "share": "11.0%",
+     "who": {
+      "zh": "内地企业，已上市；消费及工业机器人",
+      "en": "Chinese mainland, listed; consumer and industrial robots"
+     }
+    },
+    {
+     "rank": "4",
+     "name": "The Company",
+     "self": true,
+     "share": "5.2%",
+     "who": null
+    },
+    {
+     "rank": "5",
+     "name": "Company G",
+     "self": false,
+     "share": "3.2%",
+     "who": {
+      "zh": "内地企业，未上市；具身智能及人形机器人",
+      "en": "Chinese mainland, private; embodied AI and humanoid robots"
+     }
+    }
+   ]
+  },
+  {
+   "product": {
+    "zh": "移动操作机器人（含非工业用途）",
+    "en": "All mobile manipulation robots (incl. non-industrial)"
+   },
+   "region": {
+    "zh": "全球",
+    "en": "global"
+   },
+   "measure": {
+    "zh": "收入",
+    "en": "Revenue"
+   },
+   "year": "2025",
+   "p": 79,
+   "rows": [
+    {
+     "rank": "1",
+     "name": "Company A",
+     "self": false,
+     "share": "6.7%",
+     "who": {
+      "zh": "内地企业，未上市；制造、物流、医疗机器人",
+      "en": "Chinese mainland, private; robots for manufacturing, logistics and healthcare"
+     }
+    },
+    {
+     "rank": "2",
+     "name": "Company B",
+     "self": false,
+     "share": "6.5%",
+     "who": {
+      "zh": "内地企业，已上市；消费及工业机器人",
+      "en": "Chinese mainland, listed; consumer and industrial robots"
+     }
+    },
+    {
+     "rank": "3",
+     "name": "Company C",
+     "self": false,
+     "share": "6.1%",
+     "who": {
+      "zh": "内地企业，港股上市；人形及服务机器人",
+      "en": "Chinese mainland, HK-listed; humanoid and service robots"
+     }
+    },
+    {
+     "rank": "4",
+     "name": "Company D",
+     "self": false,
+     "share": "4.3%",
+     "who": {
+      "zh": "美国企业，未上市；自主人形机器人",
+      "en": "US, private; autonomous humanoid robots"
+     }
+    },
+    {
+     "rank": "5",
+     "name": "Company E",
+     "self": false,
+     "share": "3.8%",
+     "who": {
+      "zh": "美国企业，未上市；物流仓储人形机器人",
+      "en": "US, private; humanoid robots for logistics and warehousing"
+     }
+    },
+    {
+     "rank": "6",
+     "name": "Company F",
+     "self": false,
+     "share": "3.0%",
+     "who": {
+      "zh": "美国企业，未上市；移动及移动操作机器人",
+      "en": "US, private; mobile and mobile manipulation robots"
+     }
+    },
+    {
+     "rank": "7",
+     "name": "The Company",
+     "self": true,
+     "share": "2.5%",
+     "who": null
+    }
+   ]
+  }
+ ],
+ "rivals": []
+}

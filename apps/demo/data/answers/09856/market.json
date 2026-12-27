@@ -1,0 +1,143 @@
+{
+ "size": {
+  "zh": "按销售收入计，全球光模块市场由2021年人民币776亿元增至2025年人民币1,624亿元（年复合增长率20.3%），预计2030年达人民币7,076亿元（2025年起年复合增长率34.2%）。",
+  "en": "The global optical transceiver market by sales revenue grew from RMB77.6 billion in 2021 to RMB162.4 billion in 2025 (CAGR 20.3%), and is projected to reach RMB707.6 billion by 2030 (CAGR 34.2% from 2025).",
+  "p": 84,
+  "q": "The market size by sales revenue of the global optical transceiver industry grew from RMB77.6 billion in 2021 to RMB162.4 billion in 2025 at a CAGR of 20.3%.",
+  "p2": 84,
+  "q2": "the global optical transceiver market is projected to reach RMB707.6 billion by 2030, representing a CAGR of 34.2% from 2025"
+ },
+ "ranking": [
+  {
+   "product": {
+    "zh": "光模块",
+    "en": "Optical transceivers"
+   },
+   "region": {
+    "zh": "全球市场",
+    "en": "global"
+   },
+   "measure": {
+    "zh": "销售收入（仅限专业光模块厂商）",
+    "en": "Sales revenue (specialized makers only)"
+   },
+   "year": "2025",
+   "p": 91,
+   "rows": [
+    {
+     "rank": "1",
+     "name": "Company A",
+     "self": false,
+     "share": "23.1%",
+     "who": {
+      "zh": "总部山东，深港两地上市，光模块厂商",
+      "en": "Shandong-based transceiver maker, listed in Shenzhen and Hong Kong"
+     }
+    },
+    {
+     "rank": "2",
+     "name": "Company B",
+     "self": false,
+     "share": "15.0%",
+     "who": {
+      "zh": "总部四川，深交所上市，光模块厂商",
+      "en": "Sichuan-based transceiver maker, listed in Shenzhen"
+     }
+    },
+    {
+     "rank": "3",
+     "name": "Company C",
+     "self": false,
+     "share": "12.6%",
+     "who": {
+      "zh": "总部美国，纽交所上市，垂直整合光电厂商",
+      "en": "US-based vertically integrated laser and optoelectronics maker, listed on the NYSE"
+     }
+    },
+    {
+     "rank": "4",
+     "name": "Company D",
+     "self": false,
+     "share": "6.5%",
+     "who": {
+      "zh": "总部湖北，深交所上市，光电器件及模块厂商",
+      "en": "Hubei-based optoelectronic component and module maker, listed in Shenzhen"
+     }
+    },
+    {
+     "rank": "5",
+     "name": "The Company",
+     "self": true,
+     "share": "4.0%",
+     "who": null
+    }
+   ]
+  },
+  {
+   "product": {
+    "zh": "光模块",
+    "en": "Optical transceivers"
+   },
+   "region": {
+    "zh": "中国市场",
+    "en": "China"
+   },
+   "measure": {
+    "zh": "销售收入（仅限专业光模块厂商）",
+    "en": "Sales revenue (specialized makers only)"
+   },
+   "year": "2025",
+   "p": 91,
+   "rows": [
+    {
+     "rank": "1",
+     "name": "Company D",
+     "self": false,
+     "share": "18.2%",
+     "who": {
+      "zh": "总部湖北，深交所上市，光电器件及模块厂商",
+      "en": "Hubei-based optoelectronic component and module maker, listed in Shenzhen"
+     }
+    },
+    {
+     "rank": "2",
+     "name": "Company E",
+     "self": false,
+     "share": "10.7%",
+     "who": {
+      "zh": "总部湖北，母公司深交所上市，光模块厂商",
+      "en": "Hubei-based transceiver maker, parent listed in Shenzhen"
+     }
+    },
+    {
+     "rank": "3",
+     "name": "The Company",
+     "self": true,
+     "share": "10.1%",
+     "who": null
+    },
+    {
+     "rank": "4",
+     "name": "Company A",
+     "self": false,
+     "share": "8.4%",
+     "who": {
+      "zh": "总部山东，深港两地上市，光模块厂商",
+      "en": "Shandong-based transceiver maker, listed in Shenzhen and Hong Kong"
+     }
+    },
+    {
+     "rank": "5",
+     "name": "Company B",
+     "self": false,
+     "share": "4.7%",
+     "who": {
+      "zh": "总部四川，深交所上市，光模块厂商",
+      "en": "Sichuan-based transceiver maker, listed in Shenzhen"
+     }
+    }
+   ]
+  }
+ ],
+ "rivals": []
+}

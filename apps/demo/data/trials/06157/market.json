@@ -1,0 +1,188 @@
+{
+ "size": {
+  "zh": "江苏省水上旅游市场船票收入由2021年的人民币4.96亿元增至2025年的6.4亿元，预计2030年达8.522亿元。",
+  "en": "Boat ticket revenue in Jiangsu Province's water-based tourism market rose from RMB496.0 million in 2021 to RMB640.0 million in 2025 and is projected at RMB852.2 million by 2030.",
+  "p": 70,
+  "q": "The revenue of boat ticket in the water-based tourism market in Jiangsu Province grew substantially from RMB496.0 million in 2021 to RMB640.0 million in 2025",
+  "p2": 70,
+  "q2": "boat ticket revenue in Jiangsu’s water-based tourism market is projected to reach RMB852.2 million by 2030, representing a CAGR of 5.9% from 2025."
+ },
+ "ranking": [
+  {
+   "product": {
+    "zh": "水上旅游服务",
+    "en": "Water-based tourism services"
+   },
+   "region": {
+    "zh": "江苏省",
+    "en": "Jiangsu Province"
+   },
+   "measure": {
+    "zh": "船票收入",
+    "en": "Boat ticket revenue"
+   },
+   "year": "2025",
+   "p": 76,
+   "unit": null,
+   "rows": [
+    {
+     "rank": "1",
+     "name": "Company E",
+     "self": false,
+     "share": "31.3%",
+     "value": null,
+     "who": {
+      "zh": "新三板挂牌国企子公司，秦淮河游船",
+      "en": "Unit of NEEQ-listed state firm; Qinhuai River boats"
+     }
+    },
+    {
+     "rank": "2",
+     "name": "The Group",
+     "self": true,
+     "share": "18.5%",
+     "value": null,
+     "who": null
+    },
+    {
+     "rank": "3",
+     "name": "Company J",
+     "self": false,
+     "share": "15.6%",
+     "value": null,
+     "who": {
+      "zh": "苏州国企，苏州水路游船",
+      "en": "State-owned, Suzhou; Suzhou waterway boats"
+     }
+    }
+   ]
+  },
+  {
+   "product": {
+    "zh": "水上旅游服务",
+    "en": "Water-based tourism services"
+   },
+   "region": {
+    "zh": "中国",
+    "en": "China"
+   },
+   "measure": {
+    "zh": "船票收入",
+    "en": "Boat ticket revenue"
+   },
+   "year": "2025",
+   "p": 75,
+   "unit": null,
+   "rows": [
+    {
+     "rank": "1",
+     "name": "Company A",
+     "self": false,
+     "share": "5.9%",
+     "value": null,
+     "who": {
+      "zh": "上海国企子公司，黄浦江游船",
+      "en": "Unit of Shanghai state firm; Huangpu River boats"
+     }
+    },
+    {
+     "rank": "2",
+     "name": "Company B",
+     "self": false,
+     "share": "5.3%",
+     "value": null,
+     "who": {
+      "zh": "广州国企子公司，珠江游船",
+      "en": "Unit of Guangzhou state firm; Pearl River boats"
+     }
+    },
+    {
+     "rank": "3",
+     "name": "Company C",
+     "self": false,
+     "share": "4.0%",
+     "value": null,
+     "who": {
+      "zh": "杭州国企，西湖游船",
+      "en": "State-owned, Hangzhou; West Lake boats"
+     }
+    },
+    {
+     "rank": "4",
+     "name": "Company D",
+     "self": false,
+     "share": "3.7%",
+     "value": null,
+     "who": {
+      "zh": "重庆国企子公司，长江游船",
+      "en": "Unit of Chongqing state firm; Yangtze boats"
+     }
+    },
+    {
+     "rank": "5",
+     "name": "Company F",
+     "self": false,
+     "share": "2.0%",
+     "value": null,
+     "who": {
+      "zh": "武汉国企，长江及汉江游船",
+      "en": "State-owned, Wuhan; Yangtze and Han River boats"
+     }
+    },
+    {
+     "rank": "6",
+     "name": "Company E",
+     "self": false,
+     "share": "2.0%",
+     "value": null,
+     "who": {
+      "zh": "新三板挂牌国企子公司，秦淮河游船",
+      "en": "Unit of NEEQ-listed state firm; Qinhuai River boats"
+     }
+    },
+    {
+     "rank": "7",
+     "name": "Company G",
+     "self": false,
+     "share": "1.8%",
+     "value": null,
+     "who": {
+      "zh": "重庆国企子公司，长江游船",
+      "en": "Unit of Chongqing state firm; Yangtze boats"
+     }
+    },
+    {
+     "rank": "8",
+     "name": "Company H",
+     "self": false,
+     "share": "1.4%",
+     "value": null,
+     "who": {
+      "zh": "新三板挂牌国企子公司，天津海河游船",
+      "en": "Unit of NEEQ-listed state firm; Tianjin Haihe boats"
+     }
+    },
+    {
+     "rank": "9",
+     "name": "Company I",
+     "self": false,
+     "share": "1.3%",
+     "value": null,
+     "who": {
+      "zh": "桂林国企子公司，苏州水路游船",
+      "en": "Unit of Guilin state firm; Suzhou waterway boats"
+     }
+    },
+    {
+     "rank": "10",
+     "name": "The Group",
+     "self": true,
+     "share": "1.2%",
+     "value": null,
+     "who": null
+    }
+   ]
+  }
+ ],
+ "rivals": []
+}

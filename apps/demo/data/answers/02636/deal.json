@@ -1,0 +1,328 @@
+{
+ "net": {
+  "zh": "所得款项净额估计约31.181亿港元（按发售价中位数37.05港元计，超额配股权未行使）",
+  "en": "Estimated net proceeds of about HK$3,118.1 million (mid-point price of HK$37.05, over-allotment option not exercised).",
+  "p": 271,
+  "q": "HK$37.05 per H Share (being the mid-point of the Offer Price Range stated in this prospectus), we estimate that we will receive net proceeds of approximately HK$3,118.1 million"
+ },
+ "uses": [
+  {
+   "what": {
+    "zh": "人工智能相关技术研发",
+    "en": "R&D of AI-related technologies"
+   },
+   "pct": "40.0%",
+   "amount": "HK$1,247.2 million",
+   "p": 271,
+   "q": "Approximately 40.0% of the net proceeds, or HK$1,247.2 million, will be used for the R&D of AI-related technologies"
+  },
+  {
+   "what": {
+    "zh": "营销及品牌建设",
+    "en": "Marketing and brand-building"
+   },
+   "pct": "30.0%",
+   "amount": "HK$935.4 million",
+   "p": 272,
+   "q": "Approximately 30.0% of the net proceeds, or HK$935.4 million, will be used for marketing and brand-building"
+  },
+  {
+   "what": {
+    "zh": "移动互联网服务、物联网产品及其他",
+    "en": "Mobile Internet services, IoT products and others"
+   },
+   "pct": "20.0%",
+   "amount": "HK$623.6 million",
+   "p": 272,
+   "q": "Approximately 20.0% of the net proceeds, or HK$623.6 million, will be used to strengthen our (i) mobile Internet services and (ii) IoT products and others."
+  },
+  {
+   "what": {
+    "zh": "营运资金及一般企业用途",
+    "en": "Working capital and general corporate purposes"
+   },
+   "pct": "10.0%",
+   "amount": "HK$311.8 million",
+   "p": 273,
+   "q": "Approximately 10.0% of the net proceeds, or HK$311.8 million, will be used for working capital and general corporate purposes."
+  }
+ ],
+ "control": {
+  "zh": "全球发售后，竺兆江经传音投资控制43.44%表决权（超额配股权未行使），两者同为控股股东",
+  "en": "After the offering (over-allotment not exercised), Mr. Zhu will control 43.44% of votes through Transsion Investment; both are controlling shareholders.",
+  "p": 202,
+  "q": "Immediately following the completion of the Global Offering (assuming the Over-allotment Option is not exercised), Mr. Zhu, through Transsion Investment, will be entitled to exercise 43.44% of the voting power"
+ },
+ "holders": [
+  {
+   "name": "Mr. Zhu Zhaojiang",
+   "role": {
+    "zh": "创始人、董事长；经传音投资（持其股权20.68%，行使其67.00%表决权）",
+    "en": "Founder and chairman; via Transsion Investment (20.68% of its equity, 67.00% of its votes)"
+   },
+   "before": "46.71%",
+   "after": "43.44%",
+   "p": 214,
+   "q": "Mr. Zhu Zhaojiang Interest in controlled 537,696,463 46.71% 46.71% 46.71% 43.44%",
+   "p2": 214,
+   "q2": "Mr. Zhu is entitled to exercise 67.00% of its voting rights, despite holding only 20.68% of its equity interests"
+  },
+  {
+   "name": "MediaTek Inc.",
+   "role": {
+    "zh": "芯片公司；经Digimoc持股，发售后另持H股0.15%",
+    "en": "Chip company; A shares via Digimoc; plus 0.15% H shares after offering"
+   },
+   "before": "6.22%",
+   "after": "5.78%",
+   "p": 214,
+   "q": "MediaTek Inc. Interest in controlled 71,573,109 6.22% 6.22% 6.22% 5.78%",
+   "p2": 214,
+   "q2": "1,905,100 H Shares – – 2.20% 0.15%"
+  },
+  {
+   "name": "Mr. Xiao Ming",
+   "role": {
+    "zh": "公司员工；经北京传佳力（其持股33.35%）",
+    "en": "Employee; via Beijing Chuanjiali, in which he owns 33.35%"
+   },
+   "before": "5.39%",
+   "after": "5.01%",
+   "p": 214,
+   "q": "Mr. Xiao Ming (肖明) Interest in controlled 62,005,336 5.39% 5.39% 5.39% 5.01%",
+   "p2": 215,
+   "q2": "Beijing Chuanjiali was held as to approximately (i) 33.35% by Xiao Ming (肖明), our employee"
+  }
+ ],
+ "investors": [
+  {
+   "short": "GIC",
+   "name": "GIC Private Limited",
+   "group": null,
+   "amount": "US$17 million",
+   "currency": "USD",
+   "hkd_million": "133.33",
+   "shares": "3,598,600",
+   "pct_offer": "4.15%",
+   "p": 222,
+   "who": {
+    "zh": "新加坡外汇储备管理机构；现为少数股东或其紧密联系人",
+    "en": "Manager of Singapore's foreign reserves; an existing minority shareholder or close associate of one."
+   },
+   "who_p": 219,
+   "who_q": "among the Cornerstone Investors, GIC, E Fund HK and E Fund Management are either existing minority Shareholders or their respective close associates.",
+   "holder": true
+  },
+  {
+   "short": "E Fund Management",
+   "name": "E Fund Management Co., Ltd.",
+   "group": "E Fund",
+   "amount": "US$11 million",
+   "currency": "USD",
+   "hkd_million": "86.27",
+   "shares": "2,328,500",
+   "pct_offer": "2.69%",
+   "p": 222,
+   "who": {
+    "zh": "中国基金公司；粤财信托、广发证券、盈峰集团各持22.65%；现为少数股东或其紧密联系人",
+    "en": "PRC fund manager; Guangdong Finance Trust, GF Securities and Infore each hold 22.65%; existing minority shareholder or close associate of one."
+   },
+   "who_p": 219,
+   "who_q": "among the Cornerstone Investors, GIC, E Fund HK and E Fund Management are either existing minority Shareholders or their respective close associates.",
+   "holder": true,
+   "who_p2": 224,
+   "who_q2": "each holding 22.65% in E Fund Management and an Independent Third Party"
+  },
+  {
+   "short": "E Fund HK",
+   "name": "E Fund Management (Hong Kong) Co., Limited",
+   "group": "E Fund",
+   "amount": "US$5 million",
+   "currency": "USD",
+   "hkd_million": "39.22",
+   "shares": "1,058,400",
+   "pct_offer": "1.22%",
+   "p": 222,
+   "who": {
+    "zh": "E Fund Management的香港全资子公司；现为少数股东或其紧密联系人",
+    "en": "Hong Kong subsidiary wholly owned by E Fund Management; an existing minority shareholder or close associate of one."
+   },
+   "who_p": 219,
+   "who_q": "among the Cornerstone Investors, GIC, E Fund HK and E Fund Management are either existing minority Shareholders or their respective close associates.",
+   "holder": true
+  },
+  {
+   "short": "Golden Link",
+   "name": "Golden Link Worldwide Limited",
+   "group": null,
+   "amount": "RMB150 million",
+   "currency": "RMB",
+   "hkd_million": "172.58",
+   "shares": "4,657,900",
+   "pct_offer": "5.38%",
+   "p": 222,
+   "who": {
+    "zh": "比亚迪股份有限公司间接全资持有的投资主体",
+    "en": "Investment vehicle indirectly wholly owned by BYD Company Limited."
+   },
+   "who_p": 225,
+   "who_q": "with its shares wholly-owned by BYD (H.K.) Co., Limited which is in turn a wholly-owned subsidiary of BYD Company Limited",
+   "holder": false
+  },
+  {
+   "short": "Millennium",
+   "name": "Integrated Core Strategies (Asia) Pte. Ltd.",
+   "group": null,
+   "amount": "US$15 million",
+   "currency": "USD",
+   "hkd_million": "117.65",
+   "shares": "3,175,300",
+   "pct_offer": "3.66%",
+   "p": 222,
+   "who": {
+    "zh": "全球另类投资机构Millennium旗下新加坡主体，由Millennium Capital管理",
+    "en": "Singapore entity of global alternative investment manager Millennium, managed by Millennium Capital."
+   },
+   "who_p": 225,
+   "who_q": "Millennium Capital Management (Singapore) Pte. Ltd. (“Millennium Capital”) is the principal investment manager of Integrated Core Strategies (Asia) Pte. Ltd.",
+   "holder": false
+  },
+  {
+   "short": "Brilliance",
+   "name": "Brilliance Asset Management Limited",
+   "group": null,
+   "amount": "US$15 million",
+   "currency": "USD",
+   "hkd_million": "117.65",
+   "shares": "3,175,300",
+   "pct_offer": "3.66%",
+   "p": 222,
+   "who": {
+    "zh": "香港资产管理公司，由石林全资拥有；经两只基金认购",
+    "en": "Hong Kong asset manager wholly owned by Lin Shi; subscribes through two funds."
+   },
+   "who_p": 225,
+   "who_q": "Brilliance is wholly owned by an individual, Lin Shi (石林), who is an Independent Third Party.",
+   "holder": false
+  },
+  {
+   "short": "CloudAlpha Capital",
+   "name": "CloudAlpha Capital Management Limited",
+   "group": null,
+   "amount": "US$15 million",
+   "currency": "USD",
+   "hkd_million": "117.65",
+   "shares": "3,175,300",
+   "pct_offer": "3.66%",
+   "p": 222,
+   "who": {
+    "zh": "专注科技投资的香港对冲基金管理人，由杨晋、王彦康、闫沛德控制",
+    "en": "Hong Kong technology hedge fund manager controlled by Yang Jin, Wang Yen Kang and Yan Peide."
+   },
+   "who_p": 225,
+   "who_q": "CloudAlpha Capital is fully controlled by Yang Jin (楊晉), Wang Yen Kang (王彥康) and Yan Peide (閆沛德)",
+   "holder": false
+  },
+  {
+   "short": "BOC wealth",
+   "name": "Bank of China Wealth Management Co., Ltd.",
+   "group": null,
+   "amount": "US$10 million",
+   "currency": "USD",
+   "hkd_million": "78.43",
+   "shares": "2,116,800",
+   "pct_offer": "2.44%",
+   "p": 222,
+   "who": {
+    "zh": "中银理财，中国银行全资子公司；为承销商中银国际的关连客户",
+    "en": "Wealth management arm wholly owned by Bank of China; connected client of underwriter BOCI."
+   },
+   "who_p": 225,
+   "who_q": "It is a wholly-owned subsidiary of Bank of China Limited (“BOC Limited”), a company listed on the Shanghai Stock Exchange",
+   "holder": false
+  },
+  {
+   "short": "LONGSYS",
+   "name": "Longsys Investment Co., Limited",
+   "group": null,
+   "amount": "US$30 million",
+   "currency": "USD",
+   "hkd_million": "232.94",
+   "shares": "6,287,200",
+   "pct_offer": "7.26%",
+   "p": 222,
+   "who": {
+    "zh": "存储产品公司江波龙（深港两地上市）的香港全资子公司；最终控制人为蔡华波、蔡丽江",
+    "en": "Hong Kong subsidiary of storage products company LONGSYS, listed in Shenzhen and Hong Kong; ultimately controlled by Cai Huabo and Cai Lijiang."
+   },
+   "who_p": 226,
+   "who_q": "The ultimate controllers of LONGSYS are Cai Huabo (蔡華波) and Cai Lijiang (蔡麗江), both of whom are Independent Third Parties.",
+   "holder": false
+  },
+  {
+   "short": "Digimoc",
+   "name": "Digimoc Holdings Limited",
+   "group": null,
+   "amount": "US$9 million",
+   "currency": "USD",
+   "hkd_million": "70.59",
+   "shares": "1,905,100",
+   "pct_offer": "2.20%",
+   "p": 222,
+   "who": {
+    "zh": "芯片公司MediaTek Inc.的全资子公司；现持有本公司约6.22%股份",
+    "en": "Wholly owned by chip company MediaTek Inc.; already holds about 6.22% of the company."
+   },
+   "who_p": 226,
+   "who_q": "As at the date of this prospectus, Digimoc is the beneficial owner of approximately 6.22% of the Company’s issued share capital.",
+   "holder": true
+  },
+  {
+   "short": "HOSIN HK",
+   "name": "HOSIN Global (HK) Electronics Co., Limited",
+   "group": null,
+   "amount": "HK$40 million",
+   "currency": "HKD",
+   "hkd_million": "40",
+   "shares": "1,079,600",
+   "pct_offer": "1.25%",
+   "p": 222,
+   "who": {
+    "zh": "存储产品企业宏芯宇的香港全资子公司；吴奕盛持有宏芯宇约36.68%表决权",
+    "en": "Hong Kong subsidiary of memory product maker HOSIN; Wu Yisheng holds about 36.68% of HOSIN's voting rights."
+   },
+   "who_p": 227,
+   "who_q": "Save for Wu Yisheng (吳奕盛), an Independent Third Party and the ultimate beneficial owner of HOSIN holding approximately 36.68% voting rights",
+   "holder": false
+  },
+  {
+   "short": "KEYSIDA",
+   "name": "Keysida Electronics Company (Hong Kong) Limited",
+   "group": null,
+   "amount": "US$5 million",
+   "currency": "USD",
+   "hkd_million": "39.22",
+   "shares": "1,058,400",
+   "pct_offer": "1.22%",
+   "p": 222,
+   "who": {
+    "zh": "香港电子元器件分销商；方浩宇直接及间接控制80%股权",
+    "en": "Hong Kong electronic component distributor; Fang Haoyu directly and indirectly controls 80%."
+   },
+   "who_p": 227,
+   "who_q": "the ultimate controller of which is Fang Haoyu (方浩宇), an Independent Third Party, directly and indirectly controls 80% of the equity interests therein.",
+   "holder": false
+  }
+ ],
+ "basis": {
+  "zh": "发售价中位数37.05港元，超额配股权未行使",
+  "en": "Mid-point price of HK$37.05, over-allotment option not exercised"
+ },
+ "total": {
+  "amount": "HK$1,245.50 million",
+  "currency": "HKD",
+  "p": 218,
+  "q": "for an aggregate amount of approximately HK$1,245.50 million, exclusive of brokerage fee"
+ },
+ "preipo": null
+}

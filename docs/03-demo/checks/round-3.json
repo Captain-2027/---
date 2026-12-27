@@ -1,0 +1,457 @@
+[
+ {
+  "code": "06157",
+  "checked": 214,
+  "verdict": "The copied figures are reliable: every cell I compared in the statements, ratios, product and region tables, rankings and use of proceeds matches the page and the totals add up, and every quote stands on its cited page. The sentences need a second look, because several are true but leave out the fact that changes their meaning: the shares stay quoted on the NEEQ, standard boat visitors moved to the night show, the margin has recovered, and listing costs are RMB38.1 million rather than about RMB6.3 million. The weakest parts are the risks task (wrong first risk, no RMB47.7 million minority buy-out obligation, no size or outcome for the licence breach) and the deal task (no 67.49% combined control, no pre-offering stakes, no lock-up), mostly because the needed pages were not used.",
+  "issues": [
+   {
+    "task": "profile",
+    "item": "status[0]: \"股份曾于2017年5月9日在全国中小企业股份转让系统挂牌（代码871343）\" / \"Shares were quoted on the NEEQ on May 9, 2017\"",
+    "kind": "misleading",
+    "page": 95,
+    "what": "\"曾于\" reads as if the company has left the NEEQ. The filing says: \"Our Company's Domestic Shares will continue to be quoted on the NEEQ following the Listing.\" Page 97 adds \"134,265,816 Domestic Shares which are and will remain quoted on the NEEQ\" and that the 44,760,000 H Shares are \"25.0% of the total number of our issued shares\". The item also drops this 25% share, which the task asks for.",
+    "fix": "zh: 内资股自2017年5月9日起在新三板挂牌（代码871343），上市后继续挂牌；H股占发行后总股本25%（超额配股权未获行使）。 en: Domestic Shares quoted on the NEEQ since May 9, 2017 (871343) and will stay quoted; H Shares are 25% of the enlarged capital, over-allotment not exercised.",
+    "rule": "For shares already quoted elsewhere, say whether they stay quoted after this listing, and never use a past-tense word such as 曾 unless the filing says the quotation has ended."
+   },
+   {
+    "task": "profile",
+    "item": "model: \"向游客及旅行社等收取游船费，向游客售观光车票，并为景区提供管理服务\" / \"Retail and corporate customers pay for boat services, visitors buy bus tickets, and attractions buy management services\"",
+    "kind": "missing",
+    "page": 227,
+    "what": "The sales channel is absent although the task asks for it. The channel mix is a main change in the business: \"Third party sales channels\" were 12.8% of boat revenue in 2023, 35.6% in 2025 and 35.2% in 6M2026, mostly OTA platforms; on-site box offices and ticket machines fell from 83.0% to 59.3% in 2025. Also, \"attractions\" is plural, but page 12 names one \"customer of our management service business which was Gaoyou Tourism Investment Co.\"",
+    "fix": "Retail visitors and travel agencies pay for boat tickets, sold on site (59.3% of 2025 boat revenue) and through third-party channels (35.6%); visitors buy bus tickets; one resort owner pays management fees. Same content in zh.",
+    "rule": "In `model`, always name the main sales channels with their share of revenue when printed, and use the singular when a service has only one customer."
+   },
+   {
+    "task": "profile",
+    "item": "edge[3] zh: \"拥有瘦西湖景区游船20年独家经营权\"; also revenue by_region.rows[0].name.zh \"蜀冈—瘦西湖风景区\"",
+    "kind": "wording",
+    "page": 11,
+    "what": "The right covers the \"Shugang-Slender West Lake Scenic Area\" (蜀冈—瘦西湖风景名胜区), as the English edge item says. The filing uses \"Slender West Lake Scenic Area\" (瘦西湖风景区) for a different, smaller area. The two Chinese labels name the wrong area or a name that does not exist in the filing.",
+    "fix": "蜀冈—瘦西湖风景名胜区 in both places",
+    "rule": "Use the full Chinese place name from <names> when the filing distinguishes two similar names; do not shorten one into the other."
+   },
+   {
+    "task": "revenue",
+    "item": "by_region: all 6M2025 values and pct are null",
+    "kind": "poor_choice",
+    "page": 229,
+    "what": "The page 14 table has no 6M2025 column, but \"Revenue by service areas\" on page 229 prints it in the same split: Shugang-Slender West Lake 61,050 (72.2%), Ancient Canal 21,076 (24.9%), Gaoyou 2,416 (2.8%), Total 84,542. The reply shows a gap and loses the only valid comparison for 6M2026.",
+    "fix": "Take the table on page 229: 61,050 / 21,076 / 2,416, total 84,542; pct 72.2 / 24.9 / 2.8",
+    "rule": "If the same breakdown is printed more than once, use the table that has every period column, including the comparative half year; nulls for a whole period are a sign to look for the fuller table."
+   },
+   {
+    "task": "revenue",
+    "item": "suppliers.who: \"All top five suppliers were independent except Yao Youguang and Yangzhou Media Group…\"",
+    "kind": "missing",
+    "page": 164,
+    "what": "The sentence names two related suppliers but not how they are related or how large they were. Yao Youguang was the largest supplier of 2024: \"Yao Youguang … Performance planning services, as well as equipment supply and installation, for the Grand Canal Yangzhou night show … 45,435 49.4\". Page 94 shows that it and Yangzhou Media Co. each hold 10.53% of the subsidiary Yangzhou Yuntong and are connected persons. Yangzhou Media Group was third in 2025 with 7.4% (page 165).",
+    "fix": "Lead with: Yao Youguang (49.4% of 2024 purchases, night-show equipment and design) and Yangzhou Media Group (7.4% of 2025 purchases, publicity) are connected: Yao Youguang and Yangzhou Media Co. each hold 10.53% of subsidiary Yangzhou Yuntong. Then the 6M2026 five.",
+    "rule": "When a top customer or supplier is not independent, state the relationship with the stake, and its share of purchases or sales in the year it was largest, not only its name."
+   },
+   {
+    "task": "statements",
+    "item": "ratios roe and roa, 6M2026 \"12.7%\" and \"9.6%\" beside FY2025 \"20.5%\" and \"14.8%\"; `how` does not say the half year is not annualised",
+    "kind": "misleading",
+    "page": 259,
+    "what": "The page computes them as \"profit and total comprehensive income for the year/total equity × 100%\". For 6M2026 that is six months of profit (36,769) over closing equity (290,298), i.e. not annualised. Shown in a row with full years it looks like a sharp fall in returns.",
+    "fix": "Add to `how` for both: 期末权益（资产）口径，2026年上半年为六个月利润，未年化 / on period-end equity (assets); the 6M2026 figure uses six months' profit, not annualised",
+    "rule": "When a return ratio for a part year stands beside full years and is not annualised, say so in `how`."
+   },
+   {
+    "task": "risks",
+    "item": "top[0]: \"传统游船收入下滑 / Standard boat revenue falling … from RMB57.3 million (2023) to RMB48.9 million (2025)\", ranked first",
+    "kind": "misleading",
+    "page": 226,
+    "what": "True, but it reads as shrinking demand. Page 226 explains 2025: \"as a result of the launch of the Grand Canal Yangzhou night show … which attracted visitors to visit during night time for the show from the standard sightseeing boat service\". Page 14 shows total boat revenue rose from 95,099 to 118,197, and standard boats in the main scenic area went from 41,608 to 42,233. The fall is in the Ancient Canal Area (15,704 to 6,641), where the night show earned 29,489 in 2025.",
+    "fix": "Say that the fall is in the Ancient Canal Area (RMB15.7 million in 2023 to RMB6.6 million in 2025) as visitors moved to the night show, while total boat revenue rose from RMB95.1 million to RMB118.2 million; and rank it below the weather, concession and permit items.",
+    "rule": "Before listing a falling product as a risk, check whether another product of the company replaced it, and give the segment total and the reason the filing prints in the same item."
+   },
+   {
+    "task": "risks",
+    "item": "top[0].title.zh: \"传统游船收入下滑\"",
+    "kind": "wording",
+    "page": 14,
+    "what": "The line is \"Standard sightseeing boat service\". The English title says \"Standard boat\", and the Chinese text below it and in the profile and revenue tasks says 标准游船. \"传统游船\" (traditional boats) is a different thing.",
+    "fix": "标准游船收入下滑",
+    "rule": "A title uses the same product name as the text below it and as the revenue table."
+   },
+   {
+    "task": "risks",
+    "item": "top[2]: \"The exclusive boat concession in the core Shugang-Slender West Lake Scenic Area expires on September 9, 2035.\"",
+    "kind": "misleading",
+    "page": 11,
+    "what": "It leaves out the renewal condition and what is at stake. The page says the company \"is entitled to renew the concession agreement subject to the satisfaction of the same terms and conditions through a public tender process, provided that our Company has not committed any breach\" and \"shall be the first choice … if we are more or equally qualified\". Page 14 shows the area gave 70.6% of 2025 revenue (including tour buses, whose separate right runs to July 31, 2042).",
+    "fix": "The area gave 70.6% of 2025 revenue; the exclusive boat right there ends September 9, 2035. Renewal needs a public tender, with priority if at least equally qualified and not in breach. Same content in zh.",
+    "rule": "For an expiring licence or concession, always give the share of revenue that depends on it and the renewal terms, including any priority or tender."
+   },
+   {
+    "task": "risks",
+    "item": "top[4]: \"Grand Canal Yangzhou night show lacked the required performance licence and permit from October 2024 to September 2025; approval since obtained.\"",
+    "kind": "missing",
+    "page": 183,
+    "what": "The size and the outcome are missing. The page says revenue from the show in the 13 months from October 2024 to October 2025 \"was RMB32.6 million, accounting for 22.1% of the total revenue of our Company for the same period\", that the licence was obtained \"on October 23, 2025\", and that the Yangzhou culture and tourism bureau confirmed the incidents \"do not constitute material non-compliance\" and that the company \"will not be subject to any administrative penalties\".",
+    "fix": "Add: the show earned RMB32.6 million (22.1% of revenue) before the licence came on October 23, 2025; the Yangzhou culture and tourism bureau confirmed there will be no penalty.",
+    "rule": "For any past breach, read the \"Non-compliance\" section of the business chapter as well, and give the revenue affected, the authority's confirmation and the date it was put right."
+   },
+   {
+    "task": "risks",
+    "item": "top: no item on the obligation to buy out the minority shareholders of the night-show subsidiary",
+    "kind": "missing",
+    "page": 253,
+    "what": "\"Our redemption liability amounted to RMB25.0 million, RMB47.6 million and RMB47.7 million as of December 31, 2024 and 2025 and June 30, 2026 … pursuant to which we are contractually obliged to acquire their equity\". Page 94: the company holds only 52.63% of Yangzhou Yuntong and must buy the rest \"before January 31, 2030 at a purchase price determined based on the valuation … at the date of the acquisition\". This is over half of total liabilities (92,828 on page 16), has an open price, and concerns the unit behind the company's growth.",
+    "fix": "Add a risk of kind `cash`: must buy out the 47.37% minority of the night-show subsidiary by January 31, 2030 at a future valuation; liability RMB47.7 million at June 30, 2026.",
+    "rule": "Check the notes on long-term payables and subsidiaries for put options or buy-back obligations to minority shareholders, and list a material one with amount, deadline and price basis."
+   },
+   {
+    "task": "risks",
+    "item": "because[0]: \"Gross margin fell from 59.0% (2023) to 54.4% (2024), mainly on costs to develop and launch the Grand Canal Yangzhou night show.\"",
+    "kind": "misleading",
+    "page": 233,
+    "what": "The same page prints the recovery: gross profit margin \"was approximately 59.0%, 54.4%, 58.2%, 63.4% and 63.9%\" for 2023, 2024, 2025, 6M2025 and 6M2026. The item stops at the low point and presents margin as a current weak spot.",
+    "fix": "Add: 其后回升至2025年58.2%，2026年上半年63.9%（上年同期63.4%） / since recovered to 58.2% in 2025; 63.9% in 6M2026 against 63.4% a year earlier",
+    "rule": "In `because`, if the measure has recovered since the fall, add the latest full-year figure in the same sentence, or leave the key out."
+   },
+   {
+    "task": "risks",
+    "item": "related.items[0]: \"采购夜游演出服务\" / \"Show services from Yao Youguang … RMB10.41 million paid in 6M2026\"",
+    "kind": "misleading",
+    "page": 200,
+    "what": "The transactions \"mainly involved the purchase and installation of machinery and equipment for the Grand Canal Yangzhou night show and the related planning and design services\"; the RMB10.41 million was \"the progress payment made following completion of the settlement review of the 2024 Purchase\". Page 201 says 2027 and 2028 are \"ongoing maintenance and support services\". \"Show services\" suggests a recurring cost of performances, and the fall in the cap goes unexplained. The holder's stake (10.53%, page 94) is also missing.",
+    "fix": "Night-show equipment, installation, design and later maintenance from Yao Youguang (10.53% holder of subsidiary Yangzhou Yuntong): caps RMB12.136 million, RMB2.0 million, RMB2.0 million; 2026 includes a RMB10.41 million final-settlement stage payment for equipment, paid in 6M2026.",
+    "rule": "Describe a connected transaction by what is actually delivered and paid for (\"mainly involved\"), not by the title of the agreement, and give the connected party's stake."
+   },
+   {
+    "task": "risks",
+    "item": "related.items[1]: advertising from Yangzhou Media Group, \"annual cap RMB1.65 million for 2026–2028\"",
+    "kind": "missing",
+    "page": 196,
+    "what": "The cited page prints the actual amounts, which the task asks for beside the caps: \"RMB150,000, RMB150,000, RMB1,819,880 and RMB259,434 for the three years ended December 31, 2025 and the six months ended June 30, 2026\". So 2025 spending was above the new cap.",
+    "fix": "Add: actual RMB1.82 million in 2025 and RMB0.26 million in 6M2026. 2025年实际182万元，2026年上半年26万元。",
+    "rule": "Beside every annual cap give the latest actual amounts from the paragraph headed \"Historical amounts\" of the same transaction."
+   },
+   {
+    "task": "risks",
+    "item": "related.items[2]: \"2025 Cooperation Agreements on Gaoyou City Lake Tourism Resort with Yangzhou Media Co.… annual cap RMB1.1 million\"",
+    "kind": "missing",
+    "page": 198,
+    "what": "It does not say what is paid, who pays, or the actual amount. The page splits the cap into \"Advertising fees 600\" and \"Fees payable linked to the relevant annual revenue under the revenue sharing mechanism 500\", paid by the company to Yangzhou Media Co.; historical totals are 783 in 2025 and 414 in 6M2026 (RMB'000).",
+    "fix": "Company pays Yangzhou Media Co. advertising fees and a share of Gaoyou resort revenue: annual cap RMB1.1 million for 2026–2028; actual RMB0.78 million in 2025, RMB0.41 million in 6M2026.",
+    "rule": "Each connected transaction says who pays whom and for what; the name of the agreement alone is not enough."
+   },
+   {
+    "task": "risks",
+    "item": "recent[1]: \"Listing expenses: about RMB3.1 million charged to profit or loss by June 30, 2026; a further RMB3.2 million will be charged in 2026.\" (zh: \"其余320万元\")",
+    "kind": "misleading",
+    "page": 18,
+    "what": "A reader concludes that the listing costs about RMB6.3 million. The same paragraph says total listing expenses are \"approximately RMB38.1 million (equivalent to HK$44.0 million), representing 21.8% of the gross proceeds\", with \"approximately RMB31.7 million … recognized as a deduction in equity directly upon Listing\". That unusually high cost ratio is the fact that matters, and no other task shows it.",
+    "fix": "Total listing expenses about RMB38.1 million, 21.8% of gross proceeds (mid-point price, over-allotment not exercised); RMB3.1 million already charged to profit, RMB3.2 million still to be charged in 2026, about RMB31.7 million deducted from equity. Same content in zh.",
+    "rule": "When reporting listing expenses, always give the total and its percentage of gross proceeds first, then the parts charged to profit and to equity."
+   },
+   {
+    "task": "market",
+    "item": "size: \"Boat ticket revenue in Yangzhou's water-based tourism market rose from RMB52.2 million in 2021 to RMB117.0 million in 2025…\"",
+    "kind": "misleading",
+    "page": 71,
+    "what": "The figure is printed, but it cannot stand beside the company's own number: page 76 gives the Group \"RMB118.2 million in boat ticket revenue and capturing 91.0% of the market\", which is more than the whole RMB117.0 million. The 91.0% fits the RMB130.0 million total market revenue on page 70. A professional who sees this size next to the 91.0% share in the profile will think one is wrong. The first ranking table is also for Jiangsu, not Yangzhou.",
+    "fix": "Use the market of the first ranking table (page 70): boat ticket revenue in Jiangsu's water-based tourism market rose from RMB496.0 million in 2021 to RMB640.0 million in 2025, projected at RMB852.2 million by 2030.",
+    "rule": "Check the market size against the company's own revenue and printed share; if the company's figure exceeds the market or share × market does not fit, use the market of the first ranking table instead."
+   },
+   {
+    "task": "deal",
+    "item": "control: \"Tourism Development Group holds 48.93% directly and Quanyu Tourism Company 18.56%\"",
+    "kind": "missing",
+    "page": 53,
+    "what": "The combined stake, which the task asks for, is printed: \"our Controlling Shareholders will possess a majority of the voting power at general meetings, estimated to be approximately 67.49%\" (over-allotment not exercised). The reader sees only a 48.93% holder, below half, and has to add the parts. This is above the two-thirds needed for a special resolution.",
+    "fix": "zh: 扬州市政府最终控制：上市后控股股东合计持有67.49%投票权（直接持股48.93%及18.56%；超额配股权未获行使）。 en: Yangzhou Government ultimately controls: Controlling Shareholders hold 67.49% of votes after listing (48.93% and 18.56%), over-allotment not exercised.",
+    "rule": "`control` must open with the combined stake; if the shareholder pages give only the parts, look in the risk factor on controlling shareholders."
+   },
+   {
+    "task": "deal",
+    "item": "holders[0..2].before: null for all three holders",
+    "kind": "missing",
+    "page": 98,
+    "what": "The chart on the same page that is cited for Grand Canal Fund prints the structure \"immediately prior to the completion of the Global Offering\": Tourism Development Group 65.24%, Quanyu Tourism Company 24.75%, Grand Canal Fund 10.00%. Dilution is lost for every holder.",
+    "fix": "before: \"65.24%\", \"24.75%\", \"10.00%\"",
+    "rule": "If there is no table of stakes before and after, take `before` from the pre-offering shareholding chart, usually directly above the post-offering chart."
+   },
+   {
+    "task": "deal",
+    "item": "holders[2].role: \"上市前投资基金,直接持股\" / \"Pre-IPO investment fund; direct holder\"",
+    "kind": "misleading",
+    "page": 96,
+    "what": "It looks like an independent financial investor. The page says Grand Canal Fund is owned \"approximately 39.84% by Yangzhou Urban Construction State-owned Asset Holding (Group)\", \"approximately 29.88% by Yangzhou Government Investment Fund\", \"approximately 14.94% by Jiangsu Grand Canal Fund\" and \"approximately 14.9402% by Yangzhou State-owned Capital Investment Group\", so it is owned by Yangzhou and Jiangsu government vehicles.",
+    "fix": "国资背景的上市前投资基金，直接持股；扬州城建集团持其39.84% / State-backed pre-IPO fund, direct holder; Yangzhou Urban Construction Group owns 39.84% of it",
+    "rule": "For a fund among the holders, say who stands behind it, above all when its partners are state bodies or linked to the controlling shareholder."
+   },
+   {
+    "task": "deal",
+    "item": "preipo: \"Grand Canal Fund paid up in June 2023; cost RMB2.1 a share after capitalisation, about 46.1% below the HK$4.5 mid-point Offer Price.\"",
+    "kind": "missing",
+    "page": 216,
+    "what": "The lock-up, which the task asks for, is printed: \"Shares issued by our Company prior to the Listing Date shall be subject to this statutory restriction and not be transferred within one year from the Listing Date.\"",
+    "fix": "Add: 自上市日起一年内不得转让 / may not transfer for one year from listing",
+    "rule": "If the pre-IPO section gives no lock-up, look in \"Share Capital\" for the one-year PRC Company Law restriction and state it."
+   },
+   {
+    "task": "deal",
+    "item": "basis: \"所给页面未披露基石投资者\" / \"No cornerstone investors disclosed on these pages\"",
+    "kind": "wording",
+    "page": 263,
+    "what": "The user has the whole prospectus, so \"所给页面\" and \"these pages\" are internal language that make the result look partial. The filing has no cornerstone section: the word occurs only in unrelated senses on pages 154 and 173.",
+    "fix": "本次发售无基石投资者 / No cornerstone investors in this offering",
+    "rule": "Never mention \"these pages\" or \"the pages given\" in a text field; write for a reader who sees only the result."
+   }
+  ]
+ },
+ {
+  "code": "06727",
+  "checked": 121,
+  "verdict": "The copied figures can be relied on: the statement lines, revenue tables, customer and supplier shares, offer terms, use-of-proceeds amounts and cornerstone lines all match the cited pages, and I found no plainly wrong number. The interpretation cannot be used unchecked: the profile omits the largest revenue line (47.3% of 2025) and the printed 50-60% discount to the A shares, and presents a cumulative 1,800 customers as if it were the active base (558 in 2025). The risks and recent-developments part is the weakest, because it leaves out the cash runway, the one-year term of the procurement ban and the fair-value gain behind most of the narrower H1 2026 loss, while the statements stay silent on the 2025 credit losses and the capitalised R&D.",
+  "issues": [
+   {
+    "task": "profile",
+    "item": "products[] — lists Infrastructure software, Technical services, Consulting services, Other business, in that order",
+    "kind": "missing",
+    "page": 20,
+    "what": "The largest revenue line of 2025 is left out. The page prints \"Comprehensive software and services 184,266 37.5 145,222 39.2 211,548 47.3\". The first item shown, infrastructure software, made only \"54,009 12.1\" in 2025, less than technical services (96,465, 21.6%) and consulting (69,559, 15.6%). The required order, largest first, is therefore also broken.",
+    "fix": "1) 综合软件及服务 / Comprehensive software and services: 自有软件连同技术服务一并销售 / proprietary software sold together with technical services (2025: 47.3%); 2) 技术服务 / Technical services (21.6%); 3) 咨询服务 / Consulting services (15.6%); 4) 基础软件 / Infrastructure software sold on its own (12.1%; TDH, ArgoDB and TDS are the majority of infrastructure software revenue, p14); 5) 其他业务 / Other business (3.4%).",
+    "rule": "Build `products` from the lines of the revenue breakdown table: every line above 10% of the latest full year must appear, sorted by that year's amount."
+   },
+   {
+    "task": "profile",
+    "item": "edge[1] \"截至2026年3月31日服务超过1,800家客户\" / \"Over 1,800 customers as of March 31, 2026\"",
+    "kind": "misleading",
+    "page": 174,
+    "what": "1,800 is a cumulative count: p133 says \"we had served over 1,800 customers\". The customers that actually brought revenue are far fewer: \"Number of revenue-generating customers 575 521 558 310\" for 2023, 2024, 2025 and Q1 2026, and \"Number of new customers 198 153 130 4\". The reader takes 1,800 for the active base.",
+    "fix": "2025年产生收入的客户558家（2023年575家），客户留存率77%（2023年66%）；历史累计服务超过1,800家。 / 558 revenue-generating customers in 2025 (575 in 2023), retention rate 77% (66% in 2023); over 1,800 served in total to date.",
+    "rule": "When a page gives both a cumulative count (\"have served\") and an active count for a period, use the active count with its earlier figure and label the cumulative one as such."
+   },
+   {
+    "task": "profile",
+    "item": "status[1] — A-share price used in the market capitalisation (RMB108.82, about HK$125.85)",
+    "kind": "missing",
+    "page": 286,
+    "what": "The printed discount to the A shares is absent, although it is the first question on any A+H deal: \"Based on the closing price of the A Share on the Latest Practicable Date of RMB105.88, the high-end and the low-end of the indicative Offer Price range of HK$61.00 and HK$49.00 represent a discount of approximately 50.18% and 59.98% of the prevailing market price of the A Shares\". The market capitalisation of HK$15.9-16.1 billion is misleading without it.",
+    "fix": "Add: 发售价区间较A股最后实际可行日期收市价人民币105.88元折让约50.18%（上限）至59.98%（下限） / The offer price range is a discount of about 50.18% (high end) to 59.98% (low end) to the A-share close of RMB105.88 on the Latest Practicable Date.",
+    "rule": "For a company with shares already traded elsewhere, give the printed discount or premium of the offer price range to that market price; it stands in the chapter on the structure of the offering."
+   },
+   {
+    "task": "profile",
+    "item": "status[0] \"A股自2022年10月起在上海证券交易所科创板上市（代码688031）\"",
+    "kind": "missing",
+    "page": 125,
+    "what": "The instructions ask for the part of the enlarged capital that the H Shares represent. The page prints it: 14,010,800 H Shares \"representing 10.37% of the total issued Shares of our Company upon the completion of the Global Offering\". Neither language gives it.",
+    "fix": "A股自2022年10月起在科创板上市（代码688031）；H股占发行后总股本10.37%。 / A Shares on the STAR Market since October 2022 (688031); H Shares will be 10.37% of the enlarged share capital.",
+    "rule": "For an A+H listing, always state the H Shares as a percentage of the enlarged share capital."
+   },
+   {
+    "task": "profile",
+    "item": "status[1].zh \"即最后实际可行日期前五日均价\"",
+    "kind": "wording",
+    "page": 26,
+    "what": "The page says \"average closing price of our Company for the five trading days immediately preceding the Latest Practicable Date\". \"五日均价\" drops both \"trading days\" and \"closing price\"; in Chinese market usage 均价 is normally a volume-weighted average price. The English \"five-day average\" has the same gap.",
+    "fix": "最后实际可行日期前五个交易日的平均收市价 / average closing price of the five trading days before the Latest Practicable Date",
+    "rule": "Name the price basis exactly: closing price or average price, and trading days or calendar days."
+   },
+   {
+    "task": "profile",
+    "item": "status[2].zh \"按第18C章以商业化公司上市\"",
+    "kind": "wording",
+    "page": 11,
+    "what": "\"Commercial Company\" is a defined term of Chapter 18C. The Chinese Listing Rules call it 已商业化公司, as opposed to 未商业化公司. \"商业化公司\" loses this distinction.",
+    "fix": "按《上市规则》第18C章以已商业化公司身份上市",
+    "rule": "For Chapter 18C use the Chinese terms of the Listing Rules: 特专科技公司, 已商业化公司 (Commercial Company), 未商业化公司 (Pre-Commercial Company)."
+   },
+   {
+    "task": "profile",
+    "item": "kind \"AI基础软件商\" and edge[0] \"中国第五大AI基础软件提供商\", against market.json \"AI基础设施软件市场\"",
+    "kind": "wording",
+    "page": 87,
+    "what": "One English term, \"AI infrastructure software\", appears as AI基础软件 in the profile and as AI基础设施软件 in the market section. A reader cannot tell that the rank and the market size refer to the same market.",
+    "fix": "Use AI基础设施软件 in every section: AI基础设施软件商; 中国第五大AI基础设施软件提供商.",
+    "rule": "Fix one Chinese term for the main product and its market before writing, and pass it to every task so that all sections use it."
+   },
+   {
+    "task": "profile",
+    "item": "model — who pays and for what, but no channel",
+    "kind": "missing",
+    "page": 16,
+    "what": "The instructions ask \"through which channel\". The page prints it: \"revenue generated from direct customers accounted for 94.0%, 93.7%, 97.5% and 93.0% of our total revenue\", where direct customers include \"ISVs and SIs that embed our products and solutions into their offering\", with the rest through authorised distributors.",
+    "fix": "向企业和政府客户收取软件永久授权费、技术服务费及咨询费；2025年97.5%收入来自直接客户（含集成商和软件开发商），2.5%来自经销商。 / Enterprises and governments pay perpetual licence, technical service and consulting fees; 97.5% of 2025 revenue came from direct customers (including integrators and software vendors), 2.5% from distributors.",
+    "rule": ""
+   },
+   {
+    "task": "revenue",
+    "item": "by_product.rows — Infrastructure software, Comprehensive software and services and Technical services shown as three independent lines",
+    "kind": "missing",
+    "page": 228,
+    "what": "The table groups these three under \"AI and big data infrastructure software and related technical services\", with \"Sub-total 390,041 79.5 284,180 76.7 362,022 81.0 39,411 61.4 62,118 76.5\". The group line is dropped, so a chart hides that one core business makes 81.0% of 2025 revenue. It fell 27% in 2024 and then recovered.",
+    "fix": "Add the row \"AI and big data infrastructure software and related technical services\" (AI及大数据基础设施软件及相关技术服务): 390,041 / 284,180 / 362,022 / 39,411 / 62,118; 79.5 / 76.7 / 81.0 / 61.4 / 76.5, and mark the three lines below it \"sub\": true.",
+    "rule": "When the revenue table has a group heading with a sub-total, output the sub-total as the parent row, named after the heading, and mark its parts as sub."
+   },
+   {
+    "task": "revenue",
+    "item": "suppliers.who \"其中一家也是公司客户\" / \"one of them also a customer\" (said of the top five in Q1 2026)",
+    "kind": "misleading",
+    "page": 181,
+    "what": "Supplier B was a customer in 2024 only: \"In 2023, 2024, 2025 and the three months ended March 31, 2026, the total revenue we generated from such overlapping customers and suppliers amounted to nil, RMB0.9 million, nil and nil\". The present tense suggests a current two-way relationship in Q1 2026.",
+    "fix": "其中一家曾于2024年向公司采购90万元，2025年及2026年前三个月无销售。 / one of them bought RMB0.9 million from the Company in 2024 and nothing in 2025 or Q1 2026.",
+    "rule": "When you say that a supplier is also a customer, give the years and the amount, and say so if the latest period is nil."
+   },
+   {
+    "task": "revenue",
+    "item": "suppliers.who \"前五大供应商均提供技术服务\" / \"all supplied technical services\"",
+    "kind": "poor_choice",
+    "page": 180,
+    "what": "The notes show that two of the five sell labour: Supplier F is \"providing outsourced labor services\" with \"outsourced technical personnel support\", and Supplier I is \"providing labor dispatch services\" (p181). The generic table label \"technical services\" hides that outsourced staff are a main purchase.",
+    "fix": "2026年前三个月前五大供应商中两家提供劳务外包或派遣，其余为信息技术服务商；最大供应商为广州一家商业智能、数据仓库及数据库服务商，系深圳上市公司的全资子公司。 / Of the top five in Q1 2026, two supply outsourced or dispatched labour and the others IT services; the largest is a Guangzhou business intelligence, data warehousing and database firm wholly owned by a Shenzhen-listed company.",
+    "rule": "Describe suppliers and customers from the numbered notes under the table, not from the generic label in the column \"nature of purchase\"."
+   },
+   {
+    "task": "statements",
+    "item": "special: []",
+    "kind": "missing",
+    "page": 243,
+    "what": "\"Our impairment losses under ECL model, net of reversal, increased from RMB13.2 million in 2024 to RMB43.7 million in 2025\", including \"an increase of RMB16.3 million on an individual basis\" for long-aged balances. That is about 18% of the 2025 loss before tax, more than three times the year before, and it turned into a gain of 2,873 in Q1 2026 (p306). It clearly distorts the comparison between periods.",
+    "fix": "Add for FY2025, gain false, RMB43.7 million: 2025年预期信用损失减值4,370万元，2024年为1,320万元，主要因应收账款账龄拉长。 / Expected credit loss impairment was RMB43.7 million in 2025 against RMB13.2 million in 2024, mainly from ageing trade receivables.",
+    "rule": "Also count as `special` an impairment or credit loss that is at least 10% of the result before tax and at least twice that of the year before."
+   },
+   {
+    "task": "statements",
+    "item": "pl.rnd (223,065) / (227,328) / (204,061), with no note on capitalised development costs",
+    "kind": "missing",
+    "page": 261,
+    "what": "The falling R&D expense is partly accounting: \"Add: Development costs capitalized 21,752 35,146 46,472 11,979 9,588\"; \"Annual R&D expenditure 244,817 262,474 250,533\". From 2023 to 2025 the expense fell by RMB19.0 million while spending rose. The capitalised RMB46.5 million is about 19% of the 2025 loss. The amortisation of these assets already lowers the core gross margin (p240).",
+    "fix": "Add a note: 2025年另有开发成本资本化4,647万元（2023年2,175万元），研发总支出2.505亿元，高于2023年的2.448亿元。 / In 2025 a further RMB46.5 million of development costs was capitalised (2023: RMB21.8 million); total R&D expenditure was RMB250.5 million, against RMB244.8 million in 2023.",
+    "rule": "If the company capitalises development costs, report the capitalised amount for each period and total R&D expenditure beside the R&D expense."
+   },
+   {
+    "task": "statements",
+    "item": "ratios gross_margin: FY2024 48.2%, FY2025 52.8% only",
+    "kind": "missing",
+    "page": 234,
+    "what": "The full series stands in one table: \"Total 256,734 52.3% 178,729 48.2% 236,010 52.8% 23,453 36.5% 33,635 41.4%\". Without 52.3% for 2023 the margin looks as if it improved by 4.6 points, when 2025 only regained the 2023 level.",
+    "fix": "One gross_margin line, p234, periods FY2023, FY2024, FY2025, 3M2025, 3M2026: 52.3%, 48.2%, 52.8%, 36.5%, 41.4%.",
+    "rule": "Take the gross margin of all periods from the table of gross profit and margin by business line; do not start the series at the second year because a comparison paragraph names only two."
+   },
+   {
+    "task": "risks",
+    "item": "recent[1] \"亏损由2025年上半年1.429亿元收窄至2026年上半年1.128亿元\" / \"Loss narrowed from RMB142.9 million in H1 2025 to RMB112.8 million in H1 2026\"",
+    "kind": "misleading",
+    "page": 266,
+    "what": "The reason is missing, and it changes the picture: \"Our other gains increased significantly from RMB2.7 million ... to RMB27.1 million for the six months ended June 30, 2026, primarily due to an increase of RMB25.7 million in fair value of financial assets measured at FVTPL, in line with the increase of the balance of unlisted fund investment\". This gain explains most of the RMB30.1 million improvement. In the same half, credit losses went from a gain of 549 to a loss of (9,492) (p265).",
+    "fix": "2026年上半年亏损1.128亿元（上年同期1.429亿元，未经审计），改善主要来自其他收益由270万元增至2,710万元，因非上市基金投资公允价值上升。 / H1 2026 loss RMB112.8 million (H1 2025: RMB142.9 million, unaudited); other gains rose from RMB2.7 million to RMB27.1 million, mainly fair value gains on an unlisted fund.",
+    "rule": "When a loss narrows or a profit rises after the accounting date, open the interim income statement and name any non-operating gain that explains a large part of the change."
+   },
+   {
+    "task": "risks",
+    "item": "recent[0] and recent[1] — H1 2026 revenue and loss given without \"unaudited\"",
+    "kind": "misleading",
+    "page": 24,
+    "what": "The section is headed \"Summary of Unaudited Financial Statements for the Six Months Ended June 30, 2026\", and the figures are only reviewed by the reporting accountant. The third item says 未经审计 / unaudited, so the reader will assume that the first two are audited.",
+    "fix": "Add （未经审计） / (unaudited) to both items.",
+    "rule": "Take \"unaudited\" also from the heading or the introduction of the passage, not only from the quoted sentence, and mark every figure of that period."
+   },
+   {
+    "task": "risks",
+    "item": "top[1] \"2026年前三个月月均耗现2,360万元；3月末现金、短期理财及未用授信共4.699亿元\"",
+    "kind": "missing",
+    "page": 23,
+    "what": "How long the cash lasts is printed on the cited page but left out: \"sufficient to support our operations for approximately 33 months from March 31, 2026\" including 10% of the net proceeds, and \"approximately 29 months\" without them, assuming RMB16.0 million a month. The Q1 rate also stands alone, although the monthly rate fell from \"RMB43.5 million\" in 2023 to \"RMB14.2 million\" in 2025. In addition, zh \"短期理财\" does not cover the \"current portion of term deposits\" that en mentions.",
+    "fix": "月均耗现由2023年4,350万元降至2025年1,420万元，2026年前三个月2,360万元；按每月1,600万元计，现有资源（含未用授信，不含募资）自2026年3月末起可撑约29个月。 / Monthly burn fell from RMB43.5 million (2023) to RMB14.2 million (2025), RMB23.6 million in Q1 2026; at RMB16.0 million a month, resources including unused facilities last about 29 months from March 31, 2026 without the proceeds.",
+    "rule": "If the filing prints how many months its cash lasts, that figure is mandatory in the cash risk, with the start date, the assumed monthly burn and whether proceeds and unused credit lines are counted."
+   },
+   {
+    "task": "risks",
+    "item": "top[4] \"基础软件收入萎缩\" / \"Infrastructure software sales shrank\"",
+    "kind": "misleading",
+    "page": 229,
+    "what": "The page says that part of the fall is a move to a bundle: revenue fell in 2025 \"primarily because more of our key customers opted for our comprehensive software and services to meet their integrated needs, resulting in lower revenue from standalone infrastructure software\". The bundle, which contains the same software, rose from RMB184.3 million in 2023 to RMB211.5 million in 2025. The core segment went 390.0, 284.2, 362.0. The item reads as if the core product were collapsing.",
+    "fix": "单独销售的基础软件收入由2023年1.324亿元降至2025年5,401万元，部分客户转买综合软件及服务（同期由1.843亿元增至2.115亿元），后者毛利率53.7%，低于前者的88.0%。 / Standalone infrastructure software fell from RMB132.4 million (2023) to RMB54.0 million (2025) as customers moved to comprehensive software and services (RMB184.3 million to RMB211.5 million), whose margin is 53.7% against 88.0%.",
+    "rule": "Before calling one revenue line a decline, read the reason and the neighbouring lines: if customers moved to another line of the company, say so and give both lines."
+   },
+   {
+    "task": "risks",
+    "item": "top[] — no item on winning fewer new customers",
+    "kind": "missing",
+    "page": 174,
+    "what": "The operating table prints \"Number of new customers 198 153 130 4\" for 2023, 2024, 2025 and Q1 2026, and \"Number of revenue-generating customers 575 521 558\". This has already happened, is printed with figures, and is a stronger demand risk than the shift within the product mix in top[4].",
+    "fix": "新客户减少 / Fewer new customers: 新增客户由2023年198家降至2025年130家，2026年前三个月仅4家；产生收入的客户由575家降至558家。 / New customers fell from 198 in 2023 to 130 in 2025, and 4 in Q1 2026; revenue-generating customers went from 575 to 558.",
+    "rule": "Always check the table of customer operating metrics (active customers, new customers, retention) in the business chapter for a downward series before choosing the risks."
+   },
+   {
+    "task": "risks",
+    "item": "top[5] \"涉围标事件被暂停部分军队后勤采购资格\" / \"Barred from certain military logistics procurement over a bid-rigging incident\"",
+    "kind": "missing",
+    "page": 52,
+    "what": "The term of the ban and who is covered are missing: \"from 9 May 2026 to 9 May 2027, our Company and entities controlled or managed by Mr. Sun are prohibited from participating in such activities\", under the final \"Decision\" of August 2026. The zh word 暂停 with no end date reads as a pending measure. The instructions ask when it began and whether it is still going on.",
+    "fix": "因2021年投标涉嫌围标，公司及孙元浩控制或管理的实体自2026年5月9日至2027年5月9日被禁止参与部分军队后勤采购；如整个期间适用，仅涉2025年收入0.38%。 / Over suspected bid rigging in a 2021 tender, the Company and entities controlled or managed by Mr. Sun are barred from certain military logistics procurement from May 9, 2026 to May 9, 2027; this would have covered 0.38% of 2025 revenue.",
+    "rule": "For a ban, suspension or penalty, always give the start date, the end date, who is covered, and whether the decision is final."
+   },
+   {
+    "task": "risks",
+    "item": "top[3] \"致2024年收入减少1.198亿元，2025年仍未恢复至2023年水平\"",
+    "kind": "misleading",
+    "page": 47,
+    "what": "Only the size of the fall is given, without both ends, and the recovery is reduced to \"had not regained\". The page prints: revenue decreased \"by 24.4% RMB490.5 million in 2023 to RMB370.8 million in 2024, and increased by 20.6% to RMB447.1 million in 2025 and by 26.5% ... in the three months ended March 31, 2026\".",
+    "fix": "地方政府财政收紧等因素致收入由2023年4.905亿元降至2024年3.708亿元；2025年回升至4.471亿元，仍低于2023年。 / Tighter local government budgets, among other factors, cut revenue from RMB490.5 million (2023) to RMB370.8 million (2024); it recovered to RMB447.1 million in 2025, still below 2023.",
+    "rule": "Never state a fall only as a difference: print both levels and the latest level, and say by how much it has recovered."
+   },
+   {
+    "task": "risks",
+    "item": "because[2] receivables \"周转天数由2023年229天升至2024年350天\"",
+    "kind": "misleading",
+    "page": 251,
+    "what": "The same paragraph continues: \"Our trade receivables turnover days decreased to 243 days for 2025, reflecting our intensified efforts in receivables management\". The item stops at the 2024 peak, so the reader believes that customers still take 350 days.",
+    "fix": "周转天数由2023年229天升至2024年350天，主要因收入减少；2025年已回落至243天。 / Turnover days rose from 229 in 2023 to 350 in 2024, mainly because revenue fell; they were back to 243 in 2025.",
+    "rule": "In `because`, if the measure has improved since the period explained, add the latest full-year figure in the same sentence."
+   },
+   {
+    "task": "market",
+    "item": "ranking[0] — The Company 2.7% of \"AI infrastructure software providers, China\"",
+    "kind": "misleading",
+    "page": 87,
+    "what": "The table credits the company with \"447\" (RMB million), which is its entire 2025 revenue (447,069, p20). That includes consulting of 69,559, which does \"not involve the delivery of our proprietary software products\" (p13), and sales of third-party hardware and software within 15,488. The AI and big data infrastructure software segment made only 362,022. A professional should know that the share rests on total revenue.",
+    "fix": "Add a note to the table: 公司收入按4.47亿元计，等于其2025年全部收入，含咨询服务及第三方软硬件销售。 / The Company is counted at RMB447 million, which equals its total 2025 revenue, including consulting and sales of third-party hardware and software.",
+    "rule": "If the ranking table prints the company's revenue, compare it with the segment and total revenue and note it when the rank counts revenue from outside the ranked market."
+   },
+   {
+    "task": "deal",
+    "item": "holders[0] Mr. SUN Yuanhao, role \"一致行动组别成员，直接持股\" / \"Concert group member; direct holding\"",
+    "kind": "missing",
+    "page": 123,
+    "what": "The instructions ask first who the holder is. The page says: \"Mr. SUN Yuanhao Founder, executive Director, chairman of the Board, general manager and Core R&D Member\". The most important holder is shown as an anonymous group member and looks the same as Mr. FAN Lei.",
+    "fix": "创始人、董事长兼总经理；直接持股，另经上海赞星等一致行动（姓名按页面所印） / Founder, chairman and general manager; direct holding, lead party of the concert group",
+    "rule": "For every individual holder, look up the position in the directors chapter or the lock-up table and state it first (founder, chairman, CEO), before the way of holding."
+   },
+   {
+    "task": "deal",
+    "item": "holders[2] Industry Investment Fund, role \"投资基金，直接持股\" / \"Investment fund; direct holding\"",
+    "kind": "missing",
+    "page": 120,
+    "what": "The role only repeats the name. The page says: \"Industry Investment Fund is a state-owned investment fund\" with \"31 shareholders, the largest of which is the Ministry of Finance of the PRC, holding 16.66%\". That the largest outside holder is a state fund is what a reader needs.",
+    "fix": "国有投资基金，财政部为最大股东（16.66%）；直接持股 / State-owned fund, Ministry of Finance largest shareholder (16.66%); direct",
+    "rule": "For a fund among the holders, say who stands behind it (state, listed parent, manager) and its largest investor, from the history chapter."
+   },
+   {
+    "task": "deal",
+    "item": "investors[0].who.zh \"IEIT SYSTEMS全资子公司\" against en \"Wholly owned by listed IEIT SYSTEMS\"",
+    "kind": "wording",
+    "page": 210,
+    "what": "The Chinese sentence drops that the parent is listed, while the English has it. The page says: \"IEIT SYSTEMS Co., Ltd. ... the A shares of which are listed on the Shenzhen Stock Exchange with stock code of 000977\". A Chinese reader needs the code most, because only the English name is shown.",
+    "fix": "深交所上市公司IEIT SYSTEMS（000977）的全资子公司；山东省国资委间接合计持有该上市公司超30%；公司曾向该国资委控制的部分企业供货",
+    "rule": "When a listed parent has no Chinese name on the pages, give its exchange and stock code in both languages."
+   },
+   {
+    "task": "deal",
+    "item": "uses[2] \"战略投资\" / \"Strategic investments\", 20.0%, HK$140.2 million",
+    "kind": "missing",
+    "page": 273,
+    "what": "One fifth of the proceeds has no target yet: \"As of the Latest Practicable Date, we had not identified or committed to any acquisition targets.\" The bare label drops this condition, and there is room for it within the length limit.",
+    "fix": "战略投资及收购，尚未确定标的 / Strategic investments and acquisitions; no targets identified yet",
+    "rule": "For proceeds set aside for investments or acquisitions, add whether targets have been identified."
+   }
+  ]
+ }
+]

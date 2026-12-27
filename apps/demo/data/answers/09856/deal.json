@@ -1,0 +1,619 @@
+{
+ "net": {
+  "zh": "所得款项净额约54.453亿港元（按发售价每股32.96港元，假设超额配股权未获行使）。",
+  "en": "Net proceeds of about HK$5,445.3 million (at HK$32.96 per Offer Share, over-allotment option not exercised).",
+  "p": 275,
+  "q": "HK$5,445.3 million based on an indicative offer price of HK$32.96 per Offer Share unless otherwise announced and assuming no exercise of the Over-allotment Option"
+ },
+ "uses": [
+  {
+   "what": {
+    "zh": "新产品及技术研发",
+    "en": "R&D of new products and technologies"
+   },
+   "pct": "52.9%",
+   "amount": "HK$2,881.5 million",
+   "p": 275,
+   "q": "approximately 52.9% of the net proceeds, or approximately HK$2,881.5 million, is expected to be allocated to continuous investment in the research and development"
+  },
+  {
+   "what": {
+    "zh": "扩充产能及提升自动化",
+    "en": "Capacity expansion and automation"
+   },
+   "pct": "25.1%",
+   "amount": "HK$1,365.9 million",
+   "p": 276,
+   "q": "approximately 25.1% of the net proceeds, or approximately HK$1,365.9 million, is expected to be allocated to expanding our production capacity for optical transceivers"
+  },
+  {
+   "what": {
+    "zh": "营运资金及一般企业用途",
+    "en": "Working capital and general corporate purposes"
+   },
+   "pct": "10.0%",
+   "amount": "HK$544.5 million",
+   "p": 278,
+   "q": "approximately 10.0% of the net proceeds, or approximately HK$544.5 million, is expected to be allocated for working capital and general corporate purposes"
+  },
+  {
+   "what": {
+    "zh": "战略投资及收购",
+    "en": "Strategic investments and acquisitions"
+   },
+   "pct": "8.0%",
+   "amount": "HK$435.6 million",
+   "p": 278,
+   "q": "approximately 8.0% of the net proceeds, or approximately HK$435.6 million, is expected to be allocated to strategic investments and acquisitions"
+  },
+  {
+   "what": {
+    "zh": "业务推广及海外市场拓展",
+    "en": "Business promotion and overseas expansion"
+   },
+   "pct": "4.0%",
+   "amount": "HK$217.8 million",
+   "p": 277,
+   "q": "approximately 4.0% of the net proceeds, or approximately HK$217.8 million, is expected to be allocated to enhance business promotion and overseas market expansion"
+  }
+ ],
+ "control": {
+  "zh": "发售后海信集团控股直接及经全资附属公司CKL合计持股约40.11%，仍为控股股东（超额配股权未行使）。",
+  "en": "Hisense Group Holding, directly and via wholly owned CKL, will hold about 40.11% and remain controlling shareholder (over-allotment option not exercised).",
+  "p": 264,
+  "q": "Over-allotment Option is not exercised), Hisense Group Holding, directly and indirectly via CKL, will together be interested in and control 394,224,950 Shares, representing approximately 40.11% of our issued share capital"
+ },
+ "holders": [
+  {
+   "name": "Hisense Group Holding",
+   "role": {
+    "zh": "科技集团、控股股东；直接及经全资CKL持股",
+    "en": "Technology conglomerate, controlling shareholder; holds directly and via wholly owned CKL"
+   },
+   "before": "48.61%",
+   "after": "40.11%",
+   "p": 264,
+   "q": "Hisense Group Holding, directly and indirectly via its wholly owned subsidiary CKL, held in aggregate 394,224,950 Shares, representing approximately 48.61%",
+   "p2": 264,
+   "q2": "via CKL, will together be interested in and control 394,224,950 Shares, representing approximately 40.11% of our issued share capital"
+  },
+  {
+   "name": "TransLight",
+   "role": {
+    "zh": "BVI公司；非执行董事黄卫平持有其31.88%权益",
+    "en": "BVI company; non-executive director Huang Weiping owns 31.88% of it"
+   },
+   "before": "23.22%",
+   "after": "19.16%",
+   "p": 131,
+   "q": "TransLight held 188,300,750 Shares, representing approximately 23.22% of the total issued Shares of our Company",
+   "p2": 274,
+   "q2": "TransLight Beneficial owner 188,300,750 19.16%",
+   "p3": 126,
+   "q3": "which is held as to (i) 31.88% by Dr. Huang Weiping, one of our non-executive Directors"
+  },
+  {
+   "name": "Primavera Capital Group",
+   "role": {
+    "zh": "投资机构；经Global Optical持股",
+    "en": "Investment firm; holds through Global Optical"
+   },
+   "before": "16.48%",
+   "after": "13.59%",
+   "p": 131,
+   "q": "Global Optical held 133,630,750 Shares, representing approximately 16.48% of the total issued Shares of our Company",
+   "p2": 274,
+   "q2": "Global Optical (3) Beneficial owner 133,630,750 13.59%",
+   "p3": 274,
+   "q3": "Global Optical is a company incorporated in Hong Kong with limited liability. It is ultimately controlled by Primavera Capital Group."
+  }
+ ],
+ "investors": [
+  {
+   "short": "Primavera Investment Fund",
+   "name": "Primavera Cornflower Investment Fund L.P.",
+   "group": null,
+   "amount": "US$30.0 million",
+   "currency": "USD",
+   "hkd_million": null,
+   "shares": "7,136,300",
+   "pct_offer": "4.15%",
+   "p": 282,
+   "who": {
+    "zh": "春华资本最终控制的基金；现有主要股东Global Optical（发售前持股16.48%）的紧密联系人。",
+    "en": "Fund ultimately controlled by Primavera Capital Group; close associate of existing shareholder Global Optical, which holds 16.48% before the offering."
+   },
+   "who_p": 281,
+   "who_q": "Primavera Investment Fund (as defined below) is a close associate of Global Optical, an existing Shareholder",
+   "holder": true,
+   "who_p2": 131,
+   "who_q2": "Global Optical held 133,630,750 Shares, representing approximately 16.48% of the total issued Shares of our Company"
+  },
+  {
+   "short": "Mega Prime",
+   "name": "Mega Prime Development Limited",
+   "group": "GBAHIL",
+   "amount": "US$15.0 million",
+   "currency": "USD",
+   "hkd_million": null,
+   "shares": "3,568,100",
+   "pct_offer": "2.07%",
+   "p": 282,
+   "who": {
+    "zh": "粤港澳大湾区投资公司GBAHIL的间接全资附属公司，经GBAHIL旗下基金管理公司全权管理的账户认购。",
+    "en": "Indirect wholly owned unit of Greater Bay Area investor GBAHIL, subscribing through an account run by GBAHIL's fund manager."
+   },
+   "who_p": 284,
+   "who_q": "is a wholly-owned subsidiary of GBA Homeland Limited, which in turn is wholly owned by GBAHIL.",
+   "holder": false
+  },
+  {
+   "short": "Poly Platinum",
+   "name": "Poly Platinum Enterprises Limited",
+   "group": "GBAHIL",
+   "amount": "US$15.0 million",
+   "currency": "USD",
+   "hkd_million": null,
+   "shares": "3,568,100",
+   "pct_offer": "2.07%",
+   "p": 282,
+   "who": {
+    "zh": "由开曼私募基金GBA Fund全资控制，该基金的普通合伙人最终由GBAHIL全资控制。",
+    "en": "Wholly controlled by Cayman private fund GBA Fund, whose general partner is ultimately wholly controlled by GBAHIL."
+   },
+   "who_p": 284,
+   "who_q": "is wholly-controlled by Greater Bay Area Homeland Development Fund LP (“GBA Fund”).",
+   "holder": false
+  },
+  {
+   "short": "CFTC Paragon SP",
+   "name": "CFTC Summit Fund SPC (CFTC Paragon SP)",
+   "group": null,
+   "amount": "US$30.0 million",
+   "currency": "USD",
+   "hkd_million": null,
+   "shares": "7,136,300",
+   "pct_offer": "4.15%",
+   "p": 282,
+   "who": {
+    "zh": "CFTC Asset Management (Hong Kong)管理的开曼基金；仅Tiger Group Investments持有30%或以上权益。",
+    "en": "Cayman fund managed by CFTC Asset Management (Hong Kong); Tiger Group Investments is the only investor with 30% or more."
+   },
+   "who_p": 285,
+   "who_q": "no investor holds 30% or more interest in the two sub-funds of CFTC Summit Fund SPC that will participate in the Global Offering",
+   "holder": false
+  },
+  {
+   "short": "HK BVF I LPF",
+   "name": "HK BVF I LPF",
+   "group": null,
+   "amount": "US$30.0 million",
+   "currency": "USD",
+   "hkd_million": null,
+   "shares": "7,136,300",
+   "pct_offer": "4.15%",
+   "p": 282,
+   "who": {
+    "zh": "2026年1月成立的香港有限合伙基金，由Broad Vision (HK) Holding管理；Richlong Investment Development持有30%或以上权益。",
+    "en": "Hong Kong fund set up in January 2026, managed by Broad Vision (HK) Holding; Richlong Investment Development holds 30% or more."
+   },
+   "who_p": 285,
+   "who_q": "save for Richlong Investment Development Limited, no entity or individual holds 30% or more ultimate beneficial ownership interest in HK BVF I LPF",
+   "holder": false
+  },
+  {
+   "short": "Orient Asset Management",
+   "name": "Orient Asset Management (Hong Kong) Limited",
+   "group": null,
+   "amount": "US$15.0 million",
+   "currency": "USD",
+   "hkd_million": null,
+   "shares": "3,568,100",
+   "pct_offer": "2.07%",
+   "p": 282,
+   "who": {
+    "zh": "沪港两地上市的东方证券旗下香港资管公司，代基金及全权委托账户认购。",
+    "en": "Hong Kong asset manager owned by DFZQ, which is listed in Hong Kong and Shanghai; subscribes for a fund and discretionary accounts."
+   },
+   "who_p": 285,
+   "who_q": "Orient Finance Holdings (Hong Kong) Limited is a wholly-owned subsidiary of DFZQ",
+   "holder": false
+  },
+  {
+   "short": "Mount Altai",
+   "name": "Mount Altai Investments Limited",
+   "group": null,
+   "amount": "US$15.0 million",
+   "currency": "USD",
+   "hkd_million": null,
+   "shares": "3,568,100",
+   "pct_offer": "2.07%",
+   "p": 283,
+   "who": {
+    "zh": "BVI投资公司，与专注消费及科技的投资机构ZW Capital相关联。",
+    "en": "BVI investment company associated with ZW Capital, a consumer and technology investment firm."
+   },
+   "who_p": 286,
+   "who_q": "Mount Altai is an investing entity associated with ZW Capital, an investment firm focusing on consumer and technology",
+   "holder": false
+  },
+  {
+   "short": "Peak View Capital",
+   "name": "Peak View Capital Limited",
+   "group": null,
+   "amount": "US$15.0 million",
+   "currency": "USD",
+   "hkd_million": null,
+   "shares": "3,568,100",
+   "pct_offer": "2.07%",
+   "p": 283,
+   "who": {
+    "zh": "BVI公司，最终实益拥有人为Contemporary Amperex Technology联合创办人Shilin Huang。",
+    "en": "BVI company ultimately owned by Shilin Huang, a co-founder of Contemporary Amperex Technology."
+   },
+   "who_p": 286,
+   "who_q": "Peak View Capital is anchored by long-term family capital associated with Mr. Shilin Huang (“Mr. Huang”), a co-founder of Contemporary Amperex Technology Co., Limited.",
+   "holder": false
+  },
+  {
+   "short": "Sinofortune International",
+   "name": "Sinofortune Fund SPC, acting for and on behalf of Sinofortune Nova SP",
+   "group": null,
+   "amount": "US$15.0 million",
+   "currency": "USD",
+   "hkd_million": null,
+   "shares": "3,568,100",
+   "pct_offer": "2.07%",
+   "p": 283,
+   "who": {
+    "zh": "投资科技领域的开曼基金，由香港持牌资管公司华丰国际资产管理有限公司全权管理。",
+    "en": "Cayman fund investing in technology, managed with full discretion by Hong Kong licensed manager Sinofortune International."
+   },
+   "who_p": 287,
+   "who_q": "Sinofortune International makes discretionary investment decisions on behalf of Sinofortune Nova.",
+   "holder": false
+  },
+  {
+   "short": "Ambre Lau Trade Limited",
+   "name": "Ambre Lau Trade Limited",
+   "group": null,
+   "amount": "US$15.0 million",
+   "currency": "USD",
+   "hkd_million": null,
+   "shares": "3,568,100",
+   "pct_offer": "2.07%",
+   "p": 283,
+   "who": {
+    "zh": "业务涉及半导体及人工智能的控股公司，由刘国扬间接全资控制。",
+    "en": "Holding company in semiconductors and AI, indirectly 100% controlled by Luo Guoyang."
+   },
+   "who_p": 287,
+   "who_q": "The ultimate beneficial owner is Mr. Luo Guoyang (劉國揚), who indirectly 100% controls Ambre Lau Trade Limited.",
+   "holder": false
+  },
+  {
+   "short": "SCV Delta",
+   "name": "SCV Delta L.P.",
+   "group": null,
+   "amount": "US$10.0 million",
+   "currency": "USD",
+   "hkd_million": null,
+   "shares": "2,378,700",
+   "pct_offer": "1.38%",
+   "p": 283,
+   "who": {
+    "zh": "开曼私募基金，普通合伙人由SBVA Corp.间接全资拥有；SBVA原属SoftBank Group，2023年6月已易主。",
+    "en": "Cayman private fund; general partner is owned by SBVA Corp., a former SoftBank unit bought by The Edge of Korea in June 2023."
+   },
+   "who_p": 287,
+   "who_q": "wholly owned by SoftBank Group Corp. It was subsequently acquired by The Edge of Korea Co., Ltd. in June 2023 and was renamed as SBVA Corp.",
+   "holder": false
+  },
+  {
+   "short": "Mirae Asset Securities HK",
+   "name": "Mirae Asset Securities (HK) Limited",
+   "group": null,
+   "amount": "US$10.0 million",
+   "currency": "USD",
+   "hkd_million": null,
+   "shares": "2,378,700",
+   "pct_offer": "1.38%",
+   "p": 283,
+   "who": {
+    "zh": "韩国上市投资银行Mirae Asset Securities的香港全资附属公司。",
+    "en": "Hong Kong wholly owned subsidiary of Korea-listed investment bank Mirae Asset Securities."
+   },
+   "who_p": 287,
+   "who_q": "a wholly owned subsidiary of Mirae Asset Securities Co., Ltd. (“Mirae Asset Securities”)",
+   "holder": false
+  },
+  {
+   "short": "PAG Capital Structure Opportunity Fund LP",
+   "name": "PAG Capital Structure Opportunity Fund LP",
+   "group": null,
+   "amount": "US$10.0 million",
+   "currency": "USD",
+   "hkd_million": null,
+   "shares": "2,378,700",
+   "pct_offer": "1.38%",
+   "p": 283,
+   "who": {
+    "zh": "PAG旗下开曼投资基金，普通合伙人由PAG间接全资拥有。",
+    "en": "Cayman investment fund whose general partner is indirectly wholly owned by PAG."
+   },
+   "who_p": 288,
+   "who_q": "Each of PAG Capital Structure Opportunity GP Limited and Pacific Alliance Investment Management (HK) Limited is indirectly and wholly owned by PAG",
+   "holder": false
+  },
+  {
+   "short": "Turquoise Hime (ORIX)",
+   "name": "TURQUOISE HIME, L.P.",
+   "group": null,
+   "amount": "US$10.0 million",
+   "currency": "USD",
+   "hkd_million": null,
+   "shares": "2,378,700",
+   "pct_offer": "1.38%",
+   "p": 283,
+   "who": {
+    "zh": "开曼私募基金，普通合伙人最终由日本ORIX Corporation拥有。",
+    "en": "Cayman private fund whose general partner is ultimately owned by Japan's ORIX Corporation."
+   },
+   "who_p": 288,
+   "who_q": "Its ultimate beneficiary owner is ORIX Corporation (TYO:8591, NYSE:IX).",
+   "holder": false
+  },
+  {
+   "short": "GF Fund Management",
+   "name": "GF Fund Management Co., Ltd.",
+   "group": "GF Fund",
+   "amount": "US$9.5 million",
+   "currency": "USD",
+   "hkd_million": null,
+   "shares": "2,259,800",
+   "pct_offer": "1.31%",
+   "p": 283,
+   "who": {
+    "zh": "广发证券持股54.53%的基金公司，代旗下基金认购；为联席账簿管理人的关连客户。",
+    "en": "Fund manager 54.53% held by GF Securities, subscribing for funds it manages; connected client of a Joint Bookrunner."
+   },
+   "who_p": 289,
+   "who_q": "holding a 54.53% equity interest in GF Fund Management.",
+   "holder": false
+  },
+  {
+   "short": "GF Fund HK",
+   "name": "GF International Investment Management Limited",
+   "group": "GF Fund",
+   "amount": "US$0.5 million",
+   "currency": "USD",
+   "hkd_million": null,
+   "shares": "118,900",
+   "pct_offer": "0.07%",
+   "p": 283,
+   "who": {
+    "zh": "广发基金管理有限公司的香港全资附属公司，代旗下基金认购；为联席账簿管理人的关连客户。",
+    "en": "Hong Kong wholly owned subsidiary of GF Fund Management, subscribing for funds it manages; connected client of a Joint Bookrunner."
+   },
+   "who_p": 289,
+   "who_q": "GF Fund HK is a wholly-owned subsidiary of GF Fund Management.",
+   "holder": false
+  },
+  {
+   "short": "E Fund HK",
+   "name": "E Fund Management (Hong Kong) Co., Ltd.",
+   "group": "E Fund",
+   "amount": "US$9.5 million",
+   "currency": "USD",
+   "hkd_million": null,
+   "shares": "2,259,800",
+   "pct_offer": "1.31%",
+   "p": 283,
+   "who": {
+    "zh": "E Fund Management的香港全资附属公司，通过旗下基金认购；为联席账簿管理人的关连客户。",
+    "en": "Hong Kong wholly owned subsidiary of E Fund Management, subscribing through funds it manages; connected client of a Joint Bookrunner."
+   },
+   "who_p": 290,
+   "who_q": "in August 2008, is a wholly-owned subsidiary of E Fund Management.",
+   "holder": false
+  },
+  {
+   "short": "E Fund Management",
+   "name": "E Fund Management Co., Ltd.",
+   "group": "E Fund",
+   "amount": "US$0.5 million",
+   "currency": "USD",
+   "hkd_million": null,
+   "shares": "118,900",
+   "pct_offer": "0.07%",
+   "p": 283,
+   "who": {
+    "zh": "中国基金公司，广发证券等三名股东各持22.65%，通过旗下基金认购；为联席账簿管理人的关连客户。",
+    "en": "PRC fund manager; GF Securities and two others hold 22.65% each. Subscribes through its funds; connected client of a Joint Bookrunner."
+   },
+   "who_p": 290,
+   "who_q": "each holding 22.65% in E Fund Management and an Independent Third Party",
+   "holder": false
+  },
+  {
+   "short": "CSC OTC Swap",
+   "name": "China Securities (International) Investment Company Limited",
+   "group": null,
+   "amount": "US$10.0 million",
+   "currency": "USD",
+   "hkd_million": null,
+   "shares": "2,378,700",
+   "pct_offer": "1.38%",
+   "p": 283,
+   "who": {
+    "zh": "中信建投证券间接全资附属，持股以对冲场外掉期；现有股东厦门火炬润信（持股0.46%）的紧密联系人。",
+    "en": "CSC Financial subsidiary holding shares to hedge an OTC swap; close associate of existing shareholder Xiamen TorchRunxin, which holds 0.46%."
+   },
+   "who_p": 67,
+   "who_q": "Xiamen TorchRunxin is an existing Shareholder holding approximately 0.46% of the total issued Shares as at the date of this prospectus",
+   "holder": true
+  },
+  {
+   "short": "First Seafront Asset Management Limited",
+   "name": "First Seafront Asset Management Limited",
+   "group": null,
+   "amount": "US$10.0 million",
+   "currency": "USD",
+   "hkd_million": null,
+   "shares": "2,378,700",
+   "pct_offer": "1.38%",
+   "p": 283,
+   "who": {
+    "zh": "香港持牌资管公司前海国际基金管理有限公司，通过其全权管理的开曼基金认购。",
+    "en": "Hong Kong licensed asset manager, investing through Cayman fund First Seafront Fund Series SPC, which it manages with discretion."
+   },
+   "who_p": 291,
+   "who_q": "First Seafront Fund Series SPC is controlled by First Seafront Asset Management Limited as the investment manager on a discretionary basis.",
+   "holder": false
+  },
+  {
+   "short": "GaoTeng Global Asset Management Limited",
+   "name": "GaoTeng Global Asset Management Limited",
+   "group": null,
+   "amount": "US$10.0 million",
+   "currency": "USD",
+   "hkd_million": null,
+   "shares": "2,378,700",
+   "pct_offer": "1.38%",
+   "p": 283,
+   "who": {
+    "zh": "香港资管公司，Hillhouse Capital Group及Tencent各持股逾40%，代基金GaoTeng SP6认购。",
+    "en": "Hong Kong asset manager held over 40% each by Hillhouse Capital Group and Tencent, investing for its fund GaoTeng SP6."
+   },
+   "who_p": 291,
+   "who_q": "held as to more than 40% by each of Hillhouse Capital Group and Tencent Holdings Limited",
+   "holder": false
+  },
+  {
+   "short": "GigaDevice",
+   "name": "GigaDevice Semiconductor (HK) Limited",
+   "group": null,
+   "amount": "US$10.0 million",
+   "currency": "USD",
+   "hkd_million": null,
+   "shares": "2,378,700",
+   "pct_offer": "1.38%",
+   "p": 283,
+   "who": {
+    "zh": "沪港两地上市芯片设计公司GigaDevice的香港全资附属公司。",
+    "en": "Hong Kong wholly owned subsidiary of GigaDevice, a chip designer listed in Shanghai and Hong Kong."
+   },
+   "who_p": 292,
+   "who_q": "is a wholly-owned subsidiary of GigaDevice Semiconductor Inc. (“GigaDevice”), a joint stock company incorporated in the PRC",
+   "holder": false
+  },
+  {
+   "short": "Amlogic Hong Kong",
+   "name": "Amlogic Co., Limited",
+   "group": null,
+   "amount": "US$10.0 million",
+   "currency": "USD",
+   "hkd_million": null,
+   "shares": "2,378,700",
+   "pct_offer": "1.38%",
+   "p": 283,
+   "who": {
+    "zh": "科创板上市芯片设计公司晶晨半导体（上海）股份有限公司的香港全资附属公司。",
+    "en": "Hong Kong wholly owned subsidiary of STAR Market-listed chip designer Amlogic (Shanghai)."
+   },
+   "who_p": 292,
+   "who_q": "was incorporated in Hong Kong in September 2015, and is a wholly-owned subsidiary of Amlogic (Shanghai) Co., Ltd.",
+   "holder": false
+  },
+  {
+   "short": "Atlas Venture Limited",
+   "name": "Atlas Venture Limited",
+   "group": null,
+   "amount": "US$10.0 million",
+   "currency": "USD",
+   "hkd_million": null,
+   "shares": "2,378,700",
+   "pct_offer": "1.38%",
+   "p": 283,
+   "who": {
+    "zh": "DT Ligent Limited Partnership全资拥有的BVI公司；该合伙的普通合伙人DT Capital由邵俊及田立新实益拥有。",
+    "en": "BVI vehicle wholly owned by DT Ligent Limited Partnership, whose general partner DT Capital is owned by Shaw Roman Jun and Tian Lixin."
+   },
+   "who_p": 292,
+   "who_q": "The ultimate beneficial owners of DT Capital are Mr. Shaw Roman Jun (邵俊) and Mr. Tian Lixin (田立新).",
+   "holder": false
+  },
+  {
+   "short": "Alphahill Capital",
+   "name": "Alphahill Capital Limited",
+   "group": null,
+   "amount": "US$10.0 million",
+   "currency": "USD",
+   "hkd_million": null,
+   "shares": "2,378,700",
+   "pct_offer": "1.38%",
+   "p": 283,
+   "who": {
+    "zh": "香港持牌资管公司，最终由姜思亮控制，代其管理的基金及客户认购。",
+    "en": "Hong Kong licensed asset manager ultimately controlled by Jiang Siliang, subscribing for funds and a client it manages."
+   },
+   "who_p": 292,
+   "who_q": "is a licensed corporation incorporated in Hong Kong and ultimately controlled by Mr. Jiang Siliang (姜思亮), an Independent Third Party.",
+   "holder": false
+  },
+  {
+   "short": "ODI Trust",
+   "name": "ODI TRUST LIMITED",
+   "group": null,
+   "amount": "US$10.0 million",
+   "currency": "USD",
+   "hkd_million": null,
+   "shares": "2,378,700",
+   "pct_offer": "1.38%",
+   "p": 283,
+   "who": {
+    "zh": "香港信托公司，以自有资金认购；无最终实益拥有人持股30%或以上。",
+    "en": "Hong Kong trustee company investing its own capital; no ultimate beneficial owner holds 30% or more."
+   },
+   "who_p": 293,
+   "who_q": "The cornerstone investment to be made by ODI Trust in the Global Offering will be funded by its own capital",
+   "holder": false
+  },
+  {
+   "short": "Barings",
+   "name": "Baring Asset Management (Asia) Limited",
+   "group": null,
+   "amount": "US$5.0 million",
+   "currency": "USD",
+   "hkd_million": null,
+   "shares": "1,189,300",
+   "pct_offer": "0.69%",
+   "p": 283,
+   "who": {
+    "zh": "Barings集团旗下资管公司，隶属寿险公司MassMutual，代基金及全权委托账户认购。",
+    "en": "Barings Group asset manager, part of life insurer MassMutual, subscribing for a fund and discretionary accounts."
+   },
+   "who_p": 293,
+   "who_q": "Baring Asset Management (Asia) Limited (“Barings”) is a subsidiary of Barings LLC which is part of the Barings Group.",
+   "holder": false
+  }
+ ],
+ "basis": {
+  "zh": "按发售价32.96港元，假设超额配股权未获行使",
+  "en": "Offer Price HK$32.96; over-allotment option not exercised"
+ },
+ "total": {
+  "amount": "HK$2,665.8 million",
+  "currency": "HKD",
+  "p": 280,
+  "q": "may be purchased for an aggregate amount of US$340 million (or approximately HK$2,665.8 million,"
+ },
+ "preipo": {
+  "zh": "最后一轮在2025年7月：控股股东的全资附属CKL每股付14.52港元，较发售价折让52.31%；三只厦门基金每股付15.37港元，折让49.64%",
+  "en": "Last round, July 2025: CKL, wholly owned by the controlling shareholder, paid HK$14.52 a share, 52.31% below the offer price; three Xiamen funds paid HK$15.37, 49.64% below.",
+  "p": 123,
+  "q": "CKL July 24, 2025 677,026 July 29, 2025 US$62,861,453.36 HK$14.52 52.31% 3.44% Xiamen Guojuxiang July 24, 2025 212,210 July 31, 2025 RMB141,050,000 HK$15.37 49.64%",
+  "p2": 126,
+  "q2": "CKL is a wholly owned subsidiary of Hisense Group Holding and is one of the Controlling Shareholders."
+ }
+}

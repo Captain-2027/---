@@ -1,0 +1,200 @@
+{
+ "name_en": "Shenzhen Transsion Holdings Co., Ltd.",
+ "kind": {
+  "zh": "手机厂商",
+  "en": "phone maker"
+ },
+ "what": {
+  "zh": "面向非洲等新兴市场的手机厂商，兼营物联网产品和移动互联网服务",
+  "en": "Mobile phone maker focused on Africa and other emerging markets; also offers IoT products and mobile Internet services.",
+  "p": 114,
+  "q": "Building on the foundation of our mobile phone business in emerging markets, we have developed (i) large user base, (ii) understanding of user needs, (iii) brand influence"
+ },
+ "model": {
+  "zh": "向经销商销售手机等占收入超99.0%；移动互联网服务主要向应用开发者和广告主收费",
+  "en": "Sells phones and other products to distributors (over 99.0% of revenue); mobile Internet services are paid for mainly by app developers and advertisers.",
+  "p": 10,
+  "q": "Revenue generated from sales to distributors accounted for over 99.0% of our total revenue in each period during the Track Record Period."
+ },
+ "products": [
+  {
+   "name": {
+    "zh": "智能手机",
+    "en": "Smartphones"
+   },
+   "what": {
+    "zh": "主要品牌TECNO、Infinix、itel",
+    "en": "Mainly under the TECNO, Infinix and itel brands"
+   },
+   "p": 120,
+   "q": "We offer mobile phones primarily under three brands: TECNO, Infinix and itel."
+  },
+  {
+   "name": {
+    "zh": "功能手机",
+    "en": "Feature phones"
+   },
+   "what": {
+    "zh": "通话和短信，续航长，操作简单",
+    "en": "Voice calls and messaging, long battery life, easy to use"
+   },
+   "p": 9,
+   "q": "Our feature phones provide essential voice and messaging capabilities, long battery life, and easy-to-use interfaces."
+  },
+  {
+   "name": {
+    "zh": "物联网产品",
+    "en": "IoT products"
+   },
+   "what": {
+    "zh": "笔记本、平板、智能手表、音频设备、家电等",
+    "en": "Laptops, tablets, smart watches, audio devices, home appliances and more"
+   },
+   "p": 10,
+   "q": "(i) laptops and tablets, (ii) smart watches, (iii) smart audio devices, such as true wireless stereo (“TWS”) earbuds, (iv) digital accessories, such as power banks, and (v) home appliances"
+  },
+  {
+   "name": {
+    "zh": "移动互联网服务",
+    "en": "Mobile Internet services"
+   },
+   "what": {
+    "zh": "Transsion OS上的应用下载、游戏、内容",
+    "en": "App downloads, games and content on Transsion OS"
+   },
+   "p": 9,
+   "q": "We offer users mobile Internet services based on our proprietary mobile operating system, Transsion OS, including application downloading, gaming and content viewing"
+  },
+  {
+   "name": {
+    "zh": "储能产品",
+    "en": "Energy storage"
+   },
+   "what": {
+    "zh": "混合逆变器、锂电池组、便携储能、光伏组件",
+    "en": "Hybrid inverters, lithium battery modules, portable storage and PV modules"
+   },
+   "p": 10,
+   "q": "Our energy storage products primarily include (i) hybrid inverters, (ii) lithium battery modules, (iii) portable energy storage systems, and (iv) photovoltaic (“PV”) modules."
+  },
+  {
+   "name": {
+    "zh": "轻型电动出行设备",
+    "en": "Light e-mobility"
+   },
+   "what": {
+    "zh": "两轮及三轮电动车零部件",
+    "en": "Components and parts for two- and three-wheel electric vehicles"
+   },
+   "p": 10,
+   "q": "components and parts for (i) two-wheel electric vehicles and (ii) three-wheel electric vehicles."
+  }
+ ],
+ "edge": [
+  {
+   "zh": "2025年新兴市场手机：销量第一，份额20.0%（仅计智能手机为第三，14.2%）；收入第五，份额4.7%",
+   "en": "Mobile phones in emerging markets, 2025: first by sales volume, 20.0% share (third in smartphones alone, 14.2%); fifth by revenue, 4.7%.",
+   "p": 85,
+   "q": "1 The Company 169 20.0% 97 14.2% 2 Company B 147 17.3% 147 21.6% 3 Company C 105 12.4% 105 15.4%",
+   "p2": 85,
+   "q2": "5 The Company 8 4.7% 8 4.4%"
+  },
+  {
+   "zh": "2025年非洲手机：销量第一，份额53.1%；收入第二，份额19.2%",
+   "en": "Mobile phones in Africa, 2025: first by sales volume, 53.1% share; second by revenue, 19.2%.",
+   "p": 85,
+   "q": "Global emerging markets First 20.0% Fifth 4.7% Africa First 53.1% Second 19.2%"
+  },
+  {
+   "zh": "2025年全球手机：销量第三，份额11.8%；收入第八，份额1.7%",
+   "en": "Mobile phones worldwide, 2025: third by sales volume, 11.8% share; eighth by revenue, 1.7%.",
+   "p": 80,
+   "q": "3 The Company 169 11.8% 4 Company C 165 11.5%",
+   "p2": 80,
+   "q2": "8 The Company 8 1.7%"
+  },
+  {
+   "zh": "2026年前四个月Transsion OS平均月活跃用户超3亿",
+   "en": "Transsion OS averaged over 300 million monthly active users in the four months ended April 30, 2026.",
+   "p": 112,
+   "q": "In the four months ended April 30, 2026, Transsion OS had over 300 million average MAUs."
+  }
+ ],
+ "offer": [
+  {
+   "key": "price",
+   "value": "HK$35.30 to HK$38.80",
+   "p": 2,
+   "q": "Offer Price range below that is stated in this prospectus (which is HK$35.30 to HK$38.80)"
+  },
+  {
+   "key": "shares",
+   "value": "86,648,300",
+   "p": 2,
+   "q": "86,648,300 H Shares (subject to the"
+  },
+  {
+   "key": "net_proceeds",
+   "value": "HK$3,118.1 million",
+   "p": 19,
+   "q": "Assuming an Offer Price of HK$37.05 per Offer Share (being the mid-point of the Offer Price range), we estimate that we will receive net proceeds of approximately HK$3,118.1 million"
+  },
+  {
+   "key": "listing_date",
+   "value": "October 15, 2026",
+   "p": 6,
+   "q": "Dealings in the H Shares on the Stock Exchange expected to commence at 9:00 a.m. on Thursday, October 15, 2026"
+  },
+  {
+   "key": "price_date",
+   "value": "October 13, 2026",
+   "p": 2,
+   "q": "Determination Date is expected to be on or around Tuesday, October 13, 2026"
+  },
+  {
+   "key": "apply_until",
+   "value": "October 12, 2026, 12:00 noon",
+   "p": 5,
+   "q": "Application lists close 12:00 noon on Monday, October 12, 2026"
+  },
+  {
+   "key": "market_cap",
+   "value": "HK$76,531.1 million to HK$76,834.4 million",
+   "p": 18,
+   "q": "Market capitalization of our Shares (1) HK$76,531.1 million HK$76,834.4 million"
+  },
+  {
+   "key": "hk_shares",
+   "value": "8,664,900",
+   "p": 2,
+   "q": "Number of Hong Kong Offer Shares : 8,664,900 H Shares"
+  },
+  {
+   "key": "sponsor",
+   "value": "CITIC Securities (Hong Kong) Limited",
+   "p": 74,
+   "q": "Sole Sponsor CITIC Securities (Hong Kong) Limited"
+  }
+ ],
+ "business_since": "2013",
+ "status": [
+  {
+   "zh": "A股自2019年9月起在上交所科创板上市，本次增发H股",
+   "en": "A shares have traded on the STAR Market in Shanghai since September 2019; this offering adds H shares.",
+   "p": 20,
+   "q": "Since September 2019, our A Shares have been listed on the STAR Market."
+  },
+  {
+   "zh": "本次发行的H股约占上市后总股本的7.00%",
+   "en": "The H shares offered are about 7.00% of all issued shares.",
+   "p": 109,
+   "q": "all 86,648,300 H Shares to be issued pursuant to the Global Offering, representing approximately 7.00% of our total issued share capital"
+  },
+  {
+   "zh": "A股五日均价人民币54.92元，市值按此计入A股",
+   "en": "The market capitalization counts the A shares at RMB54.92, their five-day average closing price.",
+   "p": 18,
+   "q": "The market capitalization of our A Shares is calculated based on the 5-day average closing price of the A Shares of RMB54.92 per share as of the Latest Practicable Date"
+  }
+ ]
+}

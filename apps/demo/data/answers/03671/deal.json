@@ -1,0 +1,152 @@
+{
+ "net": {
+  "zh": "估计所得款项净额约4.919亿港元（发售价每股16.20港元，超额配股权未获行使）。",
+  "en": "Estimated net proceeds of about HK$491.9 million (Offer Price HK$16.20, over-allotment option not exercised).",
+  "p": 268,
+  "q": "based on the Offer Price of HK$16.20 per H Share, we estimate that we will receive net proceeds of approximately HK$491.9 million"
+ },
+ "uses": [
+  {
+   "what": {
+    "zh": "机器人及AI技术研发",
+    "en": "Robotics and AI technology R&D"
+   },
+   "pct": "40.0%",
+   "amount": "HK$196.7 million",
+   "p": 268,
+   "q": "Approximately 40.0% (or HK$196.7 million) is planned to be used to develop our robotic and AI"
+  },
+  {
+   "what": {
+    "zh": "多功能中心（研发、运营、组装及测试）",
+    "en": "Multifunctional center (R&D, operations, assembly and testing)"
+   },
+   "pct": "25.0%",
+   "amount": "HK$123.0 million",
+   "p": 269,
+   "q": "Approximately 25.0% (or HK$123.0 million) is planned to be used for the construction and"
+  },
+  {
+   "what": {
+    "zh": "海外品牌建设及市场拓展",
+    "en": "Overseas branding and market expansion"
+   },
+   "pct": "15.0%",
+   "amount": "HK$73.8 million",
+   "p": 271,
+   "q": "Approximately 15.0% (or HK$73.8 million) is planned to be used to boost our brand presence"
+  },
+  {
+   "what": {
+    "zh": "战略联盟、投资及收购",
+    "en": "Strategic alliances, investments and acquisitions"
+   },
+   "pct": "10.0%",
+   "amount": "HK$49.2 million",
+   "p": 272,
+   "q": "Approximately 10.0% (or HK$49.2 million) is planned to be used to selectively pursue strategic"
+  },
+  {
+   "what": {
+    "zh": "营运资金及一般企业用途",
+    "en": "Working capital and general corporate purposes"
+   },
+   "pct": "10.0%",
+   "amount": "HK$49.2 million",
+   "p": 272,
+   "q": "Approximately 10.0% (or HK$49.2 million) is planned to be used for working capital and other"
+  }
+ ],
+ "control": {
+  "zh": "上市后无控股股东；创始人张朝辉等组成的单一最大股东集团持股约24.97%（超额配股权未获行使）。",
+  "en": "No controlling shareholder after listing; the single largest group (founder Mr. Zhang and others) holds about 24.97% (over-allotment option not exercised).",
+  "p": 129,
+  "q": "and will hold approximately 24.97% of the Shares immediately following the completion of the Global Offering"
+ },
+ "holders": [
+  {
+   "name": "Xi’an Youai",
+   "role": {
+    "zh": "员工及创始人持股平台，张朝辉任普通合伙人",
+    "en": "Employee and founder shareholding platform; Mr. Zhang is general partner"
+   },
+   "before": "14.73%",
+   "after": "12.89%",
+   "p": 129,
+   "q": "Xi’an Youai 3,590,814 35,908,140 N/A 14.73% 12.89%"
+  },
+  {
+   "name": "Mr. Jeffrey Yass",
+   "role": {
+    "zh": "投资基金SIG China的最终实益拥有人",
+    "en": "Ultimate beneficial owner of investment fund SIG China"
+   },
+   "before": "10.86%",
+   "after": "9.51%",
+   "p": 129,
+   "q": "SIG China 2,647,789 26,477,890 N/A 10.86% 9.51%"
+  },
+  {
+   "name": "Mr. Zhang Zhaohui",
+   "role": {
+    "zh": "创始人、董事长兼首席执行官，直接持股",
+    "en": "Founder, chairman and CEO; direct holding"
+   },
+   "before": "8.30%",
+   "after": "7.27%",
+   "p": 129,
+   "q": "Mr. Zhang 2,024,548 20,245,480 N/A 8.30% 7.27%"
+  },
+  {
+   "name": "Mr. Zhu Tianyu",
+   "role": {
+    "zh": "经风投基金上海新仲持股，控制其普通合伙人",
+    "en": "Controls the general partner of venture fund Lanchi Shanghai Xinzhong"
+   },
+   "before": "5.88%",
+   "after": "5.14%",
+   "p": 129,
+   "q": "Lanchi Shanghai Xinzhong 1,432,419 14,324,190 N/A 5.88% 5.14%"
+  }
+ ],
+ "investors": [
+  {
+   "short": "Jianjing Dongtou",
+   "name": "Hefei Jianjing Dongtou Cornerstone Investment Limited",
+   "group": null,
+   "amount": "RMB95.00 million",
+   "currency": "RMB",
+   "hkd_million": "111.45",
+   "shares": "6,810,800",
+   "pct_offer": "19.61%",
+   "p": 227,
+   "who": {
+    "zh": "合肥国资背景；现有股东合肥东城（上市前持3.63%）的紧密联系人，合肥东城持其47.37%。",
+    "en": "Hefei state-backed vehicle; close associate of existing shareholder Hefei Dongcheng, which holds 3.63% of the company before the offering and 47.37% of the vehicle."
+   },
+   "who_p": 225,
+   "who_q": "close associate of our existing minority Shareholder, namely Hefei Dongcheng Industrial Investment Co., Ltd. (合肥東城產業投資有限公司) (“Hefei Dongcheng”), which holds approximately 3.63%",
+   "holder": true,
+   "who_p2": 226,
+   "who_q2": "as to approximately 47.37% by Hefei Dongcheng"
+  }
+ ],
+ "basis": {
+  "zh": "发售价16.20港元，超额配股权未获行使",
+  "en": "Offer Price HK$16.20, over-allotment option not exercised"
+ },
+ "total": {
+  "amount": "HK$111.45 million",
+  "currency": "HKD",
+  "p": 225,
+  "q": "with an aggregate amount of approximately HK$111.45 million (inclusive of the brokerage"
+ },
+ "preipo": {
+  "zh": "2025年12月最后一轮每股人民币10.87元，较发售价折让21.63%；此前一轮为9.04元，折让34.82%",
+  "en": "Last round, December 2025: RMB10.87 a share, 21.63% below the offer price; the round before was at RMB9.04, 34.82% below.",
+  "p": 113,
+  "q": "Series Pre-IPO Investments (8) December 9, 2025 December 19, 2025 1,375,683 149,500,000 10.87 21.63%",
+  "p2": 113,
+  "q2": "Post-Series B++ Investments March 22, 2023, May 21, 2024 and April 29, 2025 May 9, 2025 432,200 220,000,000 9.04 34.82%"
+ }
+}

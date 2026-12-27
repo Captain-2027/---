@@ -1,8 +1,8 @@
 # 评测集标注格式
 
-状态：草案 · Yunnie 起草，待 Daniel 看（STATUS 待确认 #8）
+状态：草案 · 2026-12-27 按 demo 的经验修改（STATUS 待确认 #8）
 
-评测集是一组人工核对过的「标准答案」。`make eval` 让系统跑这些招股书，再把结果和标准答案对比打分，这样改了 prompt 或换了模型，就能知道变好还是变差。
+评测集是一组人工核对过的「标准答案」。评测脚本让系统跑这些招股书，再把结果和标准答案对比打分，这样改了提示词或换了模型，就能知道变好还是变差。脚本还没写，等标准答案有了再写。
 
 ## 评测集测什么
 
@@ -12,7 +12,7 @@
 | --- | --- | --- | --- |
 | 财务数字准确率 | 98% | `financials.csv` | 必填 |
 | 引用页码正确率 | 95% | `financials.csv`、`qa.csv` 里的页码 | 必填 |
-| 问答章节命中率 | 90% | `qa.csv` + `chapters.csv` | 必填（只需 2 份招股书） |
+| 问答找对页 | 90% | `qa.csv` | 必填（只需 2 份招股书） |
 | 投资人识别 | 精确率 90%，召回率 85% | `investors.csv` + `entities.csv` | 必填 |
 | 章节分类 | 先观察，跑一次后定目标 | `chapters.csv` | 必填 |
 | 风险点 | 先观察 | `risks.csv` | 选填 |
@@ -21,6 +21,8 @@
 | 商业模式总结 | 先观察 | `filing.yaml` 的 `business` | 选填 |
 
 分析用时和每份成本不用标注，跑评测时自动记录。
+
+**demo 的经验：** 另一个 Claude 拿 7 份新招股书核对了约 1,600 条，数字或事实错的有 6 条，说法会误导人的有 74 条，例如少了前提、混了期间。所以除了数字，也要抽查句子，见「评分怎么算」里的「句子会不会误导」。
 
 **规模：** 前期（Alpha 阶段）先做 5 份港股英文招股书，每份填齐必填文件，以后再扩到 10 份。其中 2 份再加标问答，每份 15 道，共 30 道，中英文各一半。
 
@@ -90,11 +92,19 @@ offering: {}                   # 见第 8 节
 business: {}                   # 见第 8 节
 ```
 
-**dev 和 test：** 前期 5 份里挑 1 份标 `dev`，调 prompt 时可以随便看它的错误；其余 4 份标 `test`，只看分数，不针对单份去改 prompt。扩到 10 份后改为 2 份 `dev`。这样分数能反映系统在没见过的招股书上的表现。问答用的 2 份标 `test`。
+**dev 和 test：** 前期 5 份里挑 1 份标 `dev`，调提示词时可以随便看它的错误；其余 4 份标 `test`，只看分数，不针对单份去改提示词。扩到 10 份后改为 2 份 `dev`。这样分数能反映系统在没见过的招股书上的表现。问答用的 2 份标 `test`。
+
+`test` 要挑 demo 没用过的招股书，也就是 `apps/demo/data/filings.json` 那 34 份以外的。做 demo 时，提示词在其中 11 份上改过（02636、09856、03671、03364、00054、06731、09607、06157、06727、07682、02437），选页规则在全部 34 份上量过。
 
 ## 2. chapters.csv（必填）
 
-照着目录抄，每一章一行，附录也要。
+每一章一行，附录也要。
+
+起始页可以先从 PDF 自带的书签填，下面的命令会列出级别、标题和物理页码。系统用的也是这些书签，所以人要对着目录和每章第一页核一遍，不能直接当标准答案。
+
+```bash
+python3 -c "import pymupdf, sys; [print(*x) for x in pymupdf.open(sys.argv[1]).get_toc()]" 招股书.pdf
+```
 
 | 字段 | 必填 | 说明 |
 | --- | --- | --- |
@@ -103,18 +113,18 @@ business: {}                   # 见第 8 节
 | `start_page` | 是 | 起始的物理页码 |
 | `end_page` | 是 | 结束的物理页码 |
 
-| `chapter_key` | 对应章节 |
-| --- | --- |
-| `summary` | Summary |
-| `risk_factors` | Risk Factors |
-| `industry_overview` | Industry Overview |
-| `history` | History, Reorganization and Corporate Structure（Pre-IPO 投资在这里） |
-| `business` | Business |
-| `financial_information` | Financial Information |
-| `use_of_proceeds` | Future Plans and Use of Proceeds |
-| `cornerstone_investors` | Cornerstone Investors |
-| `accountants_report` | Appendix I Accountants' Report |
-| `other` | 其他所有章节 |
+| `chapter_key` | 对应章节 | demo 里的 `key` |
+| --- | --- | --- |
+| `summary` | Summary | `summary` |
+| `risk_factors` | Risk Factors | `risk` |
+| `industry_overview` | Industry Overview | `industry` |
+| `history` | History, Reorganization and Corporate Structure（Pre-IPO 投资在这里） | `history` |
+| `business` | Business | `business` |
+| `financial_information` | Financial Information | `financial` |
+| `use_of_proceeds` | Future Plans and Use of Proceeds | `proceeds` |
+| `cornerstone_investors` | Cornerstone Investors | `cornerstone` |
+| `accountants_report` | Appendix I Accountants' Report | `accountants` |
+| `other` | 其他所有章节 | 其余的 |
 
 ```csv
 chapter_key,title,start_page,end_page
@@ -192,7 +202,7 @@ top5_customers_pct,,2024-12-31,12,45.3,%,1,215,,Our five largest customers,
 | 字段 | 必填 | 说明 |
 | --- | --- | --- |
 | `role` | 是 | `cornerstone`（基石）或 `pre_ipo`（Pre-IPO，选标） |
-| `raw_name` | 是 | Cornerstone Investors 章节里写的认购主体全名，照原文 |
+| `raw_name` | 是 | Cornerstone Investors 章节里写的认购主体全名，照原文。认购表里常用简称，全名在表后逐家介绍的地方；简称记到 `entities.csv` 的 `aliases` |
 | `entity_key` | 是 | 对应 `entities.csv` 里的 ID；新投资人先在 `entities.csv` 加一行 |
 | `amount` | 是 | 认购金额，写完整数字，如 US$30 million 写 `30000000` |
 | `currency` | 是 | `USD` / `HKD` / `RMB` |
@@ -223,7 +233,7 @@ cornerstone,Sample Investment Limited,ent_sample_investment,20000000,USD,413,,,6
 | `parent_key` | 否 | 母公司或管理人的 `entity_key`（集团关联是加分项，先不用填） |
 | `note` | 否 | |
 
-**怎么算同一个投资人（草案，待 Daniel 确认）：** MVP 按认购主体算，也就是招股书里签基石协议的那个法人。同一个管理人旗下不同的基金算不同的 ID，以后用 `parent_key` 连到管理人。写法不同但是同一个法人（大小写、Ltd 和 Limited、多了个括号说明）算同一个 ID，把其他写法记到 `aliases`。
+**怎么算同一个投资人（草案，STATUS 待确认 #15）：** MVP 按认购主体算，也就是招股书里签基石协议的那个法人。同一个管理人旗下不同的基金算不同的 ID，以后用 `parent_key` 连到管理人。写法不同但是同一个法人（大小写、Ltd 和 Limited、多了个括号说明）算同一个 ID，把其他写法记到 `aliases`。内地公司没有正式英文名，不同招股书翻译可能不一样，这时看中文全名，中文名也记到 `aliases`。demo 用的是同一条规则。
 
 ```csv
 entity_key,canonical_name,aliases,investor_type,parent_key,note
@@ -332,7 +342,7 @@ business:
 
 ## 评分怎么算
 
-评分脚本由 Yunnie 写，打分规则如下。每个指标单独算，不合成一个总分。
+评分脚本由 Claude 写、Yunnie 审，打分规则如下。每个指标单独算，不合成一个总分。
 
 | 指标 | 怎么算 | 目标 |
 | --- | --- | --- |
@@ -340,7 +350,7 @@ business:
 | 财务数字覆盖率 | 标准答案里，系统给出了值的比例 | 先观察 |
 | 编造数 | 标准答案是 `NA`，系统却给了数的行数 | 越少越好 |
 | 财务引用正确率 | 系统给的页码在 `page` 或 `alt_pages` 里，或者那一页的文字里找得到这个数 | 95% |
-| 问答章节命中率 | `answer_pages` 全部落在系统选中的章节里；`unanswerable` 题不算 | 90% |
+| 问答找对页 | `answer_pages` 每一页都在系统发给 Claude 的页里（同一内容在 `alt_pages` 的页也算）；`unanswerable` 题不算 | 90% |
 | 问答引用正确率 | 系统引用的页都在 `answer_pages` 或 `alt_pages` 里；不在的人工看一遍 | 95% |
 | 问答答案正确率 | 30 道题人工判，对照 `key_facts` | 先观察 |
 | 不该答的题 | `unanswerable` 题里，系统说没披露、也没编出处的比例 | 先观察 |
@@ -348,6 +358,7 @@ business:
 | 投资人跨招股书归并 | 两两比较：标准答案里同一个 ID 的两条记录，系统是不是也给了同一个 ID | 先观察 |
 | 基石认购金额 | 配对上的投资人里，金额和币种都对的比例 | 先观察 |
 | 章节分类 | 每个 `chapter_key`，起止页差 1 页以内算对 | 先观察 |
+| 句子会不会误导 | 每份随机抽 20 句人工看：数字没错，但少了改变意思的前提、混了期间、换了主语或说得比原文重，都算误导 | 先观察 |
 | 风险、竞争对手、募资用途 | 有标注时，分别算精确率和召回率 | 先观察 |
 
 **数字怎么比**
@@ -363,32 +374,33 @@ business:
 
 **跑失败的单独记：** 某份招股书因为超时、API 报错没跑完，记为「运行失败」单独列出，不算进准确率。
 
-**跑几次：** 日常改 prompt 跑 1 次。要做决定时（比如要不要加向量检索）跑 3 次，看平均值和波动。
+**跑几次：** 日常改提示词跑 1 次。要做决定时（比如要不要加向量检索）跑 3 次，看平均值和波动。
 
 **样本量提醒：**
 
-- 30 道问答，90% 这个结果本身大约有正负 10 个百分点的误差。如果命中率落在 80% 到 90% 之间，先把问答补到 60 道再决定要不要加向量检索。
+- 30 道问答，90% 这个结果本身大约有正负 10 个百分点的误差。如果找对页的比例落在 80% 到 90% 之间，先把问答补到 60 道再决定要不要加向量检索。
 - 前期 5 份大约有 300 个财务数字，够看 98% 这个目标。基石投资人大约只有 30 到 50 个，精确率和召回率的误差在正负 10 个百分点左右，只能看大致水平；扩到 10 份后的数字更准。
 
-## 挑招股书的建议（给 Daniel）
+## 挑招股书的建议
 
 前期挑 5 份：
 
-- 港股主板英文最终版招股书，来自披露易。
+- 港股主板英文最终版招股书，来自披露易。公司重新招股的，用最新一份。
+- 不在 demo 用过的 34 份里（见第 1 节的 dev 和 test）。
 - 行业和规模要分散；至少 1 份未盈利（18A 生物科技或亏损的科技公司），至少 1 份有 VIE 结构；报表币种不止一种更好。
 - 至少一半是 2026 年上市的。太有名的老公司，模型可能凭记忆就答对了，测不出系统有没有真的读文件。
-- 至少 1 份没有基石投资人，测系统会不会凭空编出投资人。
-- 尽量让几个基石投资人在 2 份以上招股书里都出现，最好写法还不完全一样，这样才能测跨招股书归并。
+- 3 到 4 份有基石投资人，至少 1 份没有，测系统会不会凭空编出投资人。demo 看过的 34 份里有 24 份有。
+- 尽量让几个基石投资人在 2 份以上招股书里都出现，最好写法还不完全一样，这样才能测跨招股书归并。常见的名字可以在 `apps/demo/data/investors.json` 里找，例如易方达、广发基金。
 - 至少 1 份超过 500 页，用来测分析用时。
 - 做问答的 2 份：1 份盈利、1 份亏损，章节结构典型。
 
 ## 标注流程
 
-分工按 STATUS：Daniel 挑文件、审核问答题目、复核标准答案；Yunnie 跑 Claude 预标，写格式检查和评分脚本。
+分工按 STATUS：Yunnie 挑文件；Claude 预标、起草题目、写格式检查和评分脚本；Daniel 审核题目、复核标准答案。
 
-1. **挑文件**：Daniel 挑好 5 份，把披露易链接发给 Yunnie 或直接写进 `filing.yaml`。
-2. **预标**：Yunnie 复制 `filings/_template/`，改名为 `filing_id`，下载 PDF 放进 `pdfs/`（不提交）。让 Claude 预标 `chapters.csv`、`financials.csv`、`investors.csv` 和选填文件，新投资人同时加进 `entities.csv`。
-   - 预标不用产品自己的抽取流程和 prompt，最好也换一个模型，例如让 Opus 直接读 PDF。否则产品出的错，预标很可能也错在同一个地方，复核时更难发现，分数也会虚高。
+1. **挑文件**：Yunnie 挑好 5 份，把披露易链接发给 Claude。
+2. **预标**：Claude 复制 `filings/_template/`，改名为 `filing_id`，下载 PDF 放进 `pdfs/`（不提交），预标 `chapters.csv`、`financials.csv`、`investors.csv` 和选填文件，新投资人同时加进 `entities.csv`。
+   - 预标不用产品自己的抽取流程和提示词，最好也换一个模型，例如让 Opus 直接读 PDF。否则产品出的错，预标很可能也错在同一个地方，复核时更难发现，分数也会虚高。
    - 每一行都带页码和 `row_label`，复核时能直接翻到那一页。
    - 预标结果先单独提交一次，人工改完再提交。两次提交的差异就是预标错的地方，也顺便知道 Claude 预标的错误率。
 3. **问答**：Claude 按上面的题型分配和出题要求起草 30 道题，同时预标 `answer`、`answer_pages` 和 `key_facts`。Daniel 逐题修改审核：
@@ -397,7 +409,7 @@ business:
    - `unanswerable` 题要人确认招股书里确实没有。
 4. **复核**：Daniel 对着 PDF 逐行看，不是抽查。错的直接改，看完写上 `verified_by`。
 5. **复核质量抽查**（建议）：从 1 份招股书里抽 20 个财务数字，由 Yunnie 不看预标独立标一遍，再和复核后的结果比。对不上的多，说明复核时容易顺着预标看过去，要再过一遍。
-6. **格式检查**：`make eval-check`（Yunnie 在格式定下来后写）检查字段、取值和页码范围，并做勾稽检查：收入减销售成本等于毛利，总资产等于总负债加总权益。对不上的行提示人再看。
+6. **格式检查**：脚本（格式定下来后写）检查字段、取值和页码范围，并做勾稽检查：收入减销售成本等于毛利，总资产等于总负债加总权益。对不上的行提示人再看。
 7. 每标完几份开一个 PR。
 
 **工作量：** 有了预标，人工主要是复核。每份大约 1 小时（章节 10 分钟、财务 30–45 分钟、投资人 10 分钟）；问答审题加复核，每份大约 40 分钟。前期 5 份总共大约 6 小时。
@@ -408,5 +420,6 @@ business:
 
 | 日期 | 谁 | 改动 |
 | --- | --- | --- |
+| 2026-12-27 | Yunnie | 按 demo 的经验改：「问答章节命中率」改成「问答找对页」；章节起止页可以从书签预填；加「句子会不会误导」抽查；`test` 不用 demo 用过的 34 份；挑文件改由 Yunnie 负责。字段没有变 |
 | 2026-12-23 | Yunnie | 前期改为 5 份；改为 Claude 预标、人工逐行复核；问答题目改为 Claude 起草、人工修改审核 |
 | 2026-12-22 | Yunnie | 草案 |

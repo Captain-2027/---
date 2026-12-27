@@ -1,0 +1,31 @@
+{"name_en":"Jiangsu Slender West Lake Culture and Tourism Co., Ltd.",
+"kind":{"zh":"游船运营商","en":"tour boat operator"},
+"what":{"zh":"扬州国有公司，向游客经营瘦西湖及古运河游船和观光车","en":"State-owned Yangzhou operator of sightseeing boats and tour buses for visitors at Slender West Lake and Ancient Canal","p":9,"q":"We are a state-owned water-based tourism service provider headquartered in Yangzhou, Jiangsu Province","p2":9,"q2":"We principally operate water sightseeing boat services in renowned areas in Yangzhou, including the Shugang-Slender West Lake Scenic Area and the Ancient Canal Area"},
+"status":[
+{"zh":"股份自2017年5月9日起在新三板挂牌（代码871343），上市后内资股继续挂牌","en":"Shares quoted on the NEEQ since May 9, 2017 (code 871343); Domestic Shares stay quoted after listing.","p":18,"q":"On May 9, 2017, our Shares were quoted on the NEEQ (code: 871343).","p2":95,"q2":"Our Company’s Domestic Shares will continue to be quoted on the NEEQ following the Listing."},
+{"zh":"超额配股权未行使时，H股占扩大后股本25.0%","en":"H Shares will be 25.0% of enlarged share capital, assuming the Over-allotment Option is not exercised.","p":97,"q":"assuming that the Over-allotment Option is not exercised, the total number of Shares of our Company will be 179,025,816 (including 44,760,000 Offer Shares and 134,265,816 Domestic Shares which are and will remain quoted on the NEEQ). On this basis, we expect 44,760,000 Shares, representing 25.0% of the total number of our issued shares"}
+],
+"model":{"zh":"游客购票，另收景区管理费；2026年上半年游船收入59.9%来自现场及自助售票","en":"Visitors buy tickets; management clients pay fees. Box offices and self-service machines brought 59.9% of boat revenue in the first half of 2026.","p":227,"q":"On-site box offices and\n           self-service ticket\n           machines                         78,929   83.0   68,189   71.0   70,187   59.3   44,639   61.7   42,906   59.9","p2":12,"q2":"(iii) customer of our management service business which was Gaoyou Tourism Investment Co., the owner of Gaoyou City Lake Tourism Resort."},
+"products":[
+{"name":{"zh":"标准观光游船","en":"Standard boat tours"},"what":{"zh":"摇橹船、自驾船及主题船游览","en":"Sightseeing on Yuloh, self-driving and themed boats"},"p":14,"q":"Standard sightseeing boat service . .   57,312   52.5   53,730   48.2   48,874   34.6   29,264   34.6   27,663   33.2"},
+{"name":{"zh":"包船服务","en":"Chartered boats"},"what":{"zh":"游船包租游览","en":"Boats chartered for visitors"},"p":14,"q":"chartered boat service                 28,526   26.2   31,896   28.6   33,510   23.7   20,142   23.8   22,090   26.5"},
+{"name":{"zh":"大运扬州夜游","en":"Grand Canal Yangzhou"},"what":{"zh":"结合船上剧场与灯光的夜间游船演出","en":"Night show combining boat theatres, storytelling and lights"},"p":14,"q":"Grand Canal Yangzhou                     —     —     3,386   3.1   29,489   20.9   18,641   22.1   18,091   21.8"},
+{"name":{"zh":"观光车服务","en":"Sightseeing tour buses"},"what":{"zh":"瘦西湖景区内电动观光车","en":"Electric tour buses in Slender West Lake Scenic Area"},"p":14,"q":"Sightseeing tour bus service             7,570   6.9   9,230   8.3   17,677   12.5   9,784   11.6   8,895   10.7"}
+],
+"edge":[
+{"zh":"2025年按船票收入计，在扬州水上旅游市场份额91.0%","en":"Held 91.0% of Yangzhou's water tourism market by boat ticket revenue in 2025.","p":76,"q":"In 2025, Yangzhou City’s water tourism market was highly concentrated, the Group generating RMB118.2 million in boat ticket revenue and capturing 91.0% of the market."},
+{"zh":"2025年按船票收入计江苏水上旅游市场第二，份额18.5%；全国第十，份额1.2%","en":"In 2025, by boat ticket revenue, second in Jiangsu's water-based tourism market with 18.5%, and tenth in China with 1.2%.","p":76,"q":"The Group ranked second in Jiangsu’s water-based tourism market in 2025, generating RMB118.2 million in boat ticket revenue and capturing 18.5% of the market.","p2":75,"q2":"The Group ranked tenth in the water-based tourism market in China, accounting for approximately 1.2% of the market share in terms of boat ticket revenue in 2025."},
+{"zh":"蜀冈—瘦西湖风景名胜区独家经营权：游船至2035年9月9日，观光车（指定区域）至2042年7月31日","en":"Exclusive rights in Shugang-Slender West Lake Scenic Area: boats to September 9, 2035; tour buses, in a designated area, to July 31, 2042.","p":11,"q":"20-year exclusive operation right of water sightseeing boats within the Shugang-Slender West Lake Scenic Area from September 10, 2015 to September 9, 2035.","p2":12,"q2":"20-year exclusive operation right of sightseeing tour bus within the designated area of the Shugang-Slender West Lake Scenic Area from August 1, 2022 to July 31, 2042."}
+],
+"offer":[
+{"key":"price","value":"HK$3.92 to HK$5.07","p":2,"q":"The Offer Price will not be more than HK$5.07 per H Share and is currently expected to be not less than HK$3.92 per H Share"},
+{"key":"market_cap","value":"HK$701.78 million to HK$907.66 million","p":18,"q":"completion of the Global Offering                             HK$701.78 million     HK$907.66 million"},
+{"key":"shares","value":"44,760,000","p":2,"q":"Number of Offer Shares under : 44,760,000 H Shares (subject to the Over-"},
+{"key":"hk_shares","value":"4,476,000","p":2,"q":"Number of Hong Kong Offer Shares : 4,476,000 H Shares (subject to reallocation)"},
+{"key":"net_proceeds","value":"HK$157.4 million","p":19,"q":"assuming an Offer\n  Price of HK$4.5 per Offer Share (being the mid-point of the indicative Offer Price range stated in this\n  prospectus), will be approximately HK$157.4 million"},
+{"key":"sponsor","value":"China Everbright Capital Limited","p":62,"q":"Sole Sponsor                                        China Everbright Capital Limited"},
+{"key":"listing_date","value":"October 23, 2026","p":6,"q":"Dealings in the H Shares on the Stock Exchange expected to\n    commence at 9:00 a.m. on\n                        Friday, October 23, 2026"},
+{"key":"price_date","value":"October 21, 2026","p":5,"q":"Expected Price Determination Date before 12:00 noon on\n                        Wednesday, October 21, 2026"},
+{"key":"apply_until","value":"October 20, 2026, 12:00 noon","p":5,"q":"Application lists close 12:00 noon on\n                        Tuesday, October 20, 2026"}
+],
+"business_since":"2006"}

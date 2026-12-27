@@ -1,0 +1,499 @@
+{
+ "unit": "RMB'000",
+ "currency": "RMB",
+ "periods": [
+  "FY2023",
+  "FY2024",
+  "FY2025",
+  "4M2025",
+  "4M2026"
+ ],
+ "by_product": {
+  "p": 12,
+  "rows": [
+   {
+    "row": "Mobile phones",
+    "name": {
+     "zh": "手机",
+     "en": "Mobile phones"
+    },
+    "p": 12,
+    "values": [
+     "57,348,058",
+     "63,196,562",
+     "58,447,549",
+     "16,152,069",
+     "20,208,157"
+    ],
+    "pct": [
+     "92.0",
+     "92.0",
+     "89.1",
+     "90.2",
+     "86.8"
+    ]
+   },
+   {
+    "row": "– Smartphones",
+    "name": {
+     "zh": "智能手机",
+     "en": "Smartphones"
+    },
+    "p": 12,
+    "values": [
+     "51,406,072",
+     "57,906,047",
+     "54,820,768",
+     "15,086,526",
+     "19,227,219"
+    ],
+    "pct": [
+     "82.5",
+     "84.3",
+     "83.6",
+     "84.2",
+     "82.6"
+    ],
+    "sub": true
+   },
+   {
+    "row": "– Feature phones",
+    "name": {
+     "zh": "功能手机",
+     "en": "Feature phones"
+    },
+    "p": 12,
+    "values": [
+     "5,941,986",
+     "5,290,515",
+     "3,626,781",
+     "1,065,543",
+     "980,938"
+    ],
+    "pct": [
+     "9.5",
+     "7.7",
+     "5.5",
+     "6.0",
+     "4.2"
+    ],
+    "sub": true
+   },
+   {
+    "row": "Mobile Internet services",
+    "name": {
+     "zh": "移动互联网服务",
+     "en": "Mobile Internet services"
+    },
+    "p": 12,
+    "values": [
+     "791,097",
+     "834,959",
+     "942,032",
+     "268,941",
+     "360,983"
+    ],
+    "pct": [
+     "1.3",
+     "1.2",
+     "1.4",
+     "1.5",
+     "1.5"
+    ]
+   },
+   {
+    "row": "IoT products and others",
+    "name": {
+     "zh": "物联网产品及其他",
+     "en": "IoT products and others"
+    },
+    "p": 12,
+    "values": [
+     "4,155,722",
+     "4,683,758",
+     "6,201,655",
+     "1,487,116",
+     "2,721,010"
+    ],
+    "pct": [
+     "6.7",
+     "6.8",
+     "9.5",
+     "8.3",
+     "11.7"
+    ]
+   },
+   {
+    "row": "– IoT products",
+    "name": {
+     "zh": "物联网产品",
+     "en": "IoT products"
+    },
+    "p": 12,
+    "values": [
+     "1,954,909",
+     "2,112,708",
+     "3,306,783",
+     "798,585",
+     "1,426,504"
+    ],
+    "pct": [
+     "3.1",
+     "3.1",
+     "5.0",
+     "4.5",
+     "6.1"
+    ],
+    "sub": true
+   },
+   {
+    "row": "– Energy storage products",
+    "name": {
+     "zh": "储能产品",
+     "en": "Energy storage"
+    },
+    "p": 12,
+    "values": [
+     "4,178",
+     "66,067",
+     "357,927",
+     "133,399",
+     "454,542"
+    ],
+    "pct": [
+     "0.0",
+     "0.1",
+     "0.5",
+     "0.7",
+     "2.0"
+    ],
+    "sub": true
+   },
+   {
+    "row": "– Lightweight electric mobility devices",
+    "name": {
+     "zh": "轻型电动出行设备",
+     "en": "Light e-mobility"
+    },
+    "p": 12,
+    "values": [
+     "1,864",
+     "20,487",
+     "143,884",
+     "9,887",
+     "62,652"
+    ],
+    "pct": [
+     "0.0",
+     "0.0",
+     "0.2",
+     "0.1",
+     "0.3"
+    ],
+    "sub": true
+   },
+   {
+    "row": "– Others",
+    "name": {
+     "zh": "其他",
+     "en": "Others"
+    },
+    "p": 12,
+    "values": [
+     "2,194,771",
+     "2,484,496",
+     "2,393,061",
+     "545,245",
+     "777,312"
+    ],
+    "pct": [
+     "3.6",
+     "3.6",
+     "3.8",
+     "3.0",
+     "3.3"
+    ],
+    "sub": true
+   }
+  ],
+  "total": {
+   "row": "Total",
+   "p": 12,
+   "values": [
+    "62,294,877",
+    "68,715,279",
+    "65,591,236",
+    "17,908,126",
+    "23,290,150"
+   ]
+  }
+ },
+ "by_region": {
+  "p": 138,
+  "rows": [
+   {
+    "row": "Africa",
+    "name": {
+     "zh": "非洲",
+     "en": "Africa"
+    },
+    "p": 138,
+    "values": [
+     "21,770,766",
+     "22,551,092",
+     "24,752,983",
+     "6,674,858",
+     "8,834,628"
+    ],
+    "pct": [
+     "34.9",
+     "32.8",
+     "37.7",
+     "37.3",
+     "37.9"
+    ]
+   },
+   {
+    "row": "Emerging APAC markets",
+    "name": {
+     "zh": "新兴亚太",
+     "en": "Emerging APAC"
+    },
+    "p": 138,
+    "values": [
+     "21,504,656",
+     "24,834,423",
+     "23,895,187",
+     "6,517,780",
+     "9,131,034"
+    ],
+    "pct": [
+     "34.5",
+     "36.1",
+     "36.4",
+     "36.4",
+     "39.2"
+    ]
+   },
+   {
+    "row": "Middle East",
+    "name": {
+     "zh": "中东",
+     "en": "Middle East"
+    },
+    "p": 138,
+    "values": [
+     "5,629,182",
+     "6,631,828",
+     "6,155,102",
+     "1,699,350",
+     "1,593,404"
+    ],
+    "pct": [
+     "9.0",
+     "9.7",
+     "9.4",
+     "9.5",
+     "6.8"
+    ]
+   },
+   {
+    "row": "Latin America",
+    "name": {
+     "zh": "拉丁美洲",
+     "en": "Latin America"
+    },
+    "p": 138,
+    "values": [
+     "5,120,208",
+     "6,877,278",
+     "5,248,319",
+     "1,543,223",
+     "1,912,328"
+    ],
+    "pct": [
+     "8.2",
+     "10.0",
+     "8.0",
+     "8.6",
+     "8.2"
+    ]
+   },
+   {
+    "row": "Central and Eastern Europe",
+    "name": {
+     "zh": "中东欧",
+     "en": "Central & Eastern Europe"
+    },
+    "p": 138,
+    "values": [
+     "6,321,372",
+     "5,568,159",
+     "3,558,378",
+     "899,734",
+     "1,063,989"
+    ],
+    "pct": [
+     "10.1",
+     "8.1",
+     "5.4",
+     "5.0",
+     "4.6"
+    ]
+   },
+   {
+    "row": "Other regions",
+    "name": {
+     "zh": "其他地区",
+     "en": "Other regions"
+    },
+    "p": 138,
+    "values": [
+     "1,948,693",
+     "2,252,499",
+     "1,981,267",
+     "573,181",
+     "754,767"
+    ],
+    "pct": [
+     "3.3",
+     "3.3",
+     "3.1",
+     "3.2",
+     "3.3"
+    ]
+   }
+  ],
+  "total": {
+   "row": "Total",
+   "p": 138,
+   "values": [
+    "62,294,877",
+    "68,715,279",
+    "65,591,236",
+    "17,908,126",
+    "23,290,150"
+   ]
+  }
+ },
+ "customers": {
+  "top5": [
+   {
+    "period": "FY2023",
+    "pct": "12.7%",
+    "p": 17,
+    "q": "Revenue generated from our five largest customers in each period during the Track Record Period accounted for 12.7%, 14.5%, 13.4% and 16.6% of our total revenue"
+   },
+   {
+    "period": "FY2024",
+    "pct": "14.5%",
+    "p": 17,
+    "q": "Revenue generated from our five largest customers in each period during the Track Record Period accounted for 12.7%, 14.5%, 13.4% and 16.6% of our total revenue"
+   },
+   {
+    "period": "FY2025",
+    "pct": "13.4%",
+    "p": 17,
+    "q": "Revenue generated from our five largest customers in each period during the Track Record Period accounted for 12.7%, 14.5%, 13.4% and 16.6% of our total revenue"
+   },
+   {
+    "period": "4M2026",
+    "pct": "16.6%",
+    "p": 17,
+    "q": "Revenue generated from our five largest customers in each period during the Track Record Period accounted for 12.7%, 14.5%, 13.4% and 16.6% of our total revenue"
+   }
+  ],
+  "top1": [
+   {
+    "period": "FY2023",
+    "pct": "3.5%",
+    "p": 17,
+    "q": "Revenue generated from our largest customer in each period during the Track Record Period accounted for 3.5%, 4.0%, 3.1% and 5.6% of our total revenue"
+   },
+   {
+    "period": "FY2024",
+    "pct": "4.0%",
+    "p": 17,
+    "q": "Revenue generated from our largest customer in each period during the Track Record Period accounted for 3.5%, 4.0%, 3.1% and 5.6% of our total revenue"
+   },
+   {
+    "period": "FY2025",
+    "pct": "3.1%",
+    "p": 17,
+    "q": "Revenue generated from our largest customer in each period during the Track Record Period accounted for 3.5%, 4.0%, 3.1% and 5.6% of our total revenue"
+   },
+   {
+    "period": "4M2026",
+    "pct": "5.6%",
+    "p": 17,
+    "q": "Revenue generated from our largest customer in each period during the Track Record Period accounted for 3.5%, 4.0%, 3.1% and 5.6% of our total revenue"
+   }
+  ],
+  "who": {
+   "zh": "往绩记录期各期五大客户中，均有一家为公司持股40%的经销商（招股书列为独立第三方），主要采购手机；客户主要为经销商。",
+   "en": "In each period the five largest customers include a distributor in which the company holds 40% (classed as an Independent Third Party), mainly buying mobile phones; customers are mainly distributors.",
+   "p": 140,
+   "q": "One of our Independent Third Party distributors is a company in which we hold a 40% equity interest and one of our five largest customers in each period"
+  }
+ },
+ "suppliers": {
+  "top5": [
+   {
+    "period": "FY2023",
+    "pct": "36.7%",
+    "p": 17,
+    "q": "Purchases from our five largest suppliers in each period during the Track Record Period accounted for 36.7%, 37.0%, 34.5% and 50.2% of our total purchases"
+   },
+   {
+    "period": "FY2024",
+    "pct": "37.0%",
+    "p": 17,
+    "q": "Purchases from our five largest suppliers in each period during the Track Record Period accounted for 36.7%, 37.0%, 34.5% and 50.2% of our total purchases"
+   },
+   {
+    "period": "FY2025",
+    "pct": "34.5%",
+    "p": 17,
+    "q": "Purchases from our five largest suppliers in each period during the Track Record Period accounted for 36.7%, 37.0%, 34.5% and 50.2% of our total purchases"
+   },
+   {
+    "period": "4M2026",
+    "pct": "50.2%",
+    "p": 17,
+    "q": "Purchases from our five largest suppliers in each period during the Track Record Period accounted for 36.7%, 37.0%, 34.5% and 50.2% of our total purchases"
+   }
+  ],
+  "top1": [
+   {
+    "period": "FY2023",
+    "pct": "10.8%",
+    "p": 17,
+    "q": "Purchases from our largest supplier in each period during the Track Record Period accounted for 10.8%, 12.3%, 9.2% and 17.2% of our total purchases"
+   },
+   {
+    "period": "FY2024",
+    "pct": "12.3%",
+    "p": 17,
+    "q": "Purchases from our largest supplier in each period during the Track Record Period accounted for 10.8%, 12.3%, 9.2% and 17.2% of our total purchases"
+   },
+   {
+    "period": "FY2025",
+    "pct": "9.2%",
+    "p": 17,
+    "q": "Purchases from our largest supplier in each period during the Track Record Period accounted for 10.8%, 12.3%, 9.2% and 17.2% of our total purchases"
+   },
+   {
+    "period": "4M2026",
+    "pct": "17.2%",
+    "p": 17,
+    "q": "Purchases from our largest supplier in each period during the Track Record Period accounted for 10.8%, 12.3%, 9.2% and 17.2% of our total purchases"
+   }
+  ],
+  "who": {
+   "zh": "主要为电子元器件供应商；2026年前四个月最大供应商供应存储芯片和驱动芯片，占采购额17.2%。",
+   "en": "Mainly electronic components suppliers; the largest in the four months ended April 30, 2026 supplied memory chips and driver ICs, 17.2% of purchases.",
+   "p": 155,
+   "q": "Supplier D 4,154,977 17.2 Memory chips and driver 2019 ICs"
+  }
+ }
+}

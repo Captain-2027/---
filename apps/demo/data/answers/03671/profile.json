@@ -1,0 +1,130 @@
+{
+ "name_en": "Hefei Youibot Robotics Co., Ltd.",
+ "kind": {
+  "zh": "工业移动机器人公司",
+  "en": "industrial mobile robot company"
+ },
+ "what": {
+  "zh": "开发移动操作机器人及软件，用于厂内物流和巡检运维，以中国内地为主",
+  "en": "Develops mobile manipulation robots and software for factory intralogistics, inspection and maintenance, mainly in the Chinese mainland.",
+  "p": 9,
+  "q": "We develop and sell mobile manipulation robots and related software, primarily serving customers in the industrial intralogistics and inspection and maintenance scenarios."
+ },
+ "model": {
+  "zh": "机器人、软件及服务打包收费，按成本加成定价，直销终端用户或经渠道合作伙伴销售",
+  "en": "One bundled, cost-plus fee for robots, software and services, sold directly to end users or through channel partners.",
+  "p": 9,
+  "q": "We sell either through direct sales to end users or through channel partners, in each case for a bundled fee determined on a cost-plus basis."
+ },
+ "products": [
+  {
+   "name": {
+    "zh": "厂内物流",
+    "en": "Industrial intralogistics"
+   },
+   "what": {
+    "zh": "半导体、锂电、3C等工厂的物料自动搬运",
+    "en": "Automates material transport, mainly in semiconductor, lithium battery and 3C factories."
+   },
+   "p": 9,
+   "q": "industrial intralogistics solutions, which automate material and product transportation within manufacturing and intralogistics processes, primarily serving the semiconductor, lithium battery and 3C manufacturing industries"
+  },
+  {
+   "name": {
+    "zh": "巡检运维",
+    "en": "Inspection and maintenance"
+   },
+   "what": {
+    "zh": "能源化工、公用事业等高风险设施的巡检维护",
+    "en": "Automates monitoring and servicing of high-risk facilities, mainly energy, chemical and utilities."
+   },
+   "p": 9,
+   "q": "inspection and maintenance solutions, which automate the monitoring and servicing of high-risk industrial facilities, primarily serving the energy and chemical and public utilities industries"
+  }
+ ],
+ "edge": [
+  {
+   "zh": "2025年按收入计，工业移动操作机器人中国第一（份额12.7%）、全球第一（6.4%）",
+   "en": "2025 revenue: first in industrial mobile manipulation robots, both in China (12.7% share) and globally (6.4%).",
+   "p": 10,
+   "q": "we ranked first among industrial mobile manipulation robotic companies globally and in China, with a market share of 6.4% and 12.7%, respectively."
+  },
+  {
+   "zh": "2025年按收入计，整体移动操作机器人市场（含非工业用途）中国第四（份额5.2%）、全球第七（2.5%）",
+   "en": "2025 revenue: fourth in China (5.2% share) and seventh globally (2.5%) in all mobile manipulation robots, including non-industrial.",
+   "p": 9,
+   "q": "We ranked seventh and fourth in terms of revenue in 2025 in the global and China’s mobile manipulation robotic solution market, with a market share of 2.5% and 5.2%, respectively."
+  },
+  {
+   "zh": "放到整个机器人解决方案市场，2025年按收入计公司份额为中国0.2%、全球0.1%",
+   "en": "Within all robotic solutions, its 2025 share by revenue was 0.2% in China and 0.1% globally.",
+   "p": 9,
+   "q": "In terms of revenue in 2025, our market share in the global and China’s robotic solution market was 0.1% and 0.2%, respectively."
+  },
+  {
+   "zh": "2025年按收入计，中国工业移动操作机器人细分领域：半导体第一（份额15.4%），能源化工第二（11.3%）",
+   "en": "2025 revenue, industrial mobile manipulation robots in China: first in semiconductor (15.4% share), second in energy and chemical (11.3%).",
+   "p": 10,
+   "q": "we ranked first with a market share of 15.4% in semiconductor industry, and ranked second with a market share of 11.3% in energy and chemical industries in China."
+  }
+ ],
+ "offer": [
+  {
+   "key": "price",
+   "value": "HK$16.20",
+   "p": 2,
+   "q": "The Offer Price will be HK$16.20 per Offer Share, unless otherwise announced, as further explained below."
+  },
+  {
+   "key": "shares",
+   "value": "34,733,600",
+   "p": 2,
+   "q": "Number of Offer Shares under the Global Offering : 34,733,600 H Shares (subject to the Over-allotment"
+  },
+  {
+   "key": "net_proceeds",
+   "value": "HK$491.9 million",
+   "p": 22,
+   "q": "(HK$491.9 million) after deducting the underwriting commissions and other estimated offering expenses payable by us in connection with the Global Offering, assuming no Over-allotment Option is exercised"
+  },
+  {
+   "key": "listing_date",
+   "value": "December 30, 2026",
+   "p": 6,
+   "q": "Dealings in H Shares on the Stock Exchange expected to commence at 9:00 a.m. on Wednesday, December 30, 2026"
+  },
+  {
+   "key": "apply_until",
+   "value": "December 24, 2026, 12:00 noon",
+   "p": 5,
+   "q": "Application lists close 12:00 noon on Thursday, December 24, 2026"
+  },
+  {
+   "key": "market_cap",
+   "value": "HK$4,512.3 million",
+   "p": 23,
+   "q": "Market capitalization of our Shares (1) HK$4,512.3 million"
+  },
+  {
+   "key": "hk_shares",
+   "value": "1,736,800",
+   "p": 2,
+   "q": "Number of Hong Kong Offer Shares : 1,736,800 H Shares"
+  },
+  {
+   "key": "sponsor",
+   "value": "China International Capital Corporation Hong Kong Securities Limited",
+   "p": 69,
+   "q": "Sole Sponsor China International Capital Corporation Hong Kong Securities Limited"
+  }
+ ],
+ "business_since": "2017",
+ "status": [
+  {
+   "zh": "按《上市规则》第18C章以特专科技公司身份上市，因未能满足第8.05条的一般财务要求",
+   "en": "Lists as a specialist technology company under Chapter 18C, as it does not meet the ordinary financial tests of Rule 8.05.",
+   "p": 9,
+   "q": "we are a specialist technology company seeking to list on the Main Board of the Hong Kong Stock Exchange under Chapter 18C of the Listing Rules because we are unable to meet the requirements under Rule 8.05(1), (2) or (3)"
+  }
+ ]
+}

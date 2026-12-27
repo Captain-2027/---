@@ -1,0 +1,547 @@
+{
+ "unit": "RMB'000",
+ "currency": "RMB",
+ "periods": [
+  {
+   "key": "FY2023",
+   "end": "2023-12-31",
+   "months": 12,
+   "audited": true
+  },
+  {
+   "key": "FY2024",
+   "end": "2024-12-31",
+   "months": 12,
+   "audited": true
+  },
+  {
+   "key": "FY2025",
+   "end": "2025-12-31",
+   "months": 12,
+   "audited": true
+  },
+  {
+   "key": "6M2025",
+   "end": "2025-06-30",
+   "months": 6,
+   "audited": false
+  },
+  {
+   "key": "6M2026",
+   "end": "2026-06-30",
+   "months": 6,
+   "audited": true
+  }
+ ],
+ "dates": [
+  {
+   "key": "FY2023",
+   "end": "2023-12-31"
+  },
+  {
+   "key": "FY2024",
+   "end": "2024-12-31"
+  },
+  {
+   "key": "FY2025",
+   "end": "2025-12-31"
+  },
+  {
+   "key": "6M2026",
+   "end": "2026-06-30"
+  }
+ ],
+ "pl": [
+  {
+   "key": "revenue",
+   "row": "Revenue",
+   "p": 307,
+   "values": [
+    "107,671",
+    "254,892",
+    "339,685",
+    "126,992",
+    "167,956"
+   ]
+  },
+  {
+   "key": "cost",
+   "row": "Cost of sales",
+   "p": 307,
+   "values": [
+    "(79,533)",
+    "(165,266)",
+    "(215,549)",
+    "(78,591)",
+    "(101,451)"
+   ]
+  },
+  {
+   "key": "gross_profit",
+   "row": "Gross profit",
+   "p": 307,
+   "values": [
+    "28,138",
+    "89,626",
+    "124,136",
+    "48,401",
+    "66,505"
+   ]
+  },
+  {
+   "key": "rnd",
+   "row": "Research and development expenses",
+   "p": 307,
+   "values": [
+    "(67,425)",
+    "(62,398)",
+    "(83,023)",
+    "(42,642)",
+    "(49,600)"
+   ]
+  },
+  {
+   "key": "selling",
+   "row": "Selling and marketing expenses",
+   "p": 307,
+   "values": [
+    "(53,860)",
+    "(62,487)",
+    "(77,242)",
+    "(37,520)",
+    "(41,557)"
+   ]
+  },
+  {
+   "key": "admin",
+   "row": "General and administrative expenses",
+   "p": 307,
+   "values": [
+    "(52,746)",
+    "(56,051)",
+    "(87,314)",
+    "(30,946)",
+    "(43,601)"
+   ]
+  },
+  {
+   "key": "operating_profit",
+   "row": "Loss from operations",
+   "p": 307,
+   "values": [
+    "(139,890)",
+    "(88,268)",
+    "(129,961)",
+    "(66,697)",
+    "(69,405)"
+   ]
+  },
+  {
+   "key": "finance_costs",
+   "row": "Finance costs",
+   "p": 307,
+   "values": [
+    "(1,526)",
+    "(2,979)",
+    "(5,214)",
+    "(3,328)",
+    "(3,360)"
+   ]
+  },
+  {
+   "key": "profit_before_tax",
+   "row": "Loss before taxation",
+   "p": 307,
+   "values": [
+    "(259,994)",
+    "(200,216)",
+    "(384,333)",
+    "(139,893)",
+    "(142,751)"
+   ]
+  },
+  {
+   "key": "tax",
+   "row": "Income tax",
+   "p": 307,
+   "values": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "key": "profit",
+   "row": "Loss and total comprehensive income for the year/period",
+   "p": 307,
+   "values": [
+    "(259,994)",
+    "(200,216)",
+    "(384,333)",
+    "(139,893)",
+    "(142,751)"
+   ]
+  },
+  {
+   "key": "profit_owners",
+   "row": "Equity shareholders of the Company",
+   "p": 307,
+   "values": [
+    "(260,169)",
+    "(199,856)",
+    "(383,789)",
+    "(139,573)",
+    "(142,562)"
+   ]
+  }
+ ],
+ "bs": [
+  {
+   "key": "cash",
+   "row": "Cash and cash equivalents",
+   "p": 308,
+   "values": [
+    "75,832",
+    "131,331",
+    "243,422",
+    "185,067"
+   ]
+  },
+  {
+   "key": "receivables",
+   "row": "Trade and bills receivables",
+   "p": 308,
+   "values": [
+    "50,987",
+    "146,875",
+    "247,378",
+    "246,390"
+   ]
+  },
+  {
+   "key": "inventories",
+   "row": "Inventories and contract costs",
+   "p": 308,
+   "values": [
+    "130,922",
+    "99,942",
+    "49,900",
+    "76,001"
+   ]
+  },
+  {
+   "key": "current_assets",
+   "row": "Current assets",
+   "p": 308,
+   "values": [
+    "290,495",
+    "442,120",
+    "655,871",
+    "605,577"
+   ]
+  },
+  {
+   "key": "noncurrent_assets",
+   "row": "Non-current assets",
+   "p": 308,
+   "values": [
+    "27,142",
+    "28,524",
+    "21,897",
+    "44,506"
+   ]
+  },
+  {
+   "key": "borrowings_current",
+   "row": "Bank loans",
+   "p": 308,
+   "values": [
+    "32,039",
+    "104,326",
+    "190,096",
+    "209,613"
+   ]
+  },
+  {
+   "key": "borrowings_noncurrent",
+   "row": "Bank loans",
+   "p": 308,
+   "values": [
+    null,
+    null,
+    "10,007",
+    "10,007"
+   ]
+  },
+  {
+   "key": "current_liabilities",
+   "row": "Current liabilities",
+   "p": 308,
+   "values": [
+    "1,451,682",
+    "1,834,710",
+    "2,605,930",
+    "2,698,571"
+   ]
+  },
+  {
+   "key": "noncurrent_liabilities",
+   "row": "Non-current liabilities",
+   "p": 308,
+   "values": [
+    "9,599",
+    "9,603",
+    "14,377",
+    "32,657"
+   ]
+  },
+  {
+   "key": "total_equity",
+   "row": "TOTAL DEFICIT",
+   "p": 309,
+   "values": [
+    "(1,143,644)",
+    "(1,373,669)",
+    "(1,942,539)",
+    "(2,081,145)"
+   ]
+  }
+ ],
+ "cf": [
+  {
+   "key": "operating",
+   "row": "Net cash used in operating activities",
+   "p": 314,
+   "values": [
+    "(94,414)",
+    "(79,457)",
+    "(185,006)",
+    "(106,292)",
+    "(65,880)"
+   ]
+  },
+  {
+   "key": "investing",
+   "row": "Net cash used in investing activities",
+   "p": 314,
+   "values": [
+    "(6,843)",
+    "(7,042)",
+    "(3,900)",
+    "(1,436)",
+    "(3,463)"
+   ]
+  },
+  {
+   "key": "financing",
+   "row": "Net cash generated from financing activities",
+   "p": 314,
+   "values": [
+    "93,774",
+    "141,998",
+    "300,997",
+    "153,208",
+    "10,988"
+   ]
+  },
+  {
+   "key": "capex",
+   "row": "Purchases of items of property, plant and equipment",
+   "p": 314,
+   "values": [
+    "(5,953)",
+    "(6,422)",
+    "(3,297)",
+    "(1,442)",
+    "(3,789)"
+   ]
+  },
+  {
+   "key": "cash_end",
+   "row": "Cash and cash equivalents at the end of the year/period",
+   "p": 314,
+   "values": [
+    "75,832",
+    "131,331",
+    "243,422",
+    "176,811",
+    "185,067"
+   ]
+  }
+ ],
+ "ratios": [
+  {
+   "key": "gross_margin",
+   "row": "Gross profit margin",
+   "p": 266,
+   "periods": [
+    "FY2023",
+    "FY2024",
+    "FY2025",
+    "6M2026"
+   ],
+   "values": [
+    "26.1%",
+    "35.2%",
+    "36.5%",
+    "39.6%"
+   ],
+   "how": null
+  },
+  {
+   "key": "current_ratio",
+   "row": "Current ratio",
+   "p": 266,
+   "periods": [
+    "FY2023",
+    "FY2024",
+    "FY2025",
+    "6M2026"
+   ],
+   "values": [
+    "0.2",
+    "0.2",
+    "0.3",
+    "0.2"
+   ],
+   "how": {
+    "zh": "流动资产÷流动负债（含赎回负债）",
+    "en": "Current assets / current liabilities (incl. redemption liabilities)"
+   }
+  },
+  {
+   "key": "quick_ratio",
+   "row": "Quick ratio",
+   "p": 266,
+   "periods": [
+    "FY2023",
+    "FY2024",
+    "FY2025",
+    "6M2026"
+   ],
+   "values": [
+    "0.1",
+    "0.2",
+    "0.2",
+    "0.2"
+   ],
+   "how": {
+    "zh": "（流动资产－存货及合约成本）÷流动负债（含赎回负债）",
+    "en": "(Current assets less inventories and contract costs) / current liabilities (incl. redemption liabilities)"
+   }
+  },
+  {
+   "key": "inventory_days",
+   "row": "Inventory turnover days",
+   "p": 254,
+   "periods": [
+    "FY2023",
+    "FY2024",
+    "FY2025",
+    "6M2026"
+   ],
+   "values": [
+    "532.0",
+    "251.4",
+    "125.1",
+    "111.7"
+   ],
+   "how": {
+    "zh": "存货期初期末平均余额÷销售成本×期内天数",
+    "en": "Average of opening and closing inventories / cost of sales x days in period"
+   }
+  },
+  {
+   "key": "receivable_days",
+   "row": "Trade and bills receivables turnover days",
+   "p": 255,
+   "periods": [
+    "FY2023",
+    "FY2024",
+    "FY2025",
+    "6M2026"
+   ],
+   "values": [
+    "165.9",
+    "139.7",
+    "208.9",
+    "264.6"
+   ],
+   "how": {
+    "zh": "贸易应收款项及应收票据期初期末平均余额÷收入×期内天数",
+    "en": "Average of opening and closing trade and bills receivables / revenue x days in period"
+   }
+  },
+  {
+   "key": "other",
+   "row": "Adjusted net loss margin (non-IFRS measure)",
+   "p": 18,
+   "periods": [
+    "FY2023",
+    "FY2024",
+    "FY2025",
+    "6M2025",
+    "6M2026"
+   ],
+   "values": [
+    "(122.0%)",
+    "(31.9%)",
+    "(31.2%)",
+    "(50.8%)",
+    "(36.7%)"
+   ],
+   "how": {
+    "zh": "经调整净亏损（非国际财务报告准则计量）÷收入",
+    "en": "Adjusted net loss (non-IFRS measure) / revenue"
+   }
+  }
+ ],
+ "special": [
+  {
+   "amount": "RMB249.4 million",
+   "said": {
+    "zh": "2025年亏损含赎回负债账面值变动人民币2.494亿元，属非现金项目，上市后转为权益。",
+    "en": "The 2025 loss includes a non-cash RMB249.4 million change in the carrying amount of redemption liabilities, which become equity on listing.",
+    "p": 247,
+    "q": "changes in the carrying amount of redemption liabilities increased significantly from RMB108.8 million in 2024 to RMB249.4 million in 2025"
+   },
+   "periods": [
+    "FY2025"
+   ],
+   "gain": false
+  },
+  {
+   "periods": [
+    "6M2026"
+   ],
+   "amount": "RMB70.2 million",
+   "gain": false,
+   "said": {
+    "zh": "2026年上半年亏损含同类变动人民币7,020万元，上年同期为6,980万元",
+    "en": "The loss of the first half of 2026 includes RMB70.2 million of the same kind, against RMB69.8 million a year earlier.",
+    "p": 243,
+    "q": "changes in the carrying amount of redemption liabilities of RMB118.5 million, RMB108.8 million, RMB249.4 million, RMB69.8 million and RMB70.2 million in 2023, 2024, 2025, and the six months ended June 30, 2025 and 2026"
+   }
+  }
+ ],
+ "adjusted": {
+  "row": "Adjusted net loss (non-IFRS measure)",
+  "p": 18,
+  "periods": [
+   "FY2023",
+   "FY2024",
+   "FY2025",
+   "6M2025",
+   "6M2026"
+  ],
+  "values": [
+   "(131,390)",
+   "(81,185)",
+   "(106,041)",
+   "(64,572)",
+   "(61,651)"
+  ]
+ }
+}
