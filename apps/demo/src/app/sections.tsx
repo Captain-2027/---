@@ -20,13 +20,14 @@ const raised = (f: Flag) => f.level === "high" || f.level === "watch";
 
 /* ── what is it ── */
 export function Company({ doc }: { doc: Doc }) {
-  const u = useUi(), { b, w } = u, P = b.A.raw.profile, on = b.F.filter(raised), terms = offer(b);
+  const u = useUi(), { b, w } = u, P = b.A.raw.profile, told = P?.status ?? [], on = b.F.filter(raised), terms = offer(b);
   const name = b.zh ? b.A.filing.name.zh || P?.name_en : b.A.filing.name.en || P?.name_en;
   const waiting = !b.S && (doc.state.statements === "wait" || doc.state.statements === "run");
   return (
     <>
       <Answer s={say("company", b)} />
-      {P?.what && <p className="what"><b>{air(name ?? "")}</b> <Cited t={loc(P.what, u.lang)} at={proof(P.what as C)} />{(P.status ?? []).map((x, i) => <Fragment key={i}> <Cited t={loc(x, u.lang)} at={proof(x as C)} /></Fragment>)}</p>}
+      {P?.what && <p className="what"><b>{air(name ?? "")}</b> <Cited t={loc(P.what, u.lang)} at={proof(P.what as C)} /></p>}
+      {told.length > 0 && <dl className="notes facts">{told.map((x, i) => <div key={i}><dt>{i ? "" : w.listing}</dt><dd><Cited t={loc(x, u.lang)} at={proof(x as C)} /></dd></div>)}</dl>}
       {terms.length > 0 && <dl className="offer">{terms.map((o) => <div key={o.key} className={`o-${o.key}`}><dt>{o.label}</dt><dd title={o.full}><F f={o.fig} />{o.note && <small><T s={o.note} /></small>}</dd></div>)}</dl>}
       {(waiting || (b.S && b.y >= 0)) && <Key waiting={waiting} />}
       {on.length > 0 && (
@@ -162,7 +163,7 @@ function Statement({ tab }: { tab: Tab }) {
   return (
     <table className="grid pl">{head}<tbody>
       {S[tab].map((r) => <tr key={r.key} className={STRONG.has(r.key) ? "s" : ""}><th scope="row">{w[tab][r.key]}</th>{S.periods.map((p, i) => <td key={p.key}><F f={b.cell(tab, r.key, i)} /></td>)}</tr>)}
-      {adj && <tr><th scope="row">{w.adjusted}<small>{w.nonIfrs}</small></th>{S.periods.map((p) => { const k = adj.periods.indexOf(p.key), v = num(adj.values[k]); return <td key={p.key}><F f={v === null || adj.c === undefined ? null : { t: cell(v * b.mul), at: [{ c: adj.c, k }] }} /></td>; })}</tr>}
+      {adj && <tr><th scope="row">{w.adjusted}<small>{w.nonIfrs}</small></th>{S.periods.map((p) => { const k = adj.periods.indexOf(p.key), v = num(adj.values[k]); return <td key={p.key}><F f={v === null || adj.c === undefined ? null : { t: cell(v * b.mul, b.digits(tab)), eq: money(v * b.mul, S.currency, b.lang, true), at: [{ c: adj.c, k }] }} /></td>; })}</tr>}
     </tbody></table>
   );
 }
@@ -177,23 +178,24 @@ function Chart() {
   const { b, w, lang } = useUi(), S = b.S!, [ref, W] = useWidth<HTMLElement>(), n = S.periods.length;
   const rev = S.periods.map((_, i) => b.val("pl", "revenue", i)), np = S.periods.map((_, i) => b.val("pl", "profit", i));
   const small = W < 520, name = W * (lang === "zh" ? 0.19 : 0.24), col = (W - name) / n, bar = small ? 34 : 46, X = (i: number) => name + col * (i + 1) - bar / 2;
-  const up = Math.max(0, ...rev.map((v) => v ?? 0)), down = Math.max(0, ...np.map((v) => -(v ?? 0))), tall = 132, px = (v: number) => (v / (up + down || 1)) * tall;
+  const up = Math.max(0, ...rev.map((v) => v ?? 0)), down = Math.max(0, ...np.map((v) => -(v ?? 0))), tall = 112, px = (v: number) => (v / (up + down || 1)) * tall;
   // one unit for the whole chart, named once beside it
   const M = Math.max(up, down) * b.mul, big = lang === "zh" ? M >= 100 : M >= 1000, d = big && M / (lang === "zh" ? 100 : 1000) < 100 ? 2 : 1;
   const unit = money(big ? (lang === "zh" ? 100 : 1000) : 1, S.currency, lang).replace(/[\d.,]+/, "").trim();
   const said = (part: "pl", key: string, i: number): Fig | null => {
     const f = b.amount(part, key, i), v = b.val(part, key, i);
-    return f && v !== null ? { ...f, t: `${v < 0 ? "−" : ""}${Math.abs((v * b.mul) / (lang === "zh" ? (big ? 100 : 0.01) : big ? 1000 : 1)).toLocaleString("en-US", { minimumFractionDigits: big ? d : 0, maximumFractionDigits: big ? d : 0 })}` } : null;
+    return f && v !== null ? { ...f, eq: f.t, t: `${v < 0 ? "−" : ""}${Math.abs((v * b.mul) / (lang === "zh" ? (big ? 100 : 0.01) : big ? 1000 : 1)).toLocaleString("en-US", { minimumFractionDigits: big ? d : 0, maximumFractionDigits: big ? d : 0 })}` } : null;
   };
   const gm = b.ratio("gross_margin"), g = gm?.points.map((p) => p.value) ?? [], has = g.some((v) => v !== null);
-  const lo = Math.min(...g.filter((v): v is number => v !== null)), hi = Math.max(...g.filter((v): v is number => v !== null)), Y = (v: number) => 58 - ((v - lo) / (hi - lo || 1)) * 24;
+  const lo = Math.min(...g.filter((v): v is number => v !== null)), hi = Math.max(...g.filter((v): v is number => v !== null)), Y = (v: number) => 56 - ((v - lo) / (hi - lo || 1)) * 22;
   // a line joins full years, another the part years: the two are not comparable
   const runs = [S.periods.flatMap((p, i) => (p.months === 12 ? [i] : [])), S.periods.flatMap((p, i) => (p.months !== 12 ? [i] : []))].map((r) => r.filter((i) => g[i] != null));
   return (
     <figure className={`ch${small ? " small" : ""}`} ref={ref} aria-label={`${w.gm}, ${w.rev}, ${w.np}`} role="group">
+      {W > 0 && <div className="per">{S.periods.map((p, i) => <span key={p.key} style={{ left: X(i) }}><When k={p.key} /></span>)}</div>}
       {W > 0 && has && (
         <div className="line">
-          <svg aria-hidden="true" width={W} height="78">{runs.map((r, k) => r.length > 1 && <polyline key={k} points={r.map((i) => `${X(i)},${Y(g[i]!)}`).join(" ")} />)}{g.map((v, i) => v !== null && <circle key={i} cx={X(i)} cy={Y(v)} r="4" />)}</svg>
+          <svg aria-hidden="true" width={W} height="66">{runs.map((r, k) => r.length > 1 && <polyline key={k} points={r.map((i) => `${X(i)},${Y(g[i]!)}`).join(" ")} />)}{g.map((v, i) => v !== null && <circle key={i} cx={X(i)} cy={Y(v)} r="4" />)}</svg>
           <span className="n" style={{ top: 34 }}>{w.gm}</span>
           {g.map((v, i) => v !== null && <span className="pt" key={i} style={{ left: X(i), top: Y(v) - 31 }}><F f={b.ratioFig(gm, i)} /></span>)}
         </div>
@@ -273,7 +275,7 @@ function Checks() {
           <tbody key={f.key} className={f.level}>
             <tr>
               <th scope="row"><span>{w.flag[f.key]}</span>{rules && <small>{rule(f)}</small>}</th>
-              {f.key === "related" ? <td colSpan={cols.length} className="cl">{kinds.length ? kinds.map((k, i) => <Fragment key={k}>{i > 0 && (b.zh ? "、" : ", ")}<F f={{ t: w.exempt[k], at: related.filter((x) => x.exempt === k && x.c !== undefined).map((x) => ({ c: x.c! })) }} /></Fragment>) : <span className="nil">–</span>}</td>
+              {f.key === "related" ? <td colSpan={cols.length} className="cl">{kinds.length ? kinds.map((k, i) => <Fragment key={k}>{i > 0 && (b.zh ? "、" : ", ")}<F f={{ t: w.exemptN(k, related.filter((x) => x.exempt === k).length), at: related.filter((x) => x.exempt === k && x.c !== undefined).map((x) => ({ c: x.c! })) }} /></Fragment>) : <span className="nil">–</span>}</td>
                 : cols.map((i) => { const m = moved(f, b, i); return <td key={i}><F f={at(f, i)} />{m && <small>{m}</small>}</td>; })}
               <td className="lv"><span>{w.level[f.level]}{raised(f) && <Mark kind="wave" />}</span></td>
             </tr>

@@ -38,15 +38,12 @@ export function Start({ lang, onLang, samples, mine, demo, seen, notice, failed,
     } catch (e) { if (!gone()) setRead({ at: "error", why: e instanceof Refused ? e.why : "openFail" }); }
   }
   const drag = (on: boolean) => (e: React.DragEvent) => { if (![...e.dataTransfer.types].includes("Files")) return; e.preventDefault(); setOver(on); };
-  const go = (n: number) => { if (n > 3) onSeen(true); else { onSeen(false); setStep(n); } head.current?.focus({ preventScroll: true }); };
+  const go = (n: number) => { if (n > 3) onSeen(true); else { onSeen(false); setStep(n); } scrollTo(0, 0); head.current?.focus({ preventScroll: true }); };
   const mode = read ? "reads" : seen || notice ? "done" : "intro";
   const title = read ? (read.at === "reading" ? w.readingIt : read.at === "ready" ? (fn === null ? w.signIn : w.agreeFirst) : w[read.why]) : notice ? w[notice] : seen ? w.pick : w.steps[step];
-  const file = (
-    <label className={`drop${over ? " on" : ""}`}>
-      <span>{over ? w.dropHere : w.drop}<small>{w.dropHint}</small></span>
-      <input type="file" id="pdf" name="pdf" accept="application/pdf,.pdf" onChange={(e) => { take(e.target.files?.[0]); e.target.value = ""; }} />
-    </label>
-  );
+  // one input: in the box of the first step, in the row of covers, or on the card that says why a file was refused
+  const input = <input type="file" id="pdf" name="pdf" accept="application/pdf,.pdf" onChange={(e) => { take(e.target.files?.[0]); e.target.value = ""; }} />;
+  const file = <label className={`drop${over ? " on" : ""}`}><span>{over ? w.dropHere : w.drop}<small>{w.dropHint}</small></span>{input}</label>;
 
   return (
     <div className={`start ${mode}`} onDragOver={drag(true)} onDragLeave={drag(false)} onDrop={(e) => { drag(false)(e); take(e.dataTransfer.files[0]); }}>
@@ -64,10 +61,10 @@ export function Start({ lang, onLang, samples, mine, demo, seen, notice, failed,
             {mode === "reads" && <button type="button" className="txt" onClick={() => { job.current++; setRead(null); }}>{w.cancel}</button>}
           </div>
         </div>
-        {mode !== "done" && <div className="sheet">{read ? <Card lang={lang} read={read} fn={fn} onAgree={onAgree} file={file} /> : <Step n={step} lang={lang} samples={samples} demo={demo} busy={busy} onOpen={onOpen} />}</div>}
+        {mode !== "done" && <div className="sheet">{read ? <Card lang={lang} read={read} fn={fn} onAgree={onAgree} file={file} /> : <Step n={step} lang={lang} samples={samples} demo={demo} busy={busy} over={over} input={input} onOpen={onOpen} />}</div>}
       </section>
       {mode === "done" && mine.length > 0 && <Mine lang={lang} mine={mine} busy={busy} onOpen={onOpen} onDrop={onDrop} />}
-      {mode !== "reads" && (
+      {mode === "done" && (
         <section className="pick" aria-label={w.pick}>
           {samples.map((s) => (
             <button type="button" className="f" key={s.code} disabled={busy !== null} onClick={() => onOpen(s.code)}>
@@ -78,7 +75,7 @@ export function Start({ lang, onLang, samples, mine, demo, seen, notice, failed,
           {file}
         </section>
       )}
-      <p className="legal">{mode !== "reads" && <span>{w.samples}</span>}<span>{w.legal}</span></p>
+      <p className="legal">{mode === "done" && <span>{w.samples}</span>}<span>{w.legal}</span></p>
     </div>
   );
 }
@@ -126,16 +123,17 @@ function Card({ lang, read, fn, onAgree, file }: { lang: Lang; read: Reading; fn
 }
 
 /** One step of the introduction, shown with real material from the first sample. What it shows works: covers, questions and figures can be clicked. */
-function Step({ n, lang, samples, demo, busy, onOpen }: { n: number; lang: Lang; samples: SampleCard[]; demo: Doc | null; busy: string | null; onOpen(code: string, view?: View): void }) {
+function Step({ n, lang, samples, demo, busy, over, input, onOpen }: { n: number; lang: Lang; samples: SampleCard[]; demo: Doc | null; busy: string | null; over: boolean; input: React.ReactNode; onOpen(code: string, view?: View): void }) {
   const w = words[lang], s = samples[0];
   const b = useMemo(() => demo && new Book(demo.A, lang), [demo, lang]);
   const lines = b ? (["revenue", "gross_profit", "profit"] as const).map((k) => b.amount("pl", k, b.y)) : [];
-  const [own, setOwn] = useState<Pick | null>(null), last = lines[2];
-  const sel = own ?? (last ? { key: keyOf(last.at), at: last.at } : null), box = useRef<HTMLDivElement>(null);
+  // revenue stands right under the years, so the first page shown says which year is marked
+  const [own, setOwn] = useState<Pick | null>(null), first = lines[0];
+  const sel = own ?? (first ? { key: keyOf(first.at), at: first.at } : null), box = useRef<HTMLDivElement>(null);
   if (n === 0) return (
     <div className="d1">
       <button type="button" disabled={busy !== null} onClick={() => onOpen(s.code)} aria-label={loc(s.short, lang)}><img src={path(`covers/${s.code}.webp`)} alt="" width="450" height="600" /></button>
-      <label className="slot" htmlFor="pdf">{w.dropHere}</label>
+      <label className={`slot${over ? " on" : ""}`}><span>{over ? w.dropHere : w.drop}<small>{w.dropHint}</small></span>{input}</label>
     </div>
   );
   if (n === 1) return (

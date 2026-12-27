@@ -8,7 +8,7 @@ import { loc } from "./format.ts";
 import { ring, stroke, wave } from "./mark.ts";
 
 /** What is marked right now. One thing at a time, on the answer and on the page of the filing alike. */
-export type Pick = { key: string; at: Ref[]; how?: string };
+export type Pick = { key: string; at: Ref[]; how?: string; /** The figure as the answer writes it. */ t?: string };
 export type Ui = { lang: Lang; w: Words; b: Book; sel: Pick | null; fresh: boolean; /** `quiet` marks without opening the page on a phone. */ pick(p: Pick, quiet?: boolean): void };
 export const UiContext = createContext<Ui>(null as unknown as Ui);
 export const useUi = () => useContext(UiContext);
@@ -50,7 +50,7 @@ export function F({ f, big, children, className = "" }: { f: Fig | null | undefi
   if (!f.at.length) return <span className={`num ${className}`}>{body}</span>;
   const key = keyOf(f.at, f.id), on = u.sel?.key === key;
   return (
-    <button type="button" className={`fig ${big ? "big" : "q"} ${className}`} aria-pressed={on} onClick={() => u.pick({ key, at: f.at, how: f.how })}>
+    <button type="button" className={`fig ${big ? "big" : "q"} ${className}`} aria-pressed={on} onClick={() => u.pick({ key, at: f.at, how: f.how, t: f.eq ?? f.t })}>
       {body}{on ? <Mark kind="full" id={key} go={u.fresh} /> : big ? <Mark kind="under" id={key} /> : null}
     </button>
   );
@@ -74,31 +74,36 @@ export function Tx({ t, big }: { t: string; big?: boolean }) {
   return <>{air(t).split(/((?:人民币 )?\d[\d,.]*\u00a0(?:[亿万千]+(?:[港美]?元|部|台|股|人|次|个|家|套|件|颗|吨|平方米)?|[港美]元|百万元|平方米|小时|[\u4e00-\u9fff]))/).map((x, i) => (i % 2 ? <span className="nb" key={i}>{x}</span> : big ? <Fragment key={i}>{loose(x)}</Fragment> : x))}</>;
 }
 
+const plain = (t: string) => t.replace(/[|¦]/g, "");
 /** Text with figures in it. A figure keeps the punctuation that follows it. */
 export function T({ s, big }: { s: Seg[]; big?: boolean }) {
   const out: ReactNode[] = [];
   for (let i = 0; i < s.length; i++) {
     const x = s[i], next = s[i + 1];
-    if (!isFig(x)) { out.push(<Tx key={i} t={x.replaceAll("|", "")} big={big} />); continue; }
+    if (!isFig(x)) { out.push(<Tx key={i} t={plain(x)} big={big} />); continue; }
     const stop = typeof next === "string" ? next.match(/^[，。；、：,.;:!?）)]+/)?.[0] : undefined;
     if (!stop) { out.push(<F key={i} f={x} big={big} />); continue; }
-    out.push(<span className="nb" key={i}><F f={x} big={big} />{stop}</span>, <Tx key={`t${i}`} t={(next as string).slice(stop.length).replaceAll("|", "")} big={big} />);
+    out.push(<span className="nb" key={i}><F f={x} big={big} />{stop}</span>, <Tx key={`t${i}`} t={plain((next as string).slice(stop.length))} big={big} />);
     i++;
   }
   return <>{out}</>;
 }
 
-/** The sentence at the top of a view. Chinese breaks only between phrases, and a new sentence takes a new line. */
-export function Answer({ s }: { s: Seg[] }) {
-  const u = useUi();
-  if (u.lang === "en") return <h1 className="ans" tabIndex={-1}><T s={s} big /></h1>;
+/** Cuts text with figures at a mark. */
+const split = (s: Seg[], at: string): Seg[][] => {
   const groups: Seg[][] = [[]];
   for (const x of s) {
     if (isFig(x)) { groups.at(-1)!.push(x); continue; }
-    x.split("|").forEach((t, i) => { if (i) groups.push([]); if (t) groups.at(-1)!.push(t); });
+    x.split(at).forEach((t, i) => { if (i) groups.push([]); if (t) groups.at(-1)!.push(t); });
   }
-  const all = groups.filter((g) => g.length), ends = (g: Seg[]) => { const z = g.at(-1); return typeof z === "string" && z.endsWith("。"); };
-  return <h1 className="ans" tabIndex={-1}>{all.map((g, i) => <Fragment key={i}><span className="ph"><T s={g} big /></span>{ends(g) && i < all.length - 1 && <br />}</Fragment>)}</h1>;
+  return groups.filter((g) => g.length);
+};
+/** The sentence at the top of a view. Chinese breaks only between phrases, inside one only where it has to, and a new sentence takes a new line. */
+export function Answer({ s }: { s: Seg[] }) {
+  const u = useUi();
+  if (u.lang === "en") return <h1 className="ans" tabIndex={-1}><T s={s} big /></h1>;
+  const all = split(s, "|"), ends = (g: Seg[]) => { const z = g.at(-1); return typeof z === "string" && z.endsWith("。"); };
+  return <h1 className="ans" tabIndex={-1}>{all.map((g, i) => <Fragment key={i}><span className="ph">{split(g, "¦").map((p, k, of) => (of.length > 1 ? <span className="ph" key={k}><T s={p} big /></span> : <T key={k} s={p} big />))}</span>{ends(g) && i < all.length - 1 && <br />}</Fragment>)}</h1>;
 }
 
 /** The places that prove an item: one, or more when one passage does not hold every fact of it. */

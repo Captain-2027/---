@@ -50,10 +50,10 @@ export function amountText(text: string, lang: Lang, like?: number): string {
 /** Turnover in days. Under ten the first decimal matters: 0.5 days is not one day. */
 export const daysText = (n: number, lang: Lang) => `${n < 10 ? Math.round(n * 10) / 10 : Math.round(n)}${lang === "zh" ? " 天" : " days"}`;
 
-/** Table figures in millions, brackets for negatives as in the filing. */
-export function cell(million: number | null): string {
+/** Table figures in millions, brackets for negatives as in the filing. `d` is the number of decimals of the table; an amount that would read 0 keeps one. */
+export function cell(million: number | null, d: number): string {
   if (million === null) return "–";
-  const a = Math.abs(million), t = trim(a, a >= 100 ? 0 : 1);
+  const a = Math.abs(million), t = trim(a, a > 0 && a < 0.5 ? 1 : d);
   return million < 0 ? `(${t})` : t;
 }
 

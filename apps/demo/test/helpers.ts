@@ -12,4 +12,4 @@ export function page(n: number, ...lines: string[]): Page {
   });
   return { n, label: String(n), w: 900, h: 1200, items };
 }
-export const text = (p: (string | { t: string })[]) => p.map((s) => (typeof s === "string" ? s : s.t)).join("").replace(/\|/g, "").replace(/\s+/g, " ").trim();
+export const text = (p: (string | { t: string })[]) => p.map((s) => (typeof s === "string" ? s : s.t)).join("").replace(/[|¦]/g, "").replace(/\s+/g, " ").trim();

@@ -143,10 +143,12 @@
  "because": [
   {
    "key": "cash",
-   "zh": "2026年上半年经营现金净流出人民币58.713亿元，主因存货增加：存储芯片涨价，公司加大备货",
-   "en": "Operating cash outflow of RMB5,871.3 million in the first half of 2026 came mainly from larger inventories: memory chips rose in price and more were bought.",
+   "zh": "到2026年6月末，上半年净流出增至人民币58.713亿元（未经审计）：存储芯片涨价，公司加大备货",
+   "en": "By June 30, 2026 the outflow of the half year had reached RMB5,871.3 million (unaudited): memory chips rose in price and more were bought.",
    "p": 270,
-   "q": "our net cash used in operating activities was RMB5,871.3 million, which was primarily due to an increase in inventories, driven by (i) the increase in the prices of memory chips"
+   "q": "our net cash used in operating activities was RMB5,871.3 million, which was primarily due to an increase in inventories, driven by (i) the increase in the prices of memory chips",
+   "p2": 270,
+   "q2": "Our unaudited interim condensed consolidated financial information for the six months ended June 30, 2026 has been reviewed by our Reporting Accountants"
   },
   {
    "key": "margin",

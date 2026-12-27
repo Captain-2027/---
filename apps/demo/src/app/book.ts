@@ -6,9 +6,9 @@ import { type Point, type Ref, type Ratio, dateOf, latestPart, latestYear, line,
 import { words, type Words } from "./i18n.ts";
 import { amountText, money, cell, labels, period, short, signed, together } from "./format.ts";
 
-/** A figure on screen: its text, the places in the filing it comes from, and the sum behind it when we did one. `id` tells two figures of one passage apart. */
-export type Fig = { t: string; at: Ref[]; how?: string; id?: string };
-/** Text with figures in it. In Chinese text "|" marks where a line may break. */
+/** A figure on screen: its text, the places in the filing it comes from, and the sum behind it when we did one. `eq` is its value in full where the words or the table around it carry the sign or the unit. `id` tells two figures of one passage apart. */
+export type Fig = { t: string; at: Ref[]; how?: string; eq?: string; id?: string };
+/** Text with figures in it. In Chinese text "|" marks where a line may break, "¦" where it may when the phrase is too long for one. */
 export type Seg = string | Fig;
 type Part = "pl" | "bs" | "cf";
 
@@ -51,10 +51,12 @@ export class Book {
     const v = this.val(part, key, i), like = together(beside.map((j) => { const x = this.val(part, key, j); return x === null ? null : x * this.mul; }), this.lang);
     return v === null ? null : { t: money(v * this.mul, this.S!.currency, this.lang, !abs, like), at: refs(this.S!, part, key, i) };
   }
+  /** Decimals for a whole statement, so that digits stand under digits: none once an amount reaches a thousand million. */
+  digits(part: Part) { return Math.max(0, ...(this.S?.[part] ?? []).flatMap((r) => line(this.S, part, r.key).map((v) => Math.abs(v ?? 0) * this.mul))) >= 1000 ? 0 : 1; }
   /** Table figure in millions. */
   cell(part: Part, key: string, i: number): Fig | null {
     const v = this.val(part, key, i);
-    return v === null ? null : { t: cell(v * this.mul), at: refs(this.S!, part, key, i) };
+    return v === null ? null : { t: cell(v * this.mul, this.digits(part)), eq: money(v * this.mul, this.S!.currency, this.lang, true), at: refs(this.S!, part, key, i) };
   }
   private two(part: Part, key: string, i: number) {
     const j = this.S ? prior(this.S, i) : -1;
@@ -80,7 +82,7 @@ export class Book {
   rate(part: Part, key: string, i: number): { up: boolean; fig: Fig } | null {
     const x = this.two(part, key, i); if (!x || (x.a < 0) !== (x.b < 0)) return null;
     const p = (x.a / x.b - 1) * 100;
-    return Math.abs(p) > 300 ? null : { up: p > 0, fig: { t: `${Math.abs(p).toFixed(1)}%`, at: x.at, how: x.how } };
+    return Math.abs(p) > 300 ? null : { up: p > 0, fig: { t: `${Math.abs(p).toFixed(1)}%`, eq: `${signed(p)}%`, at: x.at, how: x.how } };
   }
   ratio(key: Ratio["key"]) { return this.R.find((r) => r.key === key); }
   /** A ratio as a figure, with the sum behind it when the filing does not print it. */

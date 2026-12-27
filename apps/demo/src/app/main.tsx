@@ -79,7 +79,7 @@ function Reader({ doc, view, sheet, lang, onLang, wash, onWashed, again, cite }:
   const b = useMemo(() => new Book(doc.A, lang), [doc.A, lang]);
   // on arrival the first figure of the sentence is marked; after that, whatever was clicked in this view
   const [own, setOwn] = useState<{ view: View; sel: Pick } | null>(null);
-  const start = useMemo(() => { const f = say(view, b).find((x) => isFig(x) && x.at.length > 0); return isFig(f) ? { key: keyOf(f.at, f.id), at: f.at, how: f.how } : null; }, [view, b]);
+  const start = useMemo(() => { const f = say(view, b).find((x) => isFig(x) && x.at.length > 0); return isFig(f) ? { key: keyOf(f.at, f.id), at: f.at, how: f.how, t: f.eq ?? f.t } : null; }, [view, b]);
   const sel = own?.view === view ? own.sel : start, fresh = own?.view === view;
   const here = `${doc.code}-${view}`;
   // the page of the filing that rose over the answers goes the way it came: with the back button, or as if by it

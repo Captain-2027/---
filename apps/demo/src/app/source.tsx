@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { Box } from "../core/types.ts";
-import type { Book } from "./book.ts";
+import { air, type Book } from "./book.ts";
 import { type Doc, opens, type Picture, placed, printedAt } from "./doc.ts";
 import { stroke } from "./mark.ts";
 import { calm, phone, useUi, type Pick } from "./ui.tsx";
@@ -10,6 +10,7 @@ type Shown = { n: number; pic: Picture };
 /**
  * A page of the filing with the marks on it. It opens on the marks, cropped to the printed area, and never starts in the
  * middle of a printed line. `near` (the intro, and phones) comes closer; `level` keeps the mark at the height of an element.
+ * Marked words that would be too small to read are brought closer still, as long as all of them stay in sight.
  */
 export function PageView({ doc, n, boxes, id, go, whole = false, near = false, level, fallback }:
   { doc: Doc; n: number; boxes: Box[]; id: string; go: boolean; whole?: boolean; near?: boolean; level?: () => HTMLElement | null; fallback?: string }) {
@@ -31,17 +32,21 @@ export function PageView({ doc, n, boxes, id, go, whole = false, near = false, l
     if (!v || !s || !m || !shown) return;
     const p = shown.pic, W = v.clientWidth, VH = v.clientHeight, on = shown.n === n ? boxes : [];
     if (!W || !VH) return;
-    const right = on.length ? Math.max(...on.map((b) => b[0] + b[2])) : p.x1, small = phone();
+    const right = on.length ? Math.max(...on.map((b) => b[0] + b[2])) : p.x1, left = on.length ? Math.min(...on.map((b) => b[0])) : p.x0, small = phone();
     let a = Math.max(0, p.x0 - 0.035), b = Math.min(1, p.x1 + 0.035);
-    if (near || (small && !whole)) { a = Math.max(0, p.x0 - 0.03); b = Math.min(1, Math.max(right + 0.03, a + (near ? 0.44 : 0.5))); }
+    if (near || (small && !whole)) { a = Math.max(0, p.x0 - 0.03); b = Math.min(1, Math.max(right + (near ? 0.012 : 0.03), a + (near ? 0.44 : 0.5))); }
     let w = W / (b - a);
     if (whole && !small) { w = Math.min((VH * p.w) / p.h, W); a = 0; }
     else if (whole) { w = W * 2.3; a = on.length ? Math.min(Math.max(0, on[0][0] - 0.02), 1 - W / w) : Math.max(0, p.x0 - 0.02); }
     else if (p.w > p.h && w < p.w * 1.1) {
       // a table printed sideways: large enough to read, with the marks in the middle
       w = p.w * 1.1;
-      const left = on.length ? Math.min(...on.map((b) => b[0])) : p.x0, part = W / w;
+      const part = W / w;
       a = Math.min(Math.max(0, right - left > part || !on.length ? left - 0.02 : (left + right - part) / 2), Math.max(0, 1 - part));
+    }
+    else if (on.length && !near) {
+      const tall = Math.min(...on.map((b) => b[3])) * ((w * p.h) / p.w), k = Math.min(2.2, (small ? 12 : 10) / tall), part = (b - a) / k;
+      if (k > 1.2 && right - left + 0.05 < part) { w *= k; a = Math.max(a, right + 0.03 - part); }
     }
     const h = (w * p.h) / p.w;
     s.style.width = `${w}px`; s.style.height = `${h}px`;
@@ -83,11 +88,15 @@ export function PageView({ doc, n, boxes, id, go, whole = false, near = false, l
 }
 
 /** The words a pick stands for, as printed: a table figure, the sum behind a calculated one, or the passage on this page. */
-function caption(b: Book, sel: Pick | null, n: number) {
+function caption(b: Book, sel: Pick | null, n: number): { label: string; value: string; unit?: string; is?: string } | null {
   if (!sel?.at.length) return null;
   const one = sel.at.length === 1 ? printedAt(b.A, sel.at[0]) : null, here = sel.at.map((r) => b.A.cites[r.c]).filter((c) => c?.p === n);
-  if (sel.how) return { label: "", value: sel.how };
-  return one ?? { label: (here.length ? here : [b.A.cites[sel.at[0].c]]).map((c) => c.q).join(" … "), value: "" };
+  const digits = (s: string) => s.replace(/[^\d.]/g, ""), t = sel.t ?? "";
+  if (sel.how) return { label: "", value: sel.how, is: !sel.how.includes("→") && /\d/.test(t) ? t : "" };
+  // the unit stands at the head of the table, so it is said here
+  const S = b.S, row = S && [...S.pl, ...S.bs, ...S.cf, S.adjusted].some((r) => (r as { c?: number } | null | undefined)?.c === sel.at[0].c);
+  if (one) return { ...one, unit: row ? S.unit : "", is: digits(t) && digits(t) !== digits(one.value) ? `${/^\(/.test(one.value) && !/^−/.test(t) ? "−" : ""}${t}` : "" };
+  return { label: (here.length ? here : [b.A.cites[sel.at[0].c]]).map((c) => c.q).join(" … "), value: "" };
 }
 
 /** The number of the page, which can be typed over. */
@@ -143,7 +152,7 @@ export function Source({ doc, onClose }: { doc: Doc; onClose(): void }) {
         <button type="button" className="txt x" onClick={onClose}>{w.close}</button>
       </div>
       <div className="as">
-        {spot ? <p lang="en" title={said?.label}>{said?.label && <span>{said.label}</span>}{said?.value && <em>{said.value}</em>}</p>
+        {spot ? <p lang="en" title={said?.label}>{said?.label && <span>{said.label}</span>}{said?.value && <em>{said.value}</em>}{said?.is && <i>{said.unit && `${said.unit} `}= {air(said.is)}</i>}</p>
           : spots.length > 0 && <button type="button" className="txt" onClick={() => setTurned(null)}>{w.back(home)}</button>}
         {spot && spots.filter((s) => s.n !== n).map((s) => <button type="button" className="txt" key={s.n} onClick={() => turn(s.n)}>{w.also(s.n)}</button>)}
         {label && label !== String(n) && spots.length < 2 && <span className="lab">{w.printed(label)}</span>}

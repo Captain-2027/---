@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import type { Analysis } from "../src/core/assemble.ts";
 import { Book, air } from "../src/app/book.ts";
-import { adjusted, flagCard, named, offer, say, short as gapLine } from "../src/app/say.ts";
+import { adjusted, flagCard, moved, named, offer, say, short as gapLine } from "../src/app/say.ts";
 import { amountText, daysText, isoOf, money, labels, period, short, together } from "../src/app/format.ts";
 import { nameOf } from "../src/app/keep.ts";
 import { text } from "./helpers.ts";
@@ -85,6 +85,30 @@ test("the watch headline joins what happened in the same period and says the tim
     "A loss of RMB50.0m, an operating cash outflow of RMB20.0m and gross margin down 6.0 pts in 2025.",
   ]);
   assert.equal(text(say("watch", book({ statements: S({ profit: ["1", "1", "1", "1"] }, {}, { operating: ["1", "1", "1", "1"] }) }))), "六项检查都没有异常。");
+});
+
+test("a condition that holds for both ranks is said once, for both", () => {
+  const row = (rank: string, share: string) => ({ rank, name: "The Company", share, self: true, who: null, c: n++ });
+  const at = (zh: string, en: string, measure: string, rank: string, share: string) => ({ product: { zh: "光模块", en: "Optical modules" }, region: { zh, en }, measure: { zh: `收入${measure && `（${measure}）`}`, en: `Revenue${measure && " (specialised makers only)"}` }, year: "2025", p: 1, rows: [row(rank, share)] });
+  const raw = (second: string) => ({ market: { size: null, rivals: [], ranking: [at("全球", "global", "仅限专业厂商", "5", "4.0%"), at("中国", "China", second, "3", "10.1%")] } });
+  assert.deepEqual(both("rivals", raw("仅限专业厂商")), ["全球光模块按收入第五，份额 4.0%；中国第三，份额 10.1%（均仅限专业厂商）。", "Optical modules worldwide: No. 5 by revenue with 4.0%; No. 3 in China with 10.1% (both: specialised makers only)."]);
+  assert.match(text(say("rivals", book(raw("")))), /第五（仅限专业厂商），份额 4\.0%；/, "a condition of one rank stays with that rank");
+});
+
+test("days of a part year are set against the last full year, and the year is named", () => {
+  const ratios = [{ key: "inventory_days", row: "Inventory turnover days", p: 1, periods: ["FY2024", "FY2025", "6M2026"], values: ["65.8", "62.1", "84.0"], how: null, c: 7 }];
+  const b = book({ statements: S({ revenue: ["1", "1", "1", "1"] }, {}, {}, { ratios }) }), f = b.F.find((x) => x.key === "inventories")!;
+  assert.equal(text(say("watch", b)), "2026 年上半年存货周转放慢至 84 天。");
+  assert.equal(text(say("watch", book(b.A.raw, "en"))), "Inventory turnover slowing to 84 days in the first half of 2026.");
+  assert.equal(air(moved(f, b, b.h)!).replaceAll("\u00a0", " "), "较 2025 年 +35%");
+});
+
+test("a figure without its sign keeps the signed value for the caption, and a statement has one number of decimals", () => {
+  const b = book({ statements: S({ revenue: ["2,000,000", "1,500,000", "1", "1"], tax: ["(48,900)", "(300)", "1", "1"] }) });
+  assert.deepEqual([b.rate("pl", "revenue", 1)!.fig.t, b.rate("pl", "revenue", 1)!.fig.eq], ["25.0%", "−25.0%"]);
+  assert.deepEqual([0, 1].map((i) => b.cell("pl", "tax", i)!.t), ["(49)", "(0.3)"]);
+  assert.equal(b.cell("pl", "tax", 0)!.eq, "−4,890 万元");
+  assert.equal(book({ statements: S({ revenue: ["339,685", "1", "1", "1"], tax: ["(215,549)", "1", "1", "1"] }) }).cell("pl", "tax", 0)!.t, "(215.5)");
 });
 
 test("a check with one-off gains says so on its card", () => {

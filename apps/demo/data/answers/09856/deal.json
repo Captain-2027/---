@@ -73,7 +73,9 @@
    "before": "48.61%",
    "after": "40.11%",
    "p": 264,
-   "q": "Hisense Group Holding, directly and indirectly via its wholly owned subsidiary CKL, held in aggregate 394,224,950 Shares, representing approximately 48.61%"
+   "q": "Hisense Group Holding, directly and indirectly via its wholly owned subsidiary CKL, held in aggregate 394,224,950 Shares, representing approximately 48.61%",
+   "p2": 264,
+   "q2": "via CKL, will together be interested in and control 394,224,950 Shares, representing approximately 40.11% of our issued share capital"
   },
   {
    "name": "TransLight",
@@ -607,9 +609,11 @@
   "q": "may be purchased for an aggregate amount of US$340 million (or approximately HK$2,665.8 million,"
  },
  "preipo": {
-  "zh": "2025年7月最后一轮：CKL每股14.52港元，较发售价折让52.31%；厦门三只基金15.37港元，折让49.64%",
-  "en": "Last round, July 2025: CKL paid HK$14.52 a share, 52.31% below the offer price; three Xiamen funds HK$15.37, 49.64% below.",
+  "zh": "最后一轮在2025年7月：控股股东的全资附属CKL每股付14.52港元，较发售价折让52.31%；三只厦门基金每股付15.37港元，折让49.64%",
+  "en": "Last round, July 2025: CKL, wholly owned by the controlling shareholder, paid HK$14.52 a share, 52.31% below the offer price; three Xiamen funds paid HK$15.37, 49.64% below.",
   "p": 123,
-  "q": "CKL July 24, 2025 677,026 July 29, 2025 US$62,861,453.36 HK$14.52 52.31% 3.44% Xiamen Guojuxiang July 24, 2025 212,210 July 31, 2025 RMB141,050,000 HK$15.37 49.64%"
+  "q": "CKL July 24, 2025 677,026 July 29, 2025 US$62,861,453.36 HK$14.52 52.31% 3.44% Xiamen Guojuxiang July 24, 2025 212,210 July 31, 2025 RMB141,050,000 HK$15.37 49.64%",
+  "p2": 126,
+  "q2": "CKL is a wholly owned subsidiary of Hisense Group Holding and is one of the Controlling Shareholders."
  }
 }
