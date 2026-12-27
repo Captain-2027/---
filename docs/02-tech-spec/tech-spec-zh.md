@@ -42,9 +42,9 @@
 
 ## Demo 和正式版
 
-demo（`apps/demo`）不需要服务器就能走完整个流程。「正式版」一列是建议，还要 Yunnie 决定（STATUS #16）：它去掉了初稿里的 Python 后端、worker 和 Redis，因为 demo 证明这些事用同一份代码在浏览器里就能做。
+demo（`apps/demo`）不需要服务器就能走完整个流程。「正式版」一列已经定下来（12 月 27 日，Yunnie，STATUS #16），还没开始做。它去掉了初稿里的 Python 后端、worker 和 Redis，因为 demo 证明这些事用同一份代码在浏览器里就能做。
 
-| 层 | Demo（已做好） | 正式版（建议） | 理由 |
+| 层 | Demo（已做好） | 正式版（已定，还没做） | 理由 |
 | --- | --- | --- | --- |
 | 前端 | React 18，用 esbuild 打成一个网页 | Next.js，部署在 Vercel，组件不变 | 界面和文字已经在 demo 里定下来 |
 | 读、选页、证明、比率 | `src/core` 里的 TypeScript，网页和 Node 脚本共用 | 同样的文件，做成一个包 | 只写一遍，只测一套 |
@@ -59,7 +59,7 @@ demo（`apps/demo`）不需要服务器就能走完整个流程。「正式版�
 | 部署 | claude.ai 上的私人网页，或 `npm run dev` | 美国或新加坡区域 | 香港不在 Anthropic 支持地区名单内，而且政策也按使用者所在地判断 |
 | 行情（加分项） | 没有 | 富途 OpenAPI LV1，海外用户免费看港股实时行情 | 公开上线前需要转发授权 |
 
-## API 设计（正式版，建议）
+## API 设计（正式版）
 
 HTTPS 上的 JSON。所有接口需要登录，每份文件都只属于该用户的工作区。
 
@@ -97,6 +97,7 @@ MVP 用最小预算跑通核心流程，大范围用户需求以后再考虑。�
 - **12 月 21 日，Daniel：** 先显示预计费用，点「同意」才运行；行情只用免费源，后来移到加分项；不做新闻；调用 Claude 的服务放美国或新加坡区域，测试用户先找在美国的。
 - **12 月 22 日，Yunnie：** 模型由 Sonnet 5.5 改为同价的 5.6；API key 由 Yunnie 的账号提供；MVP 不做 OCR、不用向量模型；文件存 Supabase Storage。
 - **12 月 26 日，Yunnie：** 接管项目；先做 demo，不需要部署；基本需求先满足，其余放第二期。
+- **12 月 27 日，Yunnie：** 正式版全用 TypeScript（Next.js + Supabase），不用初稿里的 Python 后端、worker 和 Redis。
 
 **功能优先级。** Metrics Mover：提升业务指标。Customer Request：用户提出、维系信任的需求。Delight：用户没想到可以有的惊喜功能。
 

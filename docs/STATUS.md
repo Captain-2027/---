@@ -10,7 +10,9 @@
 
 ## 现在做到哪
 
-Demo 做好了，在 `feat/demo` 分支的 `apps/demo/`：打开网页，看三份真实招股书的完整分析，点任何数字都能看到原文；也能上传自己的 PDF。用 7 份没见过的招股书核对了四轮，页面评审了两轮，每轮都按发现的问题改过；还没解决和没有验证的写在 `docs/03-demo/README.md`。
+Demo 做好了，在 `apps/demo/`：打开网页，看三份真实招股书的完整分析，点任何数字都能看到原文；也能上传自己的 PDF。用 7 份没见过的招股书核对了四轮，页面评审了两轮，每轮都按发现的问题改过；还没解决和没有验证的写在 `docs/03-demo/README.md`。
+
+技术规格、评测格式和 demo 都在 main 里。正式版的技术栈已定（#16），还没开始做。
 
 现在等两件事：Yunnie 看 demo、提意见；Daniel 按 [`docs/03-demo/finance-review.md`](03-demo/finance-review.md) 复核。**接着做之前，先读 `docs/03-demo/README.md`**，里面有打开方法、代码结构和核对结果。
 
@@ -30,8 +32,8 @@ Demo 做好了，在 `feat/demo` 分支的 `apps/demo/`：打开网页，看三�
 | 阶段 | 产出 | 主要负责 | 目标日期 | 状态 |
 | --- | --- | --- | --- | --- |
 | 1 提案 | `docs/01-proposal/` | Yunnie | 2026-12-24 | 完成，已按 #2、#4、#5、#12 修订 |
-| 2 技术规格 | `docs/02-tech-spec/` | Yunnie | 2026-12-31 | 初稿在 PR #3；已在 `feat/demo` 上按 demo 改好，正式版的技术栈待定（#16） |
-| 3 Alpha 版和任务清单 | 可运行版本、截图、任务清单、AI 工具反思 | Yunnie | 2027-01-18 | 可运行版本已有（demo，`feat/demo`），待看和复核；说明、任务清单和反思还没写 |
+| 2 技术规格 | `docs/02-tech-spec/` | Yunnie | 2026-12-31 | 完成，已按 demo 改好，正式版的技术栈已定（#16） |
+| 3 Alpha 版和任务清单 | 可运行版本、截图、任务清单、AI 工具反思 | Yunnie | 2027-01-18 | 可运行版本已有（demo，`apps/demo/`），待看和复核；说明、任务清单和反思还没写 |
 | 4 上线和 Demo | 线上版本、首批真实用户、5–8 分钟演示 | Yunnie | 2027-02-08 | 未开始 |
 
 目标日期是建议值，待 Yunnie 确认（待确认 #6）。2 月上线是为了赶上春招。
@@ -66,6 +68,8 @@ Demo 做好了，在 `feat/demo` 分支的 `apps/demo/`：打开网页，看三�
 | 2026-12-26 | 直接做到 demo：网页能在浏览器里直接打开，不需要部署。基本需求先满足，锦上添花的放第二期 | Yunnie |
 | 2026-12-26 | 页面风格：简单、有自己的审美、文字少、容易操作，进来时一步步介绍怎么用 | Yunnie |
 | 2026-12-26 | 工作方式：每做完一步回头检查是否符合用户需求和业务场景，发现问题就改，并同步改文档和流程 | Yunnie |
+| 2026-12-27 | 正式版全用 TypeScript：Next.js + Supabase，部署在 Vercel，由服务器调用 Claude。不用初稿里的 Python 后端、worker 和 Redis；demo 的 `src/core` 和页面组件接着用（#16，代替 #13 里的后端部分） | Yunnie |
+| 2026-12-27 | PR #3、#4、#5 按顺序合进 main（#18） | Yunnie |
 | 2026-12-22 | 大模型 API key 改由 Yunnie 提供：Yunnie 用个人 Claude 账号开带 API 额度的套餐，在 Console 里建 key（#11 的大模型部分） | Yunnie（已告知 Daniel） |
 
 ## 待确认
@@ -79,17 +83,17 @@ Demo 做好了，在 `feat/demo` 分支的 `apps/demo/`：打开网页，看三�
 | 5 | 提案表述修正 | ①「从递表到认购只有几天」改为「从招股书正式发布到认购截止只有几天」，中英文都改；②「阅读耗时 1–3 天」是估计值，有真实例子就替换 | Daniel | 已定（2026-12-22） |
 | 6 | 时间表 | 按上面的目标日期 | Yunnie | 待确认 |
 | 7 | 雇主名称和内部经历 | 不写银行名；愿景段里「某大行 BD 想建数据库」写得更泛 | Daniel | 已定（2026-12-22） |
-| 8 | 评测集 | 前期 5 份公开港股招股书，之后扩到 10 份；Claude 预标标准答案、起草问答题，Daniel 逐行复核；Yunnie 定标注格式和评测方法 | Yunnie；标准答案由 Daniel 复核 | 规模和标注方式已定（2026-12-23，Yunnie）；格式草案见 `eval/README.md`（PR #4，`feat/demo` 上按 demo 的经验改过）；文件待 Yunnie 挑 |
+| 8 | 评测集 | 前期 5 份公开港股招股书，之后扩到 10 份；Claude 预标标准答案、起草问答题，Daniel 逐行复核；Yunnie 定标注格式和评测方法 | Yunnie；标准答案由 Daniel 复核 | 规模和标注方式已定（2026-12-23，Yunnie）；格式见 `eval/README.md`（已按 demo 的经验改过）；文件待 Yunnie 挑 |
 | 9 | 仓库名和 README | 仓库名 `---` 改成 `prospectus-assistant` 之类；README 写一段项目介绍 | Yunnie | 待确认 |
 | 10 | 任务管理工具 | GitHub Projects，和仓库放在一起 | Yunnie | 待确认 |
 | 11 | 费用和账号 | 大模型接口和部署的费用由谁出、用谁的账号 | Yunnie | 部分已定：大模型 API key 由 Yunnie 的账号提供（2026-12-22）；部署费用待定 |
 | 12 | 提案篇幅 | 现在超过 2 页；加一张用户流程图，同时删减文字 | Daniel | 已定（2026-12-22） |
-| 13 | 技术选型 | Python + FastAPI 后端、Next.js 前端、PostgreSQL（Supabase）、Claude Sonnet 5.6 + Haiku 5.5、部署在美国或新加坡区域；MVP 不做 OCR、不用向量模型、文件存 Supabase Storage | Daniel 定，Yunnie 审阅 | 已定（2026-12-22） |
+| 13 | 技术选型 | Python + FastAPI 后端、Next.js 前端、PostgreSQL（Supabase）、Claude Sonnet 5.6 + Haiku 5.5、部署在美国或新加坡区域；MVP 不做 OCR、不用向量模型、文件存 Supabase Storage | Daniel 定，Yunnie 审阅 | 已定（2026-12-22）；后端部分 12-27 起以 #16 为准 |
 | 15 | 投资人 ID 怎么算同一个 | MVP 按认购主体（签基石协议的法人）算，同一管理人旗下不同基金算不同 ID，以后用集团关联连起来；写法不同但同一法人算同一个 ID。评测集和产品用同一条规则。demo 已按这条规则做 | Yunnie；Daniel 复核 | 待确认 |
 | 14 | 地区限制和早期测试用户 | Anthropic 支持地区政策不含香港，而且按使用者所在地判断：服务器放在美国或新加坡，也不能让人在香港、内地的用户使用。建议 MVP 测试用户先找在美国的，先把工具跑通，真实用户在哪个地区以后再定（Yunnie 同意） | Yunnie | 待确认 |
-| 16 | 正式版的技术栈 | demo 证明：解析 450–500 页的 PDF、找页码、核对数字，在浏览器里 2–3 秒就能做完，和 Node 共用一份 TypeScript 代码。建议正式版全用 TypeScript（Next.js + Supabase），去掉 Python 后端和 Redis | Yunnie | 待确认 |
+| 16 | 正式版的技术栈 | demo 证明：解析 450–500 页的 PDF、找页码、核对数字，在浏览器里 2–3 秒就能做完，和 Node 共用一份 TypeScript 代码。正式版全用 TypeScript（Next.js + Supabase），去掉 Python 后端和 Redis | Yunnie | 已定（2026-12-27） |
 | 17 | 金融口径和警示线 | demo 里的比率口径、警示线、一次性项目的算法、章节对应都是工作值，要金融方面的人看过才算数。要看的 15 个问题和全部口径在 `docs/03-demo/finance-review.md` | Daniel 复核，Yunnie 定 | demo 已完成，待复核 |
-| 18 | PR #3、#4、#5 什么时候合进 main | #5（demo）里已经包含 #3 和 #4 的全部内容，按 #3、#4、#5 的顺序合就行 | Yunnie | 待确认 |
+| 18 | PR #3、#4、#5 什么时候合进 main | #5（demo）里已经包含 #3 和 #4 的全部内容，按 #3、#4、#5 的顺序合就行 | Yunnie | 已定（2026-12-27） |
 
 ### MVP 拆分建议（#2，已定）
 
@@ -106,7 +110,7 @@ Demo 做好了，在 `feat/demo` 分支的 `apps/demo/`：打开网页，看三�
 
 ## 下一步
 
-**Claude（在 `feat/demo` 上）**
+**Claude**
 
 - [x] 做出 demo：上传解析、六个问题、点数字看原文、追问、投资人确认
 - [x] 用 7 份没见过的招股书核对四轮，逐轮改提示词和选页
@@ -115,14 +119,19 @@ Demo 做好了，在 `feat/demo` 分支的 `apps/demo/`：打开网页，看三�
 - [x] 第二轮页面评审：分析师、第一次用的散户、视觉
 - [x] 补齐 `docs/03-demo/`、技术规格（中英文和架构图）、`eval/README.md`，写金融复核清单
 - [x] 更新网页，给 `feat/demo` 开 PR（PR #5）
+- [x] 让别人打开分享的网页时也能用：原文页打不开就给官方 PDF 的链接，说清楚什么用不了，投资人确认写不进共享记录时留在自己的浏览器里
+- [x] 合并 PR #3、#4、#5
 - [ ] 按 Yunnie 和 Daniel 的意见改 demo
+- [ ] 做正式版（等 Yunnie 说开始）：先做不需要账号的部分（Next.js 工程、搬 `src/core` 和页面、接口、数据库结构），再接 Supabase 和 Claude API
+- [ ] 起草阶段 3 的 Alpha 说明、任务清单和 AI 工具反思
 - [ ] 评测文件挑好后，预标标准答案、起草问答题
 
 **Yunnie**
 
 - [ ] 看 demo，提修改意见；放一份新招股书进去试一次（demo 还没有用真实账号分析过）
-- [ ] 开个人 Claude 套餐（要选带 API 额度的），在 Console 里建 API key
-- [ ] 确认 #6、#9、#10、#11、#14、#16、#18
+- [ ] 把 demo 分享给 Daniel：网页右上角 Share，按邮箱邀请
+- [ ] 开个人 Claude 套餐（要选带 API 额度的），在 Console 里建 API key；正式版还要 Supabase 和 Vercel 账号
+- [ ] 确认 #6、#9、#10、#11、#14
 - [ ] 挑 5 份评测用的港股招股书（怎么挑见 `eval/README.md`「挑招股书的建议」）
 
 **Daniel（demo 完成后）**
@@ -134,6 +143,7 @@ Demo 做好了，在 `feat/demo` 分支的 `apps/demo/`：打开网页，看三�
 
 | 日期 | 谁 | 内容 |
 | --- | --- | --- |
+| 2026-12-27 | Yunnie | 定下正式版的技术栈（#16），同意合并 PR #3、#4、#5（#18）；技术规格和架构图从「建议」改为「已定」；补好别人打开分享的 demo 时的三处问题 |
 | 2026-12-27 | Yunnie | 按第四轮核对和第二轮页面评审改完 demo，开 PR #5；周转天数的检查改为按全年判断；写金融复核清单（`docs/03-demo/finance-review.md`）；技术规格中英文和架构图按 demo 重写，正式版的技术栈标明是建议；`eval/README.md` 按 demo 的经验修改 |
 | 2026-12-26 | Yunnie | 接管项目；试解析真实招股书，直接做出 demo（`apps/demo/`），用新招股书核对四轮；更新分工、待确认事项的负责人和下一步，新增 #16–#18、`docs/03-demo/` |
 | 2026-12-23 | Yunnie | 评测集前期改为 5 份，标准答案改为 Claude 预标、人工逐行复核，问答题目改为 Claude 起草、人工修改审核；技术规格同步修改 |

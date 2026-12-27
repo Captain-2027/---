@@ -42,9 +42,9 @@ Code does the reading and the checking. Claude is called for the six questions a
 
 ## Demo and Production
 
-The demo (`apps/demo`) runs the whole flow without a server. The production column is a proposal and still needs Yunnie’s decision (STATUS #16): it replaces the Python backend, the workers and Redis of the first draft, because the demo showed that the browser can do their work with the same code.
+The demo (`apps/demo`) runs the whole flow without a server. The production column is decided (Dec 27, Yunnie, STATUS #16) and not built yet. It replaces the Python backend, the workers and Redis of the first draft, because the demo showed that the browser can do their work with the same code.
 
-| Layer | Demo (built) | Production (proposed) | Why |
+| Layer | Demo (built) | Production (decided, not built yet) | Why |
 | --- | --- | --- | --- |
 | Frontend | React 18, one page built with esbuild | Next.js on Vercel, same components | Screens and wording are settled in the demo |
 | Reading, page selection, proof, ratios | TypeScript in `src/core`, shared by the page and Node scripts | The same files as a package | One implementation, one set of tests |
@@ -59,7 +59,7 @@ The demo (`apps/demo`) runs the whole flow without a server. The production colu
 | Hosting | A private page on claude.ai, or `npm run dev` | US or Singapore region | Hong Kong is not on Anthropic’s supported regions list, and the policy also depends on where users are |
 | Market data (stretch) | None | Futu OpenAPI LV1, free real-time HK quotes for overseas users | A redistribution licence is needed before public launch |
 
-## API Design (production, proposed)
+## API Design (production)
 
 JSON over HTTPS. All routes require a signed-in user; every filing belongs to that user’s workspace.
 
@@ -97,6 +97,7 @@ The MVP runs on the smallest budget that proves the core flow; broad user demand
 - **Dec 21, Daniel:** estimated cost first, then Approve; market data only from free sources and later moved to stretch; no news; services that call Claude run in a US or Singapore region, and pilot users are recruited in the US.
 - **Dec 22, Yunnie:** Sonnet 5.6 instead of 5.5 at the same price; the API key comes from Yunnie’s account; no OCR and no vector model in the MVP; files on Supabase Storage.
 - **Dec 26, Yunnie:** takes over the project; the demo comes first and needs no deployment; basic needs first, the rest in phase 2.
+- **Dec 27, Yunnie:** production is all TypeScript (Next.js and Supabase), without the Python backend, the workers and Redis of the first draft.
 
 **Feature priorities.** Metrics Mover: lifts a business metric. Customer Request: users asked for it, and it keeps their trust. Delight: users did not know to ask for it.
 

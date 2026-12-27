@@ -407,7 +407,7 @@ function Investors({ doc }: { doc: Doc }) {
             {others.length > 0 && (
               <div className="also"><p>{w.alsoIn}</p><ul>{others.map((s, n) => { const f = ix!.names[s.code]; return <li key={n}><a href={f?.sample ? `#${s.code}-money` : `${f?.url}#page=${s.p}`} {...(f?.sample ? {} : { target: "_blank", rel: "noreferrer" })}>{filingName(s.code)}</a><span>{s.code}</span><span>{b.amountText(s.amount)}</span><span>{s.pct}</span></li>; })}</ul></div>
             )}
-            {same && word && <div className="yn"><span role="status">{word.v === "yes" ? w.confirmed : `${w.split} ${word.id}`}</span><button type="button" className="txt" onClick={() => say(null)}>{w.undo}</button></div>}
+            {same && word && <div className="yn"><span role="status">{word.v === "yes" ? w.confirmed : `${w.split} ${word.id}`}{word.here && <> <small>{w.hereOnly}</small></>}</span><button type="button" className="txt" onClick={() => say(null)}>{w.undo}</button></div>}
             {same && !word && others.length > 0 && <div className="yn"><p>{air(w.sameAsk(n, same.zh && b.zh ? shortZh(same.zh) : x.short))}</p><button type="button" onClick={() => say("yes")}>{w.same}</button><button type="button" onClick={() => say("no")}>{w.notSame}</button></div>}
             {ix && same && !others.length && !word && <p className="full">{w.only}</p>}
             {!x.group && !!m?.maybe.length && <p className="full">{w.maybe}{b.zh ? "：" : ": "}{m.maybe.slice(0, 3).map((e) => (e.zh && b.zh ? e.zh : e.name)).join(b.zh ? "；" : "; ")}</p>}

@@ -1,0 +1,66 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  :root { --line:#c8c6bf; --text:#1f1f1f; --sub:#555; --blue:#2f6fd6; --bluefill:#dfe8f4; --grey:#eeeeec; }
+  html,body { margin:0; background:#fff; }
+  body { width:1344px; height:1024px; position:relative; font-family:Inter, Arial, sans-serif; color:var(--text); }
+  .title { position:absolute; left:42px; top:28px; font-size:26px; font-weight:600; letter-spacing:-0.2px; }
+  .box { position:absolute; box-sizing:border-box; border:2px solid var(--line); border-radius:14px; background:#fff; padding:0 10px;
+         display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; }
+  .box b { font-size:23px; font-weight:600; margin-bottom:6px; }
+  .box span { font-size:18.5px; color:var(--sub); line-height:1.42; }
+  .claude { border:3px solid var(--blue); background:var(--bluefill); }
+  .dashed { border:2px dashed #a9a79f; }
+  .group { position:absolute; left:42px; width:1260px; box-sizing:border-box; border:2px solid var(--line); border-radius:16px; background:var(--grey); }
+  .gt { position:absolute; left:28px; top:17px; font-size:21px; font-weight:600; }
+  .gt span { font-weight:400; color:var(--sub); font-size:19px; margin-left:10px; }
+  .label { position:absolute; font-size:18.5px; color:var(--sub); }
+  .legend { position:absolute; top:966px; font-size:19px; display:flex; align-items:center; gap:14px; }
+  .sw { width:32px; height:22px; box-sizing:border-box; border-radius:6px; }
+  svg { position:absolute; left:0; top:0; }
+</style></head>
+<body>
+  <div class="title">Claude is called in three places; code reads the PDF and proves every answer</div>
+
+  <div class="box" style="left:42px;top:88px;width:1260px;height:94px">
+    <b>Web page</b><span>add a PDF · see the cost, approve · six questions · source page · ask · confirm investors</span></div>
+
+  <div class="group" style="top:240px;height:286px"><div class="gt">Analysis of one filing<span>one TypeScript core for the browser and a server</span></div></div>
+  <div class="box" style="left:66px;top:300px;width:222px;height:168px"><b>Read</b><span>text with positions, sideways tables turned upright, names in Chinese and English</span></div>
+  <div class="box" style="left:314px;top:300px;width:222px;height:168px"><b>Find pages</b><span>chapters from bookmarks, then the pages for each task</span></div>
+  <div class="box claude" style="left:562px;top:300px;width:222px;height:168px"><b>Six tasks</b><span>JSON with page and quote, in Chinese and English<br>Sonnet 5.6</span></div>
+  <div class="box" style="left:810px;top:300px;width:222px;height:168px"><b>Prove</b><span>find each quote and table row on its page; add up totals</span></div>
+  <div class="box" style="left:1058px;top:300px;width:220px;height:168px"><b>Calculate</b><span>ratios, 11 checks,<br>headlines,<br>investor IDs</span></div>
+  <div class="label" style="left:349px;top:484px;width:400px;text-align:center">nothing is sent before the user approves</div>
+
+  <div class="group" style="top:578px;height:222px"><div class="gt">Follow-up question<span>uses the pages already read</span></div></div>
+  <div class="box claude" style="left:66px;top:636px;width:284px;height:140px"><b>Choose chapters</b><span>and the words to look for<br>Haiku 5.5</span></div>
+  <div class="box" style="left:376px;top:636px;width:284px;height:140px"><b>Find pages</b><span>search those chapters;<br>no vector model</span></div>
+  <div class="box claude" style="left:686px;top:636px;width:284px;height:140px"><b>Answer</b><span>page and quote for each fact<br>Sonnet 5.6</span></div>
+  <div class="box" style="left:996px;top:636px;width:282px;height:140px"><b>Prove</b><span>the same check<br>as above</span></div>
+
+  <div class="box" style="left:42px;top:852px;width:608px;height:88px"><b>Demo: the reader’s browser</b><span>their PDFs and answers stay on their machine</span></div>
+  <div class="box dashed" style="left:694px;top:852px;width:608px;height:88px"><b>Production: Supabase</b><span>PDFs, answers, investor IDs, login</span></div>
+
+  <div class="legend" style="left:42px"><div class="sw" style="border:3px solid var(--blue);background:var(--bluefill)"></div>calls Claude</div>
+  <div class="legend" style="left:240px"><div class="sw" style="border:2px dashed #a9a79f"></div>planned, not built yet</div>
+
+  <svg width="1344" height="1024" viewBox="0 0 1344 1024">
+    <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8f8d85"/></marker></defs>
+    <g stroke="#8f8d85" stroke-width="2" fill="none" marker-end="url(#a)">
+      <line x1="672" y1="182" x2="672" y2="238"/>
+      <line x1="288" y1="384" x2="312" y2="384"/>
+      <line x1="536" y1="384" x2="560" y2="384"/>
+      <line x1="784" y1="384" x2="808" y2="384"/>
+      <line x1="1032" y1="384" x2="1056" y2="384"/>
+      <line x1="672" y1="526" x2="672" y2="576"/>
+      <line x1="350" y1="706" x2="374" y2="706"/>
+      <line x1="660" y1="706" x2="684" y2="706"/>
+      <line x1="970" y1="706" x2="994" y2="706"/>
+      <line x1="346" y1="800" x2="346" y2="850"/>
+      <line x1="998" y1="800" x2="998" y2="850" stroke-dasharray="7 6"/>
+    </g>
+    <line x1="542" y1="292" x2="542" y2="476" stroke="#1f1f1f" stroke-width="2" stroke-dasharray="5 6"/>
+  </svg>
+</body></html>

@@ -369,7 +369,7 @@ th small,h2 small{display:block;font:400 13px/1.3 var(--sans);color:var(--soft)}
 .yn p{flex-basis:100%;font:600 16px/1.5 var(--serif)}
 .yn button{min-height:44px;padding:0 18px;border:2px solid var(--ink);font-weight:700;font-size:15px;white-space:nowrap}
 .yn button:not(.txt):hover{background:var(--ink);color:var(--paper)}
-.yn span{font-weight:700;font-size:15px}
+.yn span{font-weight:700;font-size:15px}.yn small{margin-left:4px;font-size:14px;font-weight:400}
 .yn .txt{border:0;background:none;color:inherit;padding:0;font-weight:400}
 .hold th small{margin-top:2px;line-height:1.5}
 .hold tbody th{font:600 16px/1.35 var(--serif)}

@@ -39,7 +39,7 @@
 
 - `docs/STATUS.md`：项目的最新状态，唯一的准
 - `docs/01-proposal/`：阶段 1 提案（中英文）
-- `docs/02-tech-spec/`：阶段 2 技术规格（中英文和架构图）
+- `docs/02-tech-spec/`：阶段 2 技术规格（中英文和架构图；图由 `architecture.html` 截成）
 - `docs/03-demo/`：demo 的说明、核对记录和给 Daniel 的复核清单
 - `apps/demo/`：demo 的代码、提示词和样例答案。测试：`npm test && npm run typecheck`；改了样例答案或提示词，再跑 `npm run samples`
 - `eval/`：评测集；标注格式见 `eval/README.md`

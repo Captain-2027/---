@@ -81,7 +81,7 @@ export function PageView({ doc, n, boxes, id, go, whole = false, near = false, l
         {shown && <img src={shown.pic.url} alt={u.w.page(shown.n)} />}
         <div className="marks" ref={marks} />
       </div>
-      {bad === n && <div className="blank"><p>{fallback ? u.w.pageReads : u.w.pageFail}</p>{fallback && <blockquote lang="en">{fallback}</blockquote>}<button type="button" className="txt" onClick={() => { setBad(null); setTries(tries + 1); }}>{u.w.retry}</button></div>}
+      {bad === n && <div className="blank"><p>{fallback ? u.w.pageReads : u.w.pageFail}</p>{fallback && <blockquote lang="en">{fallback}</blockquote>}{doc.A.filing.url && <a className="txt" href={`${doc.A.filing.url}#page=${n}`} target="_blank" rel="noreferrer">{u.w.officialPage(n)}</a>}<button type="button" className="txt" onClick={() => { setBad(null); setTries(tries + 1); }}>{u.w.retry}</button></div>}
       {slow && !ready && bad !== n && <p className="slow" role="status">{u.w.loadingPage}</p>}
     </div>
   );
