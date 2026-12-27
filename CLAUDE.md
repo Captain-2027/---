@@ -38,3 +38,4 @@
 - `docs/STATUS.md`：项目的最新状态，唯一的准
 - `docs/01-proposal/`：阶段 1 提案（中英文）
 - `docs/02-tech-spec/`：阶段 2 技术规格（中英文和架构图）
+- `eval/`：评测集；标注格式见 `eval/README.md`
