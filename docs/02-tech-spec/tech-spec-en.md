@@ -83,7 +83,7 @@ JSON over HTTPS. All routes require a signed-in user; every filing belongs to th
 The repository is set up so that Claude Code can build, test and review most of the product, with humans approving every merge.
 
 - **Where things are:** `CLAUDE.md` holds the working rules, `docs/STATUS.md` the current state and next steps, `docs/03-demo/README.md` the map of the code. An agent that reads these three can take over.
-- **One command each:** `npm test` (103 tests, a few seconds), `npm run typecheck`, `npm run samples` (downloads the sample filings, parses them and proves every stored answer), `npm run dev`.
+- **One command each:** `npm test` (104 tests, a few seconds), `npm run typecheck`, `npm run samples` (downloads the sample filings, parses them and proves every stored answer), `npm run dev`.
 - **Prompts as code:** every prompt is a file in `apps/demo/prompts/`; the shape of each answer is in `src/core/schema.ts`.
 - **Test on new filings:** `data/filings.json` lists 34 public filings. A change to a prompt or to the page rules is tried on filings outside the samples, and only rules that hold for every filing are kept. Results of each round are in `docs/03-demo/checks/`.
 - **Eval:** the hand-checked set in `eval/` will score figures, citations and investor matching, so an agent can tell whether a change helped.

@@ -83,7 +83,7 @@ HTTPS 上的 JSON。所有接口需要登录，每份文件都只属于该用户
 代码库的设置让 Claude Code 能完成大部分开发、测试和审查工作，每次合并都由人批准。
 
 - **东西在哪：** `CLAUDE.md` 写工作规则，`docs/STATUS.md` 写现状和下一步，`docs/03-demo/README.md` 是代码地图。agent 读完这三份就能接手。
-- **每件事一条命令：** `npm test`（103 项，几秒）、`npm run typecheck`、`npm run samples`（下载样例、解析、证明每条存好的回答）、`npm run dev`。
+- **每件事一条命令：** `npm test`（104 项，几秒）、`npm run typecheck`、`npm run samples`（下载样例、解析、证明每条存好的回答）、`npm run dev`。
 - **提示词即代码：** 每个提示词是 `apps/demo/prompts/` 里的一个文件，回答的格式在 `src/core/schema.ts`。
 - **用新招股书试：** `data/filings.json` 列了 34 份公开招股书。改了提示词或选页规则，要在样例以外的招股书上试，只留对所有招股书都成立的规则。每轮结果在 `docs/03-demo/checks/`。
 - **评测：** `eval/` 里人工核对过的标准答案会给数字、引用和投资人匹配打分，agent 能判断改动是否有效。

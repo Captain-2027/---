@@ -132,13 +132,19 @@ export type Flag = {
 export const LIMITS = {
   margin: { watch: 2, high: 5 },          // points of gross margin lost against the year before
   oneoff: { watch: 20, high: 50 },        // % of profit before tax: either way, and from gains
+  // Turnover days follow the season, so those of a part year can only call for a look; a warning rests on a full year.
   receivables: { watch: 90, high: 150 },  // days
-  inventories: { watch: 20, high: 50, days: 10 }, // % more turnover days than a year before, or than in the last full year; fewer than ten days more do not count
+  inventories: { watch: 20, high: 50, days: 10 }, // % more turnover days than in the year before; fewer than ten days more do not count
   customers: { watch: 30, high: 50, single: 30 }, // % of revenue: five largest, five largest, largest
   suppliers: { watch: 50, high: 70, single: 50 }, // % of purchases; makers of goods often buy from few
 };
 const over = (v: number | null | undefined, l: { watch: number; high: number }): Level =>
   v === null || v === undefined ? "unknown" : v >= l.high ? "high" : v >= l.watch ? "watch" : "clear";
+/** The level of a full year, raised to "watch" if the part year after it is over the limit. */
+const season = (year: number | null | undefined, part: number | null | undefined, l: { watch: number; high: number }): Level => {
+  const a = over(year, l), b = over(part, l);
+  return a === "high" || a === "watch" ? a : b === "high" || b === "watch" ? "watch" : a === "unknown" ? b : a;
+};
 
 type WithC = { c?: number };
 type Trade = Raw["revenue"]["customers"];
@@ -195,11 +201,10 @@ export function flags(raw: Partial<Raw>): Flag[] {
     const once = oneoff(S), big = [once[y]?.value, once[h]?.value].filter((x): x is number => x != null), gain = Math.max(0, ...big);
     out.push({ key: "oneoff", unit: "%", points: once, level: gain >= LIMITS.oneoff.high ? "high" : big.some((x) => Math.abs(x) >= LIMITS.oneoff.watch) ? "watch" : "clear" });
     const rd = R.find((r) => r.key === "receivable_days")?.points ?? [];
-    out.push({ key: "receivables", unit: "days", level: over(rd[last]?.value ?? rd[y]?.value, LIMITS.receivables), points: rd });
+    out.push({ key: "receivables", unit: "days", level: season(rd[y]?.value, rd[h]?.value, LIMITS.receivables), points: rd });
     const id = R.find((r) => r.key === "inventory_days")?.points ?? [];
     const more = (i: number, j: number) => { const a = id[i]?.value, b = id[j]?.value; return a == null || !b ? null : a - b < LIMITS.inventories.days ? 0 : round((a / b - 1) * 100); };
-    const mores = [more(y, prior(S, y)), more(h, y)].filter((x): x is number => x !== null);
-    if (id.length) out.push({ key: "inventories", unit: "days", level: over(mores.length ? Math.max(...mores) : null, LIMITS.inventories), points: id });
+    if (id.length) out.push({ key: "inventories", unit: "days", level: season(more(y, prior(S, y)), more(h, y), LIMITS.inventories), points: id });
   }
   if (raw.revenue?.customers.top5.length) out.push(share("customers", raw.revenue.customers));
   if (raw.revenue?.suppliers.top5.length) out.push(share("suppliers", raw.revenue.suppliers));

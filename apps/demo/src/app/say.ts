@@ -1,6 +1,6 @@
 import type { Raw, Split } from "../core/schema.ts";
 import type { Flag, Point } from "../core/metrics.ts";
-import { latestPart, latestYear, line, prior, printed, refs } from "../core/metrics.ts";
+import { LIMITS, latestPart, latestYear, line, prior, printed, refs } from "../core/metrics.ts";
 import { inMillion, num } from "../core/num.ts";
 import type { Book, Fig, Seg } from "./book.ts";
 import type { View } from "./i18n.ts";
@@ -176,13 +176,15 @@ function turn(f: Flag, b: Book): Point | undefined {
   if (f.key === "loss" || f.key === "cash") return Y && Y.value! < 0 ? Y : P.at(-1);
   // gains first: they can make a profit look better than it is
   if (f.key === "oneoff") return [Y, H].filter((x) => !!x).sort((x, y) => Number(y!.value! > 0) - Number(x!.value! > 0) || Math.abs(y!.value!) - Math.abs(x!.value!))[0];
+  if (f.key === "receivables") return Y && Y.value! >= LIMITS.receivables.watch ? Y : P.at(-1);
   if (f.key === "inventories") return stock(f, b)?.to;
   return P.at(-1);
 }
-/** Turnover of inventories in days: the larger of the two rises the check looks at. */
+/** Turnover of inventories in days: the rise of the latest year if it is over the limit, else the larger of the two rises the check looks at. */
 function stock(f: Flag, b: Book): { from: Point; to: Point } | null {
   const pair = (i: number, j: number) => { const to = has(f, i, b), from = has(f, j, b); return to && from && from.value ? [{ from, to, up: to.value! / from.value }] : []; };
-  return [...pair(b.y, b.S ? prior(b.S, b.y) : -1), ...pair(b.h, b.y)].sort((x, y) => y.up - x.up)[0] ?? null;
+  const [year] = pair(b.y, b.S ? prior(b.S, b.y) : -1), [part] = pair(b.h, b.y);
+  return year && (!part || year.up >= part.up || year.up >= 1 + LIMITS.inventories.watch / 100) ? year : part ?? null;
 }
 const days = (p: Point, b: Book): Fig => ({ t: daysText(p.value!, b.lang), at: p.refs });
 const share1 = (p: Point): Fig => ({ t: `${Math.abs(p.value!).toFixed(1)}%`, at: p.refs });

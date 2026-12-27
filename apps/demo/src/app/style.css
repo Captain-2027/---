@@ -309,9 +309,9 @@ th small,h2 small{display:block;font:400 13px/1.3 var(--sans);color:var(--soft)}
 .checks{margin-top:8px}
 .checks thead th+th{width:17%}.checks thead th:last-child{width:14%}
 .checks td small{display:block;font:400 13px/1.4 var(--sans);color:var(--soft);white-space:nowrap}
-.checks tbody th small{line-height:1.5;margin-top:2px;padding-right:1em}
+.checks tbody th small{line-height:1.5;margin-top:2px;padding-right:1em;text-wrap:balance}
 .checks .lv{font:400 15px/1.2 var(--sans)}
-.checks .lv span{position:relative;display:inline-block;padding-bottom:6px;margin-bottom:-6px}
+.checks .lv span{position:relative;display:inline-block;text-wrap:balance;padding-bottom:6px;margin-bottom:-6px}
 .checks .high .lv{font-weight:700;color:var(--red)} .checks .watch .lv{font-weight:700}
 .checks .clear .lv,.checks .unknown .lv{color:var(--soft)}
 .checks .clear th[scope=row] span,.checks .unknown th[scope=row] span{color:var(--soft)}

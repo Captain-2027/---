@@ -68,12 +68,20 @@ test("cash and deposits against loans due within a year; then current assets aga
   assert.equal(level("equity", S(p, { total_equity: ["5", "5", "(5)"] })), "high");
 });
 
-test("inventories: 20% more days is watched, 50% is high, against the year before or the last full year", () => {
+test("receivables: a full year of 150 days is high; a part year over the limit is watched", () => {
+  const rec = (a: number, b: number, c: number) => S({ revenue: ["365,000", "365,000", "182,500", "182,500"], profit: ["1", "1", "1", "1"] }, { receivables: [a, b, c].map((n) => n.toLocaleString("en-US")) });
+  assert.equal(level("receivables", rec(50_000, 50_000, 50_000)), "clear");
+  assert.equal(level("receivables", rec(160_000, 160_000, 50_000)), "high", "the full year decides");
+  assert.equal(level("receivables", rec(50_000, 50_000, 250_000)), "watch");
+});
+
+test("inventories: 20% more days than the year before is watched; 50% is high in a full year, while a part year only calls for a look", () => {
   const inv = (a: number, b: number, c: number) => S({ cost: ["(365,000)", "(365,000)", "(182,500)", "(182,500)"], profit: ["1", "1", "1", "1"] }, { inventories: [a, b, c].map((n) => n.toLocaleString("en-US")) });
   // days: first year on its closing balance, later ones on the mean of opening and closing
   assert.equal(level("inventories", inv(50_000, 50_000, 50_000)), "clear");
   assert.equal(level("inventories", inv(50_000, 72_000, 72_000)), "watch");
-  assert.equal(level("inventories", inv(50_000, 50_000, 120_000)), "high");
+  assert.equal(level("inventories", inv(50_000, 150_000, 150_000)), "high");
+  assert.equal(level("inventories", inv(50_000, 50_000, 120_000)), "watch", "stock built up for a season");
   assert.equal(level("inventories", S({ profit: ["1", "1", "1", "1"] })), undefined, "no stock, no check");
   // from three days to seven is twice as long and means nothing
   assert.equal(level("inventories", inv(3_000, 11_000, 11_000)), "clear");
