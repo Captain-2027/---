@@ -5,6 +5,10 @@ import { readNames, type Name } from "./names.ts";
 
 export type Filing = { pages: Page[]; chapters: Chapter[]; marks: { title: string; page: number }[]; names: Name[] };
 
+const han = (s: string) => (s.match(/[\u3400-\u9fff]/g)?.length ?? 0) > (s.match(/[a-z]/gi)?.length ?? 0);
+/** Is this the Chinese version of a filing? The page rules, the prompts and the proofs all read English. */
+export const inChinese = (texts: string[]) => texts.filter(han).length > texts.length / 2;
+
 /** Bookmarks with physical pages. `doc` is a pdf.js document (same API in Node and in the browser). */
 export async function readMarks(doc: any): Promise<{ title: string; page: number }[]> {
   const outline = (await doc.getOutline()) ?? [];

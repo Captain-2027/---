@@ -88,7 +88,10 @@ if (process.argv.includes("--single")) {
     files[k] = type[extname(f)] ? `data:${type[extname(f)]};base64,${readFileSync(f).toString("base64")}` : readFileSync(f, "utf8");
   }
   for (const f of ["investors.json", "cmaps.json"]) files[f] = readFileSync(join(DIST, f), "utf8");
-  put("single.html", shell(body(p, `<script>window.__FILES__=${JSON.stringify(files).replace(/</g, "\\u003c")}</script>\n`)));
+  // opened from a disk, perhaps without a network or in a mail or chat app: the fonts may come late, and without scripts it says what to do
+  const head = p.head.replace(/<link rel="stylesheet" href="([^"]+)">/, `<link rel="stylesheet" href="$1" media="print" onload="this.media='all'">`);
+  const help = `<noscript><p style="font:18px/1.8 system-ui;padding:24px">请把这个文件存到电脑上，用 Chrome、Edge 或 Safari 打开。<br>Save this file to a computer and open it in Chrome, Edge or Safari.</p></noscript>\n`;
+  put("single.html", shell(body({ ...p, head: head + help }, `<script>window.__FILES__=${JSON.stringify(files).replace(/</g, "\\u003c")}</script>\n`)));
   console.log(`dist/single.html: ${(statSync(join(DIST, "single.html")).size / 1048576).toFixed(1)} MB`);
 }
 
