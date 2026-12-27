@@ -43,3 +43,4 @@
 - `docs/03-demo/`：demo 的说明、核对记录和给 Daniel 的复核清单
 - `apps/demo/`：demo 的代码、提示词和样例答案。测试：`npm test && npm run typecheck`；改了样例答案或提示词，再跑 `npm run samples`
 - `eval/`：评测集；标注格式见 `eval/README.md`
+- `gh-pages` 分支：给所有人看的公开演示版，由 `build.ts --site` 生成，不要手改；怎么更新见 `docs/03-demo/README.md`

@@ -3,6 +3,7 @@ import type { FlagKey, Level, RatioKey } from "../core/metrics.ts";
 import type { Exempt } from "../core/schema.ts";
 import type { ChapterKey } from "../core/types.ts";
 import type { TaskKey } from "../core/select.ts";
+import type { Where } from "./files.ts";
 
 /** Every word the interface itself says. Content from the filing never passes through here. */
 export type View = "company" | "earns" | "results" | "watch" | "rivals" | "money";
@@ -10,9 +11,9 @@ export const VIEWS: View[] = ["company", "earns", "results", "watch", "rivals", 
 /** The task that fills each view; `results` and `company` also use others once they are there. */
 export const TASK_OF: Record<View, TaskKey> = { company: "profile", earns: "revenue", results: "statements", watch: "risks", rivals: "market", money: "deal" };
 
-/** Why Claude cannot be asked: `file` is the copy of the page that is opened from a disk. \u200b: a line may break here. */
-const offZh = (file: boolean): string => (file ? "这个文件连不上 Claude，上传和提问要在 claude.ai 上用" : "这里用不了 Claude：没有登录，或者页面是\u200b别人分享的");
-const offEn = (file: boolean): string => (file ? "This file cannot reach Claude. Upload and ask on claude.ai" : "Claude is off here: not signed in, or a shared page");
+/** Why Claude cannot be asked. The public copy never comes to ask. \u200b: a line may break here. */
+const offZh = (at: Where): string => (at === "file" ? "这个文件连不上 Claude，上传和提问要在 claude.ai 上用" : "这里用不了 Claude：没有登录，或者页面是\u200b别人分享的");
+const offEn = (at: Where): string => (at === "file" ? "This file cannot reach Claude. Upload and ask on claude.ai" : "Claude is off here: not signed in, or a shared page");
 
 const zh = {
   name: "招股书分析助手",
@@ -25,6 +26,9 @@ const zh = {
   next: "下一步", skip: "跳过", again: "再看一遍介绍", pick: "选一份招股书", samples: "示例已分析好，点开就能看", mine: "你分析过的只存在这个浏览器里", remove: "删除", removeSure: "再点一次删除", lostUpload: "这份分析没有保存，|请重新放入 PDF", notHere: "这里没有这份招股书，|请放入 PDF",
   drop: "放入 PDF", dropHint: "港股招股书\u200b英文版，点这里选", onlySamples: "只能看示例", noClaude: offZh, dropHere: "放在这里", pages: (n: number) => `${n} 页`,
   legal: "分析辅助工具，不构成投资建议",
+  /** What the public copy says of itself. */
+  open: "公开演示版", openText: "三份示例可以随便点。这里不能上传自己的 PDF，也不能问新问题。", openLegal: "公开演示版。分析由 AI 生成，可能有错，以招股书原文为准，不构成投资建议", common: (n: number) => `常问 ${n} 题`,
+  noFiling: "这里没有这份招股书，|先看示例", askPick: "常问的问题，|点开看答案", notShown: "演示版没有放这一页",
   change: "换一份", nextQ: "接着看", page: (n: number | string) => `第 ${n} 页`, printed: (s: string) => `页脚 ${s}`,
   source: "招股书原文", back: (n: number) => `回到第 ${n} 页`, near: "还原", whole: "整页", zoom: "放大", close: "关闭", prev: "上一页", nextPage: "下一页", chapters: "章节", official: "官方 PDF", officialPage: (n: number) => `在官方 PDF 里看第 ${n} 页`, also: (n: number) => `还用到第 ${n} 页`,
   loadingPage: "正在读这一页", pageFail: "这一页没有打开", pageReads: "这一页没有打开，原文是", openFail: "没有打开", goPage: "翻到哪一页",
@@ -65,12 +69,12 @@ const zh = {
   self: "本公司", others: "招股书没有写出同行的名字", size: "市场有多大", edge: "它的位置", noRivals: "招股书没有给出排名",
   uses: "募资用途", preipo: "上市前融资", control: "控制权", holders: "主要股东", before: "发售前", after: "发售后", investors: "基石投资者", amount: "认购金额", ofOffer: "占发售股份", noInvestors: "招股书没有列出基石投资者", holder: "现有股东", parts: (n: number) => `${n} 家合计`,
   alsoIn: "也投了", only: "在已收录的招股书里只出现这一次", sameAsk: (n: number, name: string) => (n > 1 ? `以上 ${n} 份招股书里的 ${name} 是同一家吗？` : `上面这份招股书里的 ${name} 是同一家吗？`), same: "是同一家", notSame: "不是", confirmed: "已确认是同一家", split: "已分开，记为新投资者", undo: "撤销", hereOnly: "只记在这个浏览器里", maybe: "可能同属一个集团", fresh: "新投资者，未编号", indexed: (n: number) => `对照了 ${n} 份 2026 年的招股书`,
-  generic: ["利润为什么变化？", "最大的客户是谁？", "募来的钱怎么花？"], ask: "问这份招股书", send: "提问", stop: "停止", thinking: "正在找相关页", writing: "正在看", fold: "收起", askOff: (file: boolean) => `${offZh(file)}。下面几个问题可以直接看。`, noAnswer: "没有答出来", noProof: "没有核对到原文",
+  generic: ["利润为什么变化？", "最大的客户是谁？", "募来的钱怎么花？"], ask: "问这份招股书", send: "提问", stop: "停止", thinking: "正在找相关页", writing: "正在看", fold: "收起", askOff: (at: Where) => `${offZh(at)}。下面几个问题可以直接看。`, noAnswer: "没有答出来", noProof: "没有核对到原文",
   proof: (n: number, ok: number, all: number) => `${n} 处引用都在原文找到，${ok === all ? `${all} 项加总全部吻合` : `${all} 项加总中有 ${all - ok} 项不吻合`}`,
   dropped: (n: number) => `${n} 条没有找到原文，已去掉`, odd: (xs: string[]) => `引用页上没有 ${xs.join("、")}`,
   reading: "正在读", read: (n: number, all: number) => `${n} / ${all} 页`,
   company: "公司", pagesN: "页数", chaptersN: "章节", cost: "费用", time: "时间", minutes: "几分钟", about: (s: string) => `约 ${s}`, costHint: "按 API 价估算。演示版用你自己的 Claude 额度。", agree: "同意并开始", cancel: "换一份",
-  badPdf: "这个文件|打不开", noText: "这份 PDF 是扫描件，|读不到文字", noChapters: "没有找到章节，|不像港股招股书", needClaude: (file: boolean) => `${offZh(file)}。示例可以直接看。`,
+  badPdf: "这个文件|打不开", noText: "这份 PDF 是扫描件，|读不到文字", noChapters: "没有找到章节，|不像港股招股书", needClaude: (at: Where) => `${offZh(at)}。示例可以直接看。`,
   chinese: "这是中文版，|请换成英文版", chineseWhy: "港股招股书都有英文版，分析结果有中文。A 股招股书还不支持。", findEnglish: "去披露易找英文版", noReader: "读 PDF 的程序没有下载到，|检查网络再试",
   wait: "排队中", running: "正在分析", doneOf: (n: number, all: number) => `已完成 ${n} / ${all}`, failed: "没有成功", retry: "再试一次", unfinished: "上次没有分析完", resume: "接着分析", denied: "没有得到使用 Claude 的许可", limited: "请求太多，过一会儿再试",
 };
@@ -86,6 +90,8 @@ const en: Words = {
   next: "Next", skip: "Skip", again: "Show the intro again", pick: "Choose a prospectus", samples: "The samples are already analysed. Open one to look around.", mine: "Your own are kept only in this browser", remove: "Delete", removeSure: "Click again to delete", lostUpload: "This analysis was not kept. Please add the PDF again", notHere: "This prospectus is not here. Add its PDF",
   drop: "Add a PDF", dropHint: "Hong Kong prospectus, English version", onlySamples: "Samples only", noClaude: offEn, dropHere: "Drop it here", pages: (n) => `${n} pages`,
   legal: "An aid for analysis. Not investment advice.",
+  open: "Public demo", openText: "Click anything in the three samples. Adding your own PDF and asking new questions are switched off here.", openLegal: "Public demo. The analysis is made by AI and can be wrong, so check it against the filing. Not investment advice.", common: (n) => `${n} questions`,
+  noFiling: "This prospectus is not here. Pick a sample", askPick: "Questions?|Open one", notShown: "This page is not in the demo",
   change: "Change filing", nextQ: "Next", page: (n) => `Page ${n}`, printed: (s) => `printed ${s}`,
   source: "The filing", back: (n) => `Back to page ${n}`, near: "Reset", whole: "Whole page", zoom: "Zoom in", close: "Close", prev: "Previous page", nextPage: "Next page", chapters: "Chapters", official: "Official PDF", officialPage: (n) => `See page ${n} in the official PDF`, also: (n) => `also uses page ${n}`,
   loadingPage: "Reading this page", pageFail: "This page did not open.", pageReads: "This page did not open. The passage reads:", openFail: "This did not open", goPage: "Go to page",
@@ -125,12 +131,12 @@ const en: Words = {
   self: "this company", others: "The filing does not name the rivals", size: "How big is the market", edge: "Where it stands", noRivals: "The filing gives no ranking",
   uses: "Use of proceeds", preipo: "Last rounds", control: "Control", holders: "Main shareholders", before: "Before", after: "After", investors: "Cornerstone investors", amount: "Amount", ofOffer: "of offer", noInvestors: "The filing lists no cornerstone investors", holder: "already a holder", parts: (n) => `${n} together`,
   alsoIn: "Also in", only: "Appears only here among the filings on record", sameAsk: (n, name) => `Is ${name} the same investor in ${n > 1 ? `these ${n} filings` : "that filing"}?`, same: "Yes, the same", notSame: "No", confirmed: "Confirmed as the same", split: "Separated as a new investor", undo: "Undo", hereOnly: "in this browser only", maybe: "May belong to one group", fresh: "New investor, no ID yet", indexed: (n) => `Checked against ${n} prospectuses from 2026`,
-  generic: ["Why did profit change?", "Who is the largest customer?", "How will the money be spent?"], ask: "Ask this prospectus", send: "Ask", stop: "Stop", thinking: "Finding the pages", writing: "Reading", fold: "Close", askOff: (file) => `${offEn(file)}. The questions below are ready to read.`, noAnswer: "No answer came back", noProof: "not found in the filing",
+  generic: ["Why did profit change?", "Who is the largest customer?", "How will the money be spent?"], ask: "Ask this prospectus", send: "Ask", stop: "Stop", thinking: "Finding the pages", writing: "Reading", fold: "Close", askOff: (at) => `${offEn(at)}. The questions below are ready to read.`, noAnswer: "No answer came back", noProof: "not found in the filing",
   proof: (n, ok, all) => `All ${n} references found in the filing. ${ok === all ? `All ${all} sums agree` : `${all - ok} of ${all} sums do not agree`}`,
   dropped: (n) => `${n} removed for lack of proof`, odd: (xs) => `${xs.join(", ")} not on the cited page`,
   reading: "Reading", read: (n, all) => `${n} of ${all} pages`,
   company: "Company", pagesN: "Pages", chaptersN: "Chapters", cost: "Cost", time: "Time", minutes: "a few minutes", about: (s) => `about ${s}`, costHint: "Estimated at API prices. This demo runs on your own Claude plan.", agree: "Agree and start", cancel: "Choose another",
-  badPdf: "This file does not open", noText: "This PDF is a scan without text", noChapters: "No chapters found. It does not look like a Hong Kong prospectus", needClaude: (file) => `${offEn(file)}. The samples are ready to read.`,
+  badPdf: "This file does not open", noText: "This PDF is a scan without text", noChapters: "No chapters found. It does not look like a Hong Kong prospectus", needClaude: (at) => `${offEn(at)}. The samples are ready to read.`,
   chinese: "This is the Chinese version.|Add the English one", chineseWhy: "Every Hong Kong prospectus has an English version, and the answers come in Chinese too. A-share prospectuses are not supported yet.", findEnglish: "Find the English version", noReader: "The PDF reader did not download.|Check the network and try again",
   wait: "Waiting", running: "Working", doneOf: (n, all) => `${n} of ${all} done`, failed: "Did not work", retry: "Try again", unfinished: "Not finished last time", resume: "Continue", denied: "Permission to use Claude was not given", limited: "Too many requests. Try again in a while.",
 };

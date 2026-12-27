@@ -8,9 +8,9 @@ import { VIEWS, words, type View } from "./i18n.ts";
 import type { Cover } from "./keep.ts";
 import { claude, nameOf, readFile, Refused, type Sample, type Upload } from "./live.ts";
 import { PageView } from "./source.tsx";
-import { alone, path } from "./files.ts";
+import { path, where } from "./files.ts";
 import { F, keyOf, Mark, phone, UiContext, type Pick } from "./ui.tsx";
-import { Text } from "./ask.tsx";
+import { askFirst, Text } from "./ask.tsx";
 
 export type SampleCard = { code: string; short: Loc; line: Loc; pages: number; chapters: number; cost: number };
 type Reading = { at: "reading"; n: number; all: number } | { at: "ready"; up: Upload } | { at: "error"; why: Refused["why"] | "openFail" | "noReader" };
@@ -18,13 +18,13 @@ type Reading = { at: "reading"; n: number; all: number } | { at: "ready"; up: Up
 const HKEX = "https://www1.hkexnews.hk/search/titlesearch.xhtml?lang=en";
 const usd = (n: number) => `US$${n.toFixed(2)}`;
 
-/** The way in: four steps that show how it works, then a prospectus to pick or a PDF to add. */
+/** The way in: four steps that show how it works, then a prospectus to pick or a PDF to add. A public copy has the prospectuses only. */
 export function Start({ lang, onLang, samples, mine, demo, seen, notice, failed, busy, onSeen, onOpen, onKnown, onAgree, onDrop }: {
   lang: Lang; onLang(): void; samples: SampleCard[]; /** Filings of the reader kept in this browser. */ mine: Cover[]; demo: Doc | null; seen: boolean;
   /** Why the address that was opened leads nowhere. */ notice: "lostUpload" | "notHere" | null; failed: string | null; busy: string | null;
   onSeen(v: boolean): void; onOpen(code: string, view?: View): void; /** Opens a file that was analysed before; false when it is new. */ onKnown(code: string): Promise<boolean>; onAgree(up: Upload, s: Sample): void; onDrop(code: string): void;
 }) {
-  const w = words[lang], [step, setStep] = useState(0), [read, setRead] = useState<Reading | null>(null), [over, setOver] = useState(false), [fn, setFn] = useState<Sample | null | undefined>(undefined);
+  const w = words[lang], [step, setStep] = useState(0), [read, setRead] = useState<Reading | null>(null), [over, setOver] = useState(false), [fn, setFn] = useState<Sample | null | undefined>(where === "site" ? null : undefined);
   const off = fn === null; // nothing here can send a filing to Claude, so none is asked for
   const job = useRef(0), head = useRef<HTMLHeadingElement>(null);
   useEffect(() => { let on = true; claude().then((f) => on && setFn(() => f)); return () => { on = false; job.current++; }; }, []);
@@ -43,10 +43,11 @@ export function Start({ lang, onLang, samples, mine, demo, seen, notice, failed,
   const drag = (on: boolean) => (e: React.DragEvent) => { if (![...e.dataTransfer.types].includes("Files")) return; e.preventDefault(); setOver(on && !off); };
   const go = (n: number) => { if (n > 3) onSeen(true); else { onSeen(false); setStep(n); } scrollTo(0, 0); head.current?.focus({ preventScroll: true }); };
   const mode = read ? "reads" : seen || notice ? "done" : "intro";
-  const title = read ? (read.at === "reading" ? w.readingIt : read.at === "ready" ? (fn === null ? w.signIn : w.agreeFirst) : w[read.why]) : notice ? w[notice] : seen ? w.pick : off && !step ? w.pickOnly : w.steps[step];
+  const title = read ? (read.at === "reading" ? w.readingIt : read.at === "ready" ? (fn === null ? w.signIn : w.agreeFirst) : w[read.why]) : notice ? (off ? w.noFiling : w[notice]) : seen ? w.pick : off && step === 0 ? w.pickOnly : off && step === 3 ? w.askPick : w.steps[step];
   // one input: in the box of the first step, in the row of covers, or on the card that says why a file was refused
   const input = <input type="file" id="pdf" name="pdf" accept="application/pdf,.pdf" onChange={(e) => { take(e.target.files?.[0]); e.target.value = ""; }} />;
-  const box = (kind: "drop" | "slot") => off ? <p className={`${kind} off`}><span>{w.onlySamples}<small>{w.noClaude(alone)}</small></span></p>
+  const box = (kind: "drop" | "slot") => where === "site" ? <p className="note"><b>{w.open}</b>{w.openText}</p>
+    : off ? <p className={`${kind} off`}><span>{w.onlySamples}<small>{w.noClaude(where)}</small></span></p>
     : <label className={`${kind}${over ? " on" : ""}`}><span>{over ? w.dropHere : w.drop}<small>{w.dropHint}</small></span>{input}</label>;
 
   return (
@@ -65,7 +66,7 @@ export function Start({ lang, onLang, samples, mine, demo, seen, notice, failed,
             {mode === "reads" && <button type="button" className="txt" onClick={() => { job.current++; setRead(null); }}>{w.cancel}</button>}
           </div>
         </div>
-        {mode !== "done" && <div className="sheet">{read ? <Card lang={lang} read={read} fn={fn} onAgree={onAgree} file={box("drop")} /> : <Step n={step} lang={lang} samples={samples} demo={demo} busy={busy} slot={box("slot")} onOpen={onOpen} />}</div>}
+        {mode !== "done" && <div className="sheet">{read ? <Card lang={lang} read={read} fn={fn} onAgree={onAgree} file={box("drop")} /> : <Step n={step} lang={lang} samples={samples} demo={demo} busy={busy} slot={where === "site" ? null : box("slot")} onOpen={onOpen} />}</div>}
       </section>
       {mode === "done" && mine.length > 0 && <Mine lang={lang} mine={mine} busy={busy} onOpen={onOpen} onDrop={onDrop} />}
       {mode === "done" && (
@@ -79,7 +80,7 @@ export function Start({ lang, onLang, samples, mine, demo, seen, notice, failed,
           {box("drop")}
         </section>
       )}
-      <p className="legal">{mode === "done" && <span>{w.samples}</span>}<span>{w.legal}</span></p>
+      <p className="legal">{mode === "done" && <span>{w.samples}</span>}<span>{where === "site" ? w.openLegal : w.legal}</span></p>
     </div>
   );
 }
@@ -120,7 +121,7 @@ function Card({ lang, read, fn, onAgree, file }: { lang: Lang; read: Reading; fn
         <div><dt>{w.time}</dt><dd className={nil}>{up ? w.minutes : "…"}</dd></div>
       </dl>
       {read.at === "reading" ? <div className="prog" role="progressbar" aria-valuemin={0} aria-valuemax={read.all || 1} aria-valuenow={read.n} aria-label={w.reading}><i style={{ width: `${read.all ? (read.n / read.all) * 100 : 0}%` }} /></div>
-        : fn === null ? <p className="needs">{w.needClaude(alone)}</p>
+        : fn === null ? <p className="needs">{w.needClaude(where)}</p>
         : <><button type="button" className="btn" disabled={!fn} onClick={() => up && fn && onAgree(up, fn)}>{w.agree}</button><p className="hint">{w.costHint}</p></>}
     </div>
   );
@@ -135,8 +136,8 @@ function Step({ n, lang, samples, demo, busy, slot, onOpen }: { n: number; lang:
   const [own, setOwn] = useState<Pick | null>(null), first = lines[0];
   const sel = own ?? (first ? { key: keyOf(first.at), at: first.at } : null), box = useRef<HTMLDivElement>(null);
   if (n === 0) return (
-    <div className="d1">
-      <button type="button" disabled={busy !== null} onClick={() => onOpen(s.code)} aria-label={loc(s.short, lang)}><img src={path(`covers/${s.code}.webp`)} alt="" width="450" height="600" /></button>
+    <div className={`d1${slot ? "" : " three"}`}>
+      {(slot ? [s] : samples).map((s) => <button type="button" key={s.code} disabled={busy !== null} onClick={() => onOpen(s.code)} aria-label={loc(s.short, lang)}><img src={path(`covers/${s.code}.webp`)} alt="" width="450" height="600" /></button>)}
       {slot}
     </div>
   );
@@ -152,7 +153,9 @@ function Step({ n, lang, samples, demo, busy, slot, onOpen }: { n: number; lang:
     const qa = demo.qa[0], r = qa[lang];
     // the first sentences are enough to show what an answer looks like
     const a = r ? r.a.split(lang === "zh" ? /(?<=。)/ : /(?<=\.) (?=[A-Z])/).slice(0, 2).join(lang === "zh" ? "" : " ") : "";
-    return <UiContext.Provider value={{ ...ui, sel: null, pick: () => {} }}><div className="d4" {...({ inert: "" } as object)}><p className="q1">{loc(qa.q, lang)}</p>{r && <Text a={a} at={r.at} />}</div></UiContext.Provider>;
+    // the question and its page tags open the filing with the whole answer
+    const go = () => { askFirst(loc(qa.q, lang)); onOpen(s.code); };
+    return <UiContext.Provider value={{ ...ui, sel: null, pick: go }}><div className="d4"><button type="button" className="q1" disabled={busy !== null} onClick={go}>{loc(qa.q, lang)}</button>{r && <Text a={a} at={r.at} />}</div></UiContext.Provider>;
   }
   const spot = sel ? placed(demo.A, sel.at)[0] : null, Y = b.period(b.y);
   return (

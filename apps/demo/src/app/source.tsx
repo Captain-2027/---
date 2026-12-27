@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { Box } from "../core/types.ts";
 import { air, type Book } from "./book.ts";
-import { type Doc, opens, type Picture, placed, printedAt } from "./doc.ts";
+import { beside, type Doc, opens, type Picture, placed, printedAt } from "./doc.ts";
 import { stroke } from "./mark.ts";
 import { calm, phone, useUi, type Pick } from "./ui.tsx";
 import { chapterTitle } from "./i18n.ts";
@@ -17,7 +17,9 @@ export function PageView({ doc, n, boxes, id, go, whole = false, near = false, l
   const u = useUi();
   const view = useRef<HTMLDivElement>(null), sheet = useRef<HTMLDivElement>(null), marks = useRef<HTMLDivElement>(null);
   const [shown, setShown] = useState<Shown | null>(null), [bad, setBad] = useState<number | null>(null), [slow, setSlow] = useState(false), [tries, setTries] = useState(0);
+  const absent = !!doc.only && !doc.only.includes(n);
   useEffect(() => {
+    if (absent) return setBad(n);
     let live = true;
     const wait = setTimeout(() => live && setSlow(true), 350);
     doc.picture(n).then(async (pic) => { if (!(await opens(pic.url))) throw new Error("picture"); return pic; })
@@ -81,7 +83,7 @@ export function PageView({ doc, n, boxes, id, go, whole = false, near = false, l
         {shown && <img src={shown.pic.url} alt={u.w.page(shown.n)} />}
         <div className="marks" ref={marks} />
       </div>
-      {bad === n && <div className="blank"><p>{fallback ? u.w.pageReads : u.w.pageFail}</p>{fallback && <blockquote lang="en">{fallback}</blockquote>}{doc.A.filing.url && <a className="txt" href={`${doc.A.filing.url}#page=${n}`} target="_blank" rel="noreferrer">{u.w.officialPage(n)}</a>}<button type="button" className="txt" onClick={() => { setBad(null); setTries(tries + 1); }}>{u.w.retry}</button></div>}
+      {bad === n && <div className="blank"><p>{absent ? u.w.notShown : fallback ? u.w.pageReads : u.w.pageFail}</p>{fallback && <blockquote lang="en">{fallback}</blockquote>}{doc.A.filing.url && <a className="txt" href={`${doc.A.filing.url}#page=${n}`} target="_blank" rel="noreferrer">{u.w.officialPage(n)}</a>}{!absent && <button type="button" className="txt" onClick={() => { setBad(null); setTries(tries + 1); }}>{u.w.retry}</button>}</div>}
       {slow && !ready && bad !== n && <p className="slow" role="status">{u.w.loadingPage}</p>}
     </div>
   );
@@ -123,6 +125,7 @@ export function Source({ doc, onClose }: { doc: Doc; onClose(): void }) {
   const spot = spots.find((s) => s.n === n), F = doc.A.filing, last = F.pages;
   const turn = (to: number) => { setTurned({ of: sel, n: Math.min(last, Math.max(1, to)) }); setList(false); };
   const ch = [...F.chapters].reverse().find((c) => n >= c.from && n <= c.to), said = caption(b, sel, n), label = F.labels[n - 1];
+  const before = beside(n, -1, last, doc.only), after = beside(n, 1, last, doc.only);
   const name = (c: typeof ch) => (c ? chapterTitle(c, u.lang) : "");
   const menu = useRef<HTMLDivElement>(null), opener = useRef<HTMLButtonElement>(null), was = useRef(false);
   useEffect(() => {
@@ -145,10 +148,10 @@ export function Source({ doc, onClose }: { doc: Doc; onClose(): void }) {
           {list && <ul>{F.chapters.map((c) => <li key={c.from + c.title}><button type="button" aria-current={c === ch ? "true" : undefined} onClick={() => turn(c.from)}><span>{name(c)}</span><span>{c.from}</span></button></li>)}</ul>}
         </div>
         <span className="turn">
-          <button type="button" aria-label={w.prev} disabled={n <= 1} onClick={() => turn(n - 1)}>‹</button>
-          <button type="button" aria-label={w.nextPage} disabled={n >= last} onClick={() => turn(n + 1)}>›</button>
+          <button type="button" aria-label={w.prev} disabled={!before} onClick={() => turn(before!)}>‹</button>
+          <button type="button" aria-label={w.nextPage} disabled={!after} onClick={() => turn(after!)}>›</button>
         </span>
-        <button type="button" className="txt" onClick={() => setWhole(!whole)}>{whole ? w.near : <><span className="wide">{w.whole}</span><span className="slim">{w.zoom}</span></>}</button>
+        {(!doc.only || doc.only.includes(n)) && <button type="button" className="txt" onClick={() => setWhole(!whole)}>{whole ? w.near : <><span className="wide">{w.whole}</span><span className="slim">{w.zoom}</span></>}</button>}
         <button type="button" className="txt x" onClick={onClose}>{w.close}</button>
       </div>
       <div className="as">

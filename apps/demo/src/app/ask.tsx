@@ -5,18 +5,23 @@ import { air } from "./book.ts";
 import type { Doc, Reply } from "./doc.ts";
 import { loc } from "./format.ts";
 import { answer, claude, type Sample } from "./live.ts";
-import { alone } from "./files.ts";
+import { where } from "./files.ts";
 import { keyOf, Page, tailAt, Tx, useUi } from "./ui.tsx";
 
 type Turn = { q: string; state: "find" | "write" | "done" | "off" | "fail"; text: string; reply?: Reply; error?: string };
+
+/** A question picked before its filing was open. It is answered as soon as the filing opens. */
+let first: string | null = null;
+export const askFirst = (q: string) => { first = q; };
 
 /** One question at a time under the answers. Prepared questions open at once; any other goes to Claude with the pages that fit it. */
 export function Ask({ doc, cite }: { doc: Doc; cite(add: Cite[]): number }) {
   const u = useUi(), { w, lang } = u, now = useRef(u);
   now.current = u;
-  const [turn, setTurn] = useState<Turn | null>(null), [q, setQ] = useState(""), [fn, setFn] = useState<Sample | null | undefined>(undefined);
+  const [turn, setTurn] = useState<Turn | null>(null), [q, setQ] = useState(""), [all, setAll] = useState(false), [fn, setFn] = useState<Sample | null | undefined>(undefined);
   const past = useRef<{ q: string; a: string }[]>([]), stop = useRef<AbortController | null>(null), box = useRef<HTMLInputElement>(null), out = useRef<HTMLDivElement>(null);
   useEffect(() => { let on = true; claude().then((f) => on && setFn(() => f)); return () => { on = false; stop.current?.abort(); }; }, []);
+  useEffect(() => { const q = first; first = null; if (q) send(q); }, []);
   // a prepared answer follows the language of the page; a live one was written in the language it was asked in
   const prepared = (t: string) => doc.qa.find((x) => Object.values(x.q).some((s) => same(s, t)));
   useEffect(() => { if (turn?.state === "done") { const p = prepared(turn.q); if (p?.[lang]) setTurn({ ...turn, q: loc(p.q, lang), reply: p[lang] }); } }, [lang]);
@@ -55,9 +60,10 @@ export function Ask({ doc, cite }: { doc: Doc; cite(add: Cite[]): number }) {
     }
   }
   const busy = turn?.state === "find" || turn?.state === "write";
+  const free = where !== "site"; // the public copy has the prepared questions only
   const list = doc.qa.length ? doc.qa.map((x) => loc(x.q, lang)) : fn ? w.generic : [];
   return (
-    <section className={`ask${turn ? " open" : ""}`} aria-label={w.ask}>
+    <section className={`ask${turn ? " open" : ""}${free ? "" : " set"}`} aria-label={w.ask}>
       {turn && (
         <div className="rep" ref={out}>
           <div className="rh"><h2>{turn.q}</h2>{busy ? <button type="button" className="txt" onClick={() => { stop.current?.abort(); }}>{w.stop}</button> : <button type="button" className="txt" onClick={() => { setTurn(null); box.current?.focus({ preventScroll: true }); }}>{w.fold}</button>}</div>
@@ -66,16 +72,16 @@ export function Ask({ doc, cite }: { doc: Doc; cite(add: Cite[]): number }) {
             {turn.state === "write" && !turn.text && <p className="wait">{w.writing}</p>}
             {turn.state === "write" && turn.text && <Text a={turn.text.replace(/\s*\[\d*\]?/g, "")} at={{}} />}
             {turn.state === "done" && turn.reply && <><Text a={turn.reply.a} at={turn.reply.at} />{!/\[\d+\]/.test(turn.reply.a) && told(turn.reply.a).length > 0 && <p className="wait lost">{w.noProof}</p>}</>}
-            {turn.state === "off" && <p className="wait">{w.askOff(alone)}</p>}
+            {turn.state === "off" && <p className="wait">{w.askOff(where)}</p>}
             {turn.state === "fail" && <p className="wait">{turn.error === "not_granted" ? w.denied : turn.error === "rate_limited" ? w.limited : w.noAnswer} <button type="button" className="txt" onClick={() => send(turn.q)}>{w.retry}</button></p>}
           </div>
         </div>
       )}
-      {list.length > 0 && <div className="sug">{list.map((s) => <button type="button" key={s} onClick={() => send(s)}>{s}</button>)}</div>}
-      <form onSubmit={(e) => { e.preventDefault(); if (!busy) send(q); }}>
+      {list.length > 0 && <div className={`sug${all ? " all" : ""}`}>{!free && <button type="button" className="fold" aria-expanded={all} onClick={() => setAll(!all)}>{w.common(list.length)}<i aria-hidden="true" /></button>}{list.map((s) => <button type="button" key={s} onClick={() => { setAll(false); send(s); }}>{s}</button>)}</div>}
+      {free && <form onSubmit={(e) => { e.preventDefault(); if (!busy) send(q); }}>
         <input id="question" name="question" ref={box} value={q} onChange={(e) => setQ(e.target.value)} autoComplete="off" enterKeyHint="send" maxLength={500} placeholder={w.ask} aria-label={w.ask} />
         <button disabled={busy}>{w.send}</button>
-      </form>
+      </form>}
     </section>
   );
 }
