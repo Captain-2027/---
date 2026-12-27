@@ -80,7 +80,7 @@ type Built = Awaited<ReturnType<typeof page>>;
 const body = (p: Built, before = "") => `${p.about}${p.look}<main id="app"></main>\n${before}<script>${p.js}</script>\n`;
 /** Outside claude.ai the fonts may come late or never: the page does not wait for them. */
 const patient = (look: string) => look.replace(/<link rel="stylesheet" href="([^"]+)">/, `<link rel="stylesheet" href="$1" media="print" onload="this.media='all'">`);
-const hint = (zh: string, en: string) => `<p style="font:18px/1.8 system-ui;padding:24px">${zh}<br>${en}</p>`;
+const hint = (first: string, then: string) => `<p style="font:18px/1.8 system-ui;padding:24px">${first}<br>${then}</p>`;
 /** What the host adds around the page. Only for looking at it here. */
 const shell = (x: string) => `<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light}body{margin:0;font:14px system-ui}img{max-width:100%}[hidden]{display:none!important}</style></head><body>${x}</body></html>`;
 
@@ -105,11 +105,12 @@ if (process.argv.includes("--single")) {
 }
 
 const flag = process.argv.find((a) => /^--site(=|$)/.test(a));
-if (flag) await site(flag.slice(7) || "https://captain-2027.github.io/---/");
+if (flag) await site(flag.slice(7) || "https://captain-2027.github.io/prospectus-assistant/");
 
 /**
  * The public copy. It holds the samples, the pages their answers refer to and the first page of every chapter, so that each
  * button leads somewhere. The filings themselves are not in it: for any other page it links to the PDF at the exchange.
+ * It opens in English, and so does what a chat app shows of the link.
  */
 async function site(at: string) {
   const to = join(DIST, "site");
@@ -130,10 +131,10 @@ async function site(at: string) {
   copyFileSync(join(DIST, "investors.json"), join(to, "investors.json"));
   copyFileSync(join(APP, "preview.png"), join(to, "preview.png"));
   put("site/.nojekyll", "");
-  const p = await page(cards, true), name = "招股书分析助手", what = "把几百页的港股招股书变成六个问题的答案，每个数字都能点开看原文。公开演示，三份示例。";
+  const p = await page(cards, true), name = "Prospectus Assistant", what = "Six answers from a Hong Kong prospectus of 400-plus pages. Click any figure to see it on its page. Public demo with three samples, in English and Chinese.";
   const icon = encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path fill="#121211" d="M0 0h32v32H0z"/><path fill="#f3ff1f" d="m5 13 22-3v10L5 22z"/></svg>');
   put("site/index.html", `<!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${name}</title>
 <meta name="description" content="${what}">
 <meta name="robots" content="noindex">
@@ -142,8 +143,8 @@ async function site(at: string) {
 <link rel="icon" href="data:image/svg+xml,${icon}">
 <style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 ${patient(p.look)}</head><body><main id="app"></main>
-<noscript>${hint("这个网页要用到 JavaScript，请打开后再看。", "This page needs JavaScript.")}</noscript>
-<script>onerror=function(){var a=document.getElementById("app");if(!a.firstChild)a.innerHTML=${JSON.stringify(hint("这个浏览器太旧，打不开这个网页。请用新版的 Chrome、Edge 或 Safari。", "This browser is too old for the page. Please use a recent Chrome, Edge or Safari."))}}</script>
+<noscript>${hint("This page needs JavaScript.", "这个网页要用到 JavaScript，请打开后再看。")}</noscript>
+<script>onerror=function(){var a=document.getElementById("app");if(!a.firstChild)a.innerHTML=${JSON.stringify(hint("This browser is too old for the page. Please use a recent Chrome, Edge or Safari.", "这个浏览器太旧，打不开这个网页。请用新版的 Chrome、Edge 或 Safari。"))}}</script>
 <script>${p.js}</script></body></html>
 `);
   console.log(`dist/site: ${(size(to) / 1048576).toFixed(1)} MB for ${at}`);

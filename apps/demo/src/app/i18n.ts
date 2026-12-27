@@ -91,7 +91,7 @@ const en: Words = {
   drop: "Add a PDF", dropHint: "Hong Kong prospectus, English version", onlySamples: "Samples only", noClaude: offEn, dropHere: "Drop it here", pages: (n) => `${n} pages`,
   legal: "An aid for analysis. Not investment advice.",
   open: "Public demo", openText: "Click anything in the three samples. Adding your own PDF and asking new questions are switched off here.", openLegal: "Public demo. The analysis is made by AI and can be wrong, so check it against the filing. Not investment advice.", common: (n) => `${n} questions`,
-  noFiling: "This prospectus is not here. Pick a sample", askPick: "Questions?|Open one", notShown: "This page is not in the demo",
+  noFiling: "This prospectus is not here. Pick a sample", askPick: "Questions?|Pick one", notShown: "This page is not in the demo",
   change: "Change filing", nextQ: "Next", page: (n) => `Page ${n}`, printed: (s) => `printed ${s}`,
   source: "The filing", back: (n) => `Back to page ${n}`, near: "Reset", whole: "Whole page", zoom: "Zoom in", close: "Close", prev: "Previous page", nextPage: "Next page", chapters: "Chapters", official: "Official PDF", officialPage: (n) => `See page ${n} in the official PDF`, also: (n) => `also uses page ${n}`,
   loadingPage: "Reading this page", pageFail: "This page did not open.", pageReads: "This page did not open. The passage reads:", openFail: "This did not open", goPage: "Go to page",

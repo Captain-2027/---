@@ -25,12 +25,13 @@ const parse = (): Route => {
   const [code, view, extra] = location.hash.slice(1).split("-");
   return /^(\d{5}|u[0-9a-f]{6,14})$/.test(code ?? "") ? { code, view: VIEWS.includes(view as View) ? (view as View) : "company", sheet: extra === "source" } : null;
 };
-/** A link can name its language: ?lang=en. */
+/** A link can name its language: ?lang=zh. Without one the public copy opens in English, the others in Chinese. */
 const named = new URLSearchParams(location.search).get("lang");
+const firstLang = (): Lang => { const l = named ?? store.get("lang"); return l === "en" || l === "zh" ? l : where === "site" ? "en" : "zh"; };
 const isSample = (c: string) => __SAMPLES__.some((s) => s.code === c);
 
 function App() {
-  const [lang, setLang] = useState<Lang>(() => ((named ?? store.get("lang")) === "en" ? "en" : "zh")), [route, setRoute] = useState<Route>(parse), [docs, setDocs] = useState<Record<string, Doc>>({}), [mine, setMine] = useState<Cover[]>([]);
+  const [lang, setLang] = useState<Lang>(firstLang), [route, setRoute] = useState<Route>(parse), [docs, setDocs] = useState<Record<string, Doc>>({}), [mine, setMine] = useState<Cover[]>([]);
   const [seen, setSeen] = useState(() => store.get("intro") === "seen"), [busy, setBusy] = useState<string | null>(null), [wash, setWash] = useState(false);
   // a sample whose data did not arrive, and an address nothing is kept for
   const [failed, setFailed] = useState<string | null>(null), [lost, setLost] = useState<string | null>(null);

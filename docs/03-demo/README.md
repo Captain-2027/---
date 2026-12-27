@@ -28,7 +28,7 @@ npm run dev       # 生成网页并打开 http://localhost:4173，约 1 分钟
 
 ## 公开演示
 
-给所有人看的版本，不用登录，任何人都能打开：<https://captain-2027.github.io/---/>。结尾加 `?lang=en` 就是英文。
+给所有人看的版本，不用登录，任何人都能打开：<https://captain-2027.github.io/prospectus-assistant/>。默认英文，右上角切中文；链接结尾加 `?lang=zh`，打开就是中文。
 
 - **能用的**：三份样例里的所有按钮，每份 5 道常问的题，中英文切换。投资人确认只记在各自的浏览器里。
 - **没有的**：上传 PDF、问新问题。这两样要用 Claude，只在 claude.ai 上有。
@@ -39,12 +39,15 @@ npm run dev       # 生成网页并打开 http://localhost:4173，约 1 分钟
 
 ```bash
 node src/pipeline/build.ts --site
-cd dist/site && git init -q -b gh-pages && git add -A && git commit -qm "demo：更新公开演示版" && git push -f https://github.com/Captain-2027/---.git gh-pages
+cd dist/site && git init -q -b gh-pages && git add -A && git commit -qm "demo：更新公开演示版" && git push -f "$(git -C ../.. remote get-url origin)" gh-pages
 ```
 
-第一次要由仓库的主人打开 GitHub Pages：Settings → Pages → Source 选 Deploy from a branch → Branch 选 `gh-pages` 和 `/ (root)` → Save。
+第一次要由仓库的主人（Daniel）做两步，按顺序来：
 
-仓库改名后，公开链接会跟着变，旧链接打不开。改名后用 `--site=https://…/`（新地址）重新生成，聊天软件里的预览图要用完整地址。
+1. **改仓库名**：Settings → General → Repository name 改成 `prospectus-assistant` → Rename。旧的仓库链接和本地的 git 会自动跳到新名字。
+2. **打开 GitHub Pages**：Settings → Pages → Source 选 Deploy from a branch → Branch 选 `gh-pages` 和 `/ (root)` → Save。
+
+公开链接里带着仓库名，所以要先改名再发链接，发出去之后不要再改，否则旧链接打不开。如果地址真的变了，用 `--site=https://…/`（新地址）重新生成，因为聊天软件里的预览图要用完整地址。
 
 ## 给谁用，怎么用
 
@@ -143,9 +146,9 @@ node src/pipeline/check.ts 06157 --from=replies   # 列出找不到原文的条�
 
 - 三份样例的六屏、介绍的四步，在 1360、768、390、360 四种宽度下看过，浅色、深色、中文、英文都看过。
 - 走通的流程：上传、读文件、看费用、同意、分析、刷新后还在、再放同一份文件直接打开、删除；打不开的文件、扫描件、中文版招股书、不是招股书的文件；没有授权、请求太多、中途刷新后接着分析、没登录；别人打开分享的网页；断网和网络很慢时打开单文件版。用的是事先存好的回答。
-- 公开演示版：在电脑（中文、英文）和手机（中文）的宽度下，用程序把三份样例六屏的每个按钮都按了一遍，每一章、每一页都翻过，没有点了没反应的，也没有空白页。浏览器太旧或关了脚本时，会写明换什么浏览器打开。
+- 公开演示版：在电脑和手机的宽度下，中文、英文各一遍，用程序把三份样例六屏的每个按钮都按了一遍，每一章、每一页都翻过，没有点了没反应的，也没有空白页。浏览器太旧或关了脚本时，会写明换什么浏览器打开。
 - 让三个没参与制作的 Claude 分别从分析师、第一次用的散户和视觉的角度评审，共提了 24 条。没改的 3 条：「基石投资者」的名词解释（放第二期）；「警示」「留意」的图例（颜色和「看规则」已经说明）；介绍第二步的问题看起来能点（本来就能点）。
-- **没有验证的**：在 claude.ai 上用真实账号分析一份新招股书；多个人一起确认投资人时，结果能不能存下来；真的用另一个账号打开分享的网页；公开演示版在线上的样子（要等 GitHub Pages 打开）。
+- **没有验证的**：在 claude.ai 上用真实账号分析一份新招股书；多个人一起确认投资人时，结果能不能存下来；真的用另一个账号打开分享的网页；公开演示版在线上的样子（要等仓库改名、GitHub Pages 打开）。
 
 ## 第二期
 
