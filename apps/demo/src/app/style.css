@@ -98,6 +98,7 @@ svg.s.go{animation:draw .34s cubic-bezier(.5,.1,.2,1) backwards}
 .slot{border:2px dashed #121211;width:var(--c);aspect-ratio:3/4;display:grid;place-items:center;text-align:center;font-weight:700;position:relative;padding:0 10px}
 .slot:is(:hover,.on){background:var(--field);border-style:solid}
 .d1 .drop{width:min(380px,100%);height:240px;align-self:center}
+.err{flex-direction:column;gap:20px}.err .drop{flex:none}.err p:not(.drop){max-width:25em;font-size:16px;line-height:1.7;text-align:center;text-wrap:balance}.err .txt{display:flex;width:fit-content;margin:4px auto 0}
 /* step two: what is behind each question */
 .d3{display:grid;align-content:center;gap:12px;padding:26px clamp(24px,5vw,80px)}
 .d3 li+li{border-top:1px solid var(--rule)}
@@ -139,6 +140,9 @@ svg.s.go{animation:draw .34s cubic-bezier(.5,.1,.2,1) backwards}
 .drop:hover,.drop.on{background:#fff;border-style:solid}
 .d1 .drop:is(:hover,.on){background:var(--field)}
 :is(.drop,.slot) input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.off{pointer-events:none;border-color:#12121180}.off small{max-width:19em;margin:6px auto 0;padding:0 14px;line-height:1.55;text-wrap:balance}.slot.off small{padding:0 2px}
+:lang(zh) :is(.drop small,.slot small,.err p){word-break:keep-all;overflow-wrap:anywhere}
+@media(min-width:1024px){.done .off{grid-column:4}}
 :is(.drop,.slot):focus-within{outline:2px solid #121211;outline-offset:3px}
 .mine{padding:0 var(--pad) 22px}
 .mine ul{display:flex;gap:14px 40px;overflow-x:auto;scrollbar-width:none;padding-block:8px 2px}

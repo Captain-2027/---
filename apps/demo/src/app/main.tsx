@@ -9,6 +9,7 @@ import { Start, type SampleCard } from "./entry.tsx";
 import { TASK_OF, VIEWS, words, type View } from "./i18n.ts";
 import { covers, drop, take, type Cover } from "./keep.ts";
 import { analyse, reopen, type Run } from "./live.ts";
+import { alone } from "./files.ts";
 import { say } from "./say.ts";
 import { SECTION } from "./sections.tsx";
 import { Source } from "./source.tsx";
@@ -140,7 +141,7 @@ function Reader({ doc, view, sheet, lang, onLang, wash, onWashed, again, cite }:
             {state === "done" ? <Section doc={doc} /> : (
               <div className="hold-on" role="status">
                 <h1 className="ans" tabIndex={-1}>{state === "fail" ? why : state === "run" ? w.running : w.wait}</h1>
-                {state === "fail" ? <>{doc.error === "signed_out" && <p className="lead">{w.needClaude}</p>}<button type="button" className="btn" onClick={() => again?.()}>{doc.error === "unfinished" ? w.resume : w.retry}</button></>
+                {state === "fail" ? <>{doc.error === "signed_out" && <p className="lead">{w.needClaude(alone)}</p>}<button type="button" className="btn" onClick={() => again?.()}>{doc.error === "unfinished" ? w.resume : w.retry}</button></>
                   : <><div className="cells" aria-hidden="true">{VIEWS.map((v) => <i key={v} className={`s-${doc.state[TASK_OF[v]]}`} />)}</div><p className="lead">{w.doneOf(done, tasks.length)}</p></>}
               </div>
             )}

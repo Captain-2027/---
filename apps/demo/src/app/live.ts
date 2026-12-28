@@ -6,7 +6,7 @@ import { findQuote } from "../core/locate.ts";
 import { addZh, shortZh, zhName } from "../core/names.ts";
 import { cost } from "../core/price.ts";
 import { askPrompt, routePrompt, taskPrompt, type Lang, type Templates } from "../core/prompts.ts";
-import { readFiling, type Filing as Read } from "../core/read.ts";
+import { inChinese, readFiling, readMarks, type Filing as Read } from "../core/read.ts";
 import { mend, problems, SCHEMA } from "../core/schema.ts";
 import { search, splitAnswer } from "../core/search.ts";
 import { pick, TASKS, type TaskKey } from "../core/select.ts";
@@ -36,7 +36,7 @@ let got: Promise<Sample | null> | null = null;
 export const claude = (): Promise<Sample | null> => (got ??= Promise.resolve((globalThis as any).claude?.use?.("sample") ?? null).catch(() => null));
 
 export type Upload = { code: string; stock: string | null; name: string; zh: string; file: Blob; pdf: () => Promise<any>; read: Read; prompts: Partial<Record<TaskKey, string>>; cost: number };
-export class Refused extends Error { why: "badPdf" | "noText" | "noChapters"; constructor(why: Refused["why"]) { super(why); this.why = why; } }
+export class Refused extends Error { why: "badPdf" | "noText" | "noChapters" | "chinese"; constructor(why: Refused["why"]) { super(why); this.why = why; } }
 
 const breathe = () => new Promise<void>((ok) => { const c = new MessageChannel(); c.port1.onmessage = () => { c.port1.close(); ok(); }; c.port2.postMessage(0); });
 /** The prompt of one task, asked for in both languages, so that the page can change its language without asking again. */
@@ -45,6 +45,8 @@ const promptOf = (k: TaskKey, read: Read) => taskPrompt(tpl, k, pick(k, read.pag
 export async function readFile(file: File, data: ArrayBuffer, code: string, on: (n: number, all: number) => void, gone: () => boolean): Promise<Upload | null> {
   let pdf: any;
   try { pdf = await openPdf(data); } catch (e) { if ((e as Error).message === "pdf.js") throw e; throw new Refused("badPdf"); }
+  // the bookmarks tell it before 500 pages are read
+  if (inChinese((await readMarks(pdf).catch(() => [])).map((m) => m.title))) { pdf.destroy?.(); throw new Refused("chinese"); }
   let t = performance.now();
   const stop = {};
   let read: Read;
@@ -56,6 +58,7 @@ export async function readFile(file: File, data: ArrayBuffer, code: string, on: 
     });
   } catch (e) { pdf.destroy?.(); if (e === stop) return null; throw new Refused("badPdf"); }
   if (read.pages.filter((p) => p.items.length > 5).length < read.pages.length * 0.3) throw new Refused("noText");
+  if (inChinese(read.pages.map((p) => p.items.map((i) => i.s).join("")))) throw new Refused("chinese");
   if (missing(read.chapters).length > 3) throw new Refused("noChapters");
   const prompts: Upload["prompts"] = {};
   for (const k of TASKS) { prompts[k] = promptOf(k, read); await breathe(); }
