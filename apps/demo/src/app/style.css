@@ -95,6 +95,10 @@ svg.s.go{animation:draw .34s cubic-bezier(.5,.1,.2,1) backwards}
 .d1{--c:clamp(190px,min(21vw,36vh),340px);display:flex;align-items:center;justify-content:center;gap:clamp(28px,4vw,64px);padding:40px}
 .d1 img{width:var(--c);height:auto;display:block;transform:rotate(-5deg);box-shadow:0 0 0 1px #0002,0 22px 30px -18px #0007;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
 .d1 button:hover img{transform:rotate(-2deg) translateY(-6px)}
+/* the public copy: the three samples like cards in a hand */
+.three{--c:clamp(150px,min(14.5vw,32vh),250px);gap:clamp(14px,1.6vw,28px)}
+.three button:nth-child(2) img{transform:translateY(-14px)}.three button:nth-child(3) img{transform:rotate(5deg)}
+.three button:nth-child(2):hover img{transform:translateY(-22px)}.three button:nth-child(3):hover img{transform:rotate(2deg) translateY(-6px)}
 .slot{border:2px dashed #121211;width:var(--c);aspect-ratio:3/4;display:grid;place-items:center;text-align:center;font-weight:700;position:relative;padding:0 10px}
 .slot:is(:hover,.on){background:var(--field);border-style:solid}
 .d1 .drop{width:min(380px,100%);height:240px;align-self:center}
@@ -115,7 +119,8 @@ svg.s.go{animation:draw .34s cubic-bezier(.5,.1,.2,1) backwards}
 .demo>.r::after{content:"";position:absolute;inset:0;border-block:6px solid var(--paper);pointer-events:none}
 /* step four: a question and its answer */
 .d4{display:grid;align-content:center;gap:26px;padding:40px clamp(24px,5vw,80px)}
-.d4 .q1{border-bottom:2px solid var(--ink);padding-bottom:12px;font-size:20px;font-weight:500}
+.d4 .q1{border-bottom:2px solid var(--ink);padding:0 0 12px;font-size:20px;font-weight:500;text-align:left}
+.d4 .q1:hover{background:linear-gradient(var(--field),var(--field)) 0 100%/100% .7em no-repeat}
 .d4 .reply p{font:600 clamp(21px,1.9vw,28px)/1.7 var(--serif)}
 /* a file that is being read, and its cost */
 .d2{display:grid;align-content:center;padding:32px clamp(24px,5vw,80px)}
@@ -142,7 +147,8 @@ svg.s.go{animation:draw .34s cubic-bezier(.5,.1,.2,1) backwards}
 :is(.drop,.slot) input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
 .off{pointer-events:none;border-color:#12121180}.off small{max-width:19em;margin:6px auto 0;padding:0 14px;line-height:1.55;text-wrap:balance}.slot.off small{padding:0 2px}
 :lang(zh) :is(.drop small,.slot small,.err p){word-break:keep-all;overflow-wrap:anywhere}
-@media(min-width:1024px){.done .off{grid-column:4}}
+@media(min-width:1024px){.done :is(.off,.note){grid-column:4}}
+.note{align-self:end;font-size:15px;line-height:1.65;max-width:20em;text-wrap:pretty}.note b{display:block;font-size:17px}
 :is(.drop,.slot):focus-within{outline:2px solid #121211;outline-offset:3px}
 .mine{padding:0 var(--pad) 22px}
 .mine ul{display:flex;gap:14px 40px;overflow-x:auto;scrollbar-width:none;padding-block:8px 2px}
@@ -404,14 +410,21 @@ th small,h2 small{display:block;font:400 13px/1.3 var(--sans);color:var(--soft)}
 .ask form button{background:var(--ink);color:var(--paper);font-weight:700;padding:0 24px;white-space:nowrap}
 .ask form button:disabled{opacity:.5}
 .rep{border-top:1px solid var(--ink);padding:6px 0 14px;max-height:min(46vh,430px);overflow-y:auto;overscroll-behavior:contain}
-.rh{display:flex;justify-content:space-between;align-items:center;gap:20px;position:sticky;top:-6px;background:var(--paper);z-index:1}
+.rh .txt{flex:none}.rh{display:flex;justify-content:space-between;align-items:center;gap:20px;position:sticky;top:-6px;background:var(--paper);z-index:1}
 .reply p,.reply li{font:400 18px/1.75 var(--serif)}
 .reply p+p,.reply ul+p,.reply p+ul{margin-top:6px}
 .reply li{padding-left:1.1em;position:relative}.reply li::before{content:"–";position:absolute;left:0;color:var(--soft)}
 .lost{font:400 13px var(--sans);color:var(--red);margin-left:.45em}
 .wait{color:var(--soft)}
+/* the public copy has no box to type in: the prepared questions stand in its place */
+.set{padding-top:14px}.set .sug{gap:10px}
+.set .sug button{border:2px solid var(--ink);color:var(--ink);padding:0 16px;font-weight:500}.set .sug button:hover{background:var(--ink);color:var(--paper);text-decoration:none}
+.set .sug .fold{border:0;padding:0 6px 0 0;font-weight:700;display:flex;align-items:center;gap:8px}.set .sug .fold:hover{background:none;color:inherit;text-decoration:underline}
+.fold i{width:7px;height:7px;border:solid;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}.fold[aria-expanded=true] i{transform:translateY(2px) rotate(225deg)}
+.set .all{flex-wrap:wrap;gap:8px;mask-image:none;margin-right:0;max-height:44vh;overflow:hidden auto}.set .all::after{display:none}.set .all .fold{width:100%;min-height:32px}
+.set .all button:not(.fold){white-space:normal;text-align:left;max-width:100%}
 /* on a low screen the prepared questions show on the first view, and wherever the box is in use */
-@media(max-height:799px){.read:not([data-view=company]) .ask:not(:focus-within):not(.open) .sug{display:none}}
+@media(max-height:799px){.read:not([data-view=company]) .ask:not(:focus-within):not(.open):not(.set) .sug{display:none}}
 
 /* the filing itself */
 .src{position:sticky;top:0;height:100vh;height:100dvh;border-left:1px solid var(--ink);display:flex;flex-direction:column;background:light-dark(#fff,#2b2b28)}
@@ -485,7 +498,7 @@ th small,h2 small{display:block;font:400 13px/1.3 var(--sans);color:var(--soft)}
   .main{flex:1 0 auto}
   .src{order:3;bottom:0;top:auto;height:34vh;border-left:0;border-top:1px solid var(--ink);z-index:3}
   .ask{order:2;bottom:34vh;margin-inline:0;padding:0 var(--pad) 14px;z-index:4}
-  .read:not([data-view=company]) .ask .sug{display:none}.read .ask:focus-within .sug,.read .ask.open .sug{display:flex}
+  .read:not([data-view=company]) .ask:not(.set) .sug{display:none}.read .ask:focus-within .sug,.read .ask.open .sug{display:flex}
   .rep{max-height:30vh}
   .cap{margin:0;padding-inline:var(--pad);border-top:0}
   .chap ul{left:var(--pad);right:var(--pad);max-height:26vh}
@@ -508,6 +521,7 @@ th small,h2 small{display:block;font:400 13px/1.3 var(--sans);color:var(--soft)}
   .drop{grid-column:1/-1;height:84px;width:100%}
   .sheet{min-height:300px}
   .done .drop{grid-row:auto;height:110px;max-width:none;margin-top:14px}
+  .note{grid-column:1/-1;max-width:none;margin-top:14px}
   .done .legal{margin-top:auto}
 }
 /* ── phone: the page is a sheet that rises ── */
@@ -537,7 +551,7 @@ th small,h2 small{display:block;font:400 13px/1.3 var(--sans);color:var(--soft)}
   .demo{grid-template-columns:1fr;grid-template-rows:auto 1fr}
   .demo>.l{border-right:0;border-bottom:1px solid var(--ink);padding:14px 18px 12px;font-size:20px;line-height:1.7;display:block}
   .demo>.l p{display:inline}
-  .d1{--c:min(38vw,170px);gap:22px;padding:24px}.d1 .drop{height:170px}
+  .d1{--c:min(38vw,170px);gap:22px;padding:24px}.three{--c:min(26vw,130px);gap:12px;padding:24px 16px}.d1 .drop{height:170px}
   .d2,.d4{padding:22px 24px}.d2 dd{font-size:20px}.d2 dl div{padding:9px 0}
   .d3{padding:10px 18px;gap:6px}.d3 button{grid-template-columns:8.4em minmax(0,1fr);gap:0 10px;min-height:46px;font-size:16px;line-height:1.35}.d3 button>span{font-size:13px}.d3 p{font-size:13px}:lang(en) .d3 button{grid-template-columns:9.2em minmax(0,1fr)}
   .d4 .q1{font-size:17px}
@@ -566,7 +580,7 @@ th small,h2 small{display:block;font:400 13px/1.3 var(--sans);color:var(--soft)}
   .flags,.flags.n2,.flags.n3{grid-template-columns:1fr;gap:14px}
   .notes div,.links li{grid-template-columns:4.6em minmax(0,1fr);gap:0 10px}.notes dd{font-size:15px}
   .ask form button{padding:0 18px}
-  .sug{margin-right:calc(-1*var(--pad))}
+  .sug:not(.all){margin-right:calc(-1*var(--pad))}
   .reply p,.reply li{font-size:17px}
   .turn button{width:34px}
   .as{height:auto;min-height:40px;line-height:1.4;padding:8px 0;flex-wrap:wrap;gap:0 14px;white-space:normal}

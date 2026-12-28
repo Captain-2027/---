@@ -5,7 +5,7 @@ import type { Loc } from "../core/schema.ts";
 import type { TaskKey } from "../core/select.ts";
 import type { Box, Chapter, Page } from "../core/types.ts";
 import type { Ref } from "../core/metrics.ts";
-import { get, path } from "./files.ts";
+import { get, path, where } from "./files.ts";
 import { drawPage, openPdf } from "./pdf.ts";
 
 export type Picture = Frame & { url: string; w: number; h: number };
@@ -21,6 +21,8 @@ export type Doc = {
   state: Record<TaskKey, TaskState>;
   /** Why the last task failed: a code of the page's Claude call, or "invalid". */
   error?: string;
+  /** The pages this copy holds, when it does not hold the whole filing. */
+  only?: number[];
   picture(n: number): Promise<Picture>;
   text(): Promise<Reading>;
 };
@@ -33,21 +35,25 @@ type PackedText = { names: Name[]; pages: [string | null, number, number, (strin
 export async function openSample(code: string): Promise<Doc> {
   const d = await get<Packed>(`data/${code}.json`);
   let pdf: Promise<any> | null = null, text: Promise<Reading> | null = null;
-  const pics = new Map<number, Promise<Picture>>();
+  const pics = new Map<number, Promise<Picture>>(), only = where === "claude" ? undefined : Object.keys(d.info).map(Number).sort((a, b) => a - b);
   const picture = async (n: number): Promise<Picture> => {
     const i = d.info[n], url = path(`pages/${code}/${n}.webp`), size = i && { w: i[0], h: i[1], x0: i[2], x1: i[3], cuts: i[4] };
     if (i && (await opens(url))) return { url, ...size };
+    if (only) throw new Error("page");
     // a page no answer refers to, or a picture that did not arrive: drawn from the PDF
     pdf ??= fetch(path(`pdf/${code}.pdf`)).then((r) => { if (!r.ok) throw new Error("pdf"); return r.arrayBuffer(); }).then(openPdf);
     pdf.catch(() => { pdf = null; });
     return { ...(await drawPage(await pdf, n)), ...size };
   };
   return {
-    code, sample: true, A: d.A, qa: d.qa, state: DONE,
+    code, sample: true, A: d.A, qa: d.qa, state: DONE, only,
     picture: (n) => { let p = pics.get(n); if (!p) { pics.set(n, (p = picture(n))); p.catch(() => pics.delete(n)); } return p; },
     text: () => (text ??= get<PackedText>(`text/${code}.json`).then((t) => ({ chapters: d.A.filing.chapters, names: t.names, pages: t.pages.map(unpack) }))),
   };
 }
+/** The page before or after page `n`. A copy that holds a part of the filing goes to the nearest page it has. */
+export const beside = (n: number, way: 1 | -1, last: number, only?: number[]): number | undefined =>
+  only ? (way > 0 ? only : [...only].reverse()).find((x) => (x - n) * way > 0) : n + way >= 1 && n + way <= last ? n + way : undefined;
 export const opens = (url: string) => { const i = new Image(); i.src = url; return i.decode().then(() => true, () => false); };
 const unpack = ([label, w, h, v]: PackedText["pages"][number], i: number): Page => {
   const items: Page["items"] = [];

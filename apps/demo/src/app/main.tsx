@@ -9,7 +9,7 @@ import { Start, type SampleCard } from "./entry.tsx";
 import { TASK_OF, VIEWS, words, type View } from "./i18n.ts";
 import { covers, drop, take, type Cover } from "./keep.ts";
 import { analyse, reopen, type Run } from "./live.ts";
-import { alone } from "./files.ts";
+import { where } from "./files.ts";
 import { say } from "./say.ts";
 import { SECTION } from "./sections.tsx";
 import { Source } from "./source.tsx";
@@ -25,16 +25,19 @@ const parse = (): Route => {
   const [code, view, extra] = location.hash.slice(1).split("-");
   return /^(\d{5}|u[0-9a-f]{6,14})$/.test(code ?? "") ? { code, view: VIEWS.includes(view as View) ? (view as View) : "company", sheet: extra === "source" } : null;
 };
+/** A link can name its language: ?lang=zh. Without one the public copy opens in English, the others in Chinese. */
+const named = new URLSearchParams(location.search).get("lang");
+const firstLang = (): Lang => { const l = named ?? store.get("lang"); return l === "en" || l === "zh" ? l : where === "site" ? "en" : "zh"; };
 const isSample = (c: string) => __SAMPLES__.some((s) => s.code === c);
 
 function App() {
-  const [lang, setLang] = useState<Lang>(() => (store.get("lang") === "en" ? "en" : "zh")), [route, setRoute] = useState<Route>(parse), [docs, setDocs] = useState<Record<string, Doc>>({}), [mine, setMine] = useState<Cover[]>([]);
+  const [lang, setLang] = useState<Lang>(firstLang), [route, setRoute] = useState<Route>(parse), [docs, setDocs] = useState<Record<string, Doc>>({}), [mine, setMine] = useState<Cover[]>([]);
   const [seen, setSeen] = useState(() => store.get("intro") === "seen"), [busy, setBusy] = useState<string | null>(null), [wash, setWash] = useState(false);
   // a sample whose data did not arrive, and an address nothing is kept for
   const [failed, setFailed] = useState<string | null>(null), [lost, setLost] = useState<string | null>(null);
   const kept = useRef(docs), runs = useRef<Record<string, Run>>({});
   const put = (d: Doc) => { kept.current = { ...kept.current, [d.code]: d }; setDocs(kept.current); };
-  const w = words[lang], other = () => setLang(lang === "zh" ? "en" : "zh");
+  const w = words[lang], other = () => { setLang(lang === "zh" ? "en" : "zh"); if (named) history.replaceState(history.state, "", location.pathname + location.hash); };
 
   /** Makes a filing ready to read: a sample from its files, the reader's own from this browser. False when there is none. */
   async function load(code: string): Promise<boolean> {
@@ -141,7 +144,7 @@ function Reader({ doc, view, sheet, lang, onLang, wash, onWashed, again, cite }:
             {state === "done" ? <Section doc={doc} /> : (
               <div className="hold-on" role="status">
                 <h1 className="ans" tabIndex={-1}>{state === "fail" ? why : state === "run" ? w.running : w.wait}</h1>
-                {state === "fail" ? <>{doc.error === "signed_out" && <p className="lead">{w.needClaude(alone)}</p>}<button type="button" className="btn" onClick={() => again?.()}>{doc.error === "unfinished" ? w.resume : w.retry}</button></>
+                {state === "fail" ? <>{doc.error === "signed_out" && <p className="lead">{w.needClaude(where)}</p>}<button type="button" className="btn" onClick={() => again?.()}>{doc.error === "unfinished" ? w.resume : w.retry}</button></>
                   : <><div className="cells" aria-hidden="true">{VIEWS.map((v) => <i key={v} className={`s-${doc.state[TASK_OF[v]]}`} />)}</div><p className="lead">{w.doneOf(done, tasks.length)}</p></>}
               </div>
             )}
@@ -149,7 +152,7 @@ function Reader({ doc, view, sheet, lang, onLang, wash, onWashed, again, cite }:
             <footer className="end">
               {view === "company" && done === tasks.length && doc.A.cites.length > 0 && <span>{w.proof(doc.A.cites.length, ok, doc.A.checks.length)}</span>}
               {view === "company" && !doc.sample && doc.A.dropped.length > 0 && <span>{w.dropped(doc.A.dropped.length)}</span>}
-              <span>{w.legal}</span>
+              <span>{where === "site" ? w.openLegal : w.legal}</span>
               {F.url && <a className="txt" href={F.url} target="_blank" rel="noreferrer">{w.official}</a>}
             </footer>
           </article>

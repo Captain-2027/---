@@ -1,6 +1,6 @@
 # 项目状态
 
-最后更新：2026-12-27 · Yunnie
+最后更新：2026-12-28 · Yunnie
 
 这是项目唯一的最新状态。每次开始工作前读它，结束前更新它，规则见根目录 `CLAUDE.md`。
 
@@ -12,7 +12,9 @@
 
 Demo 做好了，在 `apps/demo/`：打开网页，看三份真实招股书的完整分析，点任何数字都能看到原文；也能上传自己的 PDF。用 7 份没见过的招股书核对了四轮，页面评审了两轮，每轮都按发现的问题改过；还没解决和没有验证的写在 `docs/03-demo/README.md`。
 
-技术规格、评测格式和 demo 都在 main 里。正式版的技术栈已定（#16），还没开始做。
+**公开演示版上线了**：<https://captain-2027.github.io/stock-assistant/>。不用登录，任何人都能打开，默认英文，三份样例随便点，不能上传。网页在 `gh-pages` 分支，推送后自动更新。
+
+技术规格、评测格式和 demo 都在 main 里。正式版的技术栈已定（#16），先放着，等 Yunnie 说开始。
 
 现在等两件事：Yunnie 看 demo、提意见；Daniel 按 [`docs/03-demo/finance-review.md`](03-demo/finance-review.md) 复核。**接着做之前，先读 `docs/03-demo/README.md`**，里面有打开方法、代码结构和核对结果。
 
@@ -70,6 +72,11 @@ Demo 做好了，在 `apps/demo/`：打开网页，看三份真实招股书的�
 | 2026-12-26 | 工作方式：每做完一步回头检查是否符合用户需求和业务场景，发现问题就改，并同步改文档和流程 | Yunnie |
 | 2026-12-27 | 正式版全用 TypeScript：Next.js + Supabase，部署在 Vercel，由服务器调用 Claude。不用初稿里的 Python 后端、worker 和 Redis；demo 的 `src/core` 和页面组件接着用（#16，代替 #13 里的后端部分） | Yunnie |
 | 2026-12-27 | PR #3、#4、#5 按顺序合进 main（#18） | Yunnie |
+| 2026-12-27 | 先不做正式版，先把 demo 变成一个人人能打开的链接，放在本仓库的 GitHub Pages 上。样例里的按钮都要能用，不需要真的上传解析 | Yunnie |
+| 2026-12-27 | 仓库要改名，和打开 GitHub Pages 一起请 Daniel 操作（#9）；公开演示的链接默认打开英文版 | Yunnie |
+| 2026-12-28 | 仓库留在 Daniel 名下，不转让；Yunnie 仍是协作者，要管理权限的设置由 Daniel 操作 | Yunnie |
+| 2026-12-28 | 仓库名用 Daniel 改的 `stock-assistant`（#9 的仓库名部分） | Yunnie |
+| 2026-12-28 | PR #6（写明只收英文版）和 PR #7（公开演示版）合进 main | Yunnie |
 | 2026-12-22 | 大模型 API key 改由 Yunnie 提供：Yunnie 用个人 Claude 账号开带 API 额度的套餐，在 Console 里建 key（#11 的大模型部分） | Yunnie（已告知 Daniel） |
 
 ## 待确认
@@ -84,7 +91,7 @@ Demo 做好了，在 `apps/demo/`：打开网页，看三份真实招股书的�
 | 6 | 时间表 | 按上面的目标日期 | Yunnie | 待确认 |
 | 7 | 雇主名称和内部经历 | 不写银行名；愿景段里「某大行 BD 想建数据库」写得更泛 | Daniel | 已定（2026-12-22） |
 | 8 | 评测集 | 前期 5 份公开港股招股书，之后扩到 10 份；Claude 预标标准答案、起草问答题，Daniel 逐行复核；Yunnie 定标注格式和评测方法 | Yunnie；标准答案由 Daniel 复核 | 规模和标注方式已定（2026-12-23，Yunnie）；格式见 `eval/README.md`（已按 demo 的经验改过）；文件待 Yunnie 挑 |
-| 9 | 仓库名和 README | 仓库名 `---` 改成 `prospectus-assistant` 之类；README 写一段项目介绍 | Yunnie | 待确认 |
+| 9 | 仓库名和 README | 仓库名用 `stock-assistant`，不再改，因为公开演示的链接里带着它；README 写一段项目介绍 | Yunnie | 仓库名已定（2026-12-28）；README 介绍待确认 |
 | 10 | 任务管理工具 | GitHub Projects，和仓库放在一起 | Yunnie | 待确认 |
 | 11 | 费用和账号 | 大模型接口和部署的费用由谁出、用谁的账号 | Yunnie | 部分已定：大模型 API key 由 Yunnie 的账号提供（2026-12-22）；部署费用待定 |
 | 12 | 提案篇幅 | 现在超过 2 页；加一张用户流程图，同时删减文字 | Daniel | 已定（2026-12-22） |
@@ -123,6 +130,8 @@ Demo 做好了，在 `apps/demo/`：打开网页，看三份真实招股书的�
 - [x] 让别人打开分享的网页时也能用：原文页打不开就给官方 PDF 的链接，说清楚什么用不了，投资人确认写不进共享记录时留在自己的浏览器里
 - [x] 合并 PR #3、#4、#5
 - [x] 按 Daniel 试用的反馈改：写明只收英文版，放入中文版会提示换英文版；单文件版一打开就说只能看样例；网络慢时不再是空白页
+- [x] 做公开演示版：只有三份样例，每个按钮都能用，默认英文，不带整本 PDF；推到 `gh-pages` 分支
+- [x] 仓库改名、GitHub Pages 打开后，换成新地址，在线上把链接核对一遍
 - [ ] 按 Yunnie 和 Daniel 的意见改 demo
 - [ ] 做正式版（等 Yunnie 说开始）：先做不需要账号的部分（Next.js 工程、搬 `src/core` 和页面、接口、数据库结构），再接 Supabase 和 Claude API
 - [ ] 起草阶段 3 的 Alpha 说明、任务清单和 AI 工具反思
@@ -131,13 +140,14 @@ Demo 做好了，在 `apps/demo/`：打开网页，看三份真实招股书的�
 **Yunnie**
 
 - [ ] 看 demo，提修改意见；放一份新招股书进去试一次（demo 还没有用真实账号分析过）
-- [ ] 把 demo 分享给 Daniel：网页右上角 Share，按邮箱邀请
+- [ ] 把 demo 分享给 Daniel：公开演示的链接就能看样例；要让对方试上传，用网页右上角 Share 按邮箱邀请
 - [ ] 开个人 Claude 套餐（要选带 API 额度的），在 Console 里建 API key；正式版还要 Supabase 和 Vercel 账号
 - [ ] 确认 #6、#9、#10、#11、#14、#19
 - [ ] 挑 5 份评测用的港股招股书（怎么挑见 `eval/README.md`「挑招股书的建议」）
 
-**Daniel（demo 完成后）**
+**Daniel**
 
+- [x] 给仓库改名（`stock-assistant`），打开 GitHub Pages
 - [ ] 按 `docs/03-demo/finance-review.md` 复核 #17：比率口径、警示线、投资人 ID 规则、章节切分、格式
 - [ ] 逐行复核 Claude 预标的标准答案和起草的问答题
 
@@ -145,6 +155,11 @@ Demo 做好了，在 `apps/demo/`：打开网页，看三份真实招股书的�
 
 | 日期 | 谁 | 内容 |
 | --- | --- | --- |
+| 2026-12-28 | Yunnie | 公开演示版上线：地址换成新的仓库名，在线上核对过；仓库名定为 `stock-assistant`，同意合并 PR #6 和 #7 |
+| 2026-12-28 | Daniel | 仓库改名为 `stock-assistant`，打开 GitHub Pages |
+| 2026-12-28 | Yunnie | 定下仓库不转让，改名和打开 GitHub Pages 由 Daniel 自己做 |
+| 2026-12-27 | Yunnie | 公开演示改为默认英文；仓库要改名（#9），公开链接按新名字 `prospectus-assistant` 生成，Daniel 要做的两步写进「下一步」 |
+| 2026-12-27 | Yunnie | 正式版先放着，先要一个能发给所有人的 demo 链接；做好公开演示版并推到 `gh-pages` 分支，等打开 GitHub Pages |
 | 2026-12-27 | Yunnie | 转达 Daniel 试用单文件版的反馈，按反馈改了 demo 的提示和单文件版；新增 #19（中文版招股书） |
 | 2026-12-27 | Yunnie | 定下正式版的技术栈（#16），同意合并 PR #3、#4、#5（#18）；技术规格和架构图从「建议」改为「已定」；补好别人打开分享的 demo 时的三处问题 |
 | 2026-12-27 | Yunnie | 按第四轮核对和第二轮页面评审改完 demo，开 PR #5；周转天数的检查改为按全年判断；写金融复核清单（`docs/03-demo/finance-review.md`）；技术规格中英文和架构图按 demo 重写，正式版的技术栈标明是建议；`eval/README.md` 按 demo 的经验修改 |
