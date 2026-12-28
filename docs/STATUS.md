@@ -75,6 +75,8 @@ Demo 做好了，在 `apps/demo/`：打开网页，看三份真实招股书的�
 | 2026-12-27 | 先不做正式版，先把 demo 变成一个人人能打开的链接，放在本仓库的 GitHub Pages 上。样例里的按钮都要能用，不需要真的上传解析 | Yunnie |
 | 2026-12-27 | 仓库要改名，和打开 GitHub Pages 一起请 Daniel 操作（#9）；公开演示的链接默认打开英文版 | Yunnie |
 | 2026-12-28 | 仓库留在 Daniel 名下，不转让；Yunnie 仍是协作者，要管理权限的设置由 Daniel 操作 | Yunnie |
+| 2026-12-28 | 仓库名用 Daniel 改的 `stock-assistant`（#9 的仓库名部分） | Yunnie |
+| 2026-12-28 | PR #6（写明只收英文版）和 PR #7（公开演示版）合进 main | Yunnie |
 | 2026-12-22 | 大模型 API key 改由 Yunnie 提供：Yunnie 用个人 Claude 账号开带 API 额度的套餐，在 Console 里建 key（#11 的大模型部分） | Yunnie（已告知 Daniel） |
 
 ## 待确认
@@ -89,7 +91,7 @@ Demo 做好了，在 `apps/demo/`：打开网页，看三份真实招股书的�
 | 6 | 时间表 | 按上面的目标日期 | Yunnie | 待确认 |
 | 7 | 雇主名称和内部经历 | 不写银行名；愿景段里「某大行 BD 想建数据库」写得更泛 | Daniel | 已定（2026-12-22） |
 | 8 | 评测集 | 前期 5 份公开港股招股书，之后扩到 10 份；Claude 预标标准答案、起草问答题，Daniel 逐行复核；Yunnie 定标注格式和评测方法 | Yunnie；标准答案由 Daniel 复核 | 规模和标注方式已定（2026-12-23，Yunnie）；格式见 `eval/README.md`（已按 demo 的经验改过）；文件待 Yunnie 挑 |
-| 9 | 仓库名和 README | README 写一段项目介绍。仓库名原来建议 `prospectus-assistant`；公开演示的链接里带着仓库名，要再改就赶在发链接之前 | Yunnie | Daniel 已改名为 `stock-assistant`（2026-12-28），要不要再改待确认；README 介绍待确认 |
+| 9 | 仓库名和 README | 仓库名用 `stock-assistant`，不再改，因为公开演示的链接里带着它；README 写一段项目介绍 | Yunnie | 仓库名已定（2026-12-28）；README 介绍待确认 |
 | 10 | 任务管理工具 | GitHub Projects，和仓库放在一起 | Yunnie | 待确认 |
 | 11 | 费用和账号 | 大模型接口和部署的费用由谁出、用谁的账号 | Yunnie | 部分已定：大模型 API key 由 Yunnie 的账号提供（2026-12-22）；部署费用待定 |
 | 12 | 提案篇幅 | 现在超过 2 页；加一张用户流程图，同时删减文字 | Daniel | 已定（2026-12-22） |
@@ -153,7 +155,7 @@ Demo 做好了，在 `apps/demo/`：打开网页，看三份真实招股书的�
 
 | 日期 | 谁 | 内容 |
 | --- | --- | --- |
-| 2026-12-28 | Yunnie | 公开演示版上线：地址换成新的仓库名，在线上核对过 |
+| 2026-12-28 | Yunnie | 公开演示版上线：地址换成新的仓库名，在线上核对过；仓库名定为 `stock-assistant`，同意合并 PR #6 和 #7 |
 | 2026-12-28 | Daniel | 仓库改名为 `stock-assistant`，打开 GitHub Pages |
 | 2026-12-28 | Yunnie | 定下仓库不转让，改名和打开 GitHub Pages 由 Daniel 自己做 |
 | 2026-12-27 | Yunnie | 公开演示改为默认英文；仓库要改名（#9），公开链接按新名字 `prospectus-assistant` 生成，Daniel 要做的两步写进「下一步」 |
