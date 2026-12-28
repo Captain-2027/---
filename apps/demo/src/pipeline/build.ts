@@ -105,7 +105,7 @@ if (process.argv.includes("--single")) {
 }
 
 const flag = process.argv.find((a) => /^--site(=|$)/.test(a));
-if (flag) await site(flag.slice(7) || "https://captain-2027.github.io/prospectus-assistant/");
+if (flag) await site(flag.slice(7) || "https://captain-2027.github.io/stock-assistant/");
 
 /**
  * The public copy. It holds the samples, the pages their answers refer to and the first page of every chapter, so that each
